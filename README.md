@@ -1,6 +1,6 @@
 <div align="center">
 
-_**TL;DR: A multi-language web and Android app to help bring Orthodox Christians towards a life of unceasing prayer and the Divine Liturgy; try it out [here](https://mount-of-mercy-974361367981.us-west1.run.app/).**_
+_**TL;DR: A multi-language web and Android app to help bring Orthodox Christians towards a liturgical life of unceasing prayer; try it out [here](https://mount-of-mercy-974361367981.us-west1.run.app/).**_
 
 > “Pray without ceasing” ፨ “ወጸልዩ ወትረ”
 >
@@ -51,7 +51,7 @@ For offline access and a full-screen experience, you can install the Progressive
 >
 > — Saint Irenaeus, Bishop of Lyons (*“On the Apostolic Preaching”* Preface, Section 3, c. 180 A.D.)
 
-The English translations of the Daily Prayer and *Theotokia* in this app are a work-in-progress and not yet formally approved by clergy. They are rendered through a process of careful harmonization of the extant English, Ge'ez, Coptic, Amharic, Arabic, and Greek texts (listed below)—preferring to render the literal Ge'ez meaning in plain English wherever possible, so that we may simply 'believe what really is, as it is.' Upon completion, God willing, we hope to offer the Daily Prayer and *Theotokia* translations compiled in this app to our Bishop, Diocesan Fathers, and Scholars for formal approval.
+The English translations of the Daily Prayer and *Theotokia* in this app are a work-in-progress and not yet formally approved by clergy. They are rendered through a manual process of careful harmonization of the extant English, Ge'ez, Coptic, Amharic, Arabic, and Greek texts (listed below) with the assistance of modern technologies—preferring to render the literal Ge'ez meaning in plain English wherever possible, so that we may simply 'believe what really is, as it is.' Upon completion, God willing, we hope to offer the Daily Prayer and *Theotokia* translations compiled in this app to our Bishop, Diocesan Fathers, and Scholars for formal approval.
 
 ### Daily Prayers & *Theotokia* (*Weddase Maryam*) Sources
 
