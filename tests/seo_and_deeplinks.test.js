@@ -1,0 +1,303 @@
+import { describe, it, expect, beforeAll, afterAll } from 'vitest';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { loadApp } from './helpers/loadApp.js';
+import { generateSeoAndAiArtifacts } from '../scripts/generate_seo_and_ai_artifacts.js';
+
+describe('SEO Deep-Linking, Direct Prayer Navigation & AI/Agent Corpus Generation', () => {
+  let app;
+
+  beforeAll(() => {
+    app = loadApp();
+    for (const file of ['prayers.js', 'songs.js', 'kidase.js', 'teklil.js']) {
+      const filePath = path.resolve(process.cwd(), 'app/src/main/assets/js', file);
+      const raw = fs.readFileSync(filePath, 'utf8');
+      new Function(
+        'window',
+        raw +
+          '\nif (typeof prayers !== "undefined") window.prayers = prayers;' +
+          '\nif (typeof prophetSongs !== "undefined") window.prophetSongs = prophetSongs;' +
+          '\nif (typeof songs !== "undefined") window.songs = songs;' +
+          '\nif (typeof kidaseData !== "undefined") window.kidaseData = kidaseData;' +
+          '\nif (typeof teklilData !== "undefined") window.teklilData = teklilData;'
+      )(window);
+    }
+  });
+
+  describe('Semantic URL & Alias Resolution', () => {
+    it('resolves canonical prayer/liturgy slugs and liturgical aliases', () => {
+      expect(app.resolveDeepLinkSlug('our-father')?.cardId).toBe('Daily-3');
+      expect(app.resolveDeepLinkSlug('lords-prayer')?.slug).toBe('our-father');
+      expect(app.resolveDeepLinkSlug('abune-zebe-semayat')?.slug).toBe('our-father');
+      expect(app.resolveDeepLinkSlug('tselote-haymanot')?.slug).toBe('nicene-creed');
+      expect(app.resolveDeepLinkSlug('wudase-maryam-wednesday')?.slug).toBe('praise-of-mary-wednesday');
+      expect(app.resolveDeepLinkSlug('kidan')?.slug).toBe('prayer-of-the-covenant');
+      expect(app.resolveDeepLinkSlug('qidase-hawaryat')?.slug).toBe('anaphora-of-the-apostles');
+      expect(app.resolveDeepLinkSlug('/nicene-creed.html')?.slug).toBe('nicene-creed');
+    });
+
+    it('parses language query aliases cleanly into displayedLanguages keys', () => {
+      expect(app.parseLanguageQueryParam('en,gez,am,gez-phonetic')).toEqual([
+        'english',
+        'geez_script',
+        'amharic_script',
+        'geez_phonetic'
+      ]);
+      expect(app.parseLanguageQueryParam('ti,es,fr,ar')).toEqual([
+        'tigrinya_script',
+        'spanish',
+        'french',
+        'arabic'
+      ]);
+      expect(app.parseLanguageQueryParam('')).toBeNull();
+    });
+
+    it('parses deep links from pathname, query params, psalm param, card param, and meta tag', () => {
+      const fromPath = app.parseDeepLinkFromLocation({ pathname: '/nicene-creed', search: '' }, document);
+      expect(fromPath?.source).toBe('path');
+      expect(fromPath?.slug).toBe('nicene-creed');
+      expect(fromPath?.cardId).toBe('Daily-5');
+
+      const fromSubpath = app.parseDeepLinkFromLocation({ pathname: '/prayer/our-father', search: '?lang=en,gez,am' }, document);
+      expect(fromSubpath?.slug).toBe('our-father');
+      expect(fromSubpath?.languages).toEqual(['english', 'geez_script', 'amharic_script']);
+
+      const fromQuery = app.parseDeepLinkFromLocation({ pathname: '/', search: '?liturgy=trisagion' }, document);
+      expect(fromQuery?.source).toBe('query');
+      expect(fromQuery?.slug).toBe('trisagion');
+
+      const fromPsalm = app.parseDeepLinkFromLocation({ pathname: '/', search: '?psalm=90' }, document);
+      expect(fromPsalm?.psalmNum).toBe(90);
+      expect(fromPsalm?.cardId).toBe('Psalms-90:1');
+
+      const fromCard = app.parseDeepLinkFromLocation({ pathname: '/', search: '?card=3-31&tab=liturgy' }, document);
+      expect(fromCard?.source).toBe('query-card');
+      expect(fromCard?.cardId).toBe('3-31');
+      expect(fromCard?.explicitTab).toBe('liturgy');
+
+      // Should not hijack root or /learn
+      expect(app.parseDeepLinkFromLocation({ pathname: '/', search: '' }, document)).toBeNull();
+      expect(app.parseDeepLinkFromLocation({ pathname: '/learn', search: '' }, document)).toBeNull();
+
+      // Declarative pre-rendered meta tag
+      const meta = document.createElement('meta');
+      meta.setAttribute('name', 'mom-deep-link');
+      meta.setAttribute('content', 'hail-mary');
+      document.head.appendChild(meta);
+      try {
+        const fromMeta = app.parseDeepLinkFromLocation({ pathname: '/', search: '' }, document);
+        expect(fromMeta?.source).toBe('meta');
+        expect(fromMeta?.slug).toBe('hail-mary');
+      } finally {
+        meta.remove();
+      }
+    });
+  });
+
+  describe('Direct DOM Section Expansion, Highlighting & Canonical Share URLs', () => {
+    it('expands Daily Prayer and targets Our Father (Daily-3) cleanly on /our-father deep link', async () => {
+      localStorage.clear();
+      await app.loadSettings();
+
+      const target = app.parseDeepLinkFromLocation({ pathname: '/our-father', search: '?lang=en,gez,am' }, document);
+      app.setPreserveCleanDeepLinkUrl(true);
+      app.applyDeepLinkStateBeforeRender(target);
+      app._renderPrayersSync();
+
+      const didNavigate = app.applyDeepLinkNavigation(target);
+      app.setPreserveCleanDeepLinkUrl(false);
+
+      expect(didNavigate).toBe(true);
+      const prayerDisplay = document.getElementById('prayer-display');
+      const card = prayerDisplay.querySelector('.prayer-card[data-card-id="Daily-3"]');
+      expect(card).toBeTruthy();
+      expect(card.style.display).not.toBe('none');
+      expect(card.textContent).toContain('Our Father in Heaven');
+
+      // First card preview class must be cleared once Daily Prayer auto-expands
+      const firstDaily = prayerDisplay.querySelector('.prayer-card[data-daily-preview-role="first"]');
+      expect(firstDaily.classList.contains('daily-prayer-preview-first-card')).toBe(false);
+
+      // Copy direct link button exists on card
+      expect(card.querySelector('.copy-link-btn')).toBeTruthy();
+
+      // Languages override applied cleanly to both state and sidebar checkboxes
+      const langs = app.getDisplayedLanguages();
+      expect(langs.english).toBe(true);
+      expect(langs.geez_script).toBe(true);
+      expect(langs.amharic_script).toBe(true);
+      expect(langs.tigrinya_script).toBe(false);
+      const amCheckbox = document.querySelector('#language-toggles input[value="amharic_script"]');
+      const tiCheckbox = document.querySelector('#language-toggles input[value="tigrinya_script"]');
+      expect(amCheckbox?.checked).toBe(true);
+      expect(tiCheckbox?.checked).toBe(false);
+
+      // Dynamic SEO title updated
+      expect(document.title).toContain("The Lord's Prayer");
+    });
+
+    it('switches to Pray tab Wednesday Wudase Maryam and expands Wednesday section on /praise-of-mary-wednesday', async () => {
+      const target = app.parseDeepLinkFromLocation({ pathname: '/praise-of-mary-wednesday', search: '' }, document);
+      app.applyDeepLinkStateBeforeRender(target);
+      app._renderPrayersSync();
+      const ok = app.applyDeepLinkNavigation(target);
+
+      expect(ok).toBe(true);
+      const snap = app.getActiveLectionaryReadingsSnapshot();
+      expect(snap.activePrimaryTab).toBe('pray');
+      expect(snap.selectedWidaseMaryamDay).toBe('Wednesday');
+
+      const wedCard = document.querySelector('#prayer-display .prayer-card[data-card-id="Wed-1"]');
+      expect(wedCard).toBeTruthy();
+      expect(wedCard.style.display).not.toBe('none');
+    });
+
+    it('expands BOTH outer parent group (Qidase) and nested child (Anaphora of the Apostles) on /anaphora-of-the-apostles', async () => {
+      const target = app.parseDeepLinkFromLocation({ pathname: '/anaphora-of-the-apostles', search: '' }, document);
+      app.applyDeepLinkStateBeforeRender(target);
+      app._renderPrayersSync();
+      const ok = app.applyDeepLinkNavigation(target);
+
+      expect(ok).toBe(true);
+      const snap = app.getActiveLectionaryReadingsSnapshot();
+      expect(snap.activePrimaryTab).toBe('liturgy');
+      expect(snap.isKidaseModeActive).toBe(true);
+      expect(snap.selectedAnaphora).toBe('apostles');
+
+      const prayerDisplay = document.getElementById('prayer-display');
+      const card = prayerDisplay.querySelector('.prayer-card[data-card-id="Apostles-1"]');
+      expect(card).toBeTruthy();
+      expect(card.style.display).not.toBe('none');
+
+      const { immediateHeader, parentGroupHeader } = app.getOwningSectionHeadersForElement(card);
+      expect(parentGroupHeader).toBeTruthy();
+      expect(parentGroupHeader.classList.contains('collapsed')).toBe(false);
+      expect(immediateHeader).toBeTruthy();
+      expect(immediateHeader.classList.contains('collapsed')).toBe(false);
+      expect(immediateHeader.style.display).not.toBe('none');
+    });
+
+    it('generates canonical https://mountofmercy.app/ URLs for curated prayers and arbitrary card deep links', () => {
+      app.switchPrimaryTab('pray');
+      expect(app.getCanonicalPrayerUrlForCard({ chapter: 'Daily', stanza: '3' }, 'Daily-3')).toBe(
+        'https://mountofmercy.app/our-father'
+      );
+      expect(app.getCanonicalPrayerUrlForCard({ chapter: 'Daily', stanza: '5' }, 'Daily-5')).toBe(
+        'https://mountofmercy.app/nicene-creed'
+      );
+      expect(app.getCanonicalPrayerUrlForCard({ chapter: 'Psalms', verseNum: '1' }, 'Psalms-50:1')).toBe(
+        'https://mountofmercy.app/?psalm=50'
+      );
+      const customUrl = app.getCanonicalPrayerUrlForCard({ chapter: 'Daily', stanza: '2' }, 'Daily-2');
+      expect(customUrl).toContain('https://mountofmercy.app/?card=Daily-2');
+    });
+  });
+
+  describe('Build-Time Pre-Rendered App Shell & AI/Agent Corpus Generator', () => {
+    let tmpDir;
+    let genResult;
+
+    beforeAll(() => {
+      tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'mom-seo-test-'));
+      genResult = generateSeoAndAiArtifacts({
+        outDir: tmpDir,
+        baseUrl: 'https://mountofmercy.app',
+        skipAssetCopy: true
+      });
+    });
+
+    afterAll(() => {
+      if (tmpDir && fs.existsSync(tmpDir)) {
+        fs.rmSync(tmpDir, { recursive: true, force: true });
+      }
+    });
+
+    it('generates pre-rendered interactive HTML shells for every slug in DEEP_LINK_CATALOG', () => {
+      const expectedSlugs = Object.keys(app.DEEP_LINK_CATALOG);
+      expect(genResult.entryCount).toBe(expectedSlugs.length);
+
+      for (const slug of expectedSlugs) {
+        const htmlPath = path.join(tmpDir, `${slug}.html`);
+        expect(fs.existsSync(htmlPath), `Missing pre-rendered HTML for ${slug}`).toBe(true);
+        const html = fs.readFileSync(htmlPath, 'utf8');
+        expect(html).toContain(`<meta name="mom-deep-link" content="${slug}">`);
+        expect(html).toContain(`<link rel="canonical" href="https://mountofmercy.app/${slug}">`);
+        expect(html).toContain('<div id="splash-screen" class="hidden">');
+        expect(html).toContain('<div id="app-container">');
+        expect(html).toContain(`data-ssr-slug="${slug}"`);
+
+        // Validate embedded JSON-LD is strict valid JSON with BreadcrumbList + CreativeWork
+        const ldMatch = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+        expect(ldMatch, `Missing JSON-LD in ${slug}.html`).toBeTruthy();
+        const parsed = JSON.parse(ldMatch[1]);
+        const types = parsed['@graph'].map(n => n['@type']);
+        expect(types).toContain('CreativeWork');
+        expect(types).toContain('BreadcrumbList');
+      }
+
+      // Spot-check actual multilingual content in raw pre-rendered HTML (zero JS needed)
+      const ourFatherHtml = fs.readFileSync(path.join(tmpDir, 'our-father.html'), 'utf8');
+      expect(ourFatherHtml).toContain('Our Father in Heaven');
+      expect(ourFatherHtml).toContain('አቡነ ዘበሰማያት');
+      expect(ourFatherHtml).toContain('አባታችን ሆይ');
+      expect(ourFatherHtml).toContain('lang="gez"');
+      expect(ourFatherHtml).toContain('lang="am"');
+    });
+
+    it('generates valid robots.txt, sitemap.xml, llms.txt, llms-full.txt, Markdown mirrors, and JSON API', () => {
+      const robots = fs.readFileSync(path.join(tmpDir, 'robots.txt'), 'utf8');
+      expect(robots).toContain('User-agent: Googlebot');
+      expect(robots).toContain('User-agent: OAI-SearchBot');
+      expect(robots).toContain('User-agent: GPTBot');
+      expect(robots).toContain('User-agent: Claude-SearchBot');
+      expect(robots).toContain('User-agent: ClaudeBot');
+      expect(robots).toContain('User-agent: PerplexityBot');
+      expect(robots).toContain('User-agent: Google-Extended');
+      expect(robots).toContain('Sitemap: https://mountofmercy.app/sitemap.xml');
+
+      const sitemap = fs.readFileSync(path.join(tmpDir, 'sitemap.xml'), 'utf8');
+      expect(sitemap).toContain('<loc>https://mountofmercy.app/</loc>');
+      expect(sitemap).toContain('<loc>https://mountofmercy.app/learn</loc>');
+      expect(sitemap).toContain('<loc>https://mountofmercy.app/our-father</loc>');
+      expect(sitemap).toContain('<loc>https://mountofmercy.app/nicene-creed</loc>');
+      expect(sitemap).toContain('<loc>https://mountofmercy.app/anaphora-of-the-apostles</loc>');
+
+      const llmsTxt = fs.readFileSync(path.join(tmpDir, 'llms.txt'), 'utf8');
+      expect(llmsTxt).toContain('# The Mount of Mercy');
+      expect(llmsTxt).toContain('https://mountofmercy.app/our-father');
+      expect(llmsTxt).toContain('https://mountofmercy.app/ai/prayers/nicene-creed.md');
+      expect(llmsTxt).toContain('https://mountofmercy.app/api/v1/catalog.json');
+      expect(llmsTxt).toContain('Holy Synod');
+
+      const llmsFull = fs.readFileSync(path.join(tmpDir, 'llms-full.txt'), 'utf8');
+      expect(llmsFull).toContain('አቡነ ዘበሰማያት');
+      expect(llmsFull).toContain('We believe in one God');
+      expect(llmsFull).toContain("What is the Ge'ez Rite");
+
+      const catalog = JSON.parse(fs.readFileSync(path.join(tmpDir, 'api/v1/catalog.json'), 'utf8'));
+      expect(catalog.totalEntries).toBe(Object.keys(app.DEEP_LINK_CATALOG).length);
+      expect(catalog.entries.every(e => e.interactiveAppUrl.startsWith('https://mountofmercy.app/'))).toBe(true);
+      expect(catalog.entries.every(e => e.stanzaCount > 0)).toBe(true);
+
+      const creedJson = JSON.parse(fs.readFileSync(path.join(tmpDir, 'api/v1/prayers/nicene-creed.json'), 'utf8'));
+      expect(creedJson.stanzaCount).toBeGreaterThanOrEqual(8);
+      expect(creedJson.languages).toContain('en');
+      expect(creedJson.languages).toContain('gez');
+      expect(creedJson.languages).toContain('am');
+      expect(creedJson.interactiveAppUrl).toBe('https://mountofmercy.app/nicene-creed');
+
+      const creedMd = fs.readFileSync(path.join(tmpDir, 'ai/prayers/nicene-creed.md'), 'utf8');
+      expect(creedMd).toContain('We believe in one God');
+      expect(creedMd).toContain('https://mountofmercy.app/nicene-creed');
+    });
+
+    it('preserves strict byte-parity between Android assets and public/ web mirrors', () => {
+      for (const rel of ['js/script.js', 'css/style.css', 'service-worker.js']) {
+        const a = fs.readFileSync(path.resolve(process.cwd(), 'app/src/main/assets', rel));
+        const p = fs.readFileSync(path.resolve(process.cwd(), 'public', rel));
+        expect(a.equals(p), `Parity mismatch for ${rel}`).toBe(true);
+      }
+    });
+  });
+});

@@ -2565,8 +2565,858 @@ function buildUrlStateObject(forShortLink = false) {
     };
 }
 
+let _preserveCleanDeepLinkUrl = false;
+const CANONICAL_SITE_ORIGIN = 'https://mountofmercy.app';
+
+const DEEP_LINK_CATALOG = {
+    'daily-prayer': {
+        slug: 'daily-prayer',
+        title: "Daily Prayer (Zezewetir Tselot | ዘዘወትር ጸሎት)",
+        description: "Complete Ethiopian & Eritrean Orthodox Tewahedo Daily Prayer (Zezewetir Tselot) in Ge'ez, Amharic, Tigrinya, English, Spanish, French, and Arabic with phonetics.",
+        tab: 'pray',
+        cardId: 'Daily-1',
+        state: { showDailyPrayer: true }
+    },
+    'sign-of-the-cross': {
+        slug: 'sign-of-the-cross',
+        title: "Sign of the Cross & Trinitarian Invocation (በስመ አብ)",
+        description: "Pray the Ge'ez Rite Orthodox Sign of the Cross (In the Name of the Father, and of the Son, and of the Holy Spirit) in Ge'ez, Amharic, Tigrinya, English, and more.",
+        tab: 'pray',
+        cardId: 'Daily-1',
+        fallbackCardIds: ['Daily-0'],
+        state: { showDailyPrayer: true, showTrinitarianInvocation: true }
+    },
+    'our-father': {
+        slug: 'our-father',
+        title: "The Lord's Prayer — Our Father (አቡነ ዘበሰማያት)",
+        description: "Pray the Lord's Prayer (Our Father / Abune Zebe-Semayat) in the Ethiopian Orthodox Tewahedo Ge'ez Rite with parallel Ge'ez, Amharic, Tigrinya, English, Spanish, French, Arabic, and phonetics.",
+        tab: 'pray',
+        cardId: 'Daily-3',
+        state: { showDailyPrayer: true }
+    },
+    'hail-mary': {
+        slug: 'hail-mary',
+        title: "Salutation of St. Gabriel — Hail Mary (በሰላመ ቅዱስ ገብርኤል)",
+        description: "Pray the Ge'ez Rite Orthodox Salutation of St. Gabriel to Our Lady Mary (Beselame Qidus Gebriel) in Ge'ez, Amharic, Tigrinya, English, Spanish, French, Arabic, and phonetics.",
+        tab: 'pray',
+        cardId: 'Daily-4',
+        state: { showDailyPrayer: true }
+    },
+    'nicene-creed': {
+        slug: 'nicene-creed',
+        title: "Nicene Creed — Prayer of Faith (ጸሎተ ሃይማኖት)",
+        description: "Pray the Orthodox Nicene-Constantinopolitan Creed (Tselote Haymanot) in the Ge'ez Rite with parallel Ge'ez, Amharic, Tigrinya, English, Spanish, French, Arabic, and phonetics.",
+        tab: 'pray',
+        cardId: 'Daily-5',
+        state: { showDailyPrayer: true }
+    },
+    'sanctus-daily': {
+        slug: 'sanctus-daily',
+        title: "Holy, Holy, Holy — Seraphic Hymn (ቅዱስ ቅዱስ ቅዱስ)",
+        description: "Pray the Seraphic Hymn (Holy, Holy, Holy / Isaiah 6:3) and Worship of Christ from the Ethiopian Orthodox Daily Prayer in Ge'ez, Amharic, Tigrinya, and English.",
+        tab: 'pray',
+        cardId: 'Daily-6',
+        state: { showDailyPrayer: true }
+    },
+    'prostration-trinity': {
+        slug: 'prostration-trinity',
+        title: "Prostration to the Holy Trinity & Holy Cross (እሰግድ ለአብ)",
+        description: "Pray the Ge'ez Rite Prostration to the Holy Trinity and the Holy Cross with St. Gregory of Nazianzus' Trinitarian confession in parallel multilingual text.",
+        tab: 'pray',
+        cardId: 'Daily-7',
+        state: { showDailyPrayer: true }
+    },
+    'glory-and-thanksgiving': {
+        slug: 'glory-and-thanksgiving',
+        title: "Doxology & Daily Thanksgiving Litany (ስብሐት ለአብ)",
+        description: "Pray the Ethiopian Orthodox Tewahedo Doxology and Daily Thanksgiving Litany ('For His mercy endures forever') in Ge'ez, Amharic, Tigrinya, English, and more.",
+        tab: 'pray',
+        cardId: 'Daily-8',
+        state: { showDailyPrayer: true }
+    },
+    'mary-our-mother': {
+        slug: 'mary-our-mother',
+        title: "Greetings to Mary Our Mother (ሰላም ለኪ እንዘ ንሰግድ)",
+        description: "Pray 'Greetings to you, we say as we bow to you, Mary our Mother' (Selam leki inze nisegid) from the Ge'ez Rite Daily Prayer in parallel languages.",
+        tab: 'pray',
+        cardId: 'Daily-9',
+        state: { showDailyPrayer: true }
+    },
+    'song-of-mary': {
+        slug: 'song-of-mary',
+        title: "The Song of Mary — Magnificat (ታዐብዮ ነፍስየ)",
+        description: "Pray the Song of Our Lady Mary (Magnificat, Luke 1:46-55) from the Ge'ez Rite Orthodox Daily Prayer in Ge'ez, Amharic, Tigrinya, English, Spanish, French, and Arabic.",
+        tab: 'pray',
+        cardId: 'Daily-10',
+        state: { showDailyPrayer: true }
+    },
+    'praise-of-mary': {
+        slug: 'praise-of-mary',
+        title: "The Praise of Mary — Wudase Maryam (ውዳሴ ማርያም)",
+        description: "Pray Wudase Maryam (The Praise of Mary / Theotokia attributed to St. Ephraim the Syrian) for every day of the week in Ge'ez, Amharic, Tigrinya, English, and phonetics.",
+        tab: 'pray',
+        cardId: 'Daily-11',
+        fallbackCardIds: ['Daily-12', 'Mon-1'],
+        state: { ensureWidaseDay: true }
+    },
+    'praise-of-mary-monday': {
+        slug: 'praise-of-mary-monday',
+        title: "Monday Praise of Mary — Wudase Maryam (ዘሰኑይ)",
+        description: "Pray Monday's Praise of Mary (Wudase Maryam ze-Senuy) attributed to St. Ephraim the Syrian in parallel Ge'ez, Amharic, Tigrinya, English, and phonetics.",
+        tab: 'pray',
+        cardId: 'Mon-1',
+        fallbackCardIds: ['Mon-Intro'],
+        state: { selectedWidaseMaryamDay: 'Monday' }
+    },
+    'praise-of-mary-tuesday': {
+        slug: 'praise-of-mary-tuesday',
+        title: "Tuesday Praise of Mary — Wudase Maryam (ዘሠሉስ)",
+        description: "Pray Tuesday's Praise of Mary (Wudase Maryam ze-Selus) attributed to St. Ephraim the Syrian in parallel Ge'ez, Amharic, Tigrinya, English, and phonetics.",
+        tab: 'pray',
+        cardId: 'Tue-1',
+        fallbackCardIds: ['Tue-Intro'],
+        state: { selectedWidaseMaryamDay: 'Tuesday' }
+    },
+    'praise-of-mary-wednesday': {
+        slug: 'praise-of-mary-wednesday',
+        title: "Wednesday Praise of Mary — Wudase Maryam (ዘረቡዕ)",
+        description: "Pray Wednesday's Praise of Mary (Wudase Maryam ze-Rebu) attributed to St. Ephraim the Syrian in parallel Ge'ez, Amharic, Tigrinya, English, and phonetics.",
+        tab: 'pray',
+        cardId: 'Wed-1',
+        fallbackCardIds: ['Wed-Intro'],
+        state: { selectedWidaseMaryamDay: 'Wednesday' }
+    },
+    'praise-of-mary-thursday': {
+        slug: 'praise-of-mary-thursday',
+        title: "Thursday Praise of Mary — Wudase Maryam (ዘሐሙስ)",
+        description: "Pray Thursday's Praise of Mary (Wudase Maryam ze-Hamus) attributed to St. Ephraim the Syrian in parallel Ge'ez, Amharic, Tigrinya, English, and phonetics.",
+        tab: 'pray',
+        cardId: 'Thurs-1',
+        fallbackCardIds: ['Thurs-Intro'],
+        state: { selectedWidaseMaryamDay: 'Thursday' }
+    },
+    'praise-of-mary-friday': {
+        slug: 'praise-of-mary-friday',
+        title: "Friday Praise of Mary — Wudase Maryam (ዘዓርብ)",
+        description: "Pray Friday's Praise of Mary (Wudase Maryam ze-Arb) attributed to St. Ephraim the Syrian in parallel Ge'ez, Amharic, Tigrinya, English, and phonetics.",
+        tab: 'pray',
+        cardId: 'Fri-1',
+        fallbackCardIds: ['Fri-Intro'],
+        state: { selectedWidaseMaryamDay: 'Friday' }
+    },
+    'praise-of-mary-saturday': {
+        slug: 'praise-of-mary-saturday',
+        title: "Saturday Praise of Mary — Wudase Maryam (ዘቀዳሚት)",
+        description: "Pray Saturday's Praise of Mary (Wudase Maryam ze-Qedamit) attributed to St. Ephraim the Syrian in parallel Ge'ez, Amharic, Tigrinya, English, and phonetics.",
+        tab: 'pray',
+        cardId: 'Sat-1',
+        fallbackCardIds: ['Sat-Intro'],
+        state: { selectedWidaseMaryamDay: 'Saturday' }
+    },
+    'praise-of-mary-sunday': {
+        slug: 'praise-of-mary-sunday',
+        title: "Sunday Praise of Mary — Wudase Maryam (ዘእሁድ)",
+        description: "Pray Sunday's Praise of Mary (Wudase Maryam ze-Ehud) attributed to St. Ephraim the Syrian in parallel Ge'ez, Amharic, Tigrinya, English, and phonetics.",
+        tab: 'pray',
+        cardId: 'Sun-1',
+        fallbackCardIds: ['Sun-Intro'],
+        state: { selectedWidaseMaryamDay: 'Sunday' }
+    },
+    'gate-of-light': {
+        slug: 'gate-of-light',
+        title: "The Gate of Light — Anqetse Birhan (አንቀጸ ብርሃን)",
+        description: "Pray Anqetse Birhan (The Gate of Light, attributed to St. Yared) in the Ge'ez Rite Orthodox tradition with parallel Ge'ez, Amharic, Tigrinya, English, and phonetics.",
+        tab: 'pray',
+        cardId: 'Anqetse Birhan-1',
+        fallbackCardIds: ['Anqetse Birhan-Intro'],
+        state: { showGateOfLight: true, ensureWidaseDay: true }
+    },
+    'angels-praise-mary': {
+        slug: 'angels-praise-mary',
+        title: "The Angels Praise Mary — Yiwediswa Mela'ikt (ይዌድስዋ መላእክት)",
+        description: "Pray Yiwediswa Mela'ikt (The Angels Praise Mary by Abba Giyorgis of Segla, 15th c.) in parallel Ge'ez, Amharic, Tigrinya, English, and phonetics.",
+        tab: 'pray',
+        cardId: 'Angels-1',
+        fallbackCardIds: ['Angels-Intro'],
+        state: { showYewediswaMelaekt: true, ensureWidaseDay: true }
+    },
+    'psalms': {
+        slug: 'psalms',
+        title: "Psalms of David — Mezmure Dawit (መዝሙር ዘዳዊት)",
+        description: "Pray the Orthodox Septuagint (LXX) & Ge'ez Psalter (Mezmure Dawit) with St. Athanasius' guide and parallel Ge'ez, Amharic, Tigrinya, English, and Coptic editions.",
+        tab: 'pray',
+        cardId: 'Psalms-50:1',
+        fallbackCardIds: ['Psalms-Intro'],
+        state: { ensurePsalm: 50 }
+    },
+    'songs-of-the-prophets': {
+        slug: 'songs-of-the-prophets',
+        title: "Songs of the Prophets — Mehalye Nebiyat (መኃልየ ነቢያት)",
+        description: "Pray the 15 Biblical Canticles and Songs of the Prophets (Mehalye Nebiyat) appended to the Ethiopian Orthodox Psalter in parallel languages.",
+        tab: 'pray',
+        cardId: 'Psalms-Intro',
+        sectionMatch: 'Songs of the Prophets',
+        state: { ensureProphetSongs: true }
+    },
+    'vespers': {
+        slug: 'vespers',
+        title: "Vespers — Sunset Prayer (ጸሎተ ሠርክ)",
+        description: "Pray Ge'ez Rite Orthodox Vespers (Tselote Serk — Prayer of the Gospel and Evening Prayer of the Covenant) in Ge'ez, Amharic, Tigrinya, English, and Spanish.",
+        tab: 'liturgy',
+        cardId: '3-179',
+        sectionMatch: 'Vespers',
+        state: { showVespers: true }
+    },
+    'matins': {
+        slug: 'matins',
+        title: "Matins — Morning Prayer (ጸሎተ ነግህ)",
+        description: "Pray Ge'ez Rite Orthodox Matins (Tselote Negih — Morning Gospel Prayer and Prayer of the Covenant) in Ge'ez, Amharic, Tigrinya, English, and Spanish.",
+        tab: 'liturgy',
+        cardId: '3-179',
+        sectionMatch: 'Matins',
+        state: { showMatins: true }
+    },
+    'prayer-of-the-covenant': {
+        slug: 'prayer-of-the-covenant',
+        title: "Prayer of the Covenant — Tselote Kidan (ጸሎተ ኪዳን)",
+        description: "Pray Tselote Kidan (The Prayer of the Covenant from the Testament of Our Lord) in the Ethiopian & Eritrean Orthodox Ge'ez Rite across multiple languages.",
+        tab: 'liturgy',
+        cardId: 'Kidan-Intro',
+        sectionMatch: 'Kidan',
+        state: { showMatins: true }
+    },
+    'order-of-the-liturgy': {
+        slug: 'order-of-the-liturgy',
+        title: "Order of the Divine Liturgy — Sir'ate Qidase (ሥርዓተ ቅዳሴ)",
+        description: "Follow the complete Ethiopian & Eritrean Orthodox Divine Liturgy (Sir'ate Qidase) in Ge'ez, Amharic, Tigrinya, English, Spanish, Arabic, and phonetics.",
+        tab: 'liturgy',
+        cardId: '3-1',
+        fallbackCardIds: ['2-1', '3-8'],
+        sectionMatch: 'Order of the Liturgy',
+        state: { isKidaseModeActive: true }
+    },
+    'pot-of-pure-gold': {
+        slug: 'pot-of-pure-gold',
+        title: "Pot of Pure Gold — Mesobe Werq Nitsuh (መሶበ ወርቅ ንጹሕ)",
+        description: "Chant 'You are the pot of pure gold' (Anti wi'itu mesobe werq nitsuh) from the Ge'ez Rite Divine Liturgy in Ge'ez, phonetics, Amharic, Tigrinya, and English.",
+        tab: 'liturgy',
+        cardId: '3-8',
+        sectionMatch: 'Order of the Liturgy',
+        state: { isKidaseModeActive: true }
+    },
+    'praises-of-the-trinity': {
+        slug: 'praises-of-the-trinity',
+        title: "One is the Holy Father — Ahadu Ab Qidus (አሐዱ አብ ቅዱስ)",
+        description: "Chant 'One is the Holy Father, One is the Holy Son, One is the Holy Spirit' (Ahadu Ab Qidus) from the Ge'ez Rite Divine Liturgy in parallel languages.",
+        tab: 'liturgy',
+        cardId: '3-26',
+        sectionMatch: 'Order of the Liturgy',
+        state: { isKidaseModeActive: true }
+    },
+    'prayer-of-thanksgiving': {
+        slug: 'prayer-of-thanksgiving',
+        title: "St. Basil's Prayer of Thanksgiving (ጸሎተ አኰቴት ዘቅዱስ ባስልዮስ)",
+        description: "Pray the Prayer of Thanksgiving of Saint Basil the Great from the Ethiopian & Eritrean Orthodox Divine Liturgy in Ge'ez, Amharic, Tigrinya, English, and Spanish.",
+        tab: 'liturgy',
+        cardId: '3-31',
+        sectionMatch: 'Order of the Liturgy',
+        state: { isKidaseModeActive: true }
+    },
+    'trisagion': {
+        slug: 'trisagion',
+        title: "The Trisagion — Holy God, Holy Mighty (ቅዱስ እግዚአብሔር ቅዱስ ኃያል)",
+        description: "Chant the Orthodox Ge'ez Rite Trisagion ('Holy God, Holy Mighty, Holy Immortal, Who was born from the Holy Virgin Mary') in parallel languages and phonetics.",
+        tab: 'liturgy',
+        cardId: 'Kidan-Intro',
+        sectionMatch: 'Order of the Liturgy',
+        state: { isKidaseModeActive: true, selectedCovenantPrayer: 'morning' }
+    },
+    'anaphora-of-the-apostles': {
+        slug: 'anaphora-of-the-apostles',
+        title: "Anaphora of the Apostles — Qidase Hawaryat (ቅዳሴ ሐዋርያት)",
+        description: "Follow the Eucharistic Anaphora of the Apostles (Akwetete Qurban ze-Hawaryat) in the Ethiopian & Eritrean Orthodox Ge'ez Rite across parallel languages.",
+        tab: 'liturgy',
+        cardId: 'Apostles-1',
+        sectionMatch: 'Anaphora of the Apostles',
+        state: { isKidaseModeActive: true, showAnaphora: true, selectedAnaphora: 'apostles' }
+    },
+    'anaphora-of-mary': {
+        slug: 'anaphora-of-mary',
+        title: "Anaphora of Our Lady Mary — Qidase Maryam (ቅዳሴ ማርያም)",
+        description: "Follow the Eucharistic Anaphora of Our Lady Mary composed by Abba Heryaqos of Behnesa in Ge'ez, Amharic, Tigrinya, English, Spanish, and phonetics.",
+        tab: 'liturgy',
+        cardId: 'St.Mary-1',
+        fallbackCardIds: ['St.Mary-'],
+        sectionMatch: 'Anaphora of Mary',
+        state: { isKidaseModeActive: true, showAnaphora: true, selectedAnaphora: 'mary' }
+    },
+    'anaphora-of-st-jacob-of-serug': {
+        slug: 'anaphora-of-st-jacob-of-serug',
+        title: "Anaphora of St. Jacob of Serug — Qidase Ya'iqob (ቅዳሴ ያዕቆብ ዘሥሩግ)",
+        description: "Follow the Eucharistic Anaphora of Saint Jacob of Serug in the Ge'ez Rite Ethiopian & Eritrean Orthodox Liturgy across parallel languages.",
+        tab: 'liturgy',
+        cardId: 'St.Jacob-1',
+        fallbackCardIds: ['St.Jacob-'],
+        sectionMatch: 'Anaphora of St. Jacob',
+        state: { isKidaseModeActive: true, showAnaphora: true, selectedAnaphora: 'jacob' }
+    },
+    'teklil': {
+        slug: 'teklil',
+        title: "Holy Matrimony — Teklil Crowning Service (ሥርዓተ ተክሊል)",
+        description: "Follow the Ethiopian & Eritrean Orthodox Tewahedo Sacrament of Holy Matrimony (Teklil / Crowning Service) with prayers, Epistle, and exhortation.",
+        tab: 'liturgy',
+        cardId: 'Teklil-1',
+        sectionMatch: 'Teklil',
+        state: { showTeklil: true, showMatins: false }
+    },
+    'heavenly-liturgy-guide': {
+        slug: 'heavenly-liturgy-guide',
+        title: "Heavenly Liturgy Guide — 11-Station Ge'ez Rite Overview (መዝገበ ቅዳሴ)",
+        description: "Interactive 11-station guide to the Ge'ez Rite Ethiopian Orthodox Divine Liturgy (Qidase), Zaima chant notation, and essential 100-word liturgical lexicon.",
+        tab: 'liturgy',
+        cardId: '3-1',
+        state: { isKidaseModeActive: true, openLiturgyGuide: true }
+    }
+};
+
+const DEEP_LINK_ALIASES = {
+    'zezewetir': 'daily-prayer',
+    'zezewetir-tselot': 'daily-prayer',
+    'besme-ab': 'sign-of-the-cross',
+    'trinitarian-invocation': 'sign-of-the-cross',
+    'lords-prayer': 'our-father',
+    'abune-zebe-semayat': 'our-father',
+    'abune': 'our-father',
+    'greeting-of-st-gabriel': 'hail-mary',
+    'beselame-qidus-gebriel': 'hail-mary',
+    'creed': 'nicene-creed',
+    'prayer-of-faith': 'nicene-creed',
+    'tselote-haymanot': 'nicene-creed',
+    'magnificat': 'song-of-mary',
+    'taabiyo-nefsiye': 'song-of-mary',
+    'wudase-maryam': 'praise-of-mary',
+    'widase-maryam': 'praise-of-mary',
+    'theotokia': 'praise-of-mary',
+    'wudase-maryam-monday': 'praise-of-mary-monday',
+    'wudase-maryam-tuesday': 'praise-of-mary-tuesday',
+    'wudase-maryam-wednesday': 'praise-of-mary-wednesday',
+    'wudase-maryam-thursday': 'praise-of-mary-thursday',
+    'wudase-maryam-friday': 'praise-of-mary-friday',
+    'wudase-maryam-saturday': 'praise-of-mary-saturday',
+    'wudase-maryam-sunday': 'praise-of-mary-sunday',
+    'anqetse-birhan': 'gate-of-light',
+    'yiwediswa-melaekt': 'angels-praise-mary',
+    'yiwediswa-melaikt': 'angels-praise-mary',
+    'mezmure-dawit': 'psalms',
+    'psalter': 'psalms',
+    'mehalye-nebiyat': 'songs-of-the-prophets',
+    'kidan': 'prayer-of-the-covenant',
+    'tselote-kidan': 'prayer-of-the-covenant',
+    'qidase': 'order-of-the-liturgy',
+    'kidase': 'order-of-the-liturgy',
+    'divine-liturgy': 'order-of-the-liturgy',
+    'sirate-qidase': 'order-of-the-liturgy',
+    'mesobe-werq': 'pot-of-pure-gold',
+    'ahadu-ab-qidus': 'praises-of-the-trinity',
+    'thanksgiving': 'prayer-of-thanksgiving',
+    'st-basil-thanksgiving': 'prayer-of-thanksgiving',
+    'qidus-egziabher': 'trisagion',
+    'qidase-hawaryat': 'anaphora-of-the-apostles',
+    'apostles-anaphora': 'anaphora-of-the-apostles',
+    'qidase-maryam': 'anaphora-of-mary',
+    'anaphora-of-our-lady-mary': 'anaphora-of-mary',
+    'qidase-yaiqob': 'anaphora-of-st-jacob-of-serug',
+    'jacob-of-serug': 'anaphora-of-st-jacob-of-serug',
+    'wedding': 'teklil',
+    'matrimony': 'teklil',
+    'holy-matrimony': 'teklil',
+    'liturgy-guide': 'heavenly-liturgy-guide',
+    'mezgebe-qidase': 'heavenly-liturgy-guide'
+};
+
+const LANGUAGE_QUERY_ALIASES = {
+    'en': 'english',
+    'eng': 'english',
+    'english': 'english',
+    'gez': 'geez_script',
+    'geez': 'geez_script',
+    'geez_script': 'geez_script',
+    'gez-phonetic': 'geez_phonetic',
+    'geez-phonetic': 'geez_phonetic',
+    'geez_phonetic': 'geez_phonetic',
+    'am': 'amharic_script',
+    'amh': 'amharic_script',
+    'amharic': 'amharic_script',
+    'amharic_script': 'amharic_script',
+    'am-phonetic': 'amharic_phonetic',
+    'amharic-phonetic': 'amharic_phonetic',
+    'amharic_phonetic': 'amharic_phonetic',
+    'ti': 'tigrinya_script',
+    'tir': 'tigrinya_script',
+    'tigrinya': 'tigrinya_script',
+    'tigrinya_script': 'tigrinya_script',
+    'ti-phonetic': 'tigrinya_phonetic',
+    'tigrinya-phonetic': 'tigrinya_phonetic',
+    'tigrinya_phonetic': 'tigrinya_phonetic',
+    'es': 'spanish',
+    'spa': 'spanish',
+    'spanish': 'spanish',
+    'es-pr': 'spanish_pr',
+    'spanish_pr': 'spanish_pr',
+    'fr': 'french',
+    'french': 'french',
+    'de': 'german',
+    'german': 'german',
+    'ar': 'arabic',
+    'arabic': 'arabic',
+    'cop': 'coptic',
+    'coptic': 'coptic',
+    'el': 'greek',
+    'greek': 'greek',
+    'he': 'hebrew',
+    'hebrew': 'hebrew',
+    'ml': 'malayalam',
+    'malayalam': 'malayalam'
+};
+
+function resolveDeepLinkSlug(rawSlug) {
+    if (!rawSlug || typeof rawSlug !== 'string') return null;
+    const normalized = rawSlug.trim().toLowerCase().replace(/^\/+|\/+$/g, '').replace(/\.html$/i, '').replace(/[_\s]+/g, '-');
+    if (!normalized) return null;
+    if (DEEP_LINK_CATALOG[normalized]) return DEEP_LINK_CATALOG[normalized];
+    if (DEEP_LINK_ALIASES[normalized] && DEEP_LINK_CATALOG[DEEP_LINK_ALIASES[normalized]]) {
+        return DEEP_LINK_CATALOG[DEEP_LINK_ALIASES[normalized]];
+    }
+    return null;
+}
+
+function parseLanguageQueryParam(langParam) {
+    if (!langParam || typeof langParam !== 'string') return null;
+    const resolved = [];
+    langParam.split(',').forEach(part => {
+        const key = LANGUAGE_QUERY_ALIASES[part.trim().toLowerCase()];
+        if (key && LANGUAGE_REGISTRY[key] && !resolved.includes(key)) {
+            resolved.push(key);
+        }
+    });
+    return resolved.length > 0 ? resolved : null;
+}
+
+function parseDeepLinkFromLocation(loc, doc) {
+    const locationObj = loc || (typeof window !== 'undefined' ? window.location : null);
+    const documentObj = doc || (typeof document !== 'undefined' ? document : null);
+    if (!locationObj) return null;
+
+    const searchParams = new URLSearchParams(locationObj.search || '');
+    const rawSlugParam = searchParams.get('prayer') || searchParams.get('liturgy') || searchParams.get('section') || searchParams.get('p');
+    const rawCardParam = searchParams.get('card');
+    const rawPsalmParam = searchParams.get('psalm');
+    const rawLangParam = searchParams.get('lang') || searchParams.get('langs');
+    const rawTabParam = searchParams.get('tab');
+    const rawDayParam = searchParams.get('day');
+    const rawAnaphoraParam = searchParams.get('anaphora');
+    const languages = parseLanguageQueryParam(rawLangParam);
+
+    // 1. Explicit slug query parameter (?prayer=, ?liturgy=, ?section=)
+    if (rawSlugParam) {
+        const entry = resolveDeepLinkSlug(rawSlugParam);
+        if (entry) {
+            return {
+                source: 'query',
+                slug: entry.slug,
+                entry,
+                cardId: rawCardParam || entry.cardId,
+                fallbackCardIds: entry.fallbackCardIds || [],
+                sectionMatch: entry.sectionMatch || null,
+                languages,
+                psalmNum: rawPsalmParam ? parseInt(rawPsalmParam, 10) : null
+            };
+        }
+    }
+
+    // 2. Explicit Psalm query parameter (?psalm=50)
+    if (rawPsalmParam) {
+        const psalmNum = parseInt(rawPsalmParam, 10);
+        if (Number.isInteger(psalmNum) && psalmNum >= 1 && psalmNum <= 151) {
+            const baseEntry = DEEP_LINK_CATALOG['psalms'];
+            return {
+                source: 'query',
+                slug: 'psalms',
+                entry: {
+                    ...baseEntry,
+                    title: `Psalm ${psalmNum} — Mezmure Dawit (መዝሙር ዘዳዊት ${toGeez(psalmNum)})`,
+                    cardId: `Psalms-${psalmNum}:1`,
+                    state: { ensurePsalm: psalmNum }
+                },
+                cardId: `Psalms-${psalmNum}:1`,
+                fallbackCardIds: ['Psalms-Intro'],
+                sectionMatch: `Psalm ${psalmNum}`,
+                languages,
+                psalmNum
+            };
+        }
+    }
+
+    // 3. Direct card ID query parameter (?card=Daily-5, ?card=3-31, etc.)
+    if (rawCardParam) {
+        return {
+            source: 'query-card',
+            slug: null,
+            entry: null,
+            cardId: rawCardParam.trim(),
+            fallbackCardIds: [],
+            sectionMatch: null,
+            explicitTab: (rawTabParam === 'pray' || rawTabParam === 'liturgy') ? rawTabParam : null,
+            explicitDay: rawDayParam || null,
+            explicitAnaphora: rawAnaphoraParam || null,
+            languages,
+            psalmNum: null
+        };
+    }
+
+    // 4. Clean pathname slug (e.g., /our-father, /nicene-creed, /anaphora-of-the-apostles)
+    const pathname = (locationObj.pathname || '').replace(/\/+$/, '');
+    if (pathname && pathname !== '/' && !/^\/index\.html$/i.test(pathname) && !/^\/learn(\/|$)/i.test(pathname)) {
+        const segments = pathname.split('/').filter(Boolean);
+        const lastSegment = segments[segments.length - 1];
+        const pathEntry = resolveDeepLinkSlug(lastSegment);
+        if (pathEntry) {
+            return {
+                source: 'path',
+                slug: pathEntry.slug,
+                entry: pathEntry,
+                cardId: pathEntry.cardId,
+                fallbackCardIds: pathEntry.fallbackCardIds || [],
+                sectionMatch: pathEntry.sectionMatch || null,
+                languages,
+                psalmNum: null
+            };
+        }
+    }
+
+    // 5. Declarative pre-rendered HTML meta tag (<meta name="mom-deep-link" content="our-father">)
+    if (documentObj && typeof documentObj.querySelector === 'function') {
+        const metaEl = documentObj.querySelector('meta[name="mom-deep-link"]');
+        const metaSlug = metaEl ? metaEl.getAttribute('content') : '';
+        const metaEntry = resolveDeepLinkSlug(metaSlug);
+        if (metaEntry) {
+            return {
+                source: 'meta',
+                slug: metaEntry.slug,
+                entry: metaEntry,
+                cardId: metaEntry.cardId,
+                fallbackCardIds: metaEntry.fallbackCardIds || [],
+                sectionMatch: metaEntry.sectionMatch || null,
+                languages,
+                psalmNum: null
+            };
+        }
+    }
+
+    return null;
+}
+
+function updateDynamicSeoMeta(entry) {
+    if (!entry || typeof document === 'undefined') return;
+    if (entry.title) {
+        document.title = `${entry.title} | The Mount of Mercy`;
+    }
+    if (entry.description) {
+        let descMeta = document.querySelector('meta[name="description"]');
+        if (descMeta) descMeta.setAttribute('content', entry.description);
+    }
+    if (entry.slug) {
+        let canonicalLink = document.querySelector('link[rel="canonical"]');
+        if (canonicalLink) {
+            canonicalLink.setAttribute('href', `${CANONICAL_SITE_ORIGIN}/${entry.slug}`);
+        }
+    }
+}
+
+function getCanonicalPrayerUrlForCard(prayer, cardId) {
+    const cid = cardId || (prayer && prayer.chapter && prayer.stanza ? `${prayer.chapter}-${prayer.stanza}` : '');
+    if (cid && cid.startsWith('Psalms-')) {
+        const m = cid.match(/^Psalms-(\d+)/);
+        if (m) return `${CANONICAL_SITE_ORIGIN}/?psalm=${m[1]}`;
+    }
+    if (cid) {
+        for (const entry of Object.values(DEEP_LINK_CATALOG)) {
+            if (entry.cardId === cid && (!entry.sectionMatch || (activePrimaryTab === entry.tab))) {
+                return `${CANONICAL_SITE_ORIGIN}/${entry.slug}`;
+            }
+        }
+    }
+    const params = new URLSearchParams();
+    if (cid) params.set('card', cid);
+    if (activePrimaryTab) params.set('tab', activePrimaryTab);
+    if (prayer && ['Mon', 'Tue', 'Wed', 'Thurs', 'Fri', 'Sat', 'Sun'].includes(prayer.chapter) && selectedWidaseMaryamDay && selectedWidaseMaryamDay !== 'None') {
+        params.set('day', selectedWidaseMaryamDay);
+    }
+    if (activePrimaryTab === 'liturgy' && showAnaphora && selectedAnaphora) {
+        params.set('anaphora', selectedAnaphora);
+    }
+    return `${CANONICAL_SITE_ORIGIN}/?${params.toString()}`;
+}
+
+function inferStateOverridesForCardId(cardId, explicitTab, explicitDay, explicitAnaphora) {
+    const overrides = { tab: explicitTab || null };
+    if (!cardId) return overrides;
+    const dayMap = {
+        'Mon': 'Monday',
+        'Tue': 'Tuesday',
+        'Wed': 'Wednesday',
+        'Thurs': 'Thursday',
+        'Fri': 'Friday',
+        'Sat': 'Saturday',
+        'Sun': 'Sunday'
+    };
+
+    if (cardId === 'Daily-0') {
+        overrides.tab = 'pray';
+        overrides.showDailyPrayer = true;
+        overrides.showTrinitarianInvocation = true;
+    } else if (cardId.startsWith('Daily-11') || cardId.startsWith('Daily-12')) {
+        overrides.tab = 'pray';
+        overrides.ensureWidaseDay = true;
+    } else if (cardId.startsWith('Daily-')) {
+        overrides.tab = 'pray';
+        overrides.showDailyPrayer = true;
+    } else if (/^(Mon|Tue|Wed|Thurs|Fri|Sat|Sun)-/.test(cardId)) {
+        const prefix = cardId.split('-')[0];
+        overrides.tab = 'pray';
+        overrides.selectedWidaseMaryamDay = explicitDay || dayMap[prefix] || 'Monday';
+    } else if (cardId.startsWith('Anqetse Birhan-')) {
+        overrides.tab = 'pray';
+        overrides.showGateOfLight = true;
+        overrides.ensureWidaseDay = true;
+    } else if (cardId.startsWith('Angels-')) {
+        overrides.tab = 'pray';
+        overrides.showYewediswaMelaekt = true;
+        overrides.ensureWidaseDay = true;
+    } else if (cardId.startsWith('Psalms-')) {
+        overrides.tab = 'pray';
+        const m = cardId.match(/^Psalms-(\d+)/);
+        if (m) overrides.ensurePsalm = parseInt(m[1], 10);
+    } else if (cardId.startsWith('ProphetSong-')) {
+        overrides.tab = 'pray';
+        overrides.ensureProphetSongs = true;
+    } else if (cardId.startsWith('Teklil-')) {
+        overrides.tab = 'liturgy';
+        overrides.showTeklil = true;
+    } else if (cardId.startsWith('St.Mary-')) {
+        overrides.tab = 'liturgy';
+        overrides.isKidaseModeActive = true;
+        overrides.showAnaphora = true;
+        overrides.selectedAnaphora = 'mary';
+    } else if (cardId.startsWith('St.Jacob-')) {
+        overrides.tab = 'liturgy';
+        overrides.isKidaseModeActive = true;
+        overrides.showAnaphora = true;
+        overrides.selectedAnaphora = 'jacob';
+    } else if (cardId.startsWith('Apostles-')) {
+        overrides.tab = 'liturgy';
+        overrides.isKidaseModeActive = true;
+        overrides.showAnaphora = true;
+        overrides.selectedAnaphora = explicitAnaphora || 'apostles';
+    } else if (cardId.startsWith('Kidan-')) {
+        overrides.tab = 'liturgy';
+        overrides.showMatins = true;
+        overrides.isKidaseModeActive = true;
+    } else if (/^([1-4]|The300|Chrysostom)-/.test(cardId)) {
+        overrides.tab = 'liturgy';
+        overrides.isKidaseModeActive = true;
+        if (cardId === '3-179' || cardId === '3-180') {
+            overrides.showMatins = true;
+        }
+    }
+    return overrides;
+}
+
+function applyDeepLinkStateBeforeRender(target) {
+    if (!target) return false;
+
+    const entry = target.entry;
+    const stateSpec = entry && entry.state
+        ? { tab: entry.tab, ...entry.state }
+        : inferStateOverridesForCardId(target.cardId, target.explicitTab, target.explicitDay, target.explicitAnaphora);
+
+    const desiredTab = stateSpec.tab || activePrimaryTab || 'pray';
+    if (desiredTab === 'liturgy' && activePrimaryTab !== 'liturgy') {
+        activePrimaryTab = 'liturgy';
+        applyTabProfile(liturgyTabProfile || getLiturgyTabDefaultProfile());
+    } else if (desiredTab === 'pray' && activePrimaryTab !== 'pray') {
+        activePrimaryTab = 'pray';
+        applyTabProfile(prayTabProfile || getPrayTabDefaultProfile());
+    }
+
+    if (stateSpec.showDailyPrayer !== undefined) displayOptions.showDailyPrayer = stateSpec.showDailyPrayer;
+    if (stateSpec.showTrinitarianInvocation !== undefined) displayOptions.showTrinitarianInvocation = stateSpec.showTrinitarianInvocation;
+    if (stateSpec.selectedWidaseMaryamDay) selectedWidaseMaryamDay = stateSpec.selectedWidaseMaryamDay;
+    if (stateSpec.ensureWidaseDay && (!selectedWidaseMaryamDay || selectedWidaseMaryamDay === 'None')) {
+        selectedWidaseMaryamDay = getSeatatLiturgicalDay(getEffectiveDate()) || 'Monday';
+    }
+    if (stateSpec.showGateOfLight !== undefined) displayOptions.showGateOfLight = stateSpec.showGateOfLight;
+    if (stateSpec.showYewediswaMelaekt !== undefined) displayOptions.showYewediswaMelaekt = stateSpec.showYewediswaMelaekt;
+    if (stateSpec.ensurePsalm) {
+        const pNum = Number(stateSpec.ensurePsalm);
+        if (!Array.isArray(selectedPsalms)) selectedPsalms = [];
+        if (!selectedPsalms.includes(pNum)) {
+            selectedPsalms = [pNum, ...selectedPsalms];
+        }
+    }
+    if (stateSpec.ensureProphetSongs && typeof prophetSongs !== 'undefined') {
+        if (!Array.isArray(selectedProphetSongs) || selectedProphetSongs.length === 0) {
+            selectedProphetSongs = prophetSongs.map(s => s.key);
+        }
+    }
+    if (stateSpec.showVespers !== undefined) showVespers = stateSpec.showVespers;
+    if (stateSpec.showMatins !== undefined) showMatins = stateSpec.showMatins;
+    if (stateSpec.isKidaseModeActive !== undefined) isKidaseModeActive = stateSpec.isKidaseModeActive;
+    if (stateSpec.showAnaphora !== undefined) showAnaphora = stateSpec.showAnaphora;
+    if (stateSpec.selectedAnaphora) selectedAnaphora = stateSpec.selectedAnaphora;
+    if (stateSpec.selectedCovenantPrayer) selectedCovenantPrayer = stateSpec.selectedCovenantPrayer;
+    if (stateSpec.showTeklil !== undefined) showTeklil = stateSpec.showTeklil;
+
+    // Ensure Scroll Mode so section expansion and smooth scrolling land directly on the card
+    if (displayOptions.presentationMode === 'slides') {
+        displayOptions.presentationMode = 'scroll';
+    }
+
+    if (Array.isArray(target.languages) && target.languages.length > 0) {
+        Object.keys(displayedLanguages).forEach(langKey => {
+            displayedLanguages[langKey] = target.languages.includes(langKey);
+        });
+        if (typeof updateLanguageToggles === 'function') {
+            updateLanguageToggles();
+        }
+    }
+
+    updatePrimaryNavTabsUI(activePrimaryTab);
+    updateAllTogglesInSettingsPanel();
+    if (entry) {
+        updateDynamicSeoMeta(entry);
+    }
+    return true;
+}
+
+function getOwningSectionHeadersForElement(targetEl) {
+    if (!targetEl) return { immediateHeader: null, parentGroupHeader: null };
+    let immediateHeader = null;
+    let parentGroupHeader = null;
+    let prev = targetEl.previousElementSibling;
+    while (prev) {
+        if (prev.classList && prev.classList.contains('section-title')) {
+            if (!immediateHeader) {
+                immediateHeader = prev;
+            }
+            const indent = parseInt(prev.dataset.indentLevel || '0', 10);
+            if (prev.dataset.isParentGroup === 'true') {
+                parentGroupHeader = prev;
+                break;
+            }
+            if (indent === 0) {
+                break;
+            }
+        }
+        prev = prev.previousElementSibling;
+    }
+    return { immediateHeader, parentGroupHeader };
+}
+
+function expandSectionAncestorsForElement(targetEl) {
+    if (!targetEl) return false;
+    const { immediateHeader, parentGroupHeader } = getOwningSectionHeadersForElement(targetEl);
+    let expandedAny = false;
+
+    if (parentGroupHeader && parentGroupHeader.classList.contains('collapsible') && parentGroupHeader.classList.contains('collapsed')) {
+        parentGroupHeader.click();
+        expandedAny = true;
+    }
+    if (immediateHeader && immediateHeader !== parentGroupHeader && immediateHeader.classList.contains('collapsible') && immediateHeader.classList.contains('collapsed')) {
+        immediateHeader.click();
+        expandedAny = true;
+    }
+    return expandedAny;
+}
+
+function findDeepLinkTargetCard(target) {
+    if (!target || !prayerDisplay) return null;
+    const candidateIds = [target.cardId, ...(target.fallbackCardIds || [])].filter(Boolean);
+    const sectionNeedle = target.sectionMatch ? target.sectionMatch.toLowerCase() : null;
+
+    const cardMatchesSection = (cardEl) => {
+        if (!sectionNeedle) return true;
+        const { immediateHeader, parentGroupHeader } = getOwningSectionHeadersForElement(cardEl);
+        const hay = `${parentGroupHeader ? parentGroupHeader.textContent : ''} ${immediateHeader ? immediateHeader.textContent : ''}`.toLowerCase();
+        return hay.includes(sectionNeedle);
+    };
+
+    for (const cid of candidateIds) {
+        const escaped = (typeof CSS !== 'undefined' && typeof CSS.escape === 'function')
+            ? CSS.escape(cid)
+            : cid.replace(/"/g, '\\"');
+        const matches = Array.from(prayerDisplay.querySelectorAll(`.prayer-card[data-card-id="${escaped}"]`));
+        if (matches.length > 0) {
+            const scoped = matches.find(cardMatchesSection);
+            if (scoped) return scoped;
+            if (!sectionNeedle) return matches[0];
+        }
+    }
+
+    // Fallback: match section header directly if sectionMatch is provided
+    if (sectionNeedle) {
+        const headers = Array.from(prayerDisplay.querySelectorAll('.section-title'));
+        const matchedHeader = headers.find(h => (h.textContent || '').toLowerCase().includes(sectionNeedle));
+        if (matchedHeader) {
+            let nextEl = matchedHeader.nextElementSibling;
+            while (nextEl && !nextEl.classList.contains('prayer-card')) {
+                nextEl = nextEl.nextElementSibling;
+            }
+            return nextEl || matchedHeader;
+        }
+    }
+    return null;
+}
+
+function applyDeepLinkNavigation(target) {
+    if (!target) return false;
+
+    if (target.entry && target.entry.state && target.entry.state.openLiturgyGuide) {
+        if (window.LITURGY_GUIDE_DATA && typeof window.LITURGY_GUIDE_DATA.openLiturgyGuideModal === 'function') {
+            window.LITURGY_GUIDE_DATA.openLiturgyGuideModal();
+            return true;
+        }
+    }
+
+    const targetEl = findDeepLinkTargetCard(target);
+    if (!targetEl) return false;
+
+    if (targetEl.classList.contains('section-title')) {
+        if (targetEl.classList.contains('collapsible') && targetEl.classList.contains('collapsed')) {
+            targetEl.click();
+        }
+    } else {
+        expandSectionAncestorsForElement(targetEl);
+    }
+
+    const scrollAndHighlight = () => {
+        if (typeof targetEl.scrollIntoView === 'function') {
+            targetEl.scrollIntoView({ block: 'start', behavior: 'smooth' });
+        }
+        targetEl.classList.add('nav-highlight');
+        setTimeout(() => targetEl.classList.remove('nav-highlight'), 2200);
+    };
+
+    if (typeof requestAnimationFrame === 'function') {
+        requestAnimationFrame(() => scrollAndHighlight());
+    } else {
+        scrollAndHighlight();
+    }
+    return true;
+}
+
 function syncStateToUrl() {
-    if (isInitializing) return;
+    if (isInitializing || _preserveCleanDeepLinkUrl) return;
     try {
         const state = buildUrlStateObject(false);
         const encoded = toBase64(JSON.stringify(state));
@@ -2797,7 +3647,7 @@ async function createShortLinkUrl() {
     const stateJson = JSON.stringify(state);
     const isLocalOrWebView = window.location.hostname === 'appassets.androidplatform.net' || window.location.protocol === 'file:';
     const baseUrl = isLocalOrWebView
-        ? 'https://mount-of-mercy-974361367981.us-west1.run.app/'
+        ? `${CANONICAL_SITE_ORIGIN}/`
         : `${window.location.origin}${window.location.pathname}`;
 
     try {
@@ -7011,16 +7861,49 @@ function createPrayerCardElement(prayer, prayerIndex, isKidase = false) {
         }
     }
 
+    if (!createPrayerCardElement._iconCache) {
+        const makeSvgEl = (svgMarkup) => {
+            const tpl = document.createElement('div');
+            tpl.innerHTML = svgMarkup;
+            return tpl.firstElementChild;
+        };
+        createPrayerCardElement._iconCache = {
+            share: makeSvgEl(shareIconSVG),
+            link: makeSvgEl(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z"/></svg>`),
+            slides: makeSvgEl(`<svg class="pres-mode-icon-slides" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M21 3H3c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h5v2h8v-2h5c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 14H3V5h18v12z"/></svg>`)
+        };
+    }
+    const iconCache = createPrayerCardElement._iconCache;
+
     const copyButton = document.createElement('button');
     copyButton.classList.add('share-btn');
-    copyButton.innerHTML = shareIconSVG;
+    if (iconCache.share) copyButton.appendChild(iconCache.share.cloneNode(true));
     copyButton.title = 'Copy visible languages';
     copyButton.addEventListener('click', () => copyPrayer(prayer));
     prayerActions.appendChild(copyButton);
 
+    if (prayerCard.dataset.cardId) {
+        const copyLinkButton = document.createElement('button');
+        copyLinkButton.classList.add('share-btn', 'copy-link-btn');
+        if (iconCache.link) copyLinkButton.appendChild(iconCache.link.cloneNode(true));
+        copyLinkButton.title = 'Copy direct link to this prayer';
+        copyLinkButton.setAttribute('aria-label', 'Copy direct link to this prayer');
+        copyLinkButton.addEventListener('click', () => {
+            const directUrl = getCanonicalPrayerUrlForCard(prayer, prayerCard.dataset.cardId);
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(directUrl)
+                    .then(() => showCopyNotification('Direct prayer link copied!'))
+                    .catch(() => fallbackCopyTextToClipboard(directUrl));
+            } else {
+                fallbackCopyTextToClipboard(directUrl);
+            }
+        });
+        prayerActions.appendChild(copyLinkButton);
+    }
+
     const enterSlidesBtn = document.createElement('button');
     enterSlidesBtn.classList.add('enter-slides-mode-btn');
-    enterSlidesBtn.innerHTML = `<svg class="pres-mode-icon-slides" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M21 3H3c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h5v2h8v-2h5c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 14H3V5h18v12z"/></svg>`;
+    if (iconCache.slides) enterSlidesBtn.appendChild(iconCache.slides.cloneNode(true));
     enterSlidesBtn.title = 'Enter Slides Mode';
     enterSlidesBtn.addEventListener('click', (event) => {
         const clickedCard = event.currentTarget.closest('.prayer-card');
@@ -9287,21 +10170,13 @@ function navigateToCard(targetCardId, predicate) {
             showSlide(currentSlideIndex);
         }
     } else {
-        // In scroll mode: expand collapsed sections, unhide card, scroll to it
-        // Ensure the target card's section is expanded
-        if (targetCard.style.display === 'none') {
-            // Find the parent section title and expand it
-            let prev = targetCard.previousElementSibling;
-            while (prev && !prev.classList.contains('section-title')) {
-                prev = prev.previousElementSibling;
-            }
-            if (prev && prev.classList.contains('collapsible') && prev.classList.contains('collapsed')) {
-                prev.click(); // Expand the section
-            }
+        // In scroll mode: expand collapsed sections (including nested parent groups), unhide card, scroll to it
+        if (targetCard.style.display === 'none' || targetCard.classList.contains('daily-prayer-preview-first-card') || targetCard.classList.contains('daily-prayer-sneak-peek-card')) {
+            expandSectionAncestorsForElement(targetCard);
         }
         // Small delay to allow DOM to settle after expansion
         requestAnimationFrame(() => {
-            targetCard.scrollIntoView({ block: 'center', behavior: 'smooth' });
+            targetCard.scrollIntoView({ block: 'start', behavior: 'smooth' });
             // Brief highlight effect
             targetCard.classList.add('nav-highlight');
             setTimeout(() => targetCard.classList.remove('nav-highlight'), 1500);
@@ -14634,8 +15509,10 @@ async function initApp() {
     const isDirectLearnRoute = (window.learningService && typeof window.learningService.isLearnUrlRoute === 'function' && window.learningService.isLearnUrlRoute()) ||
         /^\/learn(\/|$)/i.test(window.location.pathname || '') ||
         /^#\/?learn(\?|$)/i.test(window.location.hash || '');
+    const hasHashState = Boolean(window.location.hash && (window.location.hash.startsWith('#s=') || window.location.hash.startsWith('#id=')));
+    const deepLinkTarget = (!isDirectLearnRoute && !hasHashState) ? parseDeepLinkFromLocation(window.location, document) : null;
 
-    if (isDirectLearnRoute || sessionStorage.getItem('splashShown')) {
+    if (isDirectLearnRoute || deepLinkTarget || sessionStorage.getItem('splashShown')) {
         if (splashScreen) splashScreen.classList.add('hidden');
         if (appContainer) appContainer.classList.remove('hidden');
         sessionStorage.setItem('splashShown', 'true');
@@ -14649,12 +15526,20 @@ async function initApp() {
         splashScreen.style.opacity = '0';
     }
 
+    if (deepLinkTarget) {
+        _preserveCleanDeepLinkUrl = true;
+    }
+
     await loadSettings(); // Ensure settings are loaded before anything else
 
     renderLiturgicalCalendarBar();
     setInterval(renderLiturgicalCalendarBar, 60000);
 
     await loadBibleData(); // Load data on startup
+
+    if (deepLinkTarget) {
+        applyDeepLinkStateBeforeRender(deepLinkTarget);
+    }
 
     isInitializing = false;
     saveSettings();
@@ -14663,7 +15548,14 @@ async function initApp() {
     updateProphetSongsSummary();
     updateLanguageOrderList();
     applyTheme(); // Explicitly apply theme after settings are loaded
-    renderPrayers();
+
+    if (deepLinkTarget) {
+        await renderPrayers();
+        applyDeepLinkNavigation(deepLinkTarget);
+        _preserveCleanDeepLinkUrl = false;
+    } else {
+        renderPrayers();
+    }
 
     if (isDirectLearnRoute && window.learningService && typeof window.learningService.openLearnFromUrlRoute === 'function') {
         window.learningService.openLearnFromUrlRoute();
@@ -16056,6 +16948,23 @@ const appCoreExports = {
     buildUrlStateObject,
     syncStateToUrl,
     loadStateFromUrl,
+    createShortLinkUrl,
+    CANONICAL_SITE_ORIGIN,
+    DEEP_LINK_CATALOG,
+    DEEP_LINK_ALIASES,
+    LANGUAGE_QUERY_ALIASES,
+    resolveDeepLinkSlug,
+    parseLanguageQueryParam,
+    parseDeepLinkFromLocation,
+    updateDynamicSeoMeta,
+    getCanonicalPrayerUrlForCard,
+    inferStateOverridesForCardId,
+    applyDeepLinkStateBeforeRender,
+    getOwningSectionHeadersForElement,
+    expandSectionAncestorsForElement,
+    findDeepLinkTargetCard,
+    applyDeepLinkNavigation,
+    setPreserveCleanDeepLinkUrl: (val) => { _preserveCleanDeepLinkUrl = Boolean(val); },
     getActiveLectionaryReadingsSnapshot: () => ({
         activePrimaryTab,
         customDateTimeOverride,

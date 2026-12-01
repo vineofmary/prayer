@@ -1,0 +1,59 @@
+name: Deploy Features Staging Preview
+
+on:
+  push:
+    branches:
+      - features
+  workflow_dispatch:
+
+jobs:
+  build_and_preview:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      checks: write
+      pull-requests: write
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Generate Pre-Rendered SEO & AI Web Bundle
+        run: node scripts/generate_seo_and_ai_artifacts.js --out dist-web --base-url https://mountofmercy.app
+
+      - name: Verify Generated SEO & AI Artifacts
+        run: |
+          test -f dist-web/index.html
+          test -f dist-web/our-father.html
+          test -f dist-web/nicene-creed.html
+          test -f dist-web/robots.txt
+          test -f dist-web/sitemap.xml
+          test -f dist-web/llms.txt
+          test -f dist-web/llms-full.txt
+          test -f dist-web/api/v1/catalog.json
+
+      - name: Deploy to Firebase Hosting Preview Channel
+        id: firebase_preview
+        uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          projectId: mount-of-mercy
+          channelId: features-staging
+          expires: 30d
+
+      - name: Print Preview URL Summary
+        run: |
+          echo "### Mount of Mercy — Features Staging Preview" >> "$GITHUB_STEP_SUMMARY"
+          echo "- **Live Preview URL:** ${{ steps.firebase_preview.outputs.details_url }}" >> "$GITHUB_STEP_SUMMARY"
+          echo "- **Example Deep Links:**" >> "$GITHUB_STEP_SUMMARY"
+          echo "  - Our Father: \`/our-father\`" >> "$GITHUB_STEP_SUMMARY"
+          echo "  - Nicene Creed: \`/nicene-creed\`" >> "$GITHUB_STEP_SUMMARY"
+          echo "  - Monday Praise of Mary: \`/praise-of-mary-monday\`" >> "$GITHUB_STEP_SUMMARY"
+          echo "  - Anaphora of the Apostles: \`/anaphora-of-the-apostles\`" >> "$GITHUB_STEP_SUMMARY"
+          echo "  - AI Guide: \`/llms.txt\` | JSON Catalog: \`/api/v1/catalog.json\`" >> "$GITHUB_STEP_SUMMARY"

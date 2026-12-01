@@ -1,9 +1,9 @@
-const CACHE_NAME = 'divine-liturgy-cache-v57';
+const CACHE_NAME = 'divine-liturgy-cache-v58';
 const urlsToCache = [
   './',
   './index.html',
   './manifest.json',
-  './css/style.css?v=48',
+  './css/style.css?v=49',
   './js/icons.js?v=10',
   './js/prayers.js?v=10',
   './js/songs.js?v=10',
@@ -21,9 +21,9 @@ const urlsToCache = [
   './js/zema_acoustic_model_data.js?v=2',
   './js/zaima_notation_data.js?v=2',
   './js/liturgy_guide_data.js?v=2',
-  './js/liturgy_tracker.js?v=2',
+  './js/liturgy_tracker.js?v=3',
   './js/liturgy_acoustic_worker.js',
-  './js/script.js?v=59',
+  './js/script.js?v=61',
   './img/With-her-beloved-Son.png',
   './icons/icon-192x192.png',
   './icons/icon-512x512.png'
@@ -48,6 +48,19 @@ self.addEventListener('fetch', event => {
   }
 
   const url = new URL(event.request.url);
+
+  // Never intercept or cache crawler / AI agent discovery endpoints
+  const isSeoOrAiEndpoint =
+    url.pathname === '/robots.txt' ||
+    url.pathname === '/sitemap.xml' ||
+    url.pathname === '/llms.txt' ||
+    url.pathname === '/llms-full.txt' ||
+    url.pathname.startsWith('/ai/') ||
+    url.pathname.startsWith('/api/');
+  if (isSeoOrAiEndpoint) {
+    return;
+  }
+
   const isHtmlOrRoot = event.request.mode === 'navigate' ||
     url.pathname === '/' ||
     url.pathname.endsWith('/') ||
@@ -68,7 +81,8 @@ self.addEventListener('fetch', event => {
         }
         return networkResponse;
       }).catch(() => {
-        return caches.match(event.request, { ignoreSearch: true });
+        return caches.match(event.request, { ignoreSearch: true })
+          .then(cached => cached || caches.match('./index.html'));
       })
     );
     return;

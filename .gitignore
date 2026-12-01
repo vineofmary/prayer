@@ -58,6 +58,7 @@ GEMINI.md
 .aistudio/
 .build-outputs/
 dist/
+dist-web/
 bun.lock
 debug.keystore.base64
 *.traineddata
