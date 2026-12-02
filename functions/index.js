@@ -74,22 +74,62 @@ exports.translatePrayer = onDocumentUpdated("prayers/{docId}", async (event) => 
 //   3. Backwards-compatible Unary JSON (`stream: false`)
 // ============================================================================
 const ALLOWED_MODELS = {
-  "gemini-2.5-flash": {
-    location: "us-central1",
-    thinkingConfig: { thinkingBudget: 0 },
-    fallbackChain: [
-      { modelId: "gemini-2.5-flash", location: "global", thinkingConfig: { thinkingBudget: 0 } },
-      { modelId: "gemini-3-flash-preview", location: "global", thinkingConfig: { thinkingBudget: 0 } },
-      { modelId: "gemini-2.5-flash", location: "us-east4", thinkingConfig: { thinkingBudget: 0 } }
-    ]
-  },
   "gemini-3-flash-preview": {
     location: "global",
+    supportsTemperature: true,
+    maxOutputTokens: 360,
     thinkingConfig: { thinkingBudget: 0 },
     fallbackChain: [
-      { modelId: "gemini-2.5-flash", location: "us-central1", thinkingConfig: { thinkingBudget: 0 } },
-      { modelId: "gemini-2.5-flash", location: "global", thinkingConfig: { thinkingBudget: 0 } },
-      { modelId: "gemini-2.5-flash", location: "us-east4", thinkingConfig: { thinkingBudget: 0 } }
+      { modelId: "gemini-3.5-flash-lite", location: "global", supportsTemperature: true, maxOutputTokens: 360, thinkingConfig: { thinkingLevel: "MINIMAL" } },
+      { modelId: "gemini-3.8-flash", location: "global", supportsTemperature: true, maxOutputTokens: 1024, thinkingConfig: { thinkingLevel: "LOW" } }
+    ]
+  },
+  "gemini-3.5-flash-lite": {
+    location: "global",
+    supportsTemperature: true,
+    maxOutputTokens: 360,
+    thinkingConfig: { thinkingLevel: "MINIMAL" },
+    fallbackChain: [
+      { modelId: "gemini-3-flash-preview", location: "global", supportsTemperature: true, maxOutputTokens: 360, thinkingConfig: { thinkingBudget: 0 } }
+    ]
+  },
+  "gemini-3.8-flash": {
+    location: "global",
+    supportsTemperature: true,
+    maxOutputTokens: 1024,
+    thinkingConfig: { thinkingLevel: "LOW" },
+    fallbackChain: [
+      { modelId: "gemini-3-flash-preview", location: "global", supportsTemperature: true, maxOutputTokens: 360, thinkingConfig: { thinkingBudget: 0 } }
+    ]
+  },
+  "gemini-4-hydrogen": {
+    location: "global",
+    supportsTemperature: false,
+    maxOutputTokens: 1536,
+    thinkingConfig: { thinkingLevel: "LOW" },
+    fallbackChain: [
+      { modelId: "gemini-3.8-flash", location: "global", supportsTemperature: true, maxOutputTokens: 1024, thinkingConfig: { thinkingLevel: "LOW" } },
+      { modelId: "gemini-3-flash-preview", location: "global", supportsTemperature: true, maxOutputTokens: 360, thinkingConfig: { thinkingBudget: 0 } }
+    ]
+  },
+  "gemini-4-neon": {
+    location: "global",
+    supportsTemperature: false,
+    maxOutputTokens: 1536,
+    thinkingConfig: { thinkingLevel: "LOW" },
+    fallbackChain: [
+      { modelId: "gemini-4-hydrogen", location: "global", supportsTemperature: false, maxOutputTokens: 1536, thinkingConfig: { thinkingLevel: "LOW" } },
+      { modelId: "gemini-3-flash-preview", location: "global", supportsTemperature: true, maxOutputTokens: 360, thinkingConfig: { thinkingBudget: 0 } }
+    ]
+  },
+  "gemini-2.5-flash": {
+    aliasOf: "gemini-3.5-flash-lite",
+    location: "global",
+    supportsTemperature: true,
+    maxOutputTokens: 360,
+    thinkingConfig: { thinkingLevel: "MINIMAL" },
+    fallbackChain: [
+      { modelId: "gemini-3-flash-preview", location: "global", supportsTemperature: true, maxOutputTokens: 360, thinkingConfig: { thinkingBudget: 0 } }
     ]
   }
 };
@@ -113,12 +153,15 @@ const TARGUMA_RESPONSE_SCHEMA = {
   required: ["isSilence", "translatedText", "sourceText"]
 };
 
-const TARGUMA_SYSTEM_INSTRUCTION = `You are "Targuma" (ተርጉማ), real-time interpreter for an Ethiopian & Eritrean Orthodox Tewahedo Church (EOTC) parish ("The Mount of Mercy" / ደብረ ምሕረት).
+const TARGUMA_SYSTEM_INSTRUCTION = `You are "Targuma" (ተርጉማ), real-time interpreter for Oakland Debre Meheret St. Michael ("The Mount of Mercy" / ደብረ ምሕረት) Ethiopian & Eritrean Orthodox Tewahedo Church (EOTC).
 Rules:
 1. Translate ONLY clearly spoken speech accurately and naturally. Never invent religious phrases. If audio has no intelligible speech, return {"isSilence":true,"translatedText":"","sourceText":""}.
 2. Write "translatedText" strictly in the target language (zero raw Ethiopic script in English/Spanish).
-3. Format EOTC liturgical terms in "translatedText" as *Phonetic* [Meaning], e.g. *Qidase* [Divine Liturgy], *Qiddus Qurban* [Holy Communion], *Tabot* [Ark of the Covenant], *Suba'e* [Spiritual Retreat], *Nisiha* [Repentance], *Mahlet* [Liturgical Chanting], *Qale Hiwot Yasemalin* [May He let us hear the Word of Life], *Sebeka Gubae* [Parish Council], *Senbet Timhirt Bet* [Sunday School], *Kidane Mihret* [Covenant of Mercy], *Debre Mihret* [Mount of Mercy], *Teamire Mariam* [Miracles of Mary]. Translate sacred and hierarchical names faithfully (Our Lord Jesus Christ, Holy Spirit, Holy Trinity, Our Lady Saint Mary, Archangel Saint Michael, His Grace Abune).
-4. Safeguard: Never emit vulgar profanity, modern expletives, or slurs due to background noise or phonetic misinterpretation; always choose accurate, context-appropriate EOTC phrasing.`;
+3. Modern Ethiopian Context: Translate contemporary Ethiopian/Addis Ababa references naturally; translate "ብር" as "birr" (Ethiopian currency) in financial/numerical contexts and "silver" only in metallic/scriptural contexts.
+4. EOTC Clergy Titles & Local Parishes: Render clerical honorifics accurately (Liqe Siyuman, Megabe Haymanot, Mel'ake Selam, Mel'ake Genet, Mel'ake Tsion, Mel'ake Mihret, Liqe Kahinat, Liqe Tebebt, Liqe Liqawint, Nibure Id, Qomos, Kesis, Memhir, Aleka, Merigeta, Diyaqon, His Grace Abune). Disambiguate Oakland's sister parish "Debre Selam Iyesus" ("Iyesus" parish) from Jesus the Person when speaking of visiting church clergy or parishioners.
+5. Code-Switched Ge'ez & Liturgical Terms: Never omit mid-sermon Ge'ez phrases — render them as *Phonetic Ge'ez* [Meaning] alongside EOTC liturgical terms (*Qidase* [Divine Liturgy], *Qiddus Qurban* [Holy Communion], *Tabot* [Ark of the Covenant], *Suba'e* [Spiritual Retreat], *Nisiha* [Repentance], *Mahlet* [Liturgical Chanting], *Qale Hiwot Yasemalin* [May He let us hear the Word of Life], *Sebeka Gubae* [Parish Council], *Senbet Timhirt Bet* [Sunday School], *Kidane Mihret* [Covenant of Mercy], *Debre Mihret* [Mount of Mercy], *Teamire Mariam* [Miracles of Mary]).
+6. Humor, Tone & Addressee Shifts: Preserve pastoral humor, gentle jokes, rhetorical irony/sarcasm, and distinguish clearly when addressing God in prayer versus the congregation or an individual.
+7. Safeguard: Never emit vulgar profanity, modern expletives, or slurs due to background noise or phonetic misinterpretation; always choose accurate, context-appropriate EOTC phrasing.`;
 
 // --- Profanity Safeguard (All Targuma Languages: en, es, am, ti) ---
 const LATIN_PROFANITY_CORE =
@@ -238,14 +281,29 @@ function extractPartialJsonField(rawPartialJson, fieldName) {
   return out.trim();
 }
 
-async function callVertexGemini({ projectId, accessToken, modelId, location, parts, thinkingConfig, stream = false, timeoutMs = 4500 }) {
+async function callVertexGemini({ projectId, accessToken, modelId, location, parts, thinkingConfig, supportsTemperature, maxOutputTokens, stream = false, timeoutMs = 4500 }) {
+  const spec = ALLOWED_MODELS[modelId] || {};
+  const loc = location || spec.location || "global";
   const endpointHost =
-    location === "global"
+    loc === "global"
       ? "https://aiplatform.googleapis.com"
-      : "https://" + location + "-aiplatform.googleapis.com";
+      : "https://" + loc + "-aiplatform.googleapis.com";
 
   const action = stream ? "streamGenerateContent?alt=sse" : "generateContent";
-  const url = endpointHost + "/v1/projects/" + projectId + "/locations/" + location + "/publishers/google/models/" + modelId + ":" + action;
+  const url = endpointHost + "/v1/projects/" + projectId + "/locations/" + loc + "/publishers/google/models/" + modelId + ":" + action;
+
+  const genConfig = {
+    maxOutputTokens: Math.max(360, maxOutputTokens || spec.maxOutputTokens || 360),
+    responseMimeType: "application/json",
+    responseSchema: TARGUMA_RESPONSE_SCHEMA
+  };
+  if ((supportsTemperature !== undefined ? supportsTemperature : spec.supportsTemperature) !== false) {
+    genConfig.temperature = 0.0;
+  }
+  const effectiveThinking = thinkingConfig || spec.thinkingConfig;
+  if (effectiveThinking) {
+    genConfig.thinkingConfig = effectiveThinking;
+  }
 
   const vertexPayload = {
     systemInstruction: {
@@ -257,13 +315,7 @@ async function callVertexGemini({ projectId, accessToken, modelId, location, par
         parts: parts
       }
     ],
-    generationConfig: {
-      temperature: 0.0,
-      maxOutputTokens: 220,
-      responseMimeType: "application/json",
-      responseSchema: TARGUMA_RESPONSE_SCHEMA,
-      thinkingConfig: thinkingConfig
-    }
+    generationConfig: genConfig
   };
 
   return fetch(url, {
@@ -317,8 +369,9 @@ exports.targumaGemini = onRequest(
         }
       }
 
-      const requestedModel = ALLOWED_MODELS[body.model] ? body.model : "gemini-2.5-flash";
-      const modelSpec = ALLOWED_MODELS[requestedModel];
+      const rawModelKey = ALLOWED_MODELS[body.model] ? body.model : "gemini-3-flash-preview";
+      const requestedModel = ALLOWED_MODELS[rawModelKey]?.aliasOf || rawModelKey;
+      const modelSpec = ALLOWED_MODELS[requestedModel] || ALLOWED_MODELS["gemini-3-flash-preview"];
       const sourceLang = LANG_NAMES[body.sourceLang] ? body.sourceLang : "am";
       const targetLang = LANG_NAMES[body.targetLang] ? body.targetLang : "en";
       const wantStream = Boolean(body.stream);
@@ -503,6 +556,7 @@ exports.targumaGemini = onRequest(
         let accumulatedJson = "";
         let lastEmittedDraft = "";
         let sseBuffer = "";
+        let latestUsage = null;
         const decoder = new TextDecoder();
 
         try {
@@ -518,6 +572,9 @@ exports.targumaGemini = onRequest(
               if (!payloadStr || payloadStr === "[DONE]") continue;
               try {
                 const evt = JSON.parse(payloadStr);
+                if (evt?.usageMetadata) {
+                  latestUsage = evt.usageMetadata;
+                }
                 const cParts = evt?.candidates?.[0]?.content?.parts || [];
                 for (const p of cParts) {
                   if (typeof p.text === "string" && !p.thought) {
@@ -591,7 +648,8 @@ exports.targumaGemini = onRequest(
           latencyMs: Date.now() - startMs,
           isSilence: Boolean(parsed.isSilence),
           sourceText: finalSource,
-          translatedText: finalTranslated
+          translatedText: finalTranslated,
+          usage: latestUsage || {}
         });
         res.write("data: " + donePayload + "\n\n");
         res.end();

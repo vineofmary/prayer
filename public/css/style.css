@@ -7114,6 +7114,297 @@ body.targuma-mode-active .main-content {
     color: var(--accent-color);
 }
 
+/* Live Estimated Cost Indicator beside Start Listening */
+.targuma-cost-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.32rem;
+    padding: 0.28rem 0.45rem 0.28rem 0.65rem;
+    border-radius: 999px;
+    border: 1px solid var(--border-color);
+    background: var(--hover-color);
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text-color);
+    white-space: nowrap;
+}
+
+.targuma-cost-text {
+    font-variant-numeric: tabular-nums;
+    opacity: 0.9;
+}
+
+.targuma-cost-info-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 1px solid var(--accent-color);
+    background: transparent;
+    color: var(--accent-color);
+    font-size: 0.74rem;
+    font-weight: 800;
+    cursor: pointer;
+    padding: 0;
+    line-height: 1;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+
+.targuma-cost-info-btn:hover {
+    background: var(--accent-color);
+    color: var(--accent-text-color, #fff);
+}
+
+.targuma-cost-breakdown-box {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.55rem 0.8rem;
+    border-radius: 8px;
+    background: var(--hover-color);
+    border: 1px solid var(--border-color);
+    margin: 0.65rem 0 0.85rem;
+    font-size: 0.86rem;
+}
+
+/* Parish Zelle Support Box (Cost Modal & About Church Hierarchy — Web/PWA only) */
+.targuma-zelle-card,
+.parish-support-zelle-box {
+    margin-top: 0.9rem;
+    padding: 0.85rem 0.95rem;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+    background: var(--hover-color);
+    text-align: left;
+}
+
+.targuma-zelle-heading,
+.parish-zelle-title {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--accent-color);
+    margin-bottom: 0.35rem;
+}
+
+.targuma-zelle-desc,
+.parish-zelle-copy {
+    margin: 0 0 0.55rem;
+    font-size: 0.84rem;
+    line-height: 1.48;
+    opacity: 0.92;
+}
+
+.targuma-zelle-row,
+.parish-zelle-details-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    padding: 0.42rem 0.65rem;
+    border-radius: 8px;
+    background: var(--card-bg, rgba(0, 0, 0, 0.08));
+    border: 1px solid var(--border-color);
+}
+
+.targuma-zelle-email,
+.parish-zelle-email {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--text-color);
+    user-select: all;
+}
+
+.targuma-zelle-verified,
+.parish-zelle-registered {
+    margin-top: 0.45rem;
+    font-size: 0.8rem;
+    opacity: 0.9;
+}
+
+.targuma-zelle-footnote,
+.parish-zelle-note {
+    margin: 0.45rem 0 0;
+    font-size: 0.74rem;
+    line-height: 1.42;
+    opacity: 0.74;
+}
+
+/* Super Minimal, Discreet Post-Session Summary Card (Safe for Church TVs & Livestreams) */
+.targuma-summary-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1200;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+    padding: 1rem;
+    background: rgba(0, 0, 0, 0.28);
+}
+
+.targuma-summary-overlay.hidden {
+    display: none !important;
+}
+
+.targuma-summary-card {
+    position: relative;
+    width: 100%;
+    max-width: 390px;
+    background: var(--card-bg, #1c1917);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 0.9rem 1rem;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    text-align: left;
+}
+
+.targuma-summary-close-btn {
+    position: absolute;
+    top: 0.45rem;
+    right: 0.55rem;
+    background: transparent;
+    border: none;
+    color: var(--text-color);
+    opacity: 0.75;
+    font-size: 1.35rem;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0.15rem 0.35rem;
+}
+
+.targuma-summary-close-btn:hover {
+    opacity: 1;
+}
+
+.targuma-summary-header {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding-right: 1.6rem;
+    margin-bottom: 0.25rem;
+}
+
+.targuma-summary-title {
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.targuma-summary-cost-badge {
+    font-size: 0.82rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--accent-color);
+    background: var(--hover-color);
+    border: 1px solid var(--border-color);
+    border-radius: 999px;
+    padding: 0.12rem 0.52rem;
+}
+
+.targuma-summary-meta {
+    font-size: 0.78rem;
+    opacity: 0.78;
+    margin-bottom: 0.6rem;
+}
+
+.targuma-summary-zelle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.45rem 0.6rem;
+    border-radius: 8px;
+    background: var(--hover-color);
+    border: 1px solid var(--border-color);
+    font-size: 0.76rem;
+    line-height: 1.38;
+    margin-bottom: 0.55rem;
+}
+
+.targuma-summary-zelle-text {
+    opacity: 0.9;
+}
+
+.targuma-summary-feedback-wrap {
+    border-top: 1px solid var(--border-color);
+    padding-top: 0.5rem;
+}
+
+.targuma-summary-link-btn {
+    background: transparent;
+    border: none;
+    color: var(--accent-color);
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 0;
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.targuma-summary-feedback-pane {
+    margin-top: 0.45rem;
+}
+
+.targuma-summary-privacy-note {
+    margin: 0 0 0.4rem;
+    font-size: 0.74rem;
+    line-height: 1.38;
+    opacity: 0.8;
+}
+
+.targuma-summary-textarea {
+    width: 100%;
+    box-sizing: border-box;
+    border-radius: 7px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-color);
+    color: var(--text-color);
+    padding: 0.45rem 0.55rem;
+    font-size: 0.78rem;
+    font-family: inherit;
+    resize: vertical;
+}
+
+.targuma-summary-feedback-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 0.4rem;
+}
+
+.targuma-summary-submit-btn {
+    background: var(--accent-color) !important;
+    color: var(--accent-text-color, #fff) !important;
+    border-color: var(--accent-color) !important;
+}
+
+.targuma-summary-feedback-status {
+    margin-top: 0.4rem;
+    font-size: 0.76rem;
+    color: var(--accent-color);
+    font-weight: 600;
+}
+
+.web-only-zelle.hidden,
+.targuma-web-only-zelle.hidden {
+    display: none !important;
+}
+
+@media (max-width: 600px) {
+    .targuma-cost-pill {
+        font-size: 0.73rem;
+        padding: 0.22rem 0.36rem 0.22rem 0.52rem;
+    }
+
+    .targuma-summary-overlay {
+        justify-content: center;
+        padding: 0.75rem;
+    }
+}
+
 .targuma-sr-only {
     position: absolute;
     width: 1px;

@@ -27,8 +27,17 @@
 
     // Cloud cost & session protection thresholds
     const SILENCE_AUTO_PAUSE_MS = 3 * 60 * 1000;      // Auto-pause after 3 minutes of silence
-    const MAX_SESSION_DURATION_MS = 45 * 60 * 1000;   // Auto-pause after 45 minutes continuous session
+    const MAX_SESSION_DURATION_MS = 3 * 60 * 60 * 1000; // Support 1-3 hour parish services continuously
+    const WS_PROACTIVE_REFRESH_MS = 22 * 60 * 1000;   // Refresh WebSocket cleanly on quiet gap every 22m before Cloud Run cap
     const HIDDEN_TAB_AUTO_PAUSE_MS = 60 * 1000;       // Auto-pause 60s after phone locked / tab hidden in local mic mode
+
+    // Official Dec 2026 Google Cloud / Vertex AI pricing constants for live Est. Cost counter
+    const CHIRP3_STT_PRICE_PER_MINUTE = 0.016;        // $0.016/min ($0.96/hr) standard Speech-to-Text V2 Chirp 3
+    const NMT_PRICE_PER_MILLION_CHARS = 20.0;         // $20 / 1M chars Cloud Translation V3
+
+    // Parish Zelle Support Details (Displayed on Web/PWA; hidden inside Android Play Store WebView builds)
+    const PARISH_ZELLE_EMAIL = 'oakmikael@gmail.com';
+    const PARISH_ZELLE_NAME = 'DEBRE MEHERET KIDUS MICHAEL';
 
     // Audio & VAD thresholds (16kHz mono PCM, 100ms = 1600-sample frames)
     const TARGET_SAMPLE_RATE = 16000;
@@ -36,29 +45,68 @@
     const SPEECH_RMS_THRESHOLD = 0.011;               // Active speech energy threshold
     const SPEECH_PAUSE_RMS_THRESHOLD = 0.0075;        // Breath/clause pause threshold
     const MIN_SUSTAINED_SPEECH_MS = 160;              // Reject single-frame coughs/clicks (<160ms)
-    const WS_POST_SPEECH_HANGOVER_MS = 1200;          // Trailing quiet frames sent so Chirp 3 flushes breath pauses cleanly
-    const WS_PRE_SPEECH_LOOKBEHIND_FRAMES = 3;        // 300ms lookbehind so first consonant after silence is never clipped
+    const WS_POST_SPEECH_HANGOVER_MS = 1400;          // Trailing quiet frames sent so Chirp 3 flushes clause pauses cleanly
+    const WS_PRE_SPEECH_LOOKBEHIND_FRAMES = 4;        // 400ms lookbehind so first consonant after silence is never clipped
 
     // Option B (SSE VAD Ring Buffer) clause-level endpointing parameters
     const VAD_MIN_CLAUSE_SPEECH_MS = 2000;            // Minimum spoken clause before slicing on a breath pause
     const VAD_BREATH_PAUSE_MS = 280;                  // 280ms breath pause triggers clean clause dispatch
     const VAD_MAX_SLICE_MS = 4600;                    // Max continuous speech before clause soft split
     const VAD_OVERLAP_SAMPLES = Math.floor(TARGET_SAMPLE_RATE * 0.24); // 240ms overlap prevents mid-word cuts
-    const MAX_CONCURRENT_SSE_REQUESTS = 3;
-    const CLIENT_FETCH_TIMEOUT_MS = 8000;
+    const MAX_CONCURRENT_SSE_REQUESTS = 4;
+    const CLIENT_FETCH_TIMEOUT_MS = 9000;
     const MAX_DRAFT_DISPLAY_WORDS = 22;
 
-    // Clean model options (in Settings drawer; Gemini 3 Flash default)
+    // Expanded model options (Google Gemini 3.x / 4 + Vertex AI Model Garden Anthropic Claude)
     const GEMINI_MODELS = [
         {
             id: 'gemini-3-flash-preview',
-            label: 'Gemini 3 Flash',
-            shortLabel: 'Gemini 3 Flash'
+            group: 'Google Gemini',
+            label: 'Gemini 3 Flash (Default)',
+            shortLabel: 'Gemini 3 Flash',
+            pricing: { inputPerMillion: 0.50, audioInputPerMillion: 1.00, outputPerMillion: 3.00 }
         },
         {
-            id: 'gemini-2.5-flash',
-            label: 'Gemini 2.5 Flash',
-            shortLabel: 'Gemini 2.5 Flash'
+            id: 'gemini-3.5-flash-lite',
+            group: 'Google Gemini',
+            label: 'Gemini 3.5 Flash-Lite (Fastest • Low Cost)',
+            shortLabel: 'Gemini 3.5 Flash-Lite',
+            pricing: { inputPerMillion: 0.30, audioInputPerMillion: 0.30, outputPerMillion: 2.50 }
+        },
+        {
+            id: 'gemini-3.8-flash',
+            group: 'Google Gemini',
+            label: 'Gemini 3.8 Flash (Enhanced)',
+            shortLabel: 'Gemini 3.8 Flash',
+            pricing: { inputPerMillion: 0.75, audioInputPerMillion: 0.75, outputPerMillion: 3.75 }
+        },
+        {
+            id: 'gemini-4-hydrogen',
+            group: 'Google Gemini',
+            label: 'Gemini 4 Hydrogen (Fast Reasoning)',
+            shortLabel: 'Gemini 4 Hydrogen',
+            pricing: { inputPerMillion: 1.50, audioInputPerMillion: 1.50, outputPerMillion: 7.50 }
+        },
+        {
+            id: 'gemini-4-neon',
+            group: 'Google Gemini',
+            label: 'Gemini 4 Neon (Frontier Nuance)',
+            shortLabel: 'Gemini 4 Neon',
+            pricing: { inputPerMillion: 3.00, audioInputPerMillion: 3.00, outputPerMillion: 15.00 }
+        },
+        {
+            id: 'claude-haiku-5-5',
+            group: 'Anthropic Claude (Vertex AI)',
+            label: 'Claude Haiku 5.5 (Ultra-Fast • Low Cost)',
+            shortLabel: 'Claude Haiku 5.5',
+            pricing: { inputPerMillion: 0.10, audioInputPerMillion: 1.00, outputPerMillion: 0.50 }
+        },
+        {
+            id: 'claude-sonnet-5-5',
+            group: 'Anthropic Claude (Vertex AI)',
+            label: 'Claude Sonnet 5.5 (Rich Nuance & Humor)',
+            shortLabel: 'Claude Sonnet 5.5',
+            pricing: { inputPerMillion: 2.00, audioInputPerMillion: 1.00, outputPerMillion: 10.00 }
         }
     ];
 
@@ -97,7 +145,7 @@
         'es': { label: 'Español (Spanish)', short: 'Español', bcp47: 'es-US', isEthiopic: false, supportsChirp3Ws: true }
     };
 
-    // Deterministic EOTC Liturgical Glossary so every clause renders gold italic + bracketed meanings
+    // Deterministic EOTC Liturgical & Parish Glossary so every clause renders gold italic + bracketed meanings
     const EOTC_LITURGICAL_ENRICHER = [
         {
             sourceRegex: /ቅዳሴ/,
@@ -172,20 +220,64 @@
             meaning: 'Mount of Mercy'
         },
         {
+            sourceRegex: /ደብረ\s*ሰላም\s*ኢየሱስ/,
+            plainTargetRegex: /\b(Debre Selam Iyesus|Debre Selam Jesus)\b/i,
+            phonetic: 'Debre Selam Iyesus',
+            meaning: 'Oakland Sister Parish'
+        },
+        {
             sourceRegex: /ተአምረ\s*ማርያም|ታምረ\s*ማርያም/,
             plainTargetRegex: /\b(Miracles? of Mary|Teamire Mariam)\b/i,
             phonetic: 'Teamire Mariam',
             meaning: 'Miracles of Mary'
         },
         {
+            sourceRegex: /ውዳሴ\s*ማርያም/,
+            plainTargetRegex: /\b(Praise of Mary|Wudase Maryam|Widase Maryam)\b/i,
+            phonetic: 'Wudase Maryam',
+            meaning: 'Praise of Mary'
+        },
+        {
             sourceRegex: /ምሕላ|ምህላ/,
             plainTargetRegex: /\b(public supplication|supplication service|Mihla)\b/i,
             phonetic: 'Mihla',
             meaning: 'Supplication'
+        },
+        {
+            sourceRegex: /ሰዓታት/,
+            plainTargetRegex: /\b(Book of Hours|Horologion|Se'atat)\b/i,
+            phonetic: "Se'atat",
+            meaning: 'Book of Hours'
         }
     ];
 
     const DEFAULT_IDLE_STATUS = '';
+
+    function createEmptySessionUsage() {
+        return {
+            startedAt: 0,
+            endedAt: 0,
+            sttSeconds: 0,
+            serverReportedSttSeconds: 0,
+            localStreamedAudioSeconds: 0,
+            promptTokens: 0,
+            outputTokens: 0,
+            thoughtTokens: 0,
+            audioInputTokens: 0,
+            nmtChars: 0,
+            clauseCount: 0,
+            estimatedCostUsd: 0,
+            transcriptLog: [] // Anonymized text-only clause log (never audio!) for optional opt-in feedback
+        };
+    }
+
+    function isAndroidNativeWebView() {
+        try {
+            if (typeof window !== 'undefined' && window.AndroidTargumaBridge) return true;
+            if (typeof document !== 'undefined' && document.body && document.body.classList.contains('android-native-app')) return true;
+        } catch (_) {}
+        return false;
+    }
 
     // --- State ---
     let state = {
@@ -206,7 +298,8 @@
         liveDraft: null,                       // Unused in immutable-clause mode (kept null so words never flicker)
         recentContext: [],                     // Last 3 transcribed clauses for homiletic continuity
         controlsMinimized: false,
-        lastLatencyMs: 0
+        lastLatencyMs: 0,
+        sessionUsage: createEmptySessionUsage()
     };
 
     // Audio, WebSocket, VAD & Timer Handles
@@ -226,6 +319,7 @@
     // WebSocket Chirp 3 handles
     let streamWs = null;
     let streamWsReady = false;
+    let streamWsOpenedAt = 0;
     let wsReconnectTimer = null;
     let wsKeepAliveTimer = null;
     let lookbehindPcmFrames = [];
@@ -404,6 +498,193 @@
         return '… ' + words.slice(-limit).join(' ');
     }
 
+    // --- Live Cost Estimation, Zelle Support & Opt-In Feedback Helpers ---
+    function getModelSpecById(modelId) {
+        const mapped = modelId === 'gemini-2.5-flash' ? 'gemini-3.5-flash-lite' : modelId;
+        return GEMINI_MODELS.find(m => m.id === mapped) || GEMINI_MODELS[0];
+    }
+
+    function computeSessionEstimatedCostUsd(usageObj, modelId) {
+        const u = usageObj || state.sessionUsage || createEmptySessionUsage();
+        const spec = getModelSpecById(modelId || state.geminiModel);
+        const pricing = spec.pricing || { inputPerMillion: 0.50, audioInputPerMillion: 1.00, outputPerMillion: 3.00 };
+
+        const effectiveSttSec = Math.max(
+            Number(u.serverReportedSttSeconds || 0),
+            Number(u.sttSeconds || 0),
+            Number(u.localStreamedAudioSeconds || 0)
+        );
+        const audioTokens = Math.max(0, Number(u.audioInputTokens || 0));
+        const textPromptTokens = Math.max(0, Number(u.promptTokens || 0) - audioTokens);
+        const billedOutputTokens = Math.max(0, Number(u.outputTokens || 0)) + Math.max(0, Number(u.thoughtTokens || 0));
+        const nmtChars = Math.max(0, Number(u.nmtChars || 0));
+
+        const sttUsd = (effectiveSttSec / 60) * CHIRP3_STT_PRICE_PER_MINUTE;
+        const llmUsd =
+            (textPromptTokens / 1000000) * pricing.inputPerMillion +
+            (audioTokens / 1000000) * (pricing.audioInputPerMillion || pricing.inputPerMillion) +
+            (billedOutputTokens / 1000000) * pricing.outputPerMillion;
+        const nmtUsd = (nmtChars / 1000000) * NMT_PRICE_PER_MILLION_CHARS;
+
+        return Number((sttUsd + llmUsd + nmtUsd).toFixed(6));
+    }
+
+    function formatCostUsd(usd) {
+        const num = Math.max(0, Number(usd || 0));
+        return '$' + num.toFixed(2);
+    }
+
+    function formatSessionDuration(ms) {
+        const totalSec = Math.max(0, Math.floor(Number(ms || 0) / 1000));
+        const hrs = Math.floor(totalSec / 3600);
+        const mins = Math.floor((totalSec % 3600) / 60);
+        const secs = totalSec % 60;
+        if (hrs > 0) {
+            return hrs + 'h ' + mins + 'm';
+        }
+        if (mins > 0) {
+            return mins + 'm ' + secs + 's';
+        }
+        return secs + 's';
+    }
+
+    function resetSessionUsage() {
+        state.sessionUsage = createEmptySessionUsage();
+        state.sessionUsage.startedAt = Date.now();
+        updateCostIndicatorUI();
+    }
+
+    function recordSessionUsageDelta({
+        sttSecondsAbsolute,
+        localAudioDeltaSec,
+        usage,
+        nmtChars,
+        modelId,
+        sourceText,
+        translatedText,
+        incrementClause = false
+    } = {}) {
+        if (!state.sessionUsage) {
+            state.sessionUsage = createEmptySessionUsage();
+        }
+        const u = state.sessionUsage;
+        if (!u.startedAt) u.startedAt = Date.now();
+
+        if (typeof sttSecondsAbsolute === 'number' && Number.isFinite(sttSecondsAbsolute)) {
+            u.serverReportedSttSeconds = Math.max(u.serverReportedSttSeconds || 0, sttSecondsAbsolute);
+            u.sttSeconds = Math.max(u.sttSeconds || 0, sttSecondsAbsolute);
+        }
+        if (typeof localAudioDeltaSec === 'number' && localAudioDeltaSec > 0) {
+            u.localStreamedAudioSeconds = Number(((u.localStreamedAudioSeconds || 0) + localAudioDeltaSec).toFixed(3));
+        }
+        if (usage && typeof usage === 'object') {
+            u.promptTokens += Math.max(0, Number(usage.promptTokenCount || usage.input_tokens || 0));
+            u.outputTokens += Math.max(0, Number(usage.candidatesTokenCount || usage.output_tokens || 0));
+            u.thoughtTokens += Math.max(0, Number(usage.thoughtsTokenCount || 0));
+            u.audioInputTokens += Math.max(0, Number(usage.audioInputTokenCount || 0));
+        }
+        if (typeof nmtChars === 'number' && nmtChars > 0) {
+            u.nmtChars += nmtChars;
+        }
+        if (incrementClause) {
+            u.clauseCount += 1;
+            const cleanSrc = String(sourceText || '').trim();
+            const cleanTgt = String(translatedText || '').trim();
+            if ((cleanSrc || cleanTgt) && u.transcriptLog.length < 2000) {
+                u.transcriptLog.push({
+                    src: cleanSrc,
+                    tgt: cleanTgt,
+                    model: modelId || state.geminiModel,
+                    ts: Date.now()
+                });
+            }
+        }
+        u.estimatedCostUsd = computeSessionEstimatedCostUsd(u, modelId || state.geminiModel);
+        updateCostIndicatorUI();
+    }
+
+    function updateCostIndicatorUI() {
+        const u = state.sessionUsage || createEmptySessionUsage();
+        const formatted = formatCostUsd(u.estimatedCostUsd);
+        const costTextEl = document.getElementById('targuma-cost-text');
+        if (costTextEl) {
+            costTextEl.textContent = 'Est. Cost: ' + formatted;
+        }
+        const modalLiveCost = document.getElementById('targuma-cost-modal-live-val');
+        if (modalLiveCost) {
+            const spec = getModelSpecById(state.geminiModel);
+            const activeSec = Math.max(u.serverReportedSttSeconds || 0, u.localStreamedAudioSeconds || 0);
+            modalLiveCost.textContent =
+                formatted + ' (' + spec.shortLabel + ' • ' + u.clauseCount + ' clauses • ' + formatSessionDuration(activeSec * 1000) + ' audio)';
+        }
+    }
+
+    async function copyParishZelleEmail(triggerBtn) {
+        let copied = false;
+        try {
+            if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+                await navigator.clipboard.writeText(PARISH_ZELLE_EMAIL);
+                copied = true;
+            }
+        } catch (_) {}
+        if (!copied) {
+            try {
+                const ta = document.createElement('textarea');
+                ta.value = PARISH_ZELLE_EMAIL;
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                copied = document.execCommand('copy');
+                document.body.removeChild(ta);
+            } catch (_) {}
+        }
+        if (triggerBtn) {
+            const orig = triggerBtn.dataset.origLabel || triggerBtn.textContent;
+            triggerBtn.dataset.origLabel = orig;
+            triggerBtn.textContent = copied ? 'Copied!' : PARISH_ZELLE_EMAIL;
+            setTimeout(() => {
+                triggerBtn.textContent = orig;
+            }, 2000);
+        }
+        return copied;
+    }
+
+    /**
+     * Opt-in anonymized text-only feedback submission to Firestore (`targuma_feedback`).
+     * Never records or uploads any audio — only source/target caption text + optional user notes.
+     */
+    async function submitTargumaFeedbackReport({ note = '' } = {}) {
+        const u = state.sessionUsage || createEmptySessionUsage();
+        const spec = getModelSpecById(state.geminiModel);
+        const durationMs = u.startedAt ? Math.max(0, (u.endedAt || Date.now()) - u.startedAt) : 0;
+        const payload = {
+            submittedAt: Date.now(),
+            model: spec.id,
+            sourceLang: state.sourceLang,
+            targetLang: state.targetLang,
+            durationSec: Math.round(durationMs / 1000),
+            clauseCount: u.clauseCount || 0,
+            estimatedCostUsd: Number((u.estimatedCostUsd || 0).toFixed(4)),
+            note: String(note || '').trim().slice(0, 1000),
+            // Strictly text-only captions (capped at 400 clauses, zero audio or PII)
+            clauses: (u.transcriptLog || []).slice(-400).map(c => ({
+                src: String(c.src || '').slice(0, 350),
+                tgt: String(c.tgt || '').slice(0, 450)
+            }))
+        };
+
+        if (typeof firebase === 'undefined' || !firebase.firestore) {
+            return { ok: false, reason: 'offline', payload };
+        }
+        try {
+            await firebase.firestore().collection('targuma_feedback').add(payload);
+            return { ok: true, payload };
+        } catch (err) {
+            return { ok: false, reason: err?.message || 'firestore_error', payload };
+        }
+    }
+
     // --- Load / Save Preferences ---
     function loadTargumaSettings() {
         try {
@@ -412,8 +693,9 @@
                 const parsed = JSON.parse(raw);
                 if (parsed.sourceLang && LANGUAGE_META[parsed.sourceLang]) state.sourceLang = parsed.sourceLang;
                 if (parsed.targetLang && LANGUAGE_META[parsed.targetLang]) state.targetLang = parsed.targetLang;
-                if (parsed.geminiModel && GEMINI_MODELS.some(m => m.id === parsed.geminiModel)) {
-                    state.geminiModel = parsed.geminiModel;
+                const migratedModel = parsed.geminiModel === 'gemini-2.5-flash' ? 'gemini-3.5-flash-lite' : parsed.geminiModel;
+                if (migratedModel && GEMINI_MODELS.some(m => m.id === migratedModel)) {
+                    state.geminiModel = migratedModel;
                 } else {
                     state.geminiModel = 'gemini-3-flash-preview';
                 }
@@ -755,8 +1037,16 @@
 
         if (evt.type === 'ready') {
             streamWsReady = true;
+            streamWsOpenedAt = Date.now();
             state.transportMode = 'ws_chirp3';
             refreshStreamingStatusPill();
+            return;
+        }
+
+        if (evt.type === 'usage_tick' || evt.type === 'pong') {
+            if (typeof evt.sttSeconds === 'number') {
+                recordSessionUsageDelta({ sttSecondsAbsolute: evt.sttSeconds, modelId: state.geminiModel });
+            }
             return;
         }
 
@@ -778,6 +1068,15 @@
             if (evt.nmtMs) {
                 state.lastLatencyMs = Number(evt.nmtMs);
             }
+            recordSessionUsageDelta({
+                sttSecondsAbsolute: typeof evt.sttSeconds === 'number' ? evt.sttSeconds : undefined,
+                usage: evt.usage || null,
+                nmtChars: Number(evt.nmtChars || 0),
+                modelId: evt.model || state.geminiModel,
+                sourceText: evt.sourceText,
+                translatedText: evt.translatedText,
+                incrementClause: true
+            });
             commitFinalizedCaption(evt.segmentId, evt.sourceText, evt.translatedText, {
                 seq: typeof evt.seq === 'number' ? evt.seq : undefined,
                 polished: Boolean(evt.polished)
@@ -815,6 +1114,7 @@
                     try { ws.close(); } catch (_) {}
                     return;
                 }
+                streamWsOpenedAt = Date.now();
                 const startMsg = JSON.stringify({
                     type: 'start',
                     sourceLang: state.sourceLang,
@@ -982,12 +1282,19 @@
 
             if (!resp || !resp.ok) return;
 
-            const handleClauseCompletion = (srcText, tgtText, latencyMs) => {
+            const handleClauseCompletion = (srcText, tgtText, latencyMs, usageMeta, modelUsed) => {
                 if (latencyMs) state.lastLatencyMs = latencyMs;
                 if (isMiracleOnlySession) {
                     lastSpeechDetectedAt = Date.now();
                     evaluateMiracleLiveMatch(srcText, tgtText);
                 } else {
+                    recordSessionUsageDelta({
+                        usage: usageMeta || null,
+                        modelId: modelUsed || state.geminiModel,
+                        sourceText: srcText,
+                        translatedText: tgtText,
+                        incrementClause: true
+                    });
                     commitFinalizedCaption(mySegId, srcText, tgtText, {
                         seq: mySeq,
                         polished: true
@@ -1016,7 +1323,7 @@
                         try {
                             const evt = JSON.parse(raw);
                             if (evt.type === 'done' && !evt.isSilence && (evt.translatedText || evt.sourceText)) {
-                                handleClauseCompletion(evt.sourceText, evt.translatedText, evt.latencyMs);
+                                handleClauseCompletion(evt.sourceText, evt.translatedText, evt.latencyMs, evt.usage, evt.model);
                             }
                         } catch (_) {}
                     }
@@ -1024,7 +1331,7 @@
             } else {
                 const data = await resp.json();
                 if (data && !data.isSilence && (data.translatedText || data.sourceText)) {
-                    handleClauseCompletion(data.sourceText, data.translatedText, data.latencyMs);
+                    handleClauseCompletion(data.sourceText, data.translatedText, data.latencyMs, data.usage, data.model);
                 }
             }
         } catch (err) {
@@ -1064,19 +1371,38 @@
                 (lastActiveVoiceFrameAt > 0 && (now - lastActiveVoiceFrameAt) <= WS_POST_SPEECH_HANGOVER_MS);
 
             if (inVoiceOrHangover) {
+                let sentFramesCount = 0;
                 if (lookbehindPcmFrames.length > 0) {
                     for (const prev of lookbehindPcmFrames) {
-                        try { streamWs.send(prev.buffer.slice(prev.byteOffset, prev.byteOffset + prev.byteLength)); } catch (_) {}
+                        try {
+                            streamWs.send(prev.buffer.slice(prev.byteOffset, prev.byteOffset + prev.byteLength));
+                            sentFramesCount++;
+                        } catch (_) {}
                     }
                     lookbehindPcmFrames = [];
                 }
                 try {
                     streamWs.send(int16Frame.buffer.slice(int16Frame.byteOffset, int16Frame.byteOffset + int16Frame.byteLength));
+                    sentFramesCount++;
                 } catch (_) {}
+                if (sentFramesCount > 0) {
+                    recordSessionUsageDelta({ localAudioDeltaSec: (sentFramesCount * frameDurationMs) / 1000 });
+                }
             } else {
                 lookbehindPcmFrames.push(int16Frame);
                 if (lookbehindPcmFrames.length > WS_PRE_SPEECH_LOOKBEHIND_FRAMES) {
                     lookbehindPcmFrames.shift();
+                }
+                // Proactive seamless WebSocket rollover during a quiet gap every ~22 minutes
+                // so Cloud Run connection timeouts NEVER degrade 1-2+ hour services into Option B!
+                if (
+                    streamWsOpenedAt > 0 &&
+                    (now - streamWsOpenedAt) >= WS_PROACTIVE_REFRESH_MS &&
+                    lastActiveVoiceFrameAt > 0 &&
+                    (now - lastActiveVoiceFrameAt) >= 1600
+                ) {
+                    streamWsOpenedAt = now;
+                    connectStreamWebSocket();
                 }
             }
             return;
@@ -1239,8 +1565,8 @@
                     channelCount: 1,
                     sampleRate: TARGET_SAMPLE_RATE,
                     echoCancellation: true,
-                    noiseSuppression: true,
-                    autoGainControl: true
+                    noiseSuppression: false,
+                    autoGainControl: false
                 }
             });
             sourceAudioNode = audioContext.createMediaStreamSource(mediaStream);
@@ -1463,9 +1789,10 @@
             }
 
             if (now - sessionStartedAt >= MAX_SESSION_DURATION_MS) {
-                stopLocalListening(false);
+                const maxHrs = Math.round(MAX_SESSION_DURATION_MS / (60 * 60 * 1000));
+                stopLocalListening(false, false, true);
                 updateStatusBanner(
-                    'Session paused after 45 minutes of continuous listening. Tap "Start Listening" to continue.',
+                    'Session paused after ' + maxHrs + ' hours of continuous listening. Tap "Start Listening" to continue.',
                     'idle'
                 );
             }
@@ -1535,10 +1862,14 @@
             }
         }
 
-        stopLocalListening(false, true);
+        stopLocalListening(false, true, false);
 
         state.isListening = true;
         state.lastLatencyMs = 0;
+        if (!isMiracleOnlySession) {
+            resetSessionUsage();
+            closeSessionSummaryModal();
+        }
         requestWakeLock();
         updateTargumaControlsUI();
         renderCaptionsStage(false);
@@ -1561,7 +1892,9 @@
         startIdleProtectionWatchdog();
     }
 
-    function stopLocalListening(updateBanner = true, keepMiracleFlag = false) {
+    function stopLocalListening(updateBanner = true, keepMiracleFlag = false, showSummaryIfMeaningful = false) {
+        const wasListening = state.isListening;
+        const isMiracleOnlySession = isMiracleLiveDetectActive && !state.isActive;
         state.isListening = false;
         state.liveDraft = null;
         stopIdleProtectionWatchdog();
@@ -1576,6 +1909,14 @@
             isMiracleLiveDetectActive = false;
             syncMiracleVoiceDetectButtonUI(false);
             renderMiracleVoiceStatusUI('hidden');
+        }
+        if (showSummaryIfMeaningful && wasListening && !isMiracleOnlySession && state.isActive) {
+            const u = state.sessionUsage || createEmptySessionUsage();
+            u.endedAt = Date.now();
+            const elapsedMs = u.startedAt ? Math.max(0, u.endedAt - u.startedAt) : 0;
+            if (elapsedMs >= 10000 || (u.clauseCount || 0) >= 1) {
+                openSessionSummaryModal();
+            }
         }
     }
 
@@ -1669,6 +2010,91 @@
         return Boolean(!isAndroidWebView && typeof navigator !== 'undefined' && navigator.mediaDevices && typeof navigator.mediaDevices.getDisplayMedia === 'function');
     }
 
+    function buildGroupedModelOptionsHtml() {
+        const groups = [];
+        const byGroup = new Map();
+        for (const m of GEMINI_MODELS) {
+            const gName = m.group || 'Models';
+            if (!byGroup.has(gName)) {
+                byGroup.set(gName, []);
+                groups.push(gName);
+            }
+            byGroup.get(gName).push(m);
+        }
+        return groups.map(gName => {
+            const opts = byGroup.get(gName)
+                .map(m => '<option value="' + escapeHtml(m.id) + '">' + escapeHtml(m.label) + '</option>')
+                .join('');
+            return '<optgroup label="' + escapeHtml(gName) + '">' + opts + '</optgroup>';
+        }).join('');
+    }
+
+    function syncZellePlatformVisibility(rootEl) {
+        const scope = rootEl || document;
+        const hideZelle = isAndroidNativeWebView();
+        scope.querySelectorAll('.targuma-web-only-zelle, .web-only-zelle').forEach(el => {
+            el.classList.toggle('hidden', hideZelle);
+        });
+    }
+
+    function openCostSupportModal() {
+        const modal = document.getElementById('targuma-cost-modal');
+        if (!modal) return;
+        updateCostIndicatorUI();
+        syncZellePlatformVisibility(modal);
+        modal.style.display = 'block';
+    }
+
+    function closeCostSupportModal() {
+        const modal = document.getElementById('targuma-cost-modal');
+        if (modal) modal.style.display = 'none';
+    }
+
+    function openSessionSummaryModal() {
+        const modal = document.getElementById('targuma-session-summary-modal');
+        if (!modal) return;
+        const u = state.sessionUsage || createEmptySessionUsage();
+        const spec = getModelSpecById(state.geminiModel);
+        const durationMs = u.startedAt ? Math.max(0, (u.endedAt || Date.now()) - u.startedAt) : 0;
+
+        const costVal = modal.querySelector('#targuma-summary-cost-val');
+        const metaVal = modal.querySelector('#targuma-summary-meta-val');
+        const feedbackPane = modal.querySelector('#targuma-summary-feedback-pane');
+        const feedbackToggle = modal.querySelector('#targuma-summary-feedback-toggle');
+        const feedbackStatus = modal.querySelector('#targuma-summary-feedback-status');
+        const feedbackNote = modal.querySelector('#targuma-summary-feedback-note');
+        const feedbackSubmit = modal.querySelector('#targuma-summary-feedback-submit');
+
+        if (costVal) costVal.textContent = formatCostUsd(u.estimatedCostUsd);
+        if (metaVal) {
+            metaVal.textContent =
+                formatSessionDuration(durationMs) + ' • ' + (u.clauseCount || 0) + ' clauses • ' + spec.shortLabel;
+        }
+        if (feedbackPane) feedbackPane.classList.add('hidden');
+        if (feedbackToggle) feedbackToggle.classList.remove('hidden');
+        if (feedbackStatus) {
+            feedbackStatus.textContent = '';
+            feedbackStatus.classList.add('hidden');
+        }
+        if (feedbackNote) feedbackNote.value = '';
+        if (feedbackSubmit) {
+            feedbackSubmit.disabled = false;
+            feedbackSubmit.textContent = 'Share Anonymized Transcript';
+        }
+
+        syncZellePlatformVisibility(modal);
+        modal.classList.remove('hidden');
+        modal.style.display = 'flex';
+    }
+
+    function closeSessionSummaryModal() {
+        const modal = document.getElementById('targuma-session-summary-modal');
+        if (modal) {
+            modal.classList.add('hidden');
+            modal.style.display = 'none';
+        }
+    }
+
     function ensureTargumaDOM() {
         let container = document.getElementById('targuma-view');
         if (container) return container;
@@ -1683,11 +2109,12 @@
 
         const currentIcon = TARGUMA_ICONS.find(i => i.id === state.selectedIconId) || TARGUMA_ICONS[0];
         const isIconHidden = state.selectedIconId === 'none';
-        const modelOptionsHtml = GEMINI_MODELS.map(m => '<option value="' + m.id + '">' + m.label + '</option>').join('');
+        const modelOptionsHtml = buildGroupedModelOptionsHtml();
         const iconOptionsHtml = TARGUMA_ICONS.map(icon => '<option value="' + icon.id + '">' + icon.titleEnglish + '</option>').join('');
         const tabAudioOptionHtml = supportsTabAudioCapture()
             ? '<option value="tab">Browser Tab Audio</option>'
             : '';
+        const zelleHiddenClass = isAndroidNativeWebView() ? ' hidden' : '';
 
         container.innerHTML = `
             <!-- Top Sanctuary Control Bar (Clean & Focused) -->
@@ -1737,6 +2164,11 @@
                     </div>
 
                     <div class="targuma-action-group">
+                        <div class="targuma-cost-pill" id="targuma-cost-pill" title="Estimated live AI & speech translation cost for this session">
+                            <span class="targuma-cost-text" id="targuma-cost-text">Est. Cost: $0.00</span>
+                            <button type="button" id="targuma-cost-info-btn" class="targuma-cost-info-btn" title="About Targuma Cost & Supporting Our Parish" aria-label="About Targuma Cost & Supporting Our Parish">$</button>
+                        </div>
+
                         <button type="button" id="targuma-mic-btn" class="targuma-mic-btn">
                             <svg class="targuma-mic-svg" viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
                                 <path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.91-3c-.49 0-.9.36-.98.85C16.52 14.2 14.47 16 12 16s-4.52-1.8-4.93-4.15c-.08-.49-.49-.85-.98-.85-.61 0-1.09.54-1 1.14.49 3 2.89 5.35 5.91 5.78V20c0 .55.45 1 1 1s1-.45 1-1v-2.08c3.02-.43 5.42-2.78 5.91-5.78.1-.6-.39-1.14-1-1.14z"/>
@@ -1799,7 +2231,7 @@
                         <div class="targuma-setting-item">
                             <label for="targuma-model-select">Model</label>
                             <div class="targuma-model-stage-controls">
-                                <select id="targuma-model-select" class="targuma-select targuma-model-select" title="Select Gemini Model">
+                                <select id="targuma-model-select" class="targuma-select targuma-model-select" title="Select AI Translation Model">
                                     ${modelOptionsHtml}
                                 </select>
                                 <button type="button" id="targuma-clear-captions-btn" class="targuma-mini-btn" title="Clear Screen Captions">Clear</button>
@@ -1838,6 +2270,7 @@
                 </div>
             </div>
 
+            <!-- About Targuma Modal -->
             <div id="targuma-info-modal" class="modal">
                 <div class="modal-content targuma-info-modal-content">
                     <span class="close-button" id="close-targuma-info-modal">&times;</span>
@@ -1846,11 +2279,77 @@
                         Targuma bridges the language barrier in our parishes by providing live captions and translations during sermons, readings, and announcements.
                     </p>
                     <p>
-                        <strong>How to Use:</strong> Choose the spoken language and your desired caption language, then tap <strong>Start Listening</strong>. To broadcast translations directly to the phones of nearby parishioners, place one host device near the sound source and set it to &ldquo;Media Team Host (Broadcast)&rdquo; mode so nearby devices can join instantaneously.
+                        <strong>How to Use:</strong> Choose the spoken language and your desired caption language, then tap <strong>Start Listening</strong>. Open <strong>Settings (⚙)</strong> to switch between Google Gemini and Anthropic Claude models, adjust visible lines, or test with an audio/video file.
                     </p>
                     <p>
                         <strong>Historical Context:</strong> In the ancient Second Temple period and synagogue tradition, when Hebrew Scriptures were read aloud, an appointed priest or translator would translate the text live on the spot into the congregation's spoken lingua franca (Aramaic)—a practice known as a <em>Targum</em> (translation/interpretation), from which this feature takes its name.
                     </p>
+                </div>
+            </div>
+
+            <!-- Cost & Parish Support Modal ($ button next to Est. Cost) -->
+            <div id="targuma-cost-modal" class="modal">
+                <div class="modal-content targuma-info-modal-content targuma-cost-modal-content">
+                    <span class="close-button" id="close-targuma-cost-modal">&times;</span>
+                    <h3>Free Parish Ministry &amp; Live Cost Estimate</h3>
+                    <p>
+                        <strong>Targuma is 100% free</strong> for all faithful and parishes, offered as a ministry of <strong>Oakland Debre Meheret St. Michael EOTC</strong>. The live counter estimates real-time cloud speech recognition and AI translation usage (~$1.00–$1.50/hr depending on model).
+                    </p>
+                    <div class="targuma-cost-breakdown-box">
+                        <span>Current Session:</span>
+                        <strong id="targuma-cost-modal-live-val">$0.00</strong>
+                    </div>
+                    <div class="targuma-zelle-card targuma-web-only-zelle${zelleHiddenClass}">
+                        <div class="targuma-zelle-heading">Support This Free Service via Zelle (Optional)</div>
+                        <p class="targuma-zelle-desc">
+                            To help our parish cover cloud AI costs, open <strong>Zelle</strong> in your banking app (<a href="https://www.zellepay.com/get-started" target="_blank" rel="noopener noreferrer">how Zelle works</a>) and send any offering to:
+                        </p>
+                        <div class="targuma-zelle-row">
+                            <code class="targuma-zelle-email">${PARISH_ZELLE_EMAIL}</code>
+                            <button type="button" class="targuma-mini-btn targuma-copy-zelle-btn" data-copy-zelle="1">Copy Email</button>
+                        </div>
+                        <div class="targuma-zelle-verified">
+                            Verify registered name: <strong>${PARISH_ZELLE_NAME}</strong>
+                        </div>
+                        <p class="targuma-zelle-footnote">
+                            Zelle transfers are non-reversible and do not issue automated receipts; include your name/email in the memo or contact the parish treasurer for a 501(c)(3) tax receipt.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Super Minimal, Discreet Post-Session Summary Card (Safe for Church TVs & Livestreams) -->
+            <div id="targuma-session-summary-modal" class="targuma-summary-overlay hidden" role="dialog" aria-label="Targuma Session Summary">
+                <div class="targuma-summary-card">
+                    <button type="button" id="close-targuma-summary-modal" class="targuma-summary-close-btn" title="Close" aria-label="Close session summary">&times;</button>
+                    <div class="targuma-summary-header">
+                        <span class="targuma-summary-title">Session Complete</span>
+                        <span class="targuma-summary-cost-badge" id="targuma-summary-cost-val">$0.00</span>
+                    </div>
+                    <div class="targuma-summary-meta" id="targuma-summary-meta-val">0s • 0 clauses</div>
+
+                    <div class="targuma-summary-zelle targuma-web-only-zelle${zelleHiddenClass}">
+                        <span class="targuma-summary-zelle-text">
+                            Optional support via Zelle: <strong>${PARISH_ZELLE_EMAIL}</strong> (${PARISH_ZELLE_NAME})
+                        </span>
+                        <button type="button" class="targuma-mini-btn targuma-copy-zelle-btn" data-copy-zelle="1">Copy</button>
+                    </div>
+
+                    <div class="targuma-summary-feedback-wrap">
+                        <button type="button" id="targuma-summary-feedback-toggle" class="targuma-summary-link-btn">
+                            Help improve Targuma (optional, text-only)
+                        </button>
+                        <div id="targuma-summary-feedback-pane" class="targuma-summary-feedback-pane hidden">
+                            <p class="targuma-summary-privacy-note">
+                                Opt-in only: shares anonymized caption text &amp; your note with our parish team. <strong>Zero voice audio is ever recorded or sent.</strong>
+                            </p>
+                            <textarea id="targuma-summary-feedback-note" class="targuma-summary-textarea" rows="2" placeholder="Optional note (e.g., clergy title, Ge'ez phrase, or word that needs improvement)..."></textarea>
+                            <div class="targuma-summary-feedback-actions">
+                                <button type="button" id="targuma-summary-feedback-submit" class="targuma-mini-btn targuma-summary-submit-btn">Share Anonymized Transcript</button>
+                            </div>
+                        </div>
+                        <div id="targuma-summary-feedback-status" class="targuma-summary-feedback-status hidden"></div>
+                    </div>
                 </div>
             </div>
         `;
@@ -1864,6 +2363,7 @@
 
         bindTargumaUIEvents(container);
         syncTargumaInputsFromState();
+        updateCostIndicatorUI();
         renderCaptionsStage(false);
         return container;
     }
@@ -1882,6 +2382,16 @@
         const infoBtn = container.querySelector('#targuma-info-btn');
         const infoModal = container.querySelector('#targuma-info-modal');
         const closeInfoModalBtn = container.querySelector('#close-targuma-info-modal');
+        const costInfoBtn = container.querySelector('#targuma-cost-info-btn');
+        const costModal = container.querySelector('#targuma-cost-modal');
+        const closeCostModalBtn = container.querySelector('#close-targuma-cost-modal');
+        const summaryModal = container.querySelector('#targuma-session-summary-modal');
+        const closeSummaryBtn = container.querySelector('#close-targuma-summary-modal');
+        const summaryFeedbackToggle = container.querySelector('#targuma-summary-feedback-toggle');
+        const summaryFeedbackPane = container.querySelector('#targuma-summary-feedback-pane');
+        const summaryFeedbackNote = container.querySelector('#targuma-summary-feedback-note');
+        const summaryFeedbackSubmit = container.querySelector('#targuma-summary-feedback-submit');
+        const summaryFeedbackStatus = container.querySelector('#targuma-summary-feedback-status');
 
         const displayModeSelect = container.querySelector('#targuma-display-mode-select');
         const linesSelect = container.querySelector('#targuma-lines-select');
@@ -1941,6 +2451,7 @@
             modelSelect.addEventListener('change', () => {
                 state.geminiModel = modelSelect.value;
                 saveTargumaSettings();
+                updateCostIndicatorUI();
                 if (state.isListening) {
                     sendWsConfigUpdate();
                 }
@@ -1950,7 +2461,7 @@
         if (audioSourceSelect) {
             audioSourceSelect.addEventListener('change', () => {
                 const wasListening = state.isListening;
-                if (wasListening) stopLocalListening(false);
+                if (wasListening) stopLocalListening(false, false, false);
                 state.audioInputMode = audioSourceSelect.value || 'microphone';
                 if (fileReplayBar) {
                     fileReplayBar.classList.toggle('hidden', state.audioInputMode !== 'file');
@@ -1975,7 +2486,7 @@
 
             replayAudio.addEventListener('ended', () => {
                 if (state.isListening && state.audioInputMode === 'file') {
-                    stopLocalListening(false);
+                    stopLocalListening(false, false, true);
                     updateStatusBanner('Finished replaying audio clip.', 'idle');
                 }
             });
@@ -1987,7 +2498,7 @@
                 disconnectFirestoreRoom();
             }
             if (state.isListening) {
-                stopLocalListening(true);
+                stopLocalListening(true, false, true);
             } else {
                 startLocalListening();
             }
@@ -2007,6 +2518,8 @@
         });
 
         exitBtn.addEventListener('click', () => {
+            closeSessionSummaryModal();
+            closeCostSupportModal();
             toggleTargumaMode(false);
         });
 
@@ -2027,6 +2540,67 @@
                 }
             });
         }
+
+        if (costInfoBtn) {
+            costInfoBtn.addEventListener('click', () => openCostSupportModal());
+        }
+        if (closeCostModalBtn) {
+            closeCostModalBtn.addEventListener('click', () => closeCostSupportModal());
+        }
+        if (costModal) {
+            costModal.addEventListener('click', (ev) => {
+                if (ev.target === costModal) closeCostSupportModal();
+            });
+        }
+
+        if (closeSummaryBtn) {
+            closeSummaryBtn.addEventListener('click', () => closeSessionSummaryModal());
+        }
+        if (summaryModal) {
+            summaryModal.addEventListener('click', (ev) => {
+                if (ev.target === summaryModal) closeSessionSummaryModal();
+            });
+        }
+
+        container.querySelectorAll('[data-copy-zelle="1"]').forEach(btn => {
+            btn.addEventListener('click', () => copyParishZelleEmail(btn));
+        });
+
+        if (summaryFeedbackToggle && summaryFeedbackPane) {
+            summaryFeedbackToggle.addEventListener('click', () => {
+                summaryFeedbackPane.classList.remove('hidden');
+                summaryFeedbackToggle.classList.add('hidden');
+            });
+        }
+
+        if (summaryFeedbackSubmit) {
+            summaryFeedbackSubmit.addEventListener('click', async () => {
+                summaryFeedbackSubmit.disabled = true;
+                summaryFeedbackSubmit.textContent = 'Sending...';
+                const res = await submitTargumaFeedbackReport({
+                    note: summaryFeedbackNote ? summaryFeedbackNote.value : ''
+                });
+                if (summaryFeedbackStatus) {
+                    summaryFeedbackStatus.classList.remove('hidden');
+                    summaryFeedbackStatus.textContent = res.ok
+                        ? 'Thank you! Anonymized text transcript shared to help improve Targuma.'
+                        : 'Could not reach server right now. Thank you for offering to help!';
+                }
+                if (res.ok && summaryFeedbackPane) {
+                    summaryFeedbackPane.classList.add('hidden');
+                } else {
+                    summaryFeedbackSubmit.disabled = false;
+                    summaryFeedbackSubmit.textContent = 'Share Anonymized Transcript';
+                }
+            });
+        }
+
+        document.addEventListener('keydown', (ev) => {
+            if (ev.key === 'Escape') {
+                closeSessionSummaryModal();
+                closeCostSupportModal();
+            }
+        });
 
         stageIcon.addEventListener('click', () => {
             const visibleIcons = TARGUMA_ICONS.filter(i => i.id !== 'none');
@@ -2585,6 +3159,13 @@
 
     function initTargumaButton() {
         loadTargumaSettings();
+        syncZellePlatformVisibility(document);
+        document.querySelectorAll('[data-copy-zelle="1"]').forEach(btn => {
+            if (!btn.dataset.zelleBound) {
+                btn.dataset.zelleBound = 'true';
+                btn.addEventListener('click', () => copyParishZelleEmail(btn));
+            }
+        });
         const headerBtn = document.getElementById('targuma-mode-toggle-header');
         if (headerBtn && !headerBtn.dataset.targumaBound && !headerBtn.classList.contains('primary-nav-tab') && !headerBtn.classList.contains('header-nav-tab')) {
             headerBtn.dataset.targumaBound = 'true';
@@ -2609,6 +3190,10 @@
         get isTargumaMode() { return state.isActive; },
         get isMiracleLiveDetectActive() { return isMiracleLiveDetectActive; },
         get state() { return state; },
+        GEMINI_MODELS,
+        PARISH_ZELLE_EMAIL,
+        PARISH_ZELLE_NAME,
+        MAX_SESSION_DURATION_MS,
         exitTargumaMode: () => toggleTargumaMode(false),
         toggleTargumaMode,
         toggleMiracleLiveIdentification,
@@ -2617,7 +3202,20 @@
         evaluateMiracleLiveMatch,
         initTargumaFeature: initTargumaButton,
         clearAllCaptions,
-        // Exported streaming & DSP helpers for unit/replay testing
+        // Exported streaming, DSP, cost, Zelle & feedback helpers for unit/replay testing
+        isAndroidNativeWebView,
+        syncZellePlatformVisibility,
+        computeSessionEstimatedCostUsd,
+        formatCostUsd,
+        recordSessionUsageDelta,
+        resetSessionUsage,
+        updateCostIndicatorUI,
+        openCostSupportModal,
+        closeCostSupportModal,
+        openSessionSummaryModal,
+        closeSessionSummaryModal,
+        copyParishZelleEmail,
+        submitTargumaFeedbackReport,
         downsampleFloat32ToInt16Pcm,
         computeInt16Rms,
         encodePcm16ToWavBytes,

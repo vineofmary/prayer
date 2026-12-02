@@ -4,6 +4,16 @@ import path from 'path';
 import { loadApp } from './helpers/loadApp.js';
 
 const {
+  ALLOWED_MODELS,
+  CHIRP3_EOTC_PHRASE_HINTS,
+  TARGUMA_CLAUSE_SYSTEM_PROMPT,
+  resolveModelConfig,
+  buildVertexGeminiGenerationConfig,
+  calculateTargumaCostUsd,
+  parseJsonTranslatedText,
+  applyEotcDomainPostProcessing,
+  updateAdaptiveSpeechRms,
+  extractUncommittedTranscriptSuffix,
   findConfidentClauseSplitIndex,
   containsProfanity: serverContainsProfanity,
   maskProfanity: serverMaskProfanity,
@@ -548,6 +558,231 @@ describe('Targuma Immutable-Clause Streaming Engine, Sanctuary UI & VAD Suite', 
       );
       expect(fallbackMaskedRes.translatedText).toBe('Same language ASR s***');
       expect(fallbackMaskedRes.reprocessed).toBe(true);
+    });
+  });
+
+  describe('Targuma v4: Gemini 4 & Vertex Claude Lineup, Fast-Speech Stability, Domain Accuracy, Cost & Zelle Privacy', () => {
+    it('exposes expanded grouped Google Gemini (3.x + 4 Hydrogen/Neon) and Vertex Anthropic Claude (Haiku/Sonnet 5.5) models with compliant API configs', () => {
+      targuma.toggleTargumaMode(true);
+      const modelSelect = document.getElementById('targuma-model-select');
+      const optgroups = Array.from(modelSelect.querySelectorAll('optgroup')).map(g => g.label);
+      expect(optgroups).toEqual(['Google Gemini', 'Anthropic Claude (Vertex AI)']);
+
+      const values = Array.from(modelSelect.options).map(o => o.value);
+      expect(values).toEqual([
+        'gemini-3-flash-preview',
+        'gemini-3.5-flash-lite',
+        'gemini-3.8-flash',
+        'gemini-4-hydrogen',
+        'gemini-4-neon',
+        'claude-haiku-5-5',
+        'claude-sonnet-5-5'
+      ]);
+
+      // Legacy gemini-2.5-flash alias resolves cleanly to gemini-3.5-flash-lite
+      expect(resolveModelConfig('gemini-2.5-flash').modelId).toBe('gemini-3.5-flash-lite');
+
+      // Gemini 4 models MUST omit temperature and set thinkingLevel: 'LOW' with generous combined maxOutputTokens
+      const neonCfg = buildVertexGeminiGenerationConfig(ALLOWED_MODELS['gemini-4-neon']);
+      expect(neonCfg.temperature).toBeUndefined();
+      expect(neonCfg.thinkingConfig).toEqual({ thinkingLevel: 'LOW' });
+      expect(neonCfg.maxOutputTokens).toBeGreaterThanOrEqual(1536);
+
+      const hydrogenCfg = buildVertexGeminiGenerationConfig(ALLOWED_MODELS['gemini-4-hydrogen']);
+      expect(hydrogenCfg.temperature).toBeUndefined();
+      expect(hydrogenCfg.thinkingConfig).toEqual({ thinkingLevel: 'LOW' });
+
+      // Gemini 3 Flash retains temperature: 0.0 and thinkingBudget: 0
+      const flash3Cfg = buildVertexGeminiGenerationConfig(ALLOWED_MODELS['gemini-3-flash-preview']);
+      expect(flash3Cfg.temperature).toBe(0);
+      expect(flash3Cfg.thinkingConfig).toEqual({ thinkingBudget: 0 });
+
+      // Claude markdown-fenced JSON parsing works seamlessly
+      expect(parseJsonTranslatedText('```json\n{"translatedText":"Peace be with you."}\n```')).toBe('Peace be with you.');
+      expect(parseJsonTranslatedText('{"translatedText":"Glory to God."}')).toBe('Glory to God.');
+      targuma.toggleTargumaMode(false);
+    });
+
+    it('extracts uncommitted suffix accurately across Chirp 3 interim word revisions and decays RMS bidirectionally for multi-hour stability', () => {
+      // Simulate Chirp 3 revising an earlier word slightly during rapid speech without dropping or duplicating words
+      const committedTokens = ['ዛሬ', 'የቅዱስ', 'ሚካኤል', 'ክብረ', 'በዓል'];
+      const revisedInterim = 'ዛሬ የቅዱስ ሚካኤልን ክብረ በዓል በደብረ ምሕረት እናከብራለን';
+      const { uncommitted } = extractUncommittedTranscriptSuffix(revisedInterim, committedTokens);
+      expect(uncommitted).toBe('በደብረ ምሕረት እናከብራለን');
+
+      // Bidirectional RMS decay prevents loud chanting/shouting from locking breath threshold high
+      let rolling = 0.038;
+      for (let i = 0; i < 15; i++) {
+        rolling = updateAdaptiveSpeechRms(rolling, 0.25, false); // Loud singing spike
+      }
+      const peakRms = rolling;
+      expect(peakRms).toBeLessThanOrEqual(0.12);
+      for (let i = 0; i < 40; i++) {
+        rolling = updateAdaptiveSpeechRms(rolling, 0.002, true); // Subsequent quiet/normal pause
+      }
+      expect(rolling).toBeLessThan(peakRms * 0.65);
+
+      // Continuous session support extended to 3 hours (1-2+ hour parish liturgies & sermons)
+      expect(targuma.MAX_SESSION_DURATION_MS).toBe(3 * 60 * 60 * 1000);
+    });
+
+    it('seeds Chirp 3 phrase hints & v4 prompt and fixes Birr currency, Debre Selam Iyesus sister parish, and EOTC clergy titles deterministically', async () => {
+      expect(CHIRP3_EOTC_PHRASE_HINTS.am).toContain('ሊቀ ሥዩማን');
+      expect(CHIRP3_EOTC_PHRASE_HINTS.am).toContain('መጋቤ ሃይማኖት');
+      expect(CHIRP3_EOTC_PHRASE_HINTS.am).toContain('ደብረ ሰላም ኢየሱስ');
+      expect(CHIRP3_EOTC_PHRASE_HINTS.am).toContain('ስብሐት ለእግዚአብሔር');
+
+      expect(TARGUMA_CLAUSE_SYSTEM_PROMPT).toContain('birr');
+      expect(TARGUMA_CLAUSE_SYSTEM_PROMPT).toContain('Debre Selam Iyesus');
+      expect(TARGUMA_CLAUSE_SYSTEM_PROMPT).toContain('Liqe Siyuman');
+      expect(TARGUMA_CLAUSE_SYSTEM_PROMPT).toContain('sarcasm');
+      expect(TARGUMA_CLAUSE_SYSTEM_PROMPT).toContain('Code-Switched Ge\'ez');
+
+      // Birr vs silver disambiguation
+      expect(applyEotcDomainPostProcessing('He paid five hundred silver for the hall.', 'አምስት መቶ ብር ከፈለ።', 'en'))
+        .toBe('He paid five hundred birr for the hall.');
+      // Biblical silver (30 pieces of silver / gold and silver) stays silver!
+      expect(applyEotcDomainPostProcessing('Judas sold Him for thirty pieces of silver.', 'ይሁዳ በሠላሳ ብር ሸጠው።', 'en'))
+        .toBe('Judas sold Him for thirty pieces of silver.');
+
+      // Sister parish Debre Selam Iyesus disambiguation
+      expect(applyEotcDomainPostProcessing('Visiting priests came from Jesus Church today.', 'ዛሬ ከኢየሱስ ቤተ ክርስቲያን ካህናት መጡ።', 'en'))
+        .toContain('Debre Selam Iyesus');
+      expect(applyEotcDomainPostProcessing('Chief of the Appointed Father Nebiyou spoke.', 'ሊቀ ሥዩማን ቀሲስ ነብዩ ተናገሩ።', 'en'))
+        .toContain('Liqe Siyuman');
+
+      // Lazy NMT fallback: translateFn MUST NOT be called when LLM succeeds (saves NMT cost!)
+      let nmtCalls = 0;
+      const res = await translateImmutableClause(
+        {
+          sourceText: 'አምስት መቶ ብር አዋጡ።',
+          sourceLang: 'am',
+          targetLang: 'en',
+          modelId: 'gemini-4-neon',
+          enablePolish: true
+        },
+        {
+          translateFn: async () => {
+            nmtCalls++;
+            return 'NMT should not run';
+          },
+          geminiFn: async () => ({
+            translatedText: 'They contributed five hundred birr.',
+            modelUsed: 'gemini-4-neon',
+            usage: { promptTokenCount: 250, candidatesTokenCount: 18, thoughtsTokenCount: 30 }
+          })
+        }
+      );
+      expect(nmtCalls).toBe(0);
+      expect(res.translatedText).toBe('They contributed five hundred birr.');
+      expect(res.usage.promptTokenCount).toBe(250);
+    });
+
+    it('tracks live Est. Cost accurately next to Start Listening and dynamically updates from server usage ticks & commits', () => {
+      targuma.toggleTargumaMode(true);
+      targuma.resetSessionUsage();
+
+      const actionGroup = document.querySelector('.targuma-action-group');
+      const costPill = actionGroup.querySelector('#targuma-cost-pill');
+      const costText = actionGroup.querySelector('#targuma-cost-text');
+      const costInfoBtn = actionGroup.querySelector('#targuma-cost-info-btn');
+      expect(costPill).not.toBeNull();
+      expect(costText.textContent).toBe('Est. Cost: $0.00');
+      expect(costInfoBtn).not.toBeNull();
+
+      // Verify exact server & client cost math (~1 hr Chirp 3 = $0.96 + tokens)
+      const oneHourFlashCost = calculateTargumaCostUsd({
+        modelId: 'gemini-3-flash-preview',
+        sttSeconds: 3600,
+        promptTokens: 200000,
+        outputTokens: 30000
+      });
+      expect(oneHourFlashCost).toBeCloseTo(0.96 + 0.10 + 0.09, 3);
+
+      // Simulate streaming server usage_tick (15 minutes of Chirp 3 = $0.24) + commit with tokens
+      targuma.handleStreamingServerEvent({ type: 'usage_tick', sttSeconds: 900 });
+      expect(costText.textContent).toBe('Est. Cost: $0.24');
+
+      targuma.handleStreamingServerEvent({
+        type: 'commit',
+        seq: 1,
+        segmentId: 'cost_c1',
+        sourceText: 'እግዚአብሔር ይመስገን',
+        translatedText: 'Glory be to God.',
+        polished: true,
+        model: 'gemini-3-flash-preview',
+        sttSeconds: 930,
+        usage: { promptTokenCount: 10000, candidatesTokenCount: 2000, thoughtsTokenCount: 0 }
+      });
+      expect(targuma.state.sessionUsage.clauseCount).toBe(1);
+      expect(costText.textContent).toBe('Est. Cost: $0.26');
+
+      targuma.toggleTargumaMode(false);
+    });
+
+    it('renders Parish Zelle support in 3 places on Web/PWA, hides Zelle in Android WebView builds, exposes Data Privacy disclosure, and submits text-only opt-in feedback', async () => {
+      targuma.toggleTargumaMode(true);
+      targuma.resetSessionUsage();
+
+      // 1. Verify About modal has Church Hierarchy Zelle box + Data Privacy disclosure in both HTML & React Modals.tsx
+      const aboutZelle = document.getElementById('about-parish-zelle-box');
+      const aboutPrivacy = document.getElementById('about-privacy-disclosure');
+      expect(aboutZelle).not.toBeNull();
+      expect(aboutZelle.textContent).toContain('oakmikael@gmail.com');
+      expect(aboutZelle.textContent).toContain('DEBRE MEHERET KIDUS MICHAEL');
+      expect(aboutPrivacy).not.toBeNull();
+      expect(aboutPrivacy.textContent).toContain('does not permanently record, archive, or store your voice audio');
+
+      const modalsTsx = fs.readFileSync(path.resolve(process.cwd(), 'src/components/Modals.tsx'), 'utf8');
+      expect(modalsTsx).toContain('oakmikael@gmail.com');
+      expect(modalsTsx).toContain('DEBRE MEHERET KIDUS MICHAEL');
+      expect(modalsTsx).toContain('7. Data Privacy &amp; Transparency');
+
+      // 2. Cost Support modal ($) & Post-Session Summary card show Zelle on Web/PWA
+      const prevBridge = window.AndroidTargumaBridge;
+      delete window.AndroidTargumaBridge;
+      targuma.openCostSupportModal();
+      const costModalZelle = document.querySelector('#targuma-cost-modal .targuma-web-only-zelle');
+      expect(costModalZelle.classList.contains('hidden')).toBe(false);
+      expect(costModalZelle.textContent).toContain('oakmikael@gmail.com');
+      expect(costModalZelle.textContent).toContain('DEBRE MEHERET KIDUS MICHAEL');
+      targuma.closeCostSupportModal();
+
+      targuma.openSessionSummaryModal();
+      const summaryZelle = document.querySelector('#targuma-session-summary-modal .targuma-web-only-zelle');
+      expect(summaryZelle.classList.contains('hidden')).toBe(false);
+      targuma.closeSessionSummaryModal();
+
+      // 3. In Android Native WebView builds, ALL Zelle blocks hide cleanly for Google Play Store compliance
+      window.AndroidTargumaBridge = { hasAudioPermission: () => true, requestAudioPermission: () => {} };
+      try {
+        targuma.syncZellePlatformVisibility(document);
+        expect(aboutZelle.classList.contains('hidden')).toBe(true);
+        expect(costModalZelle.classList.contains('hidden')).toBe(true);
+        expect(summaryZelle.classList.contains('hidden')).toBe(true);
+      } finally {
+        if (prevBridge === undefined) {
+          delete window.AndroidTargumaBridge;
+        } else {
+          window.AndroidTargumaBridge = prevBridge;
+        }
+        targuma.syncZellePlatformVisibility(document);
+      }
+
+      // 4. Opt-in feedback submission sends anonymized text-only captions (zero audio fields!)
+      targuma.recordSessionUsageDelta({
+        sourceText: 'ሊቀ ሥዩማን ተናገሩ',
+        translatedText: 'Liqe Siyuman spoke.',
+        incrementClause: true
+      });
+      const feedbackRes = await targuma.submitTargumaFeedbackReport({ note: 'Great speed!' });
+      expect(feedbackRes.payload.note).toBe('Great speed!');
+      expect(feedbackRes.payload.clauses.length).toBe(1);
+      expect(feedbackRes.payload.clauses[0].src).toBe('ሊቀ ሥዩማን ተናገሩ');
+      expect(feedbackRes.payload.audioBase64).toBeUndefined();
+      expect(feedbackRes.payload.audio).toBeUndefined();
+
+      targuma.toggleTargumaMode(false);
     });
   });
 });

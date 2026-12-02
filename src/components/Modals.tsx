@@ -311,6 +311,44 @@ export const Modals: React.FC = () => {
                 This spiritual service is made with love, for the glory of God and His saints, under the spiritual guidance of <strong>Liqe Siyuman Kesis Nebiyou Elias Abebe</strong>, by the sinful and weak servants, Gebre-Selassie, Atsede-Maryam, and Habte-Gabriel. We have prepared this for you to the extent of the strength and ability God has given us, so behold, receive it in love. To all previous servants who labored to preserve, compile, translate, and publish the prayers of the Church, we offer our gratitude.
               </div>
 
+              <div className="parish-support-zelle-box web-only-zelle" id="about-parish-zelle-box">
+                <div className="parish-zelle-title">🙏🏾 Support Our Parish &amp; This Free Ministry (Optional)</div>
+                <p className="parish-zelle-copy">
+                  Mount of Mercy and Targuma Live Translations are offered 100% free with no ads. If you would like to support <strong>Oakland Debre Mihret Saint Michael EOTC</strong> and ongoing cloud translation costs, you may send an offering through <strong>Zelle</strong> in your banking app (
+                  <a href="https://www.zellepay.com/get-started" target="_blank" rel="noopener noreferrer">
+                    how Zelle works
+                  </a>
+                  ):
+                </p>
+                <div className="parish-zelle-details-row">
+                  <code className="parish-zelle-email">oakmikael@gmail.com</code>
+                  <button
+                    type="button"
+                    className="targuma-mini-btn about-copy-zelle-btn"
+                    data-copy-zelle="1"
+                    onClick={(e) => {
+                      const btn = e.currentTarget;
+                      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+                        navigator.clipboard.writeText('oakmikael@gmail.com').then(() => {
+                          btn.textContent = 'Copied!';
+                          setTimeout(() => {
+                            btn.textContent = 'Copy Email';
+                          }, 2000);
+                        }).catch(() => {});
+                      }
+                    }}
+                  >
+                    Copy Email
+                  </button>
+                </div>
+                <div className="parish-zelle-registered">
+                  Registered Zelle Name: <strong>DEBRE MEHERET KIDUS MICHAEL</strong>
+                </div>
+                <p className="parish-zelle-note">
+                  Please confirm the registered recipient name before sending. Zelle transfers are non-reversible and do not issue automated receipts; include your name/email in the memo or contact the parish treasurer for a 501(c)(3) tax receipt.
+                </p>
+              </div>
+
               <hr className="settings-divider" style={{ margin: '1.25rem 0' }} />
 
               <h3>🙏🏾 Church Prayer</h3>
@@ -362,9 +400,9 @@ export const Modals: React.FC = () => {
 
               <hr className="settings-divider" style={{ margin: '1.25rem 0' }} />
 
-              <h3>⚖️ Copyright &amp; Disclaimer</h3>
+              <h3>⚖️ Copyright, Privacy &amp; Disclaimer</h3>
               <p style={{ fontSize: '0.88rem', opacity: 0.85 }}>
-                This section explains the ecclesial standing of Mount of Mercy, where its content comes from, and how it is offered to the faithful.
+                This section explains the ecclesial standing of Mount of Mercy, where its content comes from, how your privacy is protected, and how this app is offered to the faithful.
               </p>
 
               <div className="disclaimer-section-list">
@@ -407,6 +445,19 @@ export const Modals: React.FC = () => {
                   <h4>6. Non-Commercial Service &amp; Contact</h4>
                   <p>
                     Mount of Mercy is 100% free and non-commercial, with no advertisements or subscriptions. If you notice any textual error or have questions regarding attributions, please use the <strong>Feedback</strong> tab or email <strong>KidaseCreator@gmail.com</strong>.
+                  </p>
+                </div>
+
+                <div className="disclaimer-item" id="about-privacy-disclosure">
+                  <h4>7. Data Privacy &amp; Transparency</h4>
+                  <p>
+                    <strong>What stays on your device:</strong> Your language selections, font size, theme, reading progress, and Targuma display settings are stored locally on your device (<code>localStorage</code>) and are not tracked across websites.
+                  </p>
+                  <p>
+                    <strong>Live Audio in Targuma Mode:</strong> When you activate Targuma or Miracle voice identification, microphone audio is streamed transiently to Google Cloud (Speech-to-Text &amp; Vertex AI) solely to generate real-time captions. <strong>Mount of Mercy does not permanently record, archive, or store your voice audio.</strong>
+                  </p>
+                  <p>
+                    <strong>Optional Opt-In Feedback:</strong> Only if you explicitly submit feedback (via the Feedback tab or by clicking <em>&ldquo;Share Anonymized Transcript&rdquo;</em> after a Targuma session) are text notes or anonymized text captions saved to help our parish servants improve accuracy. We never sell data, run ad trackers, or require an account to pray.
                   </p>
                 </div>
               </div>
