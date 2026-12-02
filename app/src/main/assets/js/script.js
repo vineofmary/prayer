@@ -3152,31 +3152,51 @@ const LANGUAGE_KEY_TO_QUERY_CODE = {
     'malayalam': 'ml'
 };
 
+let _focusedDeepLinkTarget = null;
+let _focusedViewInitialScrolled = false;
 let _activeDeepLinkTarget = null;
 let _deepLinkUserInteracted = false;
 let _deepLinkHasScrolledOnce = false;
 let _deepLinkReleaseTimer = null;
-let _deepLinkInteractionListenersBound = false;
+let _deepLinkGuardArmTimer = null;
+let _deepLinkInteractionCleanup = null;
 
 function releaseActiveDeepLinkAnchor() {
     _activeDeepLinkTarget = null;
-    _preserveCleanDeepLinkUrl = false;
     if (_deepLinkReleaseTimer) {
         clearTimeout(_deepLinkReleaseTimer);
         _deepLinkReleaseTimer = null;
     }
+    if (_deepLinkGuardArmTimer) {
+        clearTimeout(_deepLinkGuardArmTimer);
+        _deepLinkGuardArmTimer = null;
+    }
+    if (typeof _deepLinkInteractionCleanup === 'function') {
+        _deepLinkInteractionCleanup();
+        _deepLinkInteractionCleanup = null;
+    }
 }
 
 function armDeepLinkUserInteractionGuard() {
-    if (_deepLinkInteractionListenersBound || typeof window === 'undefined') return;
-    _deepLinkInteractionListenersBound = true;
+    if (typeof window === 'undefined') return;
+    if (typeof _deepLinkInteractionCleanup === 'function') {
+        _deepLinkInteractionCleanup();
+        _deepLinkInteractionCleanup = null;
+    }
+    const events = ['pointerdown', 'touchstart', 'wheel', 'keydown'];
     const onUserInteract = () => {
+        if (!_deepLinkHasScrolledOnce) return;
         _deepLinkUserInteracted = true;
         releaseActiveDeepLinkAnchor();
     };
-    ['pointerdown', 'touchstart', 'wheel', 'keydown'].forEach(evt => {
-        window.addEventListener(evt, onUserInteract, { passive: true, once: true });
+    events.forEach(evt => {
+        window.addEventListener(evt, onUserInteract, { passive: true });
     });
+    _deepLinkInteractionCleanup = () => {
+        events.forEach(evt => {
+            window.removeEventListener(evt, onUserInteract);
+        });
+    };
 }
 
 function appendActiveLanguageQuery(urlStr) {
@@ -3499,7 +3519,7 @@ function applyDeepLinkNavigation(target, options = {}) {
         targetEl.classList.add('nav-highlight');
         setTimeout(() => targetEl.classList.remove('nav-highlight'), 2200);
 
-        // Re-anchor once fonts or preceding section icons finish loading (prevents layout-shift drift)
+        // Re-anchor once web fonts finish loading (prevents layout-shift drift)
         if (typeof document !== 'undefined' && document.fonts && typeof document.fonts.ready?.then === 'function') {
             document.fonts.ready.then(() => {
                 if (_activeDeepLinkTarget === target && !_deepLinkUserInteracted) {
@@ -3507,17 +3527,18 @@ function applyDeepLinkNavigation(target, options = {}) {
                 }
             });
         }
-        if (prayerDisplay) {
-            prayerDisplay.querySelectorAll('img.holy-trinity-icon, img.section-icon').forEach(img => {
-                if (!img.complete) {
-                    img.addEventListener('load', () => {
-                        if (_activeDeepLinkTarget === target && !_deepLinkUserInteracted) {
-                            scrollNow();
-                        }
-                    }, { once: true });
-                }
-            });
-        }
+    }
+    // Re-anchor whenever preceding section icons (e.g. Silus-Kidus.svg) finish loading on any render pass
+    if (prayerDisplay) {
+        prayerDisplay.querySelectorAll('img.holy-trinity-icon, img.section-icon').forEach(img => {
+            if (!img.complete) {
+                img.addEventListener('load', () => {
+                    if (_activeDeepLinkTarget === target && !_deepLinkUserInteracted) {
+                        scrollNow();
+                    }
+                }, { once: true });
+            }
+        });
     }
     if (typeof requestAnimationFrame === 'function') {
         requestAnimationFrame(() => {
@@ -3526,6 +3547,413 @@ function applyDeepLinkNavigation(target, options = {}) {
             }
         });
     }
+    return true;
+}
+
+function getFocusedPrayerItemsForTarget(target) {
+    if (!target) return null;
+    const entry = target.entry || null;
+    const slug = target.slug || (entry && entry.slug) || null;
+    const inferred = !entry ? inferStateOverridesForCardId(target.cardId, target.explicitTab, target.explicitDay, target.explicitAnaphora) : {};
+    const targetTab = (entry && entry.tab) || inferred.tab || target.explicitTab || 'pray';
+    const isLiturgy = targetTab === 'liturgy';
+
+    const allPrayers = (typeof prayers !== 'undefined' && Array.isArray(prayers)) ? prayers : [];
+    const allOrder = (typeof kidaseData !== 'undefined' && kidaseData && Array.isArray(kidaseData.order)) ? kidaseData.order : [];
+    const mGospelIdx = allOrder.findIndex(p => p.chapter === '3' && String(p.stanza) === '179');
+    const kStartIdx = allOrder.findIndex(p => p.chapter === 'Kidan' && String(p.stanza) === 'Intro');
+    const lStartIdx = allOrder.findIndex(p => p.chapter === '3' && String(p.stanza) === '1');
+    const mGospelStart = mGospelIdx !== -1 ? mGospelIdx : 476;
+    const kidanStart = kStartIdx !== -1 ? kStartIdx : 549;
+    const liturgyStart = lStartIdx !== -1 ? lStartIdx : 648;
+
+    const daily = (stanzas) => allPrayers.filter(p => p.chapter === 'Daily' && stanzas.includes(String(p.stanza)));
+    const byChapter = (ch) => allPrayers.filter(p => p.chapter === ch);
+
+    let items = [];
+    let isPsalm = false;
+    let psalmNum = target.psalmNum || null;
+    let isLiturgyGuide = false;
+
+    if (psalmNum) {
+        isPsalm = true;
+    } else if (slug) {
+        switch (slug) {
+            case 'daily-prayer':
+                items = daily(['1', '2', '3', '4', '5', '6', '7', '8', '9', '10']);
+                break;
+            case 'sign-of-the-cross':
+                items = daily(['0', '1', '2']);
+                break;
+            case 'our-father':
+                items = daily(['3']);
+                break;
+            case 'hail-mary':
+                items = daily(['4']);
+                break;
+            case 'nicene-creed':
+                items = daily(['5']);
+                break;
+            case 'sanctus-daily':
+                items = daily(['6']);
+                break;
+            case 'prostration-trinity':
+                items = daily(['7']);
+                break;
+            case 'glory-and-thanksgiving':
+                items = daily(['8']);
+                break;
+            case 'mary-our-mother':
+                items = daily(['9']);
+                break;
+            case 'song-of-mary':
+                items = daily(['10']);
+                break;
+            case 'praise-of-mary': {
+                const activeDay = (selectedWidaseMaryamDay && selectedWidaseMaryamDay !== 'None') ? selectedWidaseMaryamDay : 'Monday';
+                const dayChapterMap = { Monday: 'Mon', Tuesday: 'Tue', Wednesday: 'Wed', Thursday: 'Thurs', Friday: 'Fri', Saturday: 'Sat', Sunday: 'Sun' };
+                const dayCh = dayChapterMap[activeDay] || 'Mon';
+                items = [...daily(['11', '12']), ...byChapter(dayCh)];
+                break;
+            }
+            case 'praise-of-mary-monday':
+                items = byChapter('Mon');
+                break;
+            case 'praise-of-mary-tuesday':
+                items = byChapter('Tue');
+                break;
+            case 'praise-of-mary-wednesday':
+                items = byChapter('Wed');
+                break;
+            case 'praise-of-mary-thursday':
+                items = byChapter('Thurs');
+                break;
+            case 'praise-of-mary-friday':
+                items = byChapter('Fri');
+                break;
+            case 'praise-of-mary-saturday':
+                items = byChapter('Sat');
+                break;
+            case 'praise-of-mary-sunday':
+                items = byChapter('Sun');
+                break;
+            case 'gate-of-light':
+                items = byChapter('Anqetse Birhan');
+                break;
+            case 'angels-praise-mary':
+                items = byChapter('Angels');
+                break;
+            case 'psalms':
+                items = byChapter('Psalms');
+                break;
+            case 'songs-of-the-prophets':
+                items = (typeof songs !== 'undefined' && Array.isArray(songs)) ? songs.slice(0, 50) : [];
+                break;
+            case 'vespers':
+            case 'matins':
+                items = allOrder.slice(mGospelStart, Math.min(kidanStart, mGospelStart + 40));
+                break;
+            case 'prayer-of-the-covenant':
+                items = allOrder.slice(kidanStart, Math.min(liturgyStart, kidanStart + 60));
+                break;
+            case 'order-of-the-liturgy': {
+                const postLiturgy = allOrder.slice(liturgyStart);
+                const selected = postLiturgy.filter(p =>
+                    (p.chapter === '3' && ['1', '8', '24', '25', '26', '27', '31', '32', '33', '34', '35', '118', '119'].includes(String(p.stanza))) ||
+                    p.chapter === 'The300' ||
+                    (p.chapter === 'Kidan' && String(p.stanza) === 'Intro')
+                );
+                items = selected.length > 0 ? selected.slice(0, 60) : postLiturgy.slice(0, 50);
+                break;
+            }
+            case 'pot-of-pure-gold':
+                items = allOrder.slice(liturgyStart).filter(p => p.chapter === '3' && parseInt(p.stanza, 10) >= 1 && parseInt(p.stanza, 10) <= 12);
+                break;
+            case 'praises-of-the-trinity':
+                items = allOrder.slice(liturgyStart).filter(p => p.chapter === '3' && parseInt(p.stanza, 10) >= 24 && parseInt(p.stanza, 10) <= 30);
+                break;
+            case 'prayer-of-thanksgiving':
+                items = allOrder.slice(liturgyStart).filter(p => p.chapter === '3' && parseInt(p.stanza, 10) >= 31 && parseInt(p.stanza, 10) <= 39);
+                break;
+            case 'trisagion':
+                items = allOrder.slice(liturgyStart).filter(p => p.chapter === 'Kidan' && String(p.stanza) === 'Intro');
+                break;
+            case 'anaphora-of-the-apostles':
+                items = (typeof kidaseData !== 'undefined' && kidaseData && Array.isArray(kidaseData.apostles)) ? kidaseData.apostles : [];
+                break;
+            case 'anaphora-of-mary':
+                items = (typeof kidaseData !== 'undefined' && kidaseData && Array.isArray(kidaseData.mary)) ? kidaseData.mary : [];
+                break;
+            case 'anaphora-of-st-jacob-of-serug':
+                items = (typeof kidaseData !== 'undefined' && kidaseData && Array.isArray(kidaseData.jacob)) ? kidaseData.jacob : [];
+                break;
+            case 'teklil':
+                items = (typeof teklilData !== 'undefined' && teklilData && Array.isArray(teklilData.prayers)) ? teklilData.prayers : [];
+                break;
+            case 'heavenly-liturgy-guide': {
+                isLiturgyGuide = true;
+                const stations = (window.LITURGY_GUIDE_DATA && Array.isArray(window.LITURGY_GUIDE_DATA.LITURGY_MAP_STATIONS))
+                    ? window.LITURGY_GUIDE_DATA.LITURGY_MAP_STATIONS
+                    : [];
+                items = stations.map(st => ({
+                    chapter: 'HeavenlyLiturgy',
+                    stanza: String(st.number),
+                    reference: `Station ${st.number}: ${st.title}${st.scripture ? ` (${st.scripture})` : ''}`,
+                    english: `${st.title} — ${st.summary}`,
+                    geez_script: st.geez || '',
+                    geez_phonetic: st.phonetic || ''
+                }));
+                break;
+            }
+            default:
+                break;
+        }
+    }
+
+    // Fallback for arbitrary ?card=<cardId> direct links (e.g., shared individual stanza)
+    if (!isPsalm && items.length === 0 && target.cardId) {
+        const pools = [
+            allPrayers,
+            allOrder,
+            (typeof kidaseData !== 'undefined' && kidaseData && Array.isArray(kidaseData.apostles)) ? kidaseData.apostles : [],
+            (typeof kidaseData !== 'undefined' && kidaseData && Array.isArray(kidaseData.mary)) ? kidaseData.mary : [],
+            (typeof kidaseData !== 'undefined' && kidaseData && Array.isArray(kidaseData.jacob)) ? kidaseData.jacob : [],
+            (typeof teklilData !== 'undefined' && teklilData && Array.isArray(teklilData.prayers)) ? teklilData.prayers : [],
+            (typeof songs !== 'undefined' && Array.isArray(songs)) ? songs : []
+        ];
+        for (const pool of pools) {
+            const matched = pool.filter(p => `${p.chapter}-${p.stanza}` === target.cardId);
+            if (matched.length > 0) {
+                items = matched;
+                break;
+            }
+        }
+    }
+
+    const relatedCandidates = Object.values(DEEP_LINK_CATALOG)
+        .filter(e => e.slug !== slug && e.tab === targetTab)
+        .slice(0, 8);
+
+    return {
+        slug,
+        title: (entry && entry.title) || (items[0] ? getPrayerLabel(items[0], isLiturgy) : (target.cardId || 'Mount of Mercy Prayer')),
+        description: (entry && entry.description) || (isLiturgy
+            ? "Ethiopian & Eritrean Orthodox Tewahedo Divine Liturgy (Qidase) in parallel languages."
+            : "Ethiopian & Eritrean Orthodox Tewahedo Ge'ez Rite prayer in parallel languages."),
+        kicker: isLiturgy ? "Divine Liturgy • ቅዳሴ" : "Ge'ez Rite Prayer • ጸሎት",
+        ctaLabel: isLiturgy ? 'Open in Full Liturgy View →' : 'Open in Full Prayer View →',
+        footerNote: isLiturgy
+            ? 'Jump straight to this exact section inside the complete Order of the Liturgy (Qidase), Lectionary readings, and Anaphoras.'
+            : 'Jump straight to this exact card inside the complete Daily Prayer (Zezewetir Tselot), Praise of Mary (Wudase Maryam), and Psalms.',
+        targetTab,
+        isLiturgy,
+        isPsalm,
+        psalmNum,
+        isLiturgyGuide,
+        items,
+        related: relatedCandidates
+    };
+}
+
+function renderFocusedDeepLinkView(target) {
+    if (!prayerDisplay || !target) return false;
+    const spec = getFocusedPrayerItemsForTarget(target);
+    if (!spec) return false;
+
+    if (typeof document !== 'undefined' && document.body) {
+        document.body.classList.add('focused-deeplink-view');
+    }
+    window.isRenderingCollapsed = false;
+
+    const createEnterFullAppButton = (idAttr) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'enter-full-app-btn';
+        if (idAttr) btn.id = idAttr;
+        btn.dataset.enterFullApp = 'true';
+        btn.textContent = spec.ctaLabel;
+        btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            enterFullAppFromDeepLink(target);
+        });
+        return btn;
+    };
+
+    // Top Focused Prayer Banner
+    const banner = document.createElement('section');
+    banner.className = 'focused-prayer-banner';
+    banner.dataset.focusedSlug = spec.slug || target.cardId || 'focused';
+
+    const kickerEl = document.createElement('div');
+    kickerEl.className = 'focused-prayer-kicker';
+    kickerEl.textContent = spec.kicker;
+    banner.appendChild(kickerEl);
+
+    const titleEl = document.createElement('h2');
+    titleEl.className = 'focused-prayer-title';
+    titleEl.textContent = spec.title;
+    banner.appendChild(titleEl);
+
+    if (spec.description) {
+        const descEl = document.createElement('p');
+        descEl.className = 'focused-prayer-description';
+        descEl.textContent = spec.description;
+        banner.appendChild(descEl);
+    }
+
+    const actionsEl = document.createElement('div');
+    actionsEl.className = 'focused-prayer-actions';
+    actionsEl.appendChild(createEnterFullAppButton('enter-full-app-btn'));
+
+    if (spec.isLiturgyGuide && window.LITURGY_GUIDE_DATA && typeof window.LITURGY_GUIDE_DATA.openLiturgyGuideModal === 'function') {
+        const guideBtn = document.createElement('button');
+        guideBtn.type = 'button';
+        guideBtn.className = 'enter-full-app-secondary-btn';
+        guideBtn.textContent = 'Open Interactive Liturgy Map';
+        guideBtn.addEventListener('click', () => {
+            window.LITURGY_GUIDE_DATA.openLiturgyGuideModal();
+        });
+        actionsEl.appendChild(guideBtn);
+    }
+
+    banner.appendChild(actionsEl);
+    prayerDisplay.appendChild(banner);
+
+    // Render interactive prayer or Psalm cards
+    if (spec.isPsalm && spec.psalmNum) {
+        if (bibleData && bibleData.loaded) {
+            renderSelectedPsalmsWithDoxology(() => {}, [spec.psalmNum]);
+        } else {
+            const loadingEl = document.createElement('div');
+            loadingEl.className = 'empty-state-message';
+            loadingEl.innerHTML = `<p>Loading Psalm ${spec.psalmNum}…</p>`;
+            prayerDisplay.appendChild(loadingEl);
+        }
+    } else if (spec.items && spec.items.length > 0) {
+        spec.items.forEach((p, idx) => {
+            const cardEl = createPrayerCardElement(p, idx, spec.isLiturgy);
+            if (cardEl) {
+                cardEl.style.display = '';
+                prayerDisplay.appendChild(cardEl);
+            }
+        });
+    } else {
+        const emptyEl = document.createElement('div');
+        emptyEl.className = 'empty-state-message';
+        emptyEl.innerHTML = '<p>Tap the button above to open this prayer in the full Mount of Mercy view.</p>';
+        prayerDisplay.appendChild(emptyEl);
+    }
+
+    // Bottom Continue-in-Context CTA + Related Prayers
+    const footerCta = document.createElement('section');
+    footerCta.className = 'focused-prayer-footer-cta';
+
+    const footerHeading = document.createElement('h3');
+    footerHeading.className = 'focused-prayer-footer-heading';
+    footerHeading.textContent = 'Continue Praying in Context';
+    footerCta.appendChild(footerHeading);
+
+    const footerNote = document.createElement('p');
+    footerNote.className = 'focused-prayer-footer-note';
+    footerNote.textContent = spec.footerNote;
+    footerCta.appendChild(footerNote);
+
+    const footerActions = document.createElement('div');
+    footerActions.className = 'focused-prayer-actions';
+    footerActions.appendChild(createEnterFullAppButton('enter-full-app-footer-btn'));
+    footerCta.appendChild(footerActions);
+
+    if (spec.related && spec.related.length > 0) {
+        const relHeading = document.createElement('div');
+        relHeading.className = 'focused-prayer-related-heading';
+        relHeading.textContent = "Explore More Ge'ez Rite Orthodox Prayers";
+        footerCta.appendChild(relHeading);
+
+        const nav = document.createElement('nav');
+        nav.setAttribute('aria-label', "Explore More Ge'ez Rite Orthodox Prayers");
+        const ul = document.createElement('ul');
+        ul.className = 'focused-prayer-links';
+        spec.related.forEach(r => {
+            const li = document.createElement('li');
+            const a = document.createElement('a');
+            a.href = `/${r.slug}`;
+            a.textContent = r.title;
+            li.appendChild(a);
+            ul.appendChild(li);
+        });
+        nav.appendChild(ul);
+        footerCta.appendChild(nav);
+    }
+
+    prayerDisplay.appendChild(footerCta);
+
+    if (!_focusedViewInitialScrolled && typeof window !== 'undefined') {
+        _focusedViewInitialScrolled = true;
+        if (typeof window.scrollTo === 'function') {
+            window.scrollTo({ top: 0, behavior: 'instant' });
+        }
+        if (header) header.classList.remove('header-hidden');
+        if (bottomNavBar) bottomNavBar.classList.remove('nav-hidden');
+        if (prayerFloatingControls) prayerFloatingControls.classList.remove('floating-hidden');
+    }
+
+    return true;
+}
+
+async function enterFullAppFromDeepLink(targetOverride) {
+    const target = targetOverride || _focusedDeepLinkTarget;
+    _focusedDeepLinkTarget = null;
+    _focusedViewInitialScrolled = false;
+    if (typeof document !== 'undefined' && document.body) {
+        document.body.classList.remove('focused-deeplink-view');
+    }
+
+    if (!target) {
+        _preserveCleanDeepLinkUrl = false;
+        return renderPrayers();
+    }
+
+    if (typeof history !== 'undefined' && 'scrollRestoration' in history) {
+        try { history.scrollRestoration = 'manual'; } catch (_) { /* ignore */ }
+    }
+
+    _activeDeepLinkTarget = target;
+    _deepLinkUserInteracted = false;
+    _deepLinkHasScrolledOnce = false;
+
+    // Preserve whatever languages the user adjusted in the sidebar while on the focused view
+    const transitionEntry = target.entry
+        ? { ...target.entry, state: target.entry.state ? { ...target.entry.state, openLiturgyGuide: false } : undefined }
+        : null;
+    const transitionTarget = { ...target, entry: transitionEntry, languages: null };
+    _activeDeepLinkTarget = transitionTarget;
+    applyDeepLinkStateBeforeRender(transitionTarget);
+    saveSettings();
+
+    // Render the full view and jump synchronously right away (never blocked by an in-flight background preload)
+    _renderPrayersSync();
+    if (_activeDeepLinkTarget && !_deepLinkUserInteracted) {
+        if (applyDeepLinkNavigation(_activeDeepLinkTarget, { isReanchor: _deepLinkHasScrolledOnce })) {
+            _deepLinkHasScrolledOnce = true;
+        }
+    }
+
+    // Trigger async Bible/Weahadu preload pass in the background (re-anchors cleanly when finished)
+    renderPrayers();
+
+    // Arm the user-interaction guard AFTER the click event settles so the button tap never cancels re-anchoring
+    if (_deepLinkGuardArmTimer) clearTimeout(_deepLinkGuardArmTimer);
+    _deepLinkGuardArmTimer = setTimeout(() => {
+        if (_activeDeepLinkTarget && !_deepLinkUserInteracted) {
+            armDeepLinkUserInteractionGuard();
+        }
+    }, 250);
+
+    if (_deepLinkReleaseTimer) clearTimeout(_deepLinkReleaseTimer);
+    _deepLinkReleaseTimer = setTimeout(() => {
+        releaseActiveDeepLinkAnchor();
+    }, 6000);
+
     return true;
 }
 
@@ -4155,12 +4583,22 @@ function syncActiveTabFromLiturgyToggles() {
 function switchPrimaryTab(tabName) {
     if (!tabName) return;
 
+    const wasInFocusedDeepLink = Boolean(_focusedDeepLinkTarget);
+    if (wasInFocusedDeepLink) {
+        _focusedDeepLinkTarget = null;
+        _focusedViewInitialScrolled = false;
+        _preserveCleanDeepLinkUrl = false;
+        if (typeof document !== 'undefined' && document.body) {
+            document.body.classList.remove('focused-deeplink-view');
+        }
+    }
+
     const isOverlayOpen = Boolean(
         (window.learningService && window.learningService.isLearningMode) ||
         (window.targumaService && window.targumaService.isTargumaMode) ||
         (header && header.classList.contains('search-active'))
     );
-    const isReclickingActiveTab = !isOverlayOpen && activePrimaryTab === tabName;
+    const isReclickingActiveTab = !isOverlayOpen && !wasInFocusedDeepLink && activePrimaryTab === tabName;
 
     // Save current Pray or Liturgy profile before leaving it (unless re-clicking active tab to reset it)
     if (!isReclickingActiveTab) {
@@ -9133,7 +9571,7 @@ async function renderPrayers() {
     try {
         if (prayerDisplay && (prayerDisplay.children.length === 0 || bibleData.loaded)) {
             _renderPrayersSync();
-            if (_activeDeepLinkTarget && !_deepLinkUserInteracted && !isInitializing) {
+            if (!_focusedDeepLinkTarget && _activeDeepLinkTarget && !_deepLinkUserInteracted && !isInitializing) {
                 if (applyDeepLinkNavigation(_activeDeepLinkTarget, { isReanchor: _deepLinkHasScrolledOnce })) {
                     _deepLinkHasScrolledOnce = true;
                 }
@@ -9241,7 +9679,7 @@ async function renderPrayers() {
 
     try {
         _renderPrayersSync();
-        if (_activeDeepLinkTarget && !_deepLinkUserInteracted && !isInitializing) {
+        if (!_focusedDeepLinkTarget && _activeDeepLinkTarget && !_deepLinkUserInteracted && !isInitializing) {
             if (applyDeepLinkNavigation(_activeDeepLinkTarget, { isReanchor: _deepLinkHasScrolledOnce })) {
                 _deepLinkHasScrolledOnce = true;
             }
@@ -9343,6 +9781,18 @@ function _renderPrayersSync() {
     if (activeLanguageCount === 0) {
         prayerDisplay.innerHTML = `<div class="empty-state-message"><p>Please select a language from the settings panel to begin.</p></div>`;
         return;
+    }
+
+    if (_focusedDeepLinkTarget) {
+        renderFocusedDeepLinkView(_focusedDeepLinkTarget);
+        if (displayOptions.presentationMode === 'slides') {
+            setupSlides();
+        }
+        updateExpandCollapseAllIcon();
+        return;
+    }
+    if (typeof document !== 'undefined' && document.body) {
+        document.body.classList.remove('focused-deeplink-view');
     }
 
     const presetSummaryText = getActivePrayerViewPresetSummary();
@@ -15610,10 +16060,12 @@ safeOn(document, 'touchend', handleTouchEnd, { passive: true });
 // --- Hide Header, Mobile Bottom Nav Bar, and Floating Controls on Scroll ---
 let lastScrollTop = 0;
 safeOn(window, 'scroll', function () {
-    if (displayOptions.presentationMode === 'slides') {
+    if (displayOptions.presentationMode === 'slides' || (_activeDeepLinkTarget && !_deepLinkUserInteracted)) {
         header.classList.remove('header-hidden');
         if (bottomNavBar) bottomNavBar.classList.remove('nav-hidden');
         if (prayerFloatingControls) prayerFloatingControls.classList.remove('floating-hidden');
+        const st = window.pageYOffset || document.documentElement.scrollTop;
+        lastScrollTop = st <= 0 ? 0 : st;
         return;
     }
 
@@ -15643,7 +16095,18 @@ async function initApp() {
         /^\/learn(\/|$)/i.test(window.location.pathname || '') ||
         /^#\/?learn(\?|$)/i.test(window.location.hash || '');
     const hasHashState = Boolean(window.location.hash && (window.location.hash.startsWith('#s=') || window.location.hash.startsWith('#id=')));
-    const deepLinkTarget = (!isDirectLearnRoute && !hasHashState) ? parseDeepLinkFromLocation(window.location, document) : null;
+    const wantsImmediateFullApp = window.location.hash === '#open-full-app';
+    const parsedDeepLink = !isDirectLearnRoute ? parseDeepLinkFromLocation(window.location, document) : null;
+    // Explicit path slugs (/our-father) or query params (?prayer=, ?psalm=, ?card=) take precedence over stale #s= hashes
+    const deepLinkTarget = parsedDeepLink && (parsedDeepLink.source !== 'meta' || !hasHashState)
+        ? parsedDeepLink
+        : null;
+
+    if (deepLinkTarget && (hasHashState || wantsImmediateFullApp) && typeof history !== 'undefined' && typeof history.replaceState === 'function') {
+        try {
+            history.replaceState(null, '', `${window.location.pathname || '/'}${window.location.search || ''}`);
+        } catch (_) { /* ignore */ }
+    }
 
     if (isDirectLearnRoute || deepLinkTarget || sessionStorage.getItem('splashShown')) {
         if (splashScreen) splashScreen.classList.add('hidden');
@@ -15660,11 +16123,22 @@ async function initApp() {
     }
 
     if (deepLinkTarget) {
-        _activeDeepLinkTarget = deepLinkTarget;
-        _deepLinkUserInteracted = false;
-        _deepLinkHasScrolledOnce = false;
+        if (typeof history !== 'undefined' && 'scrollRestoration' in history) {
+            try { history.scrollRestoration = 'manual'; } catch (_) { /* ignore */ }
+        }
         _preserveCleanDeepLinkUrl = true;
-        armDeepLinkUserInteractionGuard();
+        if (wantsImmediateFullApp) {
+            _focusedDeepLinkTarget = null;
+            _activeDeepLinkTarget = deepLinkTarget;
+            _deepLinkUserInteracted = false;
+            _deepLinkHasScrolledOnce = false;
+        } else {
+            _focusedDeepLinkTarget = deepLinkTarget;
+            _focusedViewInitialScrolled = false;
+            _activeDeepLinkTarget = null;
+            _deepLinkUserInteracted = false;
+            _deepLinkHasScrolledOnce = false;
+        }
     }
 
     await loadSettings(); // Ensure settings are loaded before anything else
@@ -15680,6 +16154,10 @@ async function initApp() {
 
     if (deepLinkTarget) {
         applyDeepLinkStateBeforeRender(deepLinkTarget);
+        if (_focusedDeepLinkTarget) {
+            isLeftSidebarCollapsed = true;
+            isRightSidebarCollapsed = true;
+        }
     }
 
     isInitializing = false;
@@ -15690,13 +16168,19 @@ async function initApp() {
     updateLanguageOrderList();
     applyTheme(); // Explicitly apply theme after settings are loaded
 
-    if (deepLinkTarget) {
+    if (deepLinkTarget && wantsImmediateFullApp) {
         renderPrayers().then(() => {
             if (_activeDeepLinkTarget && !_deepLinkUserInteracted) {
                 if (applyDeepLinkNavigation(_activeDeepLinkTarget, { isReanchor: _deepLinkHasScrolledOnce })) {
                     _deepLinkHasScrolledOnce = true;
                 }
             }
+            if (_deepLinkGuardArmTimer) clearTimeout(_deepLinkGuardArmTimer);
+            _deepLinkGuardArmTimer = setTimeout(() => {
+                if (_activeDeepLinkTarget && !_deepLinkUserInteracted) {
+                    armDeepLinkUserInteractionGuard();
+                }
+            }, 250);
         });
         if (_deepLinkReleaseTimer) clearTimeout(_deepLinkReleaseTimer);
         _deepLinkReleaseTimer = setTimeout(() => {
@@ -17116,6 +17600,11 @@ const appCoreExports = {
     expandSectionAncestorsForElement,
     findDeepLinkTargetCard,
     applyDeepLinkNavigation,
+    getFocusedPrayerItemsForTarget,
+    renderFocusedDeepLinkView,
+    enterFullAppFromDeepLink,
+    getFocusedDeepLinkTarget: () => _focusedDeepLinkTarget,
+    setFocusedDeepLinkTarget: (t) => { _focusedDeepLinkTarget = t; _focusedViewInitialScrolled = false; },
     appendActiveLanguageQuery,
     releaseActiveDeepLinkAnchor,
     setActiveDeepLinkTarget: (t) => { _activeDeepLinkTarget = t; _deepLinkUserInteracted = false; _deepLinkHasScrolledOnce = false; },

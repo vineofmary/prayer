@@ -231,6 +231,62 @@ describe('SEO Deep-Linking, Direct Prayer Navigation & AI/Agent Corpus Generatio
       const target = app.parseDeepLinkFromLocation({ pathname: '/our-father', search: '' }, document);
       expect(app.findDeepLinkTargetCard(target)).toBeNull();
     });
+
+    it('renders and stays on Focused Standalone Prayer View until user clicks Open in Full Prayer/Liturgy View', async () => {
+      const target = app.parseDeepLinkFromLocation({ pathname: '/our-father', search: '?lang=en,gez,am' }, document);
+      app.setFocusedDeepLinkTarget(target);
+      app.applyDeepLinkStateBeforeRender(target);
+      app._renderPrayersSync();
+
+      const prayerDisplay = document.getElementById('prayer-display');
+      expect(document.body.classList.contains('focused-deeplink-view')).toBe(true);
+      expect(prayerDisplay.querySelector('.focused-prayer-banner')).toBeTruthy();
+      expect(prayerDisplay.querySelector('#enter-full-app-btn')?.textContent).toContain('Open in Full Prayer View');
+      // Only Our Father (Daily-3) cards are shown — NO Holy Trinity icon or unrelated Daily Prayer cards!
+      const focusedCards = Array.from(prayerDisplay.querySelectorAll('.prayer-card'));
+      expect(focusedCards.length).toBeGreaterThanOrEqual(2);
+      expect(focusedCards.every(c => c.dataset.cardId === 'Daily-3')).toBe(true);
+      expect(prayerDisplay.querySelector('.holy-trinity-icon')).toBeNull();
+      expect(prayerDisplay.querySelector('.prayer-card[data-card-id="Daily-5"]')).toBeNull();
+
+      // Simulating an async Firestore onSnapshot re-render keeps the user on Focused View
+      app._renderPrayersSync();
+      expect(prayerDisplay.querySelector('.focused-prayer-banner')).toBeTruthy();
+      expect(prayerDisplay.querySelector('.holy-trinity-icon')).toBeNull();
+
+      // Clicking "Open in Full Prayer View" exits Focused View, expands Daily Prayer, and jumps to Daily-3
+      await app.enterFullAppFromDeepLink(target);
+      expect(app.getFocusedDeepLinkTarget()).toBeNull();
+      expect(document.body.classList.contains('focused-deeplink-view')).toBe(false);
+      expect(prayerDisplay.querySelector('.focused-prayer-banner')).toBeNull();
+      expect(prayerDisplay.querySelector('.holy-trinity-icon')).toBeTruthy();
+      const ourFatherInFull = prayerDisplay.querySelector('.prayer-card[data-card-id="Daily-3"]');
+      expect(ourFatherInFull).toBeTruthy();
+      expect(ourFatherInFull.style.display).not.toBe('none');
+      // Other Daily Prayer cards (e.g. Nicene Creed Daily-5) are now present in full context
+      expect(prayerDisplay.querySelector('.prayer-card[data-card-id="Daily-5"]')).toBeTruthy();
+    }, 15000);
+
+    it('provides non-empty focused prayer specs for every entry in DEEP_LINK_CATALOG and exits cleanly on tab switch', () => {
+      for (const slug of Object.keys(app.DEEP_LINK_CATALOG)) {
+        const target = app.parseDeepLinkFromLocation({ pathname: `/${slug}`, search: '' }, document);
+        const spec = app.getFocusedPrayerItemsForTarget(target);
+        expect(spec, `Missing focused spec for ${slug}`).toBeTruthy();
+        expect(spec.items.length > 0 || spec.isPsalm, `Empty focused items for ${slug}`).toBe(true);
+        expect(spec.ctaLabel).toMatch(/Open in Full (Prayer|Liturgy) View/);
+      }
+
+      // Switching tabs cleanly exits Focused View
+      const litTarget = app.parseDeepLinkFromLocation({ pathname: '/anaphora-of-the-apostles', search: '' }, document);
+      app.setFocusedDeepLinkTarget(litTarget);
+      app.applyDeepLinkStateBeforeRender(litTarget);
+      app._renderPrayersSync();
+      expect(document.querySelector('#enter-full-app-btn')?.textContent).toContain('Open in Full Liturgy View');
+
+      app.switchPrimaryTab('pray');
+      expect(app.getFocusedDeepLinkTarget()).toBeNull();
+      expect(document.body.classList.contains('focused-deeplink-view')).toBe(false);
+    }, 15000);
   });
 
   describe('Build-Time Pre-Rendered App Shell & AI/Agent Corpus Generator', () => {
@@ -265,6 +321,8 @@ describe('SEO Deep-Linking, Direct Prayer Navigation & AI/Agent Corpus Generatio
         expect(html).toContain('<div id="splash-screen" class="hidden">');
         expect(html).toContain('<div id="app-container">');
         expect(html).toContain(`data-ssr-slug="${slug}"`);
+        expect(html).toContain('class="focused-prayer-banner"');
+        expect(html).toContain('class="enter-full-app-btn"');
 
         // Validate embedded JSON-LD is strict valid JSON with BreadcrumbList + CreativeWork
         const ldMatch = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);

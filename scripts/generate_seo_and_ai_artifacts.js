@@ -328,15 +328,40 @@ ${langBlocks}
     .map(r => `          <li><a href="${escapeHtml(r.slug)}">${escapeHtml(r.title)}</a></li>`)
     .join('\n');
 
+  const isLiturgyEntry = entry.tab === 'liturgy';
+  const kickerText = isLiturgyEntry
+    ? "Divine Liturgy • ቅዳሴ"
+    : "Ge'ez Rite Prayer • ጸሎት";
+  const ctaLabel = isLiturgyEntry
+    ? 'Open in Full Liturgy View →'
+    : 'Open in Full Prayer View →';
+  const footerNote = isLiturgyEntry
+    ? 'Jump straight to this exact section inside the complete Order of the Liturgy (Qidase), Lectionary readings, and Anaphoras.'
+    : 'Jump straight to this exact card inside the complete Daily Prayer (Zezewetir Tselot), Praise of Mary (Wudase Maryam), and Psalms.';
+
   return `                <div class="ssr-prayer-shell" data-ssr-slug="${escapeHtml(entry.slug)}">
-                  <h2 class="section-title">${escapeHtml(entry.title)}</h2>
-                  <p class="ssr-prayer-meta">${escapeHtml(entry.description)}${refs.length > 0 ? ` — References: ${escapeHtml(refs.join(' • '))}.` : ''}</p>
+                  <section class="focused-prayer-banner">
+                    <div class="focused-prayer-kicker">${escapeHtml(kickerText)}</div>
+                    <h2 class="focused-prayer-title">${escapeHtml(entry.title)}</h2>
+                    <p class="focused-prayer-description">${escapeHtml(entry.description)}${refs.length > 0 ? ` — References: ${escapeHtml(refs.join(' • '))}.` : ''}</p>
+                    <div class="focused-prayer-actions">
+                      <a class="enter-full-app-btn" href="#open-full-app">${escapeHtml(ctaLabel)}</a>
+                    </div>
+                  </section>
 ${cardsHtml}
-                  <nav aria-label="Explore More Ge'ez Rite Orthodox Prayers">
-                    <ul class="ssr-prayer-links">
+                  <section class="focused-prayer-footer-cta">
+                    <h3 class="focused-prayer-footer-heading">Continue Praying in Context</h3>
+                    <p class="focused-prayer-footer-note">${escapeHtml(footerNote)}</p>
+                    <div class="focused-prayer-actions">
+                      <a class="enter-full-app-btn" href="#open-full-app">${escapeHtml(ctaLabel)}</a>
+                    </div>
+                    <div class="focused-prayer-related-heading">Explore More Ge'ez Rite Orthodox Prayers</div>
+                    <nav aria-label="Explore More Ge'ez Rite Orthodox Prayers">
+                      <ul class="ssr-prayer-links">
 ${relatedLinksHtml}
-                    </ul>
-                  </nav>
+                      </ul>
+                    </nav>
+                  </section>
                 </div>`;
 }
 
