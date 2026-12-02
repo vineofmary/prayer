@@ -6744,6 +6744,13 @@ body.targuma-mode-active .main-content {
     flex-direction: column;
     gap: 0.3rem;
     font-size: 0.8rem;
+    min-width: 0;
+}
+
+.targuma-setting-item .targuma-select {
+    min-width: 0;
+    max-width: 100%;
+    text-overflow: ellipsis;
 }
 
 .targuma-setting-item label {
@@ -6784,6 +6791,19 @@ body.targuma-mode-active .main-content {
     align-items: center;
     gap: 0.45rem;
     flex-wrap: nowrap;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.targuma-model-stage-controls .targuma-model-select {
+    flex: 1 1 0;
+    min-width: 0;
+    width: 100%;
+    text-overflow: ellipsis;
+}
+
+.targuma-model-stage-controls .targuma-mini-btn {
+    flex: 0 0 auto;
 }
 
 .targuma-file-replay-bar {

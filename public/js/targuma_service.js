@@ -614,8 +614,10 @@
         if (modalLiveCost) {
             const spec = getModelSpecById(state.geminiModel);
             const activeSec = Math.max(u.serverReportedSttSeconds || 0, u.localStreamedAudioSeconds || 0);
+            const count = u.clauseCount || 0;
+            const clauseLabel = count === 1 ? '1 clause' : (count + ' clauses');
             modalLiveCost.textContent =
-                formatted + ' (' + spec.shortLabel + ' • ' + u.clauseCount + ' clauses • ' + formatSessionDuration(activeSec * 1000) + ' audio)';
+                formatted + ' (' + spec.shortLabel + ' • ' + clauseLabel + ' • ' + formatSessionDuration(activeSec * 1000) + ' audio)';
         }
     }
 
@@ -2055,7 +2057,9 @@
         if (!modal) return;
         const u = state.sessionUsage || createEmptySessionUsage();
         const spec = getModelSpecById(state.geminiModel);
-        const durationMs = u.startedAt ? Math.max(0, (u.endedAt || Date.now()) - u.startedAt) : 0;
+        const wallDurationMs = u.startedAt ? Math.max(0, (u.endedAt || Date.now()) - u.startedAt) : 0;
+        const activeSttSec = Math.max(u.serverReportedSttSeconds || 0, u.localStreamedAudioSeconds || 0);
+        const durationMs = Math.max(wallDurationMs, activeSttSec * 1000);
 
         const costVal = modal.querySelector('#targuma-summary-cost-val');
         const metaVal = modal.querySelector('#targuma-summary-meta-val');
@@ -2067,8 +2071,10 @@
 
         if (costVal) costVal.textContent = formatCostUsd(u.estimatedCostUsd);
         if (metaVal) {
+            const count = u.clauseCount || 0;
+            const clauseLabel = count === 1 ? '1 clause' : (count + ' clauses');
             metaVal.textContent =
-                formatSessionDuration(durationMs) + ' • ' + (u.clauseCount || 0) + ' clauses • ' + spec.shortLabel;
+                formatSessionDuration(durationMs) + ' • ' + clauseLabel + ' • ' + spec.shortLabel;
         }
         if (feedbackPane) feedbackPane.classList.add('hidden');
         if (feedbackToggle) feedbackToggle.classList.remove('hidden');
