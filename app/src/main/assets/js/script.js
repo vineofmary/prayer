@@ -2572,6 +2572,7 @@ const DEEP_LINK_CATALOG = {
     'daily-prayer': {
         slug: 'daily-prayer',
         title: "Daily Prayer (Zezewetir Tselot | ዘዘወትር ጸሎት)",
+        pillLabel: "Daily Prayer (ዘዘወትር ጸሎት)",
         description: "Complete Ethiopian & Eritrean Orthodox Tewahedo Daily Prayer (Zezewetir Tselot) in Ge'ez, Amharic, Tigrinya, English, Spanish, French, and Arabic with phonetics.",
         tab: 'pray',
         cardId: 'Daily-1',
@@ -2580,6 +2581,7 @@ const DEEP_LINK_CATALOG = {
     'sign-of-the-cross': {
         slug: 'sign-of-the-cross',
         title: "Sign of the Cross & Trinitarian Invocation (በስመ አብ)",
+        pillLabel: "I seal my face...",
         description: "Pray the Ge'ez Rite Orthodox Sign of the Cross (In the Name of the Father, and of the Son, and of the Holy Spirit) in Ge'ez, Amharic, Tigrinya, English, and more.",
         tab: 'pray',
         cardId: 'Daily-1',
@@ -2589,6 +2591,7 @@ const DEEP_LINK_CATALOG = {
     'our-father': {
         slug: 'our-father',
         title: "The Lord's Prayer — Our Father (አቡነ ዘበሰማያት)",
+        pillLabel: "The Lord's Prayer (Our Father)",
         description: "Pray the Lord's Prayer (Our Father / Abune Zebe-Semayat) in the Ethiopian Orthodox Tewahedo Ge'ez Rite with parallel Ge'ez, Amharic, Tigrinya, English, Spanish, French, Arabic, and phonetics.",
         tab: 'pray',
         cardId: 'Daily-3',
@@ -2597,6 +2600,7 @@ const DEEP_LINK_CATALOG = {
     'hail-mary': {
         slug: 'hail-mary',
         title: "Salutation of St. Gabriel — Hail Mary (በሰላመ ቅዱስ ገብርኤል)",
+        pillLabel: "The Greeting of St. Gabriel...",
         description: "Pray the Ge'ez Rite Orthodox Salutation of St. Gabriel to Our Lady Mary (Beselame Qidus Gebriel) in Ge'ez, Amharic, Tigrinya, English, Spanish, French, Arabic, and phonetics.",
         tab: 'pray',
         cardId: 'Daily-4',
@@ -2605,6 +2609,7 @@ const DEEP_LINK_CATALOG = {
     'nicene-creed': {
         slug: 'nicene-creed',
         title: "Nicene Creed — Prayer of Faith (ጸሎተ ሃይማኖት)",
+        pillLabel: "Nicene Creed — Prayer of Faith (ጸሎተ ሃይማኖት)",
         description: "Pray the Orthodox Nicene-Constantinopolitan Creed (Tselote Haymanot) in the Ge'ez Rite with parallel Ge'ez, Amharic, Tigrinya, English, Spanish, French, Arabic, and phonetics.",
         tab: 'pray',
         cardId: 'Daily-5',
@@ -2613,6 +2618,7 @@ const DEEP_LINK_CATALOG = {
     'sanctus-daily': {
         slug: 'sanctus-daily',
         title: "Holy, Holy, Holy — Seraphic Hymn (ቅዱስ ቅዱስ ቅዱስ)",
+        pillLabel: "Holy, Holy, Holy — Seraphic Hymn (ቅዱስ ቅዱስ ቅዱስ)",
         description: "Pray the Seraphic Hymn (Holy, Holy, Holy / Isaiah 6:3) and Worship of Christ from the Ethiopian Orthodox Daily Prayer in Ge'ez, Amharic, Tigrinya, and English.",
         tab: 'pray',
         cardId: 'Daily-6',
@@ -2621,6 +2627,7 @@ const DEEP_LINK_CATALOG = {
     'prostration-trinity': {
         slug: 'prostration-trinity',
         title: "Prostration to the Holy Trinity & Holy Cross (እሰግድ ለአብ)",
+        pillLabel: "I worship...",
         description: "Pray the Ge'ez Rite Prostration to the Holy Trinity and the Holy Cross with St. Gregory of Nazianzus' Trinitarian confession in parallel multilingual text.",
         tab: 'pray',
         cardId: 'Daily-7',
@@ -2629,6 +2636,7 @@ const DEEP_LINK_CATALOG = {
     'glory-and-thanksgiving': {
         slug: 'glory-and-thanksgiving',
         title: "Doxology & Daily Thanksgiving Litany (ስብሐት ለአብ)",
+        pillLabel: "Glory...",
         description: "Pray the Ethiopian Orthodox Tewahedo Doxology and Daily Thanksgiving Litany ('For His mercy endures forever') in Ge'ez, Amharic, Tigrinya, English, and more.",
         tab: 'pray',
         cardId: 'Daily-8',
@@ -2637,6 +2645,7 @@ const DEEP_LINK_CATALOG = {
     'mary-our-mother': {
         slug: 'mary-our-mother',
         title: "Greetings to Mary Our Mother (ሰላም ለኪ እንዘ ንሰግድ)",
+        pillLabel: "Greetings to You, Mary...",
         description: "Pray 'Greetings to you, we say as we bow to you, Mary our Mother' (Selam leki inze nisegid) from the Ge'ez Rite Daily Prayer in parallel languages.",
         tab: 'pray',
         cardId: 'Daily-9',
@@ -2645,6 +2654,7 @@ const DEEP_LINK_CATALOG = {
     'song-of-mary': {
         slug: 'song-of-mary',
         title: "The Song of Mary — Magnificat (ታዐብዮ ነፍስየ)",
+        pillLabel: "Prayer of Our Lady Mary (Magnificat)",
         description: "Pray the Song of Our Lady Mary (Magnificat, Luke 1:46-55) from the Ge'ez Rite Orthodox Daily Prayer in Ge'ez, Amharic, Tigrinya, English, Spanish, French, and Arabic.",
         tab: 'pray',
         cardId: 'Daily-10',
@@ -2653,6 +2663,7 @@ const DEEP_LINK_CATALOG = {
     'praise-of-mary': {
         slug: 'praise-of-mary',
         title: "The Praise of Mary — Wudase Maryam (ውዳሴ ማርያም)",
+        pillLabel: "Praise of Mary (ውዳሴ ማርያም)",
         description: "Pray Wudase Maryam (The Praise of Mary / Theotokia attributed to St. Ephraim the Syrian) for every day of the week in Ge'ez, Amharic, Tigrinya, English, and phonetics.",
         tab: 'pray',
         cardId: 'Daily-11',
@@ -2662,6 +2673,7 @@ const DEEP_LINK_CATALOG = {
     'praise-of-mary-monday': {
         slug: 'praise-of-mary-monday',
         title: "Monday Praise of Mary — Wudase Maryam (ዘሰኑይ)",
+        pillLabel: "Praise of Mary — Monday (ዘሰኑይ)",
         description: "Pray Monday's Praise of Mary (Wudase Maryam ze-Senuy) attributed to St. Ephraim the Syrian in parallel Ge'ez, Amharic, Tigrinya, English, and phonetics.",
         tab: 'pray',
         cardId: 'Mon-1',
@@ -2671,6 +2683,7 @@ const DEEP_LINK_CATALOG = {
     'praise-of-mary-tuesday': {
         slug: 'praise-of-mary-tuesday',
         title: "Tuesday Praise of Mary — Wudase Maryam (ዘሠሉስ)",
+        pillLabel: "Praise of Mary — Tuesday (ዘሠሉስ)",
         description: "Pray Tuesday's Praise of Mary (Wudase Maryam ze-Selus) attributed to St. Ephraim the Syrian in parallel Ge'ez, Amharic, Tigrinya, English, and phonetics.",
         tab: 'pray',
         cardId: 'Tue-1',
@@ -2680,6 +2693,7 @@ const DEEP_LINK_CATALOG = {
     'praise-of-mary-wednesday': {
         slug: 'praise-of-mary-wednesday',
         title: "Wednesday Praise of Mary — Wudase Maryam (ዘረቡዕ)",
+        pillLabel: "Praise of Mary — Wednesday (ዘረቡዕ)",
         description: "Pray Wednesday's Praise of Mary (Wudase Maryam ze-Rebu) attributed to St. Ephraim the Syrian in parallel Ge'ez, Amharic, Tigrinya, English, and phonetics.",
         tab: 'pray',
         cardId: 'Wed-1',
@@ -2689,6 +2703,7 @@ const DEEP_LINK_CATALOG = {
     'praise-of-mary-thursday': {
         slug: 'praise-of-mary-thursday',
         title: "Thursday Praise of Mary — Wudase Maryam (ዘሐሙስ)",
+        pillLabel: "Praise of Mary — Thursday (ዘሐሙስ)",
         description: "Pray Thursday's Praise of Mary (Wudase Maryam ze-Hamus) attributed to St. Ephraim the Syrian in parallel Ge'ez, Amharic, Tigrinya, English, and phonetics.",
         tab: 'pray',
         cardId: 'Thurs-1',
@@ -2698,6 +2713,7 @@ const DEEP_LINK_CATALOG = {
     'praise-of-mary-friday': {
         slug: 'praise-of-mary-friday',
         title: "Friday Praise of Mary — Wudase Maryam (ዘዓርብ)",
+        pillLabel: "Praise of Mary — Friday (ዘዓርብ)",
         description: "Pray Friday's Praise of Mary (Wudase Maryam ze-Arb) attributed to St. Ephraim the Syrian in parallel Ge'ez, Amharic, Tigrinya, English, and phonetics.",
         tab: 'pray',
         cardId: 'Fri-1',
@@ -2707,6 +2723,7 @@ const DEEP_LINK_CATALOG = {
     'praise-of-mary-saturday': {
         slug: 'praise-of-mary-saturday',
         title: "Saturday Praise of Mary — Wudase Maryam (ዘቀዳሚት)",
+        pillLabel: "Praise of Mary — Saturday (ዘቀዳሚት)",
         description: "Pray Saturday's Praise of Mary (Wudase Maryam ze-Qedamit) attributed to St. Ephraim the Syrian in parallel Ge'ez, Amharic, Tigrinya, English, and phonetics.",
         tab: 'pray',
         cardId: 'Sat-1',
@@ -2716,6 +2733,7 @@ const DEEP_LINK_CATALOG = {
     'praise-of-mary-sunday': {
         slug: 'praise-of-mary-sunday',
         title: "Sunday Praise of Mary — Wudase Maryam (ዘእሁድ)",
+        pillLabel: "Praise of Mary — Sunday (ዘእሁድ)",
         description: "Pray Sunday's Praise of Mary (Wudase Maryam ze-Ehud) attributed to St. Ephraim the Syrian in parallel Ge'ez, Amharic, Tigrinya, English, and phonetics.",
         tab: 'pray',
         cardId: 'Sun-1',
@@ -2725,6 +2743,7 @@ const DEEP_LINK_CATALOG = {
     'gate-of-light': {
         slug: 'gate-of-light',
         title: "The Gate of Light — Anqetse Birhan (አንቀጸ ብርሃን)",
+        pillLabel: "The Gate of Light (አንቀጸ ብርሃን)",
         description: "Pray Anqetse Birhan (The Gate of Light, attributed to St. Yared) in the Ge'ez Rite Orthodox tradition with parallel Ge'ez, Amharic, Tigrinya, English, and phonetics.",
         tab: 'pray',
         cardId: 'Anqetse Birhan-1',
@@ -2734,6 +2753,7 @@ const DEEP_LINK_CATALOG = {
     'angels-praise-mary': {
         slug: 'angels-praise-mary',
         title: "The Angels Praise Mary — Yiwediswa Mela'ikt (ይዌድስዋ መላእክት)",
+        pillLabel: "The Angels Praise Mary (ይዌድስዋ መላእክት)",
         description: "Pray Yiwediswa Mela'ikt (The Angels Praise Mary by Abba Giyorgis of Segla, 15th c.) in parallel Ge'ez, Amharic, Tigrinya, English, and phonetics.",
         tab: 'pray',
         cardId: 'Angels-1',
@@ -2743,6 +2763,7 @@ const DEEP_LINK_CATALOG = {
     'psalms': {
         slug: 'psalms',
         title: "Psalms of David — Mezmure Dawit (መዝሙር ዘዳዊት)",
+        pillLabel: "Psalms of David (መዝሙር ዘዳዊት)",
         description: "Pray the Orthodox Septuagint (LXX) & Ge'ez Psalter (Mezmure Dawit) with St. Athanasius' guide and parallel Ge'ez, Amharic, Tigrinya, English, and Coptic editions.",
         tab: 'pray',
         cardId: 'Psalms-50:1',
@@ -2752,6 +2773,7 @@ const DEEP_LINK_CATALOG = {
     'songs-of-the-prophets': {
         slug: 'songs-of-the-prophets',
         title: "Songs of the Prophets — Mehalye Nebiyat (መኃልየ ነቢያት)",
+        pillLabel: "Songs of the Prophets (መኃልየ ነቢያት)",
         description: "Pray the 15 Biblical Canticles and Songs of the Prophets (Mehalye Nebiyat) appended to the Ethiopian Orthodox Psalter in parallel languages.",
         tab: 'pray',
         cardId: 'Psalms-Intro',
@@ -2761,6 +2783,7 @@ const DEEP_LINK_CATALOG = {
     'vespers': {
         slug: 'vespers',
         title: "Vespers — Sunset Prayer (ጸሎተ ሠርክ)",
+        pillLabel: "Vespers (ጸሎተ ሠርክ)",
         description: "Pray Ge'ez Rite Orthodox Vespers (Tselote Serk — Prayer of the Gospel and Evening Prayer of the Covenant) in Ge'ez, Amharic, Tigrinya, English, and Spanish.",
         tab: 'liturgy',
         cardId: '3-179',
@@ -2770,6 +2793,7 @@ const DEEP_LINK_CATALOG = {
     'matins': {
         slug: 'matins',
         title: "Matins — Morning Prayer (ጸሎተ ነግህ)",
+        pillLabel: "Matins (ጸሎተ ነግህ)",
         description: "Pray Ge'ez Rite Orthodox Matins (Tselote Negih — Morning Gospel Prayer and Prayer of the Covenant) in Ge'ez, Amharic, Tigrinya, English, and Spanish.",
         tab: 'liturgy',
         cardId: '3-179',
@@ -2779,6 +2803,7 @@ const DEEP_LINK_CATALOG = {
     'prayer-of-the-covenant': {
         slug: 'prayer-of-the-covenant',
         title: "Prayer of the Covenant — Tselote Kidan (ጸሎተ ኪዳን)",
+        pillLabel: "Prayer of the Covenant (ጸሎተ ኪዳን)",
         description: "Pray Tselote Kidan (The Prayer of the Covenant from the Testament of Our Lord) in the Ethiopian & Eritrean Orthodox Ge'ez Rite across multiple languages.",
         tab: 'liturgy',
         cardId: 'Kidan-Intro',
@@ -2788,6 +2813,7 @@ const DEEP_LINK_CATALOG = {
     'order-of-the-liturgy': {
         slug: 'order-of-the-liturgy',
         title: "Order of the Divine Liturgy — Sir'ate Qidase (ሥርዓተ ቅዳሴ)",
+        pillLabel: "Order of the Liturgy (ሥርዓተ ቅዳሴ)",
         description: "Follow the complete Ethiopian & Eritrean Orthodox Divine Liturgy (Sir'ate Qidase) in Ge'ez, Amharic, Tigrinya, English, Spanish, Arabic, and phonetics.",
         tab: 'liturgy',
         cardId: '3-1',
@@ -2798,6 +2824,7 @@ const DEEP_LINK_CATALOG = {
     'pot-of-pure-gold': {
         slug: 'pot-of-pure-gold',
         title: "Pot of Pure Gold — Mesobe Werq Nitsuh (መሶበ ወርቅ ንጹሕ)",
+        pillLabel: "You are the pot of pure gold... (መሶበ ወርቅ)",
         description: "Chant 'You are the pot of pure gold' (Anti wi'itu mesobe werq nitsuh) from the Ge'ez Rite Divine Liturgy in Ge'ez, phonetics, Amharic, Tigrinya, and English.",
         tab: 'liturgy',
         cardId: '3-8',
@@ -2807,6 +2834,7 @@ const DEEP_LINK_CATALOG = {
     'praises-of-the-trinity': {
         slug: 'praises-of-the-trinity',
         title: "One is the Holy Father — Ahadu Ab Qidus (አሐዱ አብ ቅዱስ)",
+        pillLabel: "One is the Holy Father... (አሐዱ አብ ቅዱስ)",
         description: "Chant 'One is the Holy Father, One is the Holy Son, One is the Holy Spirit' (Ahadu Ab Qidus) from the Ge'ez Rite Divine Liturgy in parallel languages.",
         tab: 'liturgy',
         cardId: '3-26',
@@ -2816,6 +2844,7 @@ const DEEP_LINK_CATALOG = {
     'prayer-of-thanksgiving': {
         slug: 'prayer-of-thanksgiving',
         title: "St. Basil's Prayer of Thanksgiving (ጸሎተ አኰቴት ዘቅዱስ ባስልዮስ)",
+        pillLabel: "Prayer of Thanksgiving (ጸሎተ አኰቴት)",
         description: "Pray the Prayer of Thanksgiving of Saint Basil the Great from the Ethiopian & Eritrean Orthodox Divine Liturgy in Ge'ez, Amharic, Tigrinya, English, and Spanish.",
         tab: 'liturgy',
         cardId: '3-31',
@@ -2825,6 +2854,7 @@ const DEEP_LINK_CATALOG = {
     'trisagion': {
         slug: 'trisagion',
         title: "The Trisagion — Holy God, Holy Mighty (ቅዱስ እግዚአብሔር ቅዱስ ኃያል)",
+        pillLabel: "The Trisagion — Holy God, Holy Mighty (ቅዱስ እግዚአብሔር)",
         description: "Chant the Orthodox Ge'ez Rite Trisagion ('Holy God, Holy Mighty, Holy Immortal, Who was born from the Holy Virgin Mary') in parallel languages and phonetics.",
         tab: 'liturgy',
         cardId: 'Kidan-Intro',
@@ -2834,6 +2864,7 @@ const DEEP_LINK_CATALOG = {
     'anaphora-of-the-apostles': {
         slug: 'anaphora-of-the-apostles',
         title: "Anaphora of the Apostles — Qidase Hawaryat (ቅዳሴ ሐዋርያት)",
+        pillLabel: "Anaphora of the Apostles (ቅዳሴ ሐዋርያት)",
         description: "Follow the Eucharistic Anaphora of the Apostles (Akwetete Qurban ze-Hawaryat) in the Ethiopian & Eritrean Orthodox Ge'ez Rite across parallel languages.",
         tab: 'liturgy',
         cardId: 'Apostles-1',
@@ -2843,6 +2874,7 @@ const DEEP_LINK_CATALOG = {
     'anaphora-of-mary': {
         slug: 'anaphora-of-mary',
         title: "Anaphora of Our Lady Mary — Qidase Maryam (ቅዳሴ ማርያም)",
+        pillLabel: "Anaphora of Our Lady Mary (ቅዳሴ ማርያም)",
         description: "Follow the Eucharistic Anaphora of Our Lady Mary composed by Abba Heryaqos of Behnesa in Ge'ez, Amharic, Tigrinya, English, Spanish, and phonetics.",
         tab: 'liturgy',
         cardId: 'St.Mary-1',
@@ -2853,6 +2885,7 @@ const DEEP_LINK_CATALOG = {
     'anaphora-of-st-jacob-of-serug': {
         slug: 'anaphora-of-st-jacob-of-serug',
         title: "Anaphora of St. Jacob of Serug — Qidase Ya'iqob (ቅዳሴ ያዕቆብ ዘሥሩግ)",
+        pillLabel: "Anaphora of St. Jacob of Serug (ቅዳሴ ያዕቆብ)",
         description: "Follow the Eucharistic Anaphora of Saint Jacob of Serug in the Ge'ez Rite Ethiopian & Eritrean Orthodox Liturgy across parallel languages.",
         tab: 'liturgy',
         cardId: 'St.Jacob-1',
@@ -2863,6 +2896,7 @@ const DEEP_LINK_CATALOG = {
     'teklil': {
         slug: 'teklil',
         title: "Holy Matrimony — Teklil Crowning Service (ሥርዓተ ተክሊል)",
+        pillLabel: "Holy Matrimony — Teklil (ሥርዓተ ተክሊል)",
         description: "Follow the Ethiopian & Eritrean Orthodox Tewahedo Sacrament of Holy Matrimony (Teklil / Crowning Service) with prayers, Epistle, and exhortation.",
         tab: 'liturgy',
         cardId: 'Teklil-1',
@@ -2872,6 +2906,7 @@ const DEEP_LINK_CATALOG = {
     'heavenly-liturgy-guide': {
         slug: 'heavenly-liturgy-guide',
         title: "Heavenly Liturgy Guide — 11-Station Ge'ez Rite Overview (መዝገበ ቅዳሴ)",
+        pillLabel: "Heavenly Liturgy Guide (መዝገበ ቅዳሴ)",
         description: "Interactive 11-station guide to the Ge'ez Rite Ethiopian Orthodox Divine Liturgy (Qidase), Zaima chant notation, and essential 100-word liturgical lexicon.",
         tab: 'liturgy',
         cardId: '3-1',
@@ -3779,27 +3814,15 @@ function renderFocusedDeepLinkView(target) {
         return btn;
     };
 
-    // Top Focused Prayer Banner
+    // Minimal Top Focused Prayer Banner (title + Open in Full View button only)
     const banner = document.createElement('section');
     banner.className = 'focused-prayer-banner';
     banner.dataset.focusedSlug = spec.slug || target.cardId || 'focused';
-
-    const kickerEl = document.createElement('div');
-    kickerEl.className = 'focused-prayer-kicker';
-    kickerEl.textContent = spec.kicker;
-    banner.appendChild(kickerEl);
 
     const titleEl = document.createElement('h2');
     titleEl.className = 'focused-prayer-title';
     titleEl.textContent = spec.title;
     banner.appendChild(titleEl);
-
-    if (spec.description) {
-        const descEl = document.createElement('p');
-        descEl.className = 'focused-prayer-description';
-        descEl.textContent = spec.description;
-        banner.appendChild(descEl);
-    }
 
     const actionsEl = document.createElement('div');
     actionsEl.className = 'focused-prayer-actions';
@@ -3844,19 +3867,9 @@ function renderFocusedDeepLinkView(target) {
         prayerDisplay.appendChild(emptyEl);
     }
 
-    // Bottom Continue-in-Context CTA + Related Prayers
+    // Minimal Bottom CTA + Explore More Orthodox Prayers
     const footerCta = document.createElement('section');
     footerCta.className = 'focused-prayer-footer-cta';
-
-    const footerHeading = document.createElement('h3');
-    footerHeading.className = 'focused-prayer-footer-heading';
-    footerHeading.textContent = 'Continue Praying in Context';
-    footerCta.appendChild(footerHeading);
-
-    const footerNote = document.createElement('p');
-    footerNote.className = 'focused-prayer-footer-note';
-    footerNote.textContent = spec.footerNote;
-    footerCta.appendChild(footerNote);
 
     const footerActions = document.createElement('div');
     footerActions.className = 'focused-prayer-actions';
@@ -3866,18 +3879,18 @@ function renderFocusedDeepLinkView(target) {
     if (spec.related && spec.related.length > 0) {
         const relHeading = document.createElement('div');
         relHeading.className = 'focused-prayer-related-heading';
-        relHeading.textContent = "Explore More Ge'ez Rite Orthodox Prayers";
+        relHeading.textContent = 'Explore More Orthodox Prayers';
         footerCta.appendChild(relHeading);
 
         const nav = document.createElement('nav');
-        nav.setAttribute('aria-label', "Explore More Ge'ez Rite Orthodox Prayers");
+        nav.setAttribute('aria-label', 'Explore More Orthodox Prayers');
         const ul = document.createElement('ul');
         ul.className = 'focused-prayer-links';
         spec.related.forEach(r => {
             const li = document.createElement('li');
             const a = document.createElement('a');
             a.href = `/${r.slug}`;
-            a.textContent = r.title;
+            a.textContent = r.pillLabel || r.title;
             li.appendChild(a);
             ul.appendChild(li);
         });

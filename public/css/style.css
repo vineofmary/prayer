@@ -5859,31 +5859,15 @@ body.focused-deeplink-view .prayer-floating-controls {
     border: 1px solid var(--border-color);
     border-left: 4px solid var(--accent-color);
     border-radius: 10px;
-    padding: 1.15rem 1.25rem;
-    margin: 0.25rem 0 1.25rem;
-}
-
-.focused-prayer-kicker {
-    font-size: 0.75rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--accent-color);
-    margin-bottom: 0.35rem;
+    padding: 0.95rem 1.15rem;
+    margin: 0.25rem 0 1.1rem;
 }
 
 .focused-prayer-title {
-    margin: 0 0 0.45rem;
-    font-size: 1.45rem;
+    margin: 0 0 0.75rem;
+    font-size: 1.35rem;
     line-height: 1.25;
     color: var(--text-color);
-}
-
-.focused-prayer-description {
-    margin: 0 0 0.95rem;
-    font-size: 0.92rem;
-    line-height: 1.5;
-    opacity: 0.85;
 }
 
 .focused-prayer-actions {
@@ -5945,41 +5929,27 @@ body.focused-deeplink-view .prayer-floating-controls {
     background-color: var(--card-background);
     border: 1px solid var(--border-color);
     border-radius: 10px;
-    padding: 1.2rem 1.25rem;
-    margin: 1.75rem 0 2.5rem;
-}
-
-.focused-prayer-footer-heading {
-    margin: 0 0 0.35rem;
-    font-size: 1.05rem;
-    font-weight: 700;
-    color: var(--accent-color);
-}
-
-.focused-prayer-footer-note {
-    margin: 0 0 0.95rem;
-    font-size: 0.88rem;
-    line-height: 1.45;
-    opacity: 0.85;
+    padding: 1.05rem 1.15rem;
+    margin: 1.5rem 0 2.5rem;
 }
 
 .focused-prayer-related-heading {
-    margin: 1.15rem 0 0.25rem;
+    margin: 1rem 0 0.25rem;
     font-size: 0.78rem;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.05em;
-    opacity: 0.7;
+    opacity: 0.75;
 }
 
 @media (max-width: 600px) {
     .focused-prayer-banner,
     .focused-prayer-footer-cta {
-        padding: 1rem;
+        padding: 0.9rem 1rem;
     }
 
     .focused-prayer-title {
-        font-size: 1.25rem;
+        font-size: 1.2rem;
     }
 
     .enter-full-app-btn {

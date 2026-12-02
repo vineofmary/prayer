@@ -241,6 +241,16 @@ describe('SEO Deep-Linking, Direct Prayer Navigation & AI/Agent Corpus Generatio
       const prayerDisplay = document.getElementById('prayer-display');
       expect(document.body.classList.contains('focused-deeplink-view')).toBe(true);
       expect(prayerDisplay.querySelector('.focused-prayer-banner')).toBeTruthy();
+      expect(prayerDisplay.querySelector('.focused-prayer-kicker')).toBeNull();
+      expect(prayerDisplay.querySelector('.focused-prayer-description')).toBeNull();
+      expect(prayerDisplay.querySelector('.focused-prayer-footer-heading')).toBeNull();
+      expect(prayerDisplay.querySelector('.focused-prayer-footer-note')).toBeNull();
+      expect(prayerDisplay.querySelector('.focused-prayer-related-heading')?.textContent).toBe('Explore More Orthodox Prayers');
+      const pillTexts = Array.from(prayerDisplay.querySelectorAll('.focused-prayer-links a')).map(a => a.textContent);
+      expect(pillTexts).toContain('I seal my face...');
+      expect(pillTexts).toContain('The Greeting of St. Gabriel...');
+      expect(pillTexts).toContain('Nicene Creed — Prayer of Faith (ጸሎተ ሃይማኖት)');
+      expect(pillTexts).toContain('Holy, Holy, Holy — Seraphic Hymn (ቅዱስ ቅዱስ ቅዱስ)');
       expect(prayerDisplay.querySelector('#enter-full-app-btn')?.textContent).toContain('Open in Full Prayer View');
       // Only Our Father (Daily-3) cards are shown — NO Holy Trinity icon or unrelated Daily Prayer cards!
       const focusedCards = Array.from(prayerDisplay.querySelectorAll('.prayer-card'));
