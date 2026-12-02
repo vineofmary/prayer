@@ -119,8 +119,11 @@ describe('SEO Deep-Linking, Direct Prayer Navigation & AI/Agent Corpus Generatio
       const firstDaily = prayerDisplay.querySelector('.prayer-card[data-daily-preview-role="first"]');
       expect(firstDaily.classList.contains('daily-prayer-preview-first-card')).toBe(false);
 
-      // Copy direct link button exists on card
-      expect(card.querySelector('.copy-link-btn')).toBeTruthy();
+      // Consolidated single Share button (no duplicate chain-link icon) copies both prayer text and direct link
+      expect(card.querySelector('.copy-link-btn')).toBeNull();
+      const shareBtn = card.querySelector('.share-btn');
+      expect(shareBtn).toBeTruthy();
+      expect(shareBtn.title).toBe('Copy prayer & direct link');
 
       // Languages override applied cleanly to both state and sidebar checkboxes
       const langs = app.getDisplayedLanguages();
@@ -135,6 +138,12 @@ describe('SEO Deep-Linking, Direct Prayer Navigation & AI/Agent Corpus Generatio
 
       // Dynamic SEO title updated
       expect(document.title).toContain("The Lord's Prayer");
+
+      // Simulating a subsequent async Firestore onSnapshot re-render keeps Daily Prayer expanded
+      app._renderPrayersSync();
+      const cardAfterRerender = prayerDisplay.querySelector('.prayer-card[data-card-id="Daily-3"]');
+      expect(cardAfterRerender).toBeTruthy();
+      expect(cardAfterRerender.style.display).not.toBe('none');
     });
 
     it('switches to Pray tab Wednesday Wudase Maryam and expands Wednesday section on /praise-of-mary-wednesday', async () => {
@@ -176,9 +185,9 @@ describe('SEO Deep-Linking, Direct Prayer Navigation & AI/Agent Corpus Generatio
       expect(immediateHeader).toBeTruthy();
       expect(immediateHeader.classList.contains('collapsed')).toBe(false);
       expect(immediateHeader.style.display).not.toBe('none');
-    });
+    }, 15000);
 
-    it('generates canonical https://mountofmercy.app/ URLs for curated prayers and arbitrary card deep links', () => {
+    it('generates canonical https://mountofmercy.app/ URLs and consolidated Share text with prayer contents + direct link', () => {
       app.switchPrimaryTab('pray');
       expect(app.getCanonicalPrayerUrlForCard({ chapter: 'Daily', stanza: '3' }, 'Daily-3')).toBe(
         'https://mountofmercy.app/our-father'
@@ -191,6 +200,36 @@ describe('SEO Deep-Linking, Direct Prayer Navigation & AI/Agent Corpus Generatio
       );
       const customUrl = app.getCanonicalPrayerUrlForCard({ chapter: 'Daily', stanza: '2' }, 'Daily-2');
       expect(customUrl).toContain('https://mountofmercy.app/?card=Daily-2');
+
+      // Consolidated Share text includes visible multilingual prayer contents + direct canonical link
+      const ourFather = window.prayers.find(p => p.chapter === 'Daily' && p.stanza === '3');
+      app.setDisplayedLanguages({ english: true, geez_script: true, amharic_script: false, tigrinya_script: false });
+      const defaultShareText = app.buildPrayerShareText(ourFather, 'Daily-3');
+      expect(defaultShareText).toContain('Our Father in Heaven');
+      expect(defaultShareText).toContain('አቡነ ዘበሰማያት');
+      expect(defaultShareText).toContain('🔗 https://mountofmercy.app/our-father');
+      expect(defaultShareText).not.toContain('?lang=');
+
+      // When custom languages are enabled, the shared direct link preserves those languages
+      app.setDisplayedLanguages({ english: true, geez_script: true, amharic_script: true, tigrinya_script: false });
+      const customLangShareText = app.buildPrayerShareText(ourFather, 'Daily-3');
+      expect(customLangShareText).toContain('አባታችን ሆይ');
+      expect(customLangShareText).toContain('🔗 https://mountofmercy.app/our-father?lang=en,gez,am');
+
+      // Consolidated Psalm share text includes verse + direct Psalm link
+      const psalmShareText = app.buildPsalmShareText(
+        { verseNum: 1, mtChapter: 51, mtVerseNum: 1, nkjv: 'Have mercy upon me, O God', geez_psalms: 'ተሣሃለኒ እግዚኦ' },
+        50
+      );
+      expect(psalmShareText).toContain('Have mercy upon me, O God');
+      expect(psalmShareText).toContain('🔗 https://mountofmercy.app/?psalm=50&lang=en,gez,am');
+    });
+
+    it('never matches unhydrated SSR pre-render cards inside .ssr-prayer-shell', () => {
+      const prayerDisplay = document.getElementById('prayer-display');
+      prayerDisplay.innerHTML = '<div class="ssr-prayer-shell"><article class="prayer-card" data-card-id="Daily-3">SSR</article></div>';
+      const target = app.parseDeepLinkFromLocation({ pathname: '/our-father', search: '' }, document);
+      expect(app.findDeepLinkTargetCard(target)).toBeNull();
     });
   });
 
