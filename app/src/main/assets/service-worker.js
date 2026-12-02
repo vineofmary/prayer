@@ -1,4 +1,4 @@
-const CACHE_NAME = 'divine-liturgy-cache-v61';
+const CACHE_NAME = 'divine-liturgy-cache-v62';
 const urlsToCache = [
   './',
   './index.html',
@@ -23,7 +23,7 @@ const urlsToCache = [
   './js/liturgy_guide_data.js?v=2',
   './js/liturgy_tracker.js?v=3',
   './js/liturgy_acoustic_worker.js',
-  './js/script.js?v=64',
+  './js/script.js?v=65',
   './img/With-her-beloved-Son.png',
   './icons/icon-192x192.png',
   './icons/icon-512x512.png'

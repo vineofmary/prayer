@@ -247,10 +247,13 @@ describe('SEO Deep-Linking, Direct Prayer Navigation & AI/Agent Corpus Generatio
       expect(prayerDisplay.querySelector('.focused-prayer-footer-note')).toBeNull();
       expect(prayerDisplay.querySelector('.focused-prayer-related-heading')?.textContent).toBe('Explore More Orthodox Prayers');
       const pillTexts = Array.from(prayerDisplay.querySelectorAll('.focused-prayer-links a')).map(a => a.textContent);
-      expect(pillTexts).toContain('I seal my face...');
-      expect(pillTexts).toContain('The Greeting of St. Gabriel...');
+      expect(pillTexts).toContain('I seal my face... (በስመ አብ)');
+      expect(pillTexts).toContain('The Greeting of St. Gabriel... (በሰላመ ቅዱስ ገብርኤል)');
       expect(pillTexts).toContain('Nicene Creed — Prayer of Faith (ጸሎተ ሃይማኖት)');
       expect(pillTexts).toContain('Holy, Holy, Holy — Seraphic Hymn (ቅዱስ ቅዱስ ቅዱስ)');
+      for (const [slug, entry] of Object.entries(app.DEEP_LINK_CATALOG)) {
+        expect(entry.pillLabel, `Missing Ge'ez script in pillLabel for ${slug}`).toMatch(/[\u1200-\u137F]/);
+      }
       expect(prayerDisplay.querySelector('#enter-full-app-btn')?.textContent).toContain('Open in Full Prayer View');
       // Only Our Father (Daily-3) cards are shown — NO Holy Trinity icon or unrelated Daily Prayer cards!
       const focusedCards = Array.from(prayerDisplay.querySelectorAll('.prayer-card'));

@@ -2581,7 +2581,7 @@ const DEEP_LINK_CATALOG = {
     'sign-of-the-cross': {
         slug: 'sign-of-the-cross',
         title: "Sign of the Cross & Trinitarian Invocation (በስመ አብ)",
-        pillLabel: "I seal my face...",
+        pillLabel: "I seal my face... (በስመ አብ)",
         description: "Pray the Ge'ez Rite Orthodox Sign of the Cross (In the Name of the Father, and of the Son, and of the Holy Spirit) in Ge'ez, Amharic, Tigrinya, English, and more.",
         tab: 'pray',
         cardId: 'Daily-1',
@@ -2591,7 +2591,7 @@ const DEEP_LINK_CATALOG = {
     'our-father': {
         slug: 'our-father',
         title: "The Lord's Prayer — Our Father (አቡነ ዘበሰማያት)",
-        pillLabel: "The Lord's Prayer (Our Father)",
+        pillLabel: "The Lord's Prayer — Our Father (አቡነ ዘበሰማያት)",
         description: "Pray the Lord's Prayer (Our Father / Abune Zebe-Semayat) in the Ethiopian Orthodox Tewahedo Ge'ez Rite with parallel Ge'ez, Amharic, Tigrinya, English, Spanish, French, Arabic, and phonetics.",
         tab: 'pray',
         cardId: 'Daily-3',
@@ -2600,7 +2600,7 @@ const DEEP_LINK_CATALOG = {
     'hail-mary': {
         slug: 'hail-mary',
         title: "Salutation of St. Gabriel — Hail Mary (በሰላመ ቅዱስ ገብርኤል)",
-        pillLabel: "The Greeting of St. Gabriel...",
+        pillLabel: "The Greeting of St. Gabriel... (በሰላመ ቅዱስ ገብርኤል)",
         description: "Pray the Ge'ez Rite Orthodox Salutation of St. Gabriel to Our Lady Mary (Beselame Qidus Gebriel) in Ge'ez, Amharic, Tigrinya, English, Spanish, French, Arabic, and phonetics.",
         tab: 'pray',
         cardId: 'Daily-4',
@@ -2627,7 +2627,7 @@ const DEEP_LINK_CATALOG = {
     'prostration-trinity': {
         slug: 'prostration-trinity',
         title: "Prostration to the Holy Trinity & Holy Cross (እሰግድ ለአብ)",
-        pillLabel: "I worship...",
+        pillLabel: "I worship... (እሰግድ ለአብ)",
         description: "Pray the Ge'ez Rite Prostration to the Holy Trinity and the Holy Cross with St. Gregory of Nazianzus' Trinitarian confession in parallel multilingual text.",
         tab: 'pray',
         cardId: 'Daily-7',
@@ -2636,7 +2636,7 @@ const DEEP_LINK_CATALOG = {
     'glory-and-thanksgiving': {
         slug: 'glory-and-thanksgiving',
         title: "Doxology & Daily Thanksgiving Litany (ስብሐት ለአብ)",
-        pillLabel: "Glory...",
+        pillLabel: "Glory... (ስብሐት ለአብ)",
         description: "Pray the Ethiopian Orthodox Tewahedo Doxology and Daily Thanksgiving Litany ('For His mercy endures forever') in Ge'ez, Amharic, Tigrinya, English, and more.",
         tab: 'pray',
         cardId: 'Daily-8',
@@ -2645,7 +2645,7 @@ const DEEP_LINK_CATALOG = {
     'mary-our-mother': {
         slug: 'mary-our-mother',
         title: "Greetings to Mary Our Mother (ሰላም ለኪ እንዘ ንሰግድ)",
-        pillLabel: "Greetings to You, Mary...",
+        pillLabel: "Greetings to You, Mary... (ሰላም ለኪ እንዘ ንሰግድ)",
         description: "Pray 'Greetings to you, we say as we bow to you, Mary our Mother' (Selam leki inze nisegid) from the Ge'ez Rite Daily Prayer in parallel languages.",
         tab: 'pray',
         cardId: 'Daily-9',
@@ -2654,7 +2654,7 @@ const DEEP_LINK_CATALOG = {
     'song-of-mary': {
         slug: 'song-of-mary',
         title: "The Song of Mary — Magnificat (ታዐብዮ ነፍስየ)",
-        pillLabel: "Prayer of Our Lady Mary (Magnificat)",
+        pillLabel: "Prayer of Our Lady Mary (ታዐብዮ ነፍስየ)",
         description: "Pray the Song of Our Lady Mary (Magnificat, Luke 1:46-55) from the Ge'ez Rite Orthodox Daily Prayer in Ge'ez, Amharic, Tigrinya, English, Spanish, French, and Arabic.",
         tab: 'pray',
         cardId: 'Daily-10',
