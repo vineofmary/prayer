@@ -1003,6 +1003,13 @@
                 insight: 'መስቀል (mesḳel) comes from the root ሰቀለ (to hang up / crucify) and means the Holy Cross.'
             },
             {
+                id: 'gv_100_3', points: 100, minTier: 'hitsanat',
+                prompt: 'In the Liturgical blessing "ሰላም ለኵልክሙ" (Selam lekwlkmu), what does the Ge\'ez word "ሰላም" (selam) mean?',
+                answer: 'Peace',
+                options: ['Peace', 'Strength', 'Glory', 'Wisdom'],
+                insight: 'ሰላም (selam) means peace — a cognate of Hebrew shalom and Amharic/Tigrinya selam.'
+            },
+            {
                 id: 'gv_200_1', points: 200, minTier: 'hitsanat',
                 prompt: 'What does the Ge\'ez title "ወላዲተ አምላክ" (Weladīte \'Amlak), given to the Virgin Mary, mean in English?',
                 answer: 'Mother / Bearer of God (Theotokos)',
@@ -1017,6 +1024,13 @@
                 insight: 'In Ge\'ez, -ከ (-ke) means "Your" (ስምከ = Your name, መንግሥትከ = Your kingdom, ፈቃድከ = Your will).'
             },
             {
+                id: 'gv_200_3', points: 200, minTier: 'st_arsema',
+                prompt: 'We pray "ስብሐት ለአብ ወወልድ ወመንፈስ ቅዱስ" many times each day. What does "ስብሐት" (sbḥat) mean?',
+                answer: 'Glory / Praise',
+                options: ['Glory / Praise', 'Fasting / Prayer', 'Truth / Faith', 'Covenant / Oath'],
+                insight: 'ስብሐት (sbḥat) comes from the root ሰብሐ (to praise/glorify) and means glory or praise.'
+            },
+            {
                 id: 'gv_300_1', points: 300, minTier: 'st_arsema',
                 prompt: 'In "አቡነ" (\'abune = Our Father) and "አምላክነ" (\'amlakne = Our God), what does the suffix "-ነ" (-ne) mean at the end of a Ge\'ez noun?',
                 answer: 'Our / Us',
@@ -1024,11 +1038,54 @@
                 insight: 'Adding -ነ (-ne) to a noun means "our" (አቡነ = our Father) and on a verb means "us" (ተሣሃለነ = have mercy on us).'
             },
             {
+                id: 'gv_300_2', points: 300, minTier: 'st_arsema',
+                prompt: 'In "አአትብ ገጽየ" (I seal my face) and "አምላኪየ" (my God), what does the Ge\'ez suffix "-የ" (-ye) signify?',
+                answer: 'My (1st person singular possessive)',
+                options: ['My (1st person singular possessive)', 'Your (plural)', 'His / Its', 'Their'],
+                insight: 'In Ge\'ez, -የ (-ye) attaches to a noun to mean "my" (ገጽየ = my face, ነፍስየ = my soul).'
+            },
+            {
+                id: 'gv_300_3', points: 300, minTier: 'st_arsema',
+                prompt: 'When we greet Our Lady Mary with "ሰላም ለኪ" (Selam lekī), why does the word end with "-ኪ" (-kī) instead of "-ከ" (-ke)?',
+                answer: '"-ኪ" (-kī) means "to you" when addressing a woman (feminine singular)',
+                options: [
+                    '"-ኪ" (-kī) means "to you" when addressing a woman (feminine singular)',
+                    '"-ኪ" (-kī) means "to all of us"',
+                    '"-ኪ" (-kī) puts the word into past tense',
+                    '"-ኪ" (-kī) makes the noun plural'
+                ],
+                insight: 'Ge\'ez distinguishes masculine "you" (ለከ / leke, used for God) from feminine "you" (ለኪ / lekī, used for St. Mary).'
+            },
+            {
                 id: 'gv_400_1', points: 400, minTier: 'st_john',
                 prompt: 'In the Trisagion ("ቅዱስ ሕያው ዘኢይመውት" / ḳdus ḥyaw ze\'īymewt), how does Ge\'ez express "Who does NOT die"? Identify the relative prefix and negative prefix in "ዘኢይመውት".',
                 answer: 'ዘ- (ze- = Who) + ኢ- (\'ī- = not)',
                 options: ['ዘ- (ze- = Who) + ኢ- (\'ī- = not)', 'ወ- (we- = and) + በ- (be- = in)', 'ለ- (le- = to) + እም- (\'im- = from)', 'ከመ- (keme- = as) + ሁ (-hu = his)'],
                 insight: 'ዘ- means "Who/which" and ኢ- negates any Ge\'ez verb: ዘ + ኢ + ይመውት = "Who does not die (Immortal)."'
+            },
+            {
+                id: 'gv_400_2', points: 400, minTier: 'st_john',
+                prompt: 'In "ነአኵተከ እግዚኦ" (We thank You, O Lord), why does "እግዚእ" (Lord) change to "እግዚኦ" (\'igzī\'o) with an "-ኦ" ending?',
+                answer: '"-ኦ" (-o) is the Ge\'ez vocative ending used when directly calling out ("O Lord!")',
+                options: [
+                    '"-ኦ" (-o) is the Ge\'ez vocative ending used when directly calling out ("O Lord!")',
+                    '"-ኦ" (-o) makes a noun plural ("Lords")',
+                    '"-ኦ" (-o) means "without"',
+                    '"-ኦ" (-o) indicates a question'
+                ],
+                insight: 'Adding -ኦ (-o) turns እግዚእ (Lord) into direct prayerful address: እግዚኦ ("O Lord!").'
+            },
+            {
+                id: 'gv_400_3', points: 400, minTier: 'st_john',
+                prompt: 'Why is "በስመ አብ" (In the name of the Father) written with "ስመ" (sme) instead of the dictionary form "ስም" (sm)?',
+                answer: 'The "-e" vowel marks the Ge\'ez construct state ("name OF...")',
+                options: [
+                    'The "-e" vowel marks the Ge\'ez construct state ("name OF...")',
+                    'It makes the word feminine',
+                    'It is a spelling mistake from older manuscripts',
+                    'It changes the noun into an imperative verb'
+                ],
+                insight: 'In Ge\'ez, putting a noun in the construct state (-e) links it directly to the following noun: ስመ አብ = "name of the Father."'
             },
             {
                 id: 'gv_500_1', points: 500, minTier: 'st_john',
@@ -1041,6 +1098,30 @@
                     'ንጉሥ (King) + ሰማይ (Heaven) = "King of Heaven"'
                 ],
                 insight: 'እግዚአብሔር combines እግዚአ (construct state of እግዚእ, Lord of) and ብሔር (land/world/universe).'
+            },
+            {
+                id: 'gv_500_2', points: 500, minTier: 'st_john',
+                prompt: 'What does the theological term "ተዋሕዶ" (Tewaḥdo — from the Ge\'ez root አሐደ / to unite) confess about Jesus Christ?',
+                answer: 'The perfect, inseparable union of His Divinity and Humanity without confusion or division',
+                options: [
+                    'The perfect, inseparable union of His Divinity and Humanity without confusion or division',
+                    'The custom of fasting on Wednesdays and Fridays',
+                    'The order of chanting the seven canonical hours',
+                    'The translation of Scripture into Ge\'ez'
+                ],
+                insight: 'ተዋሕዶ (Tewaḥdo = "being made One") expresses the Oriental Orthodox Christology of St. Cyril of Alexandria.'
+            },
+            {
+                id: 'gv_500_3', points: 500, minTier: 'st_john',
+                prompt: 'In "አቡነ ዘበሰማያት" (Our Father Who art in Heaven), break down the three parts of the single Ge\'ez word "ዘበሰማያት" (zebesemayat).',
+                answer: 'ዘ- (Who) + በ- (in) + ሰማያት (the heavens, plural of ሰማይ)',
+                options: [
+                    'ዘ- (Who) + በ- (in) + ሰማያት (the heavens, plural of ሰማይ)',
+                    'ወ- (and) + ለ- (for) + ሰማይ (sky)',
+                    'እም- (from) + ኀበ- (unto) + ሰማያት (angels)',
+                    'ከመ- (like) + በ- (by) + ሰማይ (light)'
+                ],
+                insight: 'Ge\'ez stacks prefixes seamlessly: ዘ (Who) + በ (in) + ሰማያት (heavens) = "Who art in the heavens."'
             }
         ],
         qidase_responses: [
@@ -1057,6 +1138,30 @@
                 insight: 'Whenever the Deacon calls us to stand for prayer, we first ask for God\'s mercy: "እግዚኦ ተሣሃለነ" (\'igzī\'o tesahalene).'
             },
             {
+                id: 'qr_100_2', points: 100, minTier: 'hitsanat',
+                prompt: 'When the Deacon chants "ጸልዩ በእንተ..." (Pray for...) during the Litanies, what short Greek-origin mercy chant do the people often answer?',
+                answer: 'ኪርያላይሶን (Kyrie eleison — Lord have mercy)',
+                options: [
+                    'ኪርያላይሶን (Kyrie eleison — Lord have mercy)',
+                    'ምስለ መንፈስከ (And with your spirit)',
+                    'በሰላም ንሑር (Let us go in peace)',
+                    'ርቱዕ ይደሉ (It is right, it is just)'
+                ],
+                insight: 'During the great Litanies (መስተብቍዕ), the congregation responds "አሜን ኪርያላይሶን እግዚኦ ተሣሃለነ."'
+            },
+            {
+                id: 'qr_100_3', points: 100, minTier: 'hitsanat',
+                prompt: 'When the Priest or Deacon finishes a prayer with "ለዓለመ ዓለም" (Unto the age of ages), what single word does the whole congregation chant to seal the prayer?',
+                answer: 'አሜን (Amen — So be it / Truly)',
+                options: [
+                    'አሜን (Amen — So be it / Truly)',
+                    'ሰላም (Peace)',
+                    'ቅዱስ (Holy)',
+                    'ተንሥኡ (Stand up)'
+                ],
+                insight: 'St. Paul writes in 1 Corinthians 14:16 that the congregation gives its assent by saying "Amen" to the thanksgiving.'
+            },
+            {
                 id: 'qr_200_1', points: 200, minTier: 'hitsanat',
                 prompt: 'When the Priest turns to bless the congregation and says "ሰላም ለኵልክሙ" (Peace be unto you all), what do the people respond?',
                 answer: 'ምስለ መንፈስከ (And with your spirit)',
@@ -1067,6 +1172,30 @@
                     'ብነ ኀበ እግዚአብሔር (We have lifted them up)'
                 ],
                 insight: '"ምስለ መንፈስከ" (msle menfeske) honors the Holy Spirit working through the priest\'s blessing.'
+            },
+            {
+                id: 'qr_200_2', points: 200, minTier: 'st_arsema',
+                prompt: 'When the Priest prays "እግዚአብሔር ምስለ ኵልክሙ" (The Lord be with you all), how do the people reply?',
+                answer: 'ምስለ መንፈስከ (And with your spirit)',
+                options: [
+                    'ምስለ መንፈስከ (And with your spirit)',
+                    'ቅዱስ ቅዱስ ቅዱስ (Holy, Holy, Holy)',
+                    'እግዚኦ መሐረነ ክርስቶስ (O Lord Christ, have mercy)',
+                    'ንሰግድ ለከ (We bow down to You)'
+                ],
+                insight: 'In the opening dialogue of the Anaphora, "The Lord be with you all" is answered with "And with your spirit."'
+            },
+            {
+                id: 'qr_200_3', points: 200, minTier: 'st_arsema',
+                prompt: 'When the Priest chants "ቅዱስ" (Holy) to begin the Trisagion in the Liturgy, what hymn does the congregation continue?',
+                answer: 'ቅዱስ እግዚአብሔር፣ ቅዱስ ኃያል፣ ቅዱስ ሕያው ዘኢይመውት... (Holy God, Holy Mighty, Holy Immortal...)',
+                options: [
+                    'ቅዱስ እግዚአብሔር፣ ቅዱስ ኃያል፣ ቅዱስ ሕያው ዘኢይመውት... (Holy God, Holy Mighty, Holy Immortal...)',
+                    'አቡነ ዘበሰማያት (Our Father in Heaven)',
+                    'ነአምን በአሐዱ አምላክ (We believe in one God)',
+                    'ተዓብዮ ነፍስየ ለእግዚአብሔር (My soul magnifies the Lord)'
+                ],
+                insight: 'The Trisagion (ቅዱስ እግዚአብሔር) proclaims Christ\'s Nativity, Baptism, Crucifixion, Resurrection, and Ascension.'
             },
             {
                 id: 'qr_300_1', points: 300, minTier: 'st_arsema',
@@ -1081,6 +1210,30 @@
                 insight: 'አልባብ (\'albab) is the plural of ልብ (heart/mind). We respond: "ብነ ኀበ እግዚአብሔር አምላክነ" (We have lifted them up unto the Lord our God).'
             },
             {
+                id: 'qr_300_2', points: 300, minTier: 'st_arsema',
+                prompt: 'When the Deacon proclaims "ንስግድ" (Nsgd — Let us bow down) or "ስግዱ ለእግዚአብሔር በፍርሃት" (Worship the Lord with fear), what do the people respond as they bow?',
+                answer: 'ቅድሜከ እግዚኦ ንሰግድ ወንሴብሐከ (Before You, O Lord, we worship and glorify You)',
+                options: [
+                    'ቅድሜከ እግዚኦ ንሰግድ ወንሴብሐከ (Before You, O Lord, we worship and glorify You)',
+                    'ብነ ኀበ እግዚአብሔር (We have lifted them up to God)',
+                    'ርቱዕ ይደሉ (It is right, it is just)',
+                    'ሰላም ለኪ ማርያም (Peace to you, Mary)'
+                ],
+                insight: 'Reverent prostration (ስግደት) unites our bodies and hearts in worship before the living God.'
+            },
+            {
+                id: 'qr_300_3', points: 300, minTier: 'st_arsema',
+                prompt: 'When the Priest calls out "በከመ ምሕረትከ አምላክነ" (According to Your mercy, O our God), how do the congregation finish that petition?',
+                answer: 'ወአኮ በከመ አበሳነ (And NOT according to our sins!)',
+                options: [
+                    'ወአኮ በከመ አበሳነ (And NOT according to our sins!)',
+                    'ምስለ መንፈስከ (And with your spirit)',
+                    'እስመ ለዓለም ምሕረቱ (For His mercy endures forever)',
+                    'አሐዱ አብ ቅዱስ (One is the Holy Father)'
+                ],
+                insight: 'We cry out three times asking God to judge us by His boundless mercy rather than our transgressions.'
+            },
+            {
                 id: 'qr_400_1', points: 400, minTier: 'st_john',
                 prompt: 'Complete the great Trinitarian response of the Qidase: "አሐዱ አብ ቅዱስ፣ አሐዱ ወልድ ቅዱስ፣ _______________"',
                 answer: 'አሐዱ ውእቱ መንፈስ ቅዱስ (One is the Holy Spirit)',
@@ -1090,7 +1243,31 @@
                     'ቅዱስ እግዚአብሔር ጸባዖት (Holy Lord God of Sabaoth)',
                     'ለዓለመ ዓለም አሜን (Unto the age of ages, Amen)'
                 ],
-                insight: 'The clergy and people proclaim the holiness and unity of each Person of the Trinity before the readings.'
+                insight: 'The clergy and people proclaim the holiness and unity of each Person of the Trinity before the readings and before Communion.'
+            },
+            {
+                id: 'qr_400_2', points: 400, minTier: 'st_john',
+                prompt: 'When the Priest proclaims Christ\'s Passion and Resurrection during the Anaphora ("ንዜኑ ሞተከ..."), what great acclamation do the people chant back?',
+                answer: 'ንዜኑ ሞተከ እግዚኦ ወትንሣኤከ ቅድስተ... (We proclaim Your death, Lord, and Your holy Resurrection...)',
+                options: [
+                    'ንዜኑ ሞተከ እግዚኦ ወትንሣኤከ ቅድስተ... (We proclaim Your death, Lord, and Your holy Resurrection...)',
+                    'እግዚኦ መሐረነ ክርስቶስ (O Lord Christ have mercy)',
+                    'ሰላም ለኵልክሙ (Peace be unto you all)',
+                    'ተንሥኡ ለጸሎት (Stand up for prayer)'
+                ],
+                insight: 'Grounded in 1 Corinthians 11:26, the assembly proclaims Christ\'s death, Resurrection, Ascension, and Second Coming.'
+            },
+            {
+                id: 'qr_400_3', points: 400, minTier: 'st_john',
+                prompt: 'When the Deacon cries "ተአምኁ በበይናቲክሙ በአምኃ ቅድሳት" (Greet one another with a holy salutation), what do the faithful do?',
+                answer: 'Exchange the Sign/Kiss of Peace (bowing peacefully to those beside them) before the Anaphora',
+                options: [
+                    'Exchange the Sign/Kiss of Peace (bowing peacefully to those beside them) before the Anaphora',
+                    'Sit down for the sermon',
+                    'Line up immediately for Holy Communion',
+                    'Read the Old Testament lesson aloud'
+                ],
+                insight: 'Following Matthew 5:23–24, we reconcile in peace with our brothers and sisters before offering the Eucharistic sacrifice.'
             },
             {
                 id: 'qr_500_1', points: 500, minTier: 'st_john',
@@ -1102,7 +1279,31 @@
                     'Remember us in Your Kingdom',
                     'We believe in One God'
                 ],
-                insight: 'ርቱዕ (right/orthogonal—the root of "Orthodox" in Ge\'ez: ርቱዐ ሃይማኖት!) + ይደሉ (it is worthy/just).'
+                insight: 'ርቱዕ (right/straight — the Ge\'ez root of "Orthodox": ርቱዐ ሃይማኖት!) + ይደሉ (it is worthy/just).'
+            },
+            {
+                id: 'qr_500_2', points: 500, minTier: 'st_john',
+                prompt: 'Right before Holy Communion, the Priest elevates the Holy Bread and proclaims "ቅድሳት ለቅዱሳን" (Ḳdsat leḳdusan). What does this mean?',
+                answer: 'Holy things for the holy!',
+                options: [
+                    'Holy things for the holy!',
+                    'Let us attend in wisdom!',
+                    'The doors, the doors in wisdom!',
+                    'Blessed is He who comes in the name of the Lord!'
+                ],
+                insight: 'The congregation humbly responds "አሐዱ አብ ቅዱስ..." confessing that God alone is holy by nature, and He makes us holy by grace.'
+            },
+            {
+                id: 'qr_500_3', points: 500, minTier: 'st_john',
+                prompt: 'After the Priest declares "ነአምን ከመ ዝንቱ ውእቱ በአማን" (We believe that this is truly His Body and Blood), what do the people affirm?',
+                answer: 'አሜን አሜን አሜን ነአምን ወንትአመን... (Amen, Amen, Amen! We believe and we confess; we glorify You, O our Lord and our God)',
+                options: [
+                    'አሜን አሜን አሜን ነአምን ወንትአመን... (Amen, Amen, Amen! We believe and we confess; we glorify You, O our Lord and our God)',
+                    'ብነ ኀበ እግዚአብሔር (We have lifted our hearts to God)',
+                    'ምስለ መንፈስከ (And with your spirit)',
+                    'በሰላም ንሑር (Let us depart in peace)'
+                ],
+                insight: 'The triple Amen confirms the Church\'s unwavering faith in the Real Presence of Christ\'s Body and Blood.'
             }
         ],
         daily_prayers: [
@@ -1119,6 +1320,30 @@
                 insight: '"I seal my face and all of myself with the sign of the Cross."'
             },
             {
+                id: 'dp_100_2', points: 100, minTier: 'hitsanat',
+                prompt: 'In "The Greeting of St. Gabriel" (በሰላመ ቅዱስ ገብርኤል), which Archangel brought the joyful greeting "Rejoice, O full of grace" to the Virgin Mary?',
+                answer: 'Archangel St. Gabriel (ቅዱስ ገብርኤል)',
+                options: [
+                    'Archangel St. Gabriel (ቅዱስ ገብርኤል)',
+                    'Archangel St. Michael (ቅዱስ ሚካኤል)',
+                    'Archangel St. Raphael (ቅዱስ ሩፋኤል)',
+                    'Archangel St. Uriel (ቅዱስ ዑራኤል)'
+                ],
+                insight: 'Based on Luke 1:28, we pray "በሰላመ ቅዱስ ገብርኤል መልአክ፣ ኦ እግዝእትየ ማርያም ሰላም ለኪ."'
+            },
+            {
+                id: 'dp_100_3', points: 100, minTier: 'hitsanat',
+                prompt: 'Which prayer did Jesus Christ Himself teach His disciples when they asked Him, "Lord, teach us to pray"?',
+                answer: 'The Lord\'s Prayer — Our Father (አቡነ ዘበሰማያት)',
+                options: [
+                    'The Lord\'s Prayer — Our Father (አቡነ ዘበሰማያት)',
+                    'The Nicene Creed (ጸሎተ ሃይማኖት)',
+                    'The Gate of Light (አንቀጸ ብርሃን)',
+                    'The Prayer of Manasseh'
+                ],
+                insight: 'Recorded in Matthew 6:9–13 and Luke 11:2–4, "አቡነ ዘበሰማያት" anchors every Orthodox prayer service.'
+            },
+            {
                 id: 'dp_200_1', points: 200, minTier: 'st_arsema',
                 prompt: 'In Daily Prayer, before whom do we renounce Satan ("እክሕደከ ፀርየ ሰይጣን") as our mother and witness?',
                 answer: 'This Holy Church, whose witness is Mary of Zion (ማርያም ጽዮን)',
@@ -1129,6 +1354,30 @@
                     'The Nine Saints of Ethiopia'
                 ],
                 insight: '"በቅድመ ዛቲ እምየ ቅድስት ቤተ ክርስቲያን እንተ ይእቲ ስምዕየ ማርያም ጽዮን" — In front of my mother, this holy Church, who is my witness, Mary of Zion.'
+            },
+            {
+                id: 'dp_200_2', points: 200, minTier: 'st_arsema',
+                prompt: 'Which prayer in Daily Prayer begins with "ነአኵተከ እግዚኦ ወንሴብሐከ" (We thank You, O Lord, and we glorify You)?',
+                answer: 'The Prayer of Thanksgiving (ጸሎተ አኰቴት)',
+                options: [
+                    'The Prayer of Thanksgiving (ጸሎተ አኰቴት)',
+                    'The Nicene Creed (ጸሎተ ሃይማኖት)',
+                    'The Seraphic Hymn (ቅዱስ ቅዱስ ቅዱስ)',
+                    'The Magnificat (ተዓብዮ ነፍስየ)'
+                ],
+                insight: 'Before asking God for anything, Orthodox prayer begins with gratitude for His mercy and protection.'
+            },
+            {
+                id: 'dp_200_3', points: 200, minTier: 'st_arsema',
+                prompt: 'Whose song of praise from Luke 1:46–55 begins "My soul magnifies the Lord, and my spirit has rejoiced in God my Savior" ("ተዓብዮ ነፍስየ ለእግዚአብሔር")?',
+                answer: 'Our Lady the Virgin Mary (when visiting St. Elizabeth)',
+                options: [
+                    'Our Lady the Virgin Mary (when visiting St. Elizabeth)',
+                    'Hannah, mother of Prophet Samuel',
+                    'King David in the wilderness',
+                    'St. Simeon the Elder in the Temple'
+                ],
+                insight: 'The Magnificat is prayed daily after the Praise of Mary as the song of the Mother of God.'
             },
             {
                 id: 'dp_300_1', points: 300, minTier: 'st_arsema',
@@ -1143,6 +1392,30 @@
                 insight: 'Known as the "Harp of the Holy Spirit," St. Ephrem composed the daily praises of the Theotokos.'
             },
             {
+                id: 'dp_300_2', points: 300, minTier: 'st_arsema',
+                prompt: 'What is the English meaning of "አንቀጸ ብርሃን" (Anqetse Birhan), the poetic hymn to Our Lady Mary traditionally prayed right after Wudase Maryam?',
+                answer: 'The Gate of Light',
+                options: [
+                    'The Gate of Light',
+                    'The Mountain of Mercy',
+                    'The Crown of Glory',
+                    'The River of Life'
+                ],
+                insight: 'Inspired by Ezekiel 44:1–2 (the closed eastern gate through which only the Lord entered), St. Yared calls Mary "The Gate of Light."'
+            },
+            {
+                id: 'dp_300_3', points: 300, minTier: 'st_arsema',
+                prompt: 'Which Ethiopian saint composed "ይዌድስዋ መላእክት ለማርያም" (The Angels Praise Mary), prayed after Wudase Maryam and Anqetse Birhan?',
+                answer: 'Abba Giyorgis of Gascha (አባ ጊዮርጊስ ዘጋሥጫ / ኢትዮጵያዊ)',
+                options: [
+                    'Abba Giyorgis of Gascha (አባ ጊዮርጊስ ዘጋሥጫ / ኢትዮጵያዊ)',
+                    'St. Frumentius (Abba Selama)',
+                    'St. Tekle Haymanot',
+                    'St. Moses the Black'
+                ],
+                insight: 'The opening Ge\'ez rubric explicitly names him: "ይዌድስዋ መላእክት ለማርያም ዘደረሰ አባ ጊዮርጊስ ኢትዮጵያዊ."'
+            },
+            {
                 id: 'dp_400_1', points: 400, minTier: 'st_john',
                 prompt: 'In the Nicene Creed (ጸሎተ ሃይማኖት), how do we confess the Son\'s relationship to the Father in Ge\'ez: "ብርሃን ዘእምብርሃን፣ አምላክ ዘእምአምላክ ዘበአማን"?',
                 answer: 'Light from Light, True God from True God',
@@ -1155,6 +1428,30 @@
                 insight: 'ብርሃን (Light) + ዘእምብርሃን (which is from Light), confessing that Christ is consubstantial with the Father.'
             },
             {
+                id: 'dp_400_2', points: 400, minTier: 'st_john',
+                prompt: 'At which two Ecumenical Councils (in 325 AD and 381 AD) was the Nicene Creed ("ጸሎተ ሃይማኖት") formulated?',
+                answer: 'Nicaea (325 AD) and Constantinople (381 AD)',
+                options: [
+                    'Nicaea (325 AD) and Constantinople (381 AD)',
+                    'Jerusalem (50 AD) and Antioch (268 AD)',
+                    'Alexandria (400 AD) and Aksum (520 AD)',
+                    'Rome (180 AD) and Carthage (397 AD)'
+                ],
+                insight: 'The 318 Fathers at Nicaea defended Christ\'s full Divinity, and the 150 Fathers at Constantinople completed the confession of the Holy Spirit.'
+            },
+            {
+                id: 'dp_400_3', points: 400, minTier: 'st_john',
+                prompt: 'In the Seraphic Hymn of Daily Prayer ("ቅዱስ ቅዱስ ቅዱስ እግዚአብሔር ጸባዖት"), which Old Testament prophet heard the six-winged Seraphim chanting this around God\'s throne?',
+                answer: 'Prophet Isaiah (Isaiah 6:3)',
+                options: [
+                    'Prophet Isaiah (Isaiah 6:3)',
+                    'Prophet Jonah',
+                    'Prophet Jeremiah',
+                    'Prophet Amos'
+                ],
+                insight: 'In Isaiah 6:3, the Seraphim cry "Holy, Holy, Holy is the Lord of Sabaoth; heaven and earth are full of the holiness of Your glory."'
+            },
+            {
                 id: 'dp_500_1', points: 500, minTier: 'st_john',
                 prompt: 'In the Lord\'s Prayer, what does "ኢትአብአነ እግዚኦ ውስተ መንሱት" (\'īt\'ab\'ane \'igzī\'o wste mensut) ask of God?',
                 answer: 'Lead us not, O Lord, into temptation',
@@ -1165,6 +1462,30 @@
                     'Deliver us from the evil one'
                 ],
                 insight: 'መንሱት (mensut) means temptation/trial, and ኢትአብአነ means "do not let us enter."'
+            },
+            {
+                id: 'dp_500_2', points: 500, minTier: 'st_john',
+                prompt: 'In "I Worship the Father..." (እሰግድ ለአብ ወወልድ ወመንፈስ ቅዱስ), what phrase summarizes how we bow to the Trinity without separating the Three Persons?',
+                answer: '"I worship One while being Three, and Three while being One" (እንዘ አሐዱ ሠለስቱ ወእንዘ ሠለስቱ አሐዱ)',
+                options: [
+                    '"I worship One while being Three, and Three while being One" (እንዘ አሐዱ ሠለስቱ ወእንዘ ሠለስቱ አሐዱ)',
+                    '"I worship the Father first, then the angels"',
+                    '"I worship in the morning and rest at night"',
+                    '"I worship in silence without words"'
+                ],
+                insight: 'This concise Ge\'ez confession guards against both tritheism (three gods) and modalism (blurring the Persons).'
+            },
+            {
+                id: 'dp_500_3', points: 500, minTier: 'st_john',
+                prompt: 'In Wudase Maryam, what Old Testament miracle on Mount Sinai — a bush burning with fire yet not consumed — prefigures the Virgin Mary bearing the fire of Divinity?',
+                answer: 'The Burning Bush seen by Prophet Moses (Exodus 3:2)',
+                options: [
+                    'The Burning Bush seen by Prophet Moses (Exodus 3:2)',
+                    'The Parting of the Red Sea',
+                    'The Bronze Serpent in the wilderness',
+                    'The Tower of Babel'
+                ],
+                insight: 'Just as the bush held uncreated fire without burning up, St. Mary carried the incarnate God in her womb unharmed.'
             }
         ],
         liturgy_order: [
@@ -1181,6 +1502,30 @@
                 insight: 'Candles are lit during the Gospel to show that Christ is the Light of the World.'
             },
             {
+                id: 'lo_100_2', points: 100, minTier: 'hitsanat',
+                prompt: 'What is the special small building beside an Ethiopian Orthodox church where the Eucharistic Bread (ኅብስተ ቍርባን) is freshly baked before the Liturgy?',
+                answer: 'Bethlehem (ቤተ ልሔም — "House of Bread")',
+                options: [
+                    'Bethlehem (ቤተ ልሔም — "House of Bread")',
+                    'Nazareth (ናዝሬት)',
+                    'Galilee (ገሊላ)',
+                    'Bethany (ቢታንያ)'
+                ],
+                insight: 'Named after the birthplace of Christ ("House of Bread"), the Eucharist is baked prayerfully in the church\'s Bethlehem.'
+            },
+            {
+                id: 'lo_100_3', points: 100, minTier: 'hitsanat',
+                prompt: 'In which part of the Ethiopian Orthodox church does the Tabot (Ark) rest and where do the Priest and Deacons consecrate the Eucharist?',
+                answer: 'The Holy of Holies / Sanctuary (መቅደስ / Mekdes)',
+                options: [
+                    'The Holy of Holies / Sanctuary (መቅደስ / Mekdes)',
+                    'The outer courtyard only',
+                    'The bell tower (ደወል)',
+                    'The library room'
+                ],
+                insight: 'Traditional EOTC churches mirror Solomon\'s Temple with three concentric zones: Qene Mahlet, Qiddist, and Mekdes.'
+            },
+            {
                 id: 'lo_200_1', points: 200, minTier: 'st_arsema',
                 prompt: 'How many New Testament Epistles + Acts readings precede the Misbak Psalm and Gospel in every EOTC Divine Liturgy?',
                 answer: 'Three readings (Pauline Epistle, Universal Epistle, and Acts of the Apostles)',
@@ -1191,6 +1536,30 @@
                     'Five readings'
                 ],
                 insight: 'Every Qidase includes the Pauline Epistle, Universal Epistle, and Acts before the Misbak and Gospel.'
+            },
+            {
+                id: 'lo_200_2', points: 200, minTier: 'st_arsema',
+                prompt: 'During the Divine Liturgy, who reads the Pauline Epistle and the Universal Epistle to the congregation?',
+                answer: 'The Deacons (Chief Deacon reads Pauline; Assistant Deacon reads Universal)',
+                options: [
+                    'The Deacons (Chief Deacon reads Pauline; Assistant Deacon reads Universal)',
+                    'Only the Bishop',
+                    'The Choir members together',
+                    'Only the Chief Priest'
+                ],
+                insight: 'In EOTC liturgical order, the Deacons proclaim the two Epistles, the Assistant Priest reads Acts, and the Chief Priest proclaims the Gospel.'
+            },
+            {
+                id: 'lo_200_3', points: 200, minTier: 'st_arsema',
+                prompt: 'Why does the Priest wash his hands ("ሕፅበተ እድ") right before the Anaphora while praying Psalm 25:6 ("I will wash my hands in innocence")?',
+                answer: 'To symbolize spiritual purity before offering the Holy Sacrifice and remind everyone to approach with a pure heart',
+                options: [
+                    'To symbolize spiritual purity before offering the Holy Sacrifice and remind everyone to approach with a pure heart',
+                    'Because the Liturgy has already ended',
+                    'To prepare water for Baptism',
+                    'To bless the church bells'
+                ],
+                insight: 'During the Washing of Hands (Order of the Liturgy 4-48), the Deacon also warns the congregation to stand in reverence.'
             },
             {
                 id: 'lo_300_1', points: 300, minTier: 'st_arsema',
@@ -1205,6 +1574,30 @@
                 insight: 'The Deacon chants the Misbak line-by-line from the Psalms of David, and the congregation repeats each line.'
             },
             {
+                id: 'lo_300_2', points: 300, minTier: 'st_arsema',
+                prompt: 'Which prayer service ("ጸሎተ ኪዳን") is prayed before the Liturgy of the Word, honoring the covenant Christ gave His Apostles after the Resurrection?',
+                answer: 'The Prayer of the Covenant (Kidan)',
+                options: [
+                    'The Prayer of the Covenant (Kidan)',
+                    'The Prayer of Penitence',
+                    'The Melk\'a Kwirban',
+                    'The Blessing of Water'
+                ],
+                insight: 'The Prayer of the Covenant (Kidan) has three appointed times: Midnight, Morning, and Evening.'
+            },
+            {
+                id: 'lo_300_3', points: 300, minTier: 'st_arsema',
+                prompt: 'After the Holy Gospel and the Litanies, which universal summary of Christian faith do the congregation recite together before the Anaphora?',
+                answer: 'The Nicene Creed (ጸሎተ ሃይማኖት)',
+                options: [
+                    'The Nicene Creed (ጸሎተ ሃይማኖት)',
+                    'The Song of Solomon',
+                    'The Genealogy of Matthew',
+                    'The Ten Commandments only'
+                ],
+                insight: 'We confess the Nicene Creed together to affirm unity in the Orthodox faith before entering the Eucharistic Mystery.'
+            },
+            {
                 id: 'lo_400_1', points: 400, minTier: 'st_john',
                 prompt: 'Which Anaphora (ፍሬ ቅዳሴ) is the foundational first Eucharistic prayer in the EOTC Liturgy book (መጽሐፈ ቅዳሴ)?',
                 answer: 'The Anaphora of the Apostles (ቅዳሴ ሐዋርያት)',
@@ -1217,6 +1610,25 @@
                 insight: 'The EOTC preserves 14 official Anaphoras, beginning with the Anaphora of the Apostles (ዘሐዋርያት).'
             },
             {
+                id: 'lo_400_2', points: 400, minTier: 'st_john',
+                prompt: 'How many official Anaphoras (ፍሬ ቅዳሴያት) are preserved in the canonical Ethiopian Orthodox Missal (መጽሐፈ ቅዳሴ)?',
+                answer: '14 official Anaphoras',
+                options: ['14 official Anaphoras', '3 official Anaphoras', '7 official Anaphoras', '24 official Anaphoras'],
+                insight: 'No other ancient Christian tradition preserves as many active Eucharistic Anaphoras — 14 rich prayers for feasts and fasts!'
+            },
+            {
+                id: 'lo_400_3', points: 400, minTier: 'st_john',
+                prompt: 'What happens during the Epiclesis (invocation of the Holy Spirit) at the heart of every Anaphora?',
+                answer: 'The Priest invokes the Holy Spirit to descend upon the bread and wine and change them into the true Body and Blood of Christ',
+                options: [
+                    'The Priest invokes the Holy Spirit to descend upon the bread and wine and change them into the true Body and Blood of Christ',
+                    'The Deacons extinguish all candles in the church',
+                    'The Catechumens read the Pauline Epistle',
+                    'The Choir distributes blessed bread (ጸበል)'
+                ],
+                insight: 'As the Priest prays "Send Your Holy Spirit upon this bread and cup," the church enters the sacred mystery of consecration.'
+            },
+            {
                 id: 'lo_500_1', points: 500, minTier: 'st_john',
                 prompt: 'Who composed the Anaphora of Our Lady Mary (ቅዳሴ ማርያም — "አኰቴተ ቍርባን ዘእግዝእትነ ማርያም") through the Holy Spirit?',
                 answer: 'Abba Heryacos (Cyriacus), Bishop of the Province of Behnesa',
@@ -1227,6 +1639,30 @@
                     'St. Basil the Great'
                 ],
                 insight: 'The opening stanza of Qidase Maryam explicitly names "አባ ሕርያቆስ ኤጲስቆጶስ ዘሀገረ ብህንሳ" (Abba Heryacos, Bishop of Behnesa).'
+            },
+            {
+                id: 'lo_500_2', points: 500, minTier: 'st_john',
+                prompt: 'What is the "Melk\'a Kwirban" (መልክአ ቍርባን), chanted right before Holy Communion in the EOTC Qidase?',
+                answer: 'A poetic hymn of adoration and repentance addressed directly to Christ present in the Holy Eucharist',
+                options: [
+                    'A poetic hymn of adoration and repentance addressed directly to Christ present in the Holy Eucharist',
+                    'The vesting prayer for the Subdeacon',
+                    'The list of fasting days in the Ethiopian calendar',
+                    'The opening psalm of Matins'
+                ],
+                insight: 'Melk\'a Kwirban prepares the faithful\'s hearts with awe, humility, and "O Lord, have compassion on us, Christ" before receiving Communion.'
+            },
+            {
+                id: 'lo_500_3', points: 500, minTier: 'st_john',
+                prompt: 'Why is the Ethiopian Orthodox Liturgy divided into "Ser\'ate Qidase" (Order of the Liturgy) and "Fire Qidase" (Fruit/Anaphora of the Liturgy)?',
+                answer: 'Ser\'ate Qidase is the shared preparatory & Scripture half, while Fire Qidase changes according to the feast day (one of the 14 Anaphoras)',
+                options: [
+                    'Ser\'ate Qidase is the shared preparatory & Scripture half, while Fire Qidase changes according to the feast day (one of the 14 Anaphoras)',
+                    'Ser\'ate Qidase is only for Saturdays and Fire Qidase is only for Sundays',
+                    'Ser\'ate Qidase is in Amharic and Fire Qidase is in Greek',
+                    'Ser\'ate Qidase is prayed after Communion'
+                ],
+                insight: 'Like a tree and its fruit, the invariant Order (ሥርዓተ ቅዳሴ) leads into the chosen Anaphora (ፍሬ ቅዳሴ) for the day.'
             }
         ],
         loanwords: [
@@ -1243,11 +1679,54 @@
                 insight: 'In native Ge\'ez, "ሃሌ ሉያ" is translated as "ስብሐት ለእግዚአብሔር" (Glory/Praise to the Lord).'
             },
             {
+                id: 'lw_100_2', points: 100, minTier: 'hitsanat',
+                prompt: 'The sacred Hebrew name "አማኑኤል" (Emmanuel), proclaimed at Christmas and in the Liturgy, means what in English?',
+                answer: 'God with us (እግዚአብሔር ምስሌነ)',
+                options: [
+                    'God with us (እግዚአብሔር ምስሌነ)',
+                    'King of Peace',
+                    'Messenger of Light',
+                    'Shepherd of Israel'
+                ],
+                insight: 'Prophesied in Isaiah 7:14 and Matthew 1:23, Emmanuel means "God is with us" (እግዚአብሔር ምስሌነ).'
+            },
+            {
+                id: 'lw_100_3', points: 100, minTier: 'hitsanat',
+                prompt: 'What does the Hebrew palm-branch acclamation "ሆሣዕና" (Hosanna), sung on Palm Sunday and in the Sanctus, literally mean?',
+                answer: 'Save us, we pray! (አድኅን ናሁ)',
+                options: [
+                    'Save us, we pray! (አድኅን ናሁ)',
+                    'Peace on earth',
+                    'Holy, Holy, Holy',
+                    'Give us daily bread'
+                ],
+                insight: 'From Psalm 117:25 LXX (118:25 KJV), "Hosanna in the highest" means "Save now, O Lord!"'
+            },
+            {
                 id: 'lw_200_1', points: 200, minTier: 'st_arsema',
                 prompt: 'From which ancient language does the liturgical chant "ኪርያላይሶን" (Kyrie eleison — Lord have mercy) originate?',
                 answer: 'Greek (Κύριε ἐλέησον)',
                 options: ['Greek (Κύριε ἐλέησον)', 'Latin', 'Syriac', 'Sabaean'],
                 insight: 'ኪርያላይሶን comes from Greek Κύριε ἐλέησον, corresponding to Ge\'ez "እግዚኦ ተሣሃለነ".'
+            },
+            {
+                id: 'lw_200_2', points: 200, minTier: 'st_arsema',
+                prompt: 'The Ge\'ez word "ክርስቶስ" (Krstos — Christ) comes from Greek "Χριστός". What does it mean (and what is its Hebrew twin "Messiah")?',
+                answer: 'The Anointed One (መሲሕ / ቅቡዕ)',
+                options: [
+                    'The Anointed One (መሲሕ / ቅቡዕ)',
+                    'The Firstborn',
+                    'The Judge of All',
+                    'The Good Shepherd'
+                ],
+                insight: 'Christ (Greek) and Messiah (Hebrew) both mean "Anointed One" — in native Ge\'ez, ቅቡዕ (ḳbu\'i).'
+            },
+            {
+                id: 'lw_200_3', points: 200, minTier: 'st_arsema',
+                prompt: 'From which ancient language does the title "ዲያቆን" (Dīyaḳon — Deacon, meaning "servant/minister") enter Ge\'ez?',
+                answer: 'Greek (διάκονος — diakonos)',
+                options: ['Greek (διάκονος — diakonos)', 'Hebrew', 'Latin', 'Coptic'],
+                insight: 'Greek διάκονος (servant/helper) became Ge\'ez ዲያቆን — corresponding to native Ge\'ez ላእክ (minister/servant).'
             },
             {
                 id: 'lw_300_1', points: 300, minTier: 'st_arsema',
@@ -1257,11 +1736,59 @@
                 insight: 'ብሥራት (Bsrat) is the native Ge\'ez word for Good News / Gospel.'
             },
             {
+                id: 'lw_300_2', points: 300, minTier: 'st_arsema',
+                prompt: 'In "ቅዱስ ቅዱስ ቅዱስ እግዚአብሔር ጸባዖት", what does the Hebrew loanword "ጸባዖት" (Tseba\'ot / Sabaoth) mean?',
+                answer: 'Of Hosts / Heavenly Armies (እግዚአ ኃያላን)',
+                options: [
+                    'Of Hosts / Heavenly Armies (እግዚአ ኃያላን)',
+                    'Of Light and Fire',
+                    'Of Eternal Mercy',
+                    'Of the Seven Heavens'
+                ],
+                insight: 'Hebrew Tsəva\'ot ("armies/hosts") names God as Commander of all the angelic hosts of heaven.'
+            },
+            {
+                id: 'lw_300_3', points: 300, minTier: 'st_arsema',
+                prompt: 'The Ge\'ez word "ቍርባን" (Kwirban / Qurban — Eucharist/Offering) comes from Hebrew/Aramaic "Korban". What does it literally mean?',
+                answer: 'An offering / gift brought near to God (መሥዋዕት / መባዕ)',
+                options: [
+                    'An offering / gift brought near to God (መሥዋዕት / መባዕ)',
+                    'A golden crown',
+                    'A sacred candle',
+                    'A pilgrimage journey'
+                ],
+                insight: 'From the Semitic root q-r-b ("to draw near"), Qurban is the sacred offering that draws humanity near to God.'
+            },
+            {
                 id: 'lw_400_1', points: 400, minTier: 'st_john',
                 prompt: 'In the Divine Liturgy, the Holy Spirit is called "ጳራቅሊጦስ" (Paraḳlīṭos, from Greek Παράκλητος). What is the native Ge\'ez word for the Comforter/Consoler?',
                 answer: 'ናዛዚ (Nazazī)',
                 options: ['ናዛዚ (Nazazī)', 'መድኃኒት (Medhanīt)', 'ሊቀ ካህናት (Līḳe Kahnat)', 'ጸባዖት (Tseba\'ot)'],
                 insight: 'In Ge\'ez, ናዛዚ (Nazazī, from ነዘዘ - to comfort/console) translates Paraclete.'
+            },
+            {
+                id: 'lw_400_2', points: 400, minTier: 'st_john',
+                prompt: 'The Greek loanword "ኤጲስቆጶስ" (Epīskoṗos — Bishop) literally means "overseer / guardian". What native Ge\'ez title shares this pastoral meaning?',
+                answer: 'መጋቢ / ጠባቂ (Steward / Guardian)',
+                options: [
+                    'መጋቢ / ጠባቂ (Steward / Guardian)',
+                    'መዘምር (Chanter)',
+                    'ጸሐፊ (Scribe)',
+                    'ነቢይ (Prophet)'
+                ],
+                insight: 'Greek ἐπίσκοπος (epi = over + skopos = watcher) entered Ge\'ez directly from the early Church of Alexandria.'
+            },
+            {
+                id: 'lw_400_3', points: 400, minTier: 'st_john',
+                prompt: 'The Greek liturgical word "Anaphora" (ἀναφορά) literally means "lifting up / offering up". What is its Ge\'ez name in the Missal?',
+                answer: 'አኰቴተ ቍርባን (Offering of Thanksgiving) / ፍሬ ቅዳሴ',
+                options: [
+                    'አኰቴተ ቍርባን (Offering of Thanksgiving) / ፍሬ ቅዳሴ',
+                    'መጽሐፈ ሰዓታት (Book of the Hours)',
+                    'ውዳሴ ማርያም (Praise of Mary)',
+                    'መዝሙረ ዳዊት (Psalter of David)'
+                ],
+                insight: 'Every Anaphora in the Ge\'ez Missal begins with "አኰቴተ ቍርባን" — the Eucharistic lifting-up of thanksgiving.'
             },
             {
                 id: 'lw_500_1', points: 500, minTier: 'st_john',
@@ -1274,6 +1801,30 @@
                     'አኰቴተ ቍርባን — Lifting up of the Offering'
                 ],
                 insight: 'አውሎግዮስ = εὐλόγιος (ቡሩክ / Blessed) and ጌርዮስ = κύριος (እግዚእ / Lord).'
+            },
+            {
+                id: 'lw_500_2', points: 500, minTier: 'st_john',
+                prompt: 'In Apostles-54 we pray "ወፈውሰነ በዝንቱ ጵርስፎራ" (Heal us by this Prosfora). What Greek loanword is "ጵርስፎራ" (Prsfora)?',
+                answer: 'προσφορά (Prosphora — Eucharistic Oblation / Offering)',
+                options: [
+                    'προσφορά (Prosphora — Eucharistic Oblation / Offering)',
+                    'προφήτης (Prophet)',
+                    'πρεσβύτερος (Elder / Priest)',
+                    'παράδεισος (Paradise)'
+                ],
+                insight: 'Greek προσφορά (offering/oblation) survives verbatim in the Ge\'ez Liturgy as ጵርስፎራ (Prsfora)!'
+            },
+            {
+                id: 'lw_500_3', points: 500, minTier: 'st_john',
+                prompt: 'In the Creed and Liturgy, the Aramaic/Syriac word "አባ" (\'Abba) is preserved alongside Ge\'ez "አብ". How is "አባ" still used in the EOTC today?',
+                answer: 'As an affectionate, reverent title for monks, priests, and bishops (e.g., Abba Giyorgis, Abune Mathias)',
+                options: [
+                    'As an affectionate, reverent title for monks, priests, and bishops (e.g., Abba Giyorgis, Abune Mathias)',
+                    'As the name of the church bell',
+                    'As the Ge\'ez word for the Sunday Gospel',
+                    'As the name of the fasting season'
+                ],
+                insight: 'Just as Christ prayed "Abba, Father" (Mark 14:36), Ethiopian Christianity honors spiritual fathers as "Abba" and "Abune" (Our Father).'
             }
         ],
         sacred_icons: [
@@ -1283,6 +1834,30 @@
                 answer: 'Hareg (ሐረግ — meaning "Vine")',
                 options: ['Hareg (ሐረግ — meaning "Vine")', 'Kabba (ካባ)', 'Tsentsel (ጸናጽል)', 'Meqamia (መቋሚያ)'],
                 insight: 'ሐረግ (Hareg) means "vine," reminding us of Christ\'s words in John 15:5: "I am the vine, you are the branches."'
+            },
+            {
+                id: 'si_100_2', points: 100, minTier: 'hitsanat',
+                prompt: 'In Ethiopian Orthodox icons of St. Michael the Archangel (ቅዱስ ሚካኤል), what two items is he often shown holding as leader of the heavenly hosts?',
+                answer: 'A fiery sword (of justice/protection) and scales of mercy or a cross',
+                options: [
+                    'A fiery sword (of justice/protection) and scales of mercy or a cross',
+                    'A fishing net and an oar',
+                    'A shepherd\'s flute and a basket of loaves',
+                    'A carpenter\'s hammer and saw'
+                ],
+                insight: 'St. Michael is the Chief of the Angels (ሊቀ መላእክት) who defends the faithful and intercedes for mercy.'
+            },
+            {
+                id: 'si_100_3', points: 100, minTier: 'hitsanat',
+                prompt: 'In traditional Ethiopian Orthodox icons of St. Mary "With Her Beloved Son" (ምስለ ፍቁር ወልዳ), who is Our Lady holding in her arms?',
+                answer: 'The Christ Child (Jesus Christ), flanked by Archangels Michael and Gabriel',
+                options: [
+                    'The Christ Child (Jesus Christ), flanked by Archangels Michael and Gabriel',
+                    'St. John the Baptist alone',
+                    'King Solomon holding a scroll',
+                    'The twelve Apostles in a boat'
+                ],
+                insight: 'In EOTC iconography, St. Mary always points to and holds her Beloved Son, flanked by Archangels Michael and Gabriel.'
             },
             {
                 id: 'si_200_1', points: 200, minTier: 'st_arsema',
@@ -1297,11 +1872,59 @@
                 insight: 'Celebrated on Yekatit 16, Kidane Mihret (Covenant of Mercy) is a central pillar of Ethiopian Orthodox devotion.'
             },
             {
+                id: 'si_200_2', points: 200, minTier: 'st_arsema',
+                prompt: 'In classic Ethiopian Orthodox icons, why are saints and angels always painted facing straight forward with large, luminous eyes (while wicked figures are painted in side profile)?',
+                answer: 'Full-face eyes invite spiritual communion and show the saints\' inner light watching over us in prayer',
+                options: [
+                    'Full-face eyes invite spiritual communion and show the saints\' inner light watching over us in prayer',
+                    'Because medieval artists forgot how to draw side profiles',
+                    'Only to save yellow and red ink on parchment',
+                    'Because church law forbade painting hats or crowns'
+                ],
+                insight: 'Ethiopian iconographic theology intentionally paints holy figures full-face so we meet their prayerful gaze directly.'
+            },
+            {
+                id: 'si_200_3', points: 200, minTier: 'st_arsema',
+                prompt: 'In icons of St. George of Lydda (ቅዱስ ጊዮርጊስ), what creature is he shown spearing from his white horse to rescue Birutawit?',
+                answer: 'A dragon (symbolizing Satan and evil defeated by the Cross)',
+                options: [
+                    'A dragon (symbolizing Satan and evil defeated by the Cross)',
+                    'A giant eagle',
+                    'A sea whale',
+                    'A lion in the desert'
+                ],
+                insight: 'St. George, the "Star of the Martyrs," represents the triumph of Christian faith over every demonic power.'
+            },
+            {
                 id: 'si_300_1', points: 300, minTier: 'st_arsema',
                 prompt: 'In the icon "Covenant of Mercy with Psalm 44," which Old Testament King and Psalmist is depicted playing the harp (በገና) beside St. Mary, quoting "Listen, my daughter, and see..."?',
                 answer: 'King David (ንጉሥ ዳዊት)',
                 options: ['King David (ንጉሥ ዳዊት)', 'Prophet Moses (ነቢይ ሙሴ)', 'Prophet Elijah (ነቢይ ኤልያስ)', 'King Ezana'],
                 insight: 'King David, ancestor of the Virgin Mary, prophesies of her in Psalm 44:10–11 LXX (45:10–11 KJV): "ስምዒ ወለትየ ወርእዪ ወአጽምዒ እዝነኪ."'
+            },
+            {
+                id: 'si_300_2', points: 300, minTier: 'st_arsema',
+                prompt: 'Which three liturgical instruments are famously depicted in icons of St. Yared (ቅዱስ ያሬድ) chanting before Emperor Gebre Mesqel?',
+                answer: 'Tsenatsil (sistrum), Kebero (drum), and Meqamia (prayer staff)',
+                options: [
+                    'Tsenatsil (sistrum), Kebero (drum), and Meqamia (prayer staff)',
+                    'Violin, trumpet, and organ',
+                    'Flute, cymbal, and bell only',
+                    'Harp, lute, and tambourine'
+                ],
+                insight: 'St. Yared\'s liturgical instruments accompany Zema chant in the Qene Mahlet to this very day.'
+            },
+            {
+                id: 'si_300_3', points: 300, minTier: 'st_arsema',
+                prompt: 'What sacred material ("ብራና" / Branna) were ancient Ethiopian illuminated prayer books and Gospel manuscripts traditionally written on?',
+                answer: 'Hand-prepared parchment made from animal skin (goatskin or calfskin)',
+                options: [
+                    'Hand-prepared parchment made from animal skin (goatskin or calfskin)',
+                    'Bamboo wood panels',
+                    'Clay tablets baked in kilns',
+                    'Cotton paper imported from Europe'
+                ],
+                insight: 'Ethiopian scribes (ቁም ጸሐፊያን) prepared durable branna parchment and natural mineral/plant inks that have lasted centuries!'
             },
             {
                 id: 'si_400_1', points: 400, minTier: 'st_john',
@@ -1316,6 +1939,30 @@
                 insight: 'From the Silus Kidus caption: "ሦስትነታቸው በገጽ በአካል በስም ነው፤ አንድነታቸው በባሕርይ በህልውና በመለኮት ነው።"'
             },
             {
+                id: 'si_400_2', points: 400, minTier: 'st_john',
+                prompt: 'In Ethiopian illuminated manuscripts, why are the names of God, Jesus Christ, and St. Mary often written in bright red ink ("ቀይ ቀለም" / Rubrication)?',
+                answer: 'To give visible honor to sacred names, speaker cues, and Christ\'s redeeming Blood',
+                options: [
+                    'To give visible honor to sacred names, speaker cues, and Christ\'s redeeming Blood',
+                    'Because black ink was more expensive than red ink',
+                    'To mark verses that should be skipped',
+                    'Only to show page numbers'
+                ],
+                insight: 'Mount of Mercy continues this living Ethiopian manuscript tradition with its Rubrication setting!'
+            },
+            {
+                id: 'si_400_3', points: 400, minTier: 'st_john',
+                prompt: 'In the icon of the Holy Family\'s Flight into Egypt (ስደተ ማርያም), who accompanies St. Mary, the Christ Child, and St. Joseph on their three-year exile?',
+                answer: 'Salome (ሰሎሜ) — often guided by Archangel Uriel or Gabriel',
+                options: [
+                    'Salome (ሰሎሜ) — often guided by Archangel Uriel or Gabriel',
+                    'St. Peter and St. Paul',
+                    'King Herod\'s soldiers',
+                    'Prophet Daniel'
+                ],
+                insight: 'Commemorated during the Season of Flowers (ዘመነ ጽጌ, Meskerem 26 – Hidar 5), the Holy Family\'s exile is deeply beloved in the EOTC.'
+            },
+            {
                 id: 'si_500_1', points: 500, minTier: 'st_john',
                 prompt: 'In the 18th-century Gondarine manuscript icon of St. Ephrem on Thursday, what humble profession is the Syrian saint next to St. Ephrem practicing?',
                 answer: 'A potter making clay vessels ("The Syrian Potter\'s Poems")',
@@ -1326,6 +1973,30 @@
                     'A shepherd tending sheep in Bethlehem'
                 ],
                 insight: 'From PEMM Story ID 14: St. Ephrem meets a humble Syrian potter who composes hymns to Our Lady while shaping clay!'
+            },
+            {
+                id: 'si_500_2', points: 500, minTier: 'st_john',
+                prompt: 'In the Gondarine icon of the Holy Trinity (ሥላሴ), why are the three identical venerable figures each shown holding a globe (orb of the world) in one hand?',
+                answer: 'To show that Father, Son, and Holy Spirit are co-equal and co-eternal Creators who jointly sustain the entire universe',
+                options: [
+                    'To show that Father, Son, and Holy Spirit are co-equal and co-eternal Creators who jointly sustain the entire universe',
+                    'To represent the three Wise Men bringing gifts',
+                    'To show the sun, moon, and stars separately',
+                    'To symbolize three earthly kingdoms'
+                ],
+                insight: 'This unique Ethiopian iconographic motif visually teaches Nicene co-equality of the Three Divine Persons.'
+            },
+            {
+                id: 'si_500_3', points: 500, minTier: 'st_john',
+                prompt: 'Which famous 6th-century illuminated Gospel books preserved in Tigray, Ethiopia are among the oldest surviving illustrated Christian manuscripts in the world?',
+                answer: 'The Abba Garima Gospels (ወንጌለ አባ ገሪማ)',
+                options: [
+                    'The Abba Garima Gospels (ወንጌለ አባ ገሪማ)',
+                    'The Book of Kells',
+                    'The Codex Sinaiticus',
+                    'The Lindisfarne Gospels'
+                ],
+                insight: 'Radiocarbon-dated to roughly 390–650 AD, the Abba Garima Gospels showcase Ethiopia\'s ancient Christian manuscript heritage.'
             }
         ],
         psalms_athanasius: [
@@ -1337,11 +2008,39 @@
                 insight: '፩ = 1, ፪ = 2, ፫ = 3, ፬ = 4, ፭ = 5, ፮ = 6, ፯ = 7, ፰ = 8, ፱ = 9, ፲ = 10.'
             },
             {
+                id: 'pa_100_2', points: 100, minTier: 'hitsanat',
+                prompt: 'Which beloved Psalm begins "The Lord is my Shepherd; I shall not want" ("እግዚአብሔር ይርዕየኒ ወአልቦ ዘየኃጥአኒ")?',
+                answer: 'Psalm 22 LXX (Psalm 23 KJV)',
+                options: ['Psalm 22 LXX (Psalm 23 KJV)', 'Psalm 1', 'Psalm 150', 'Psalm 117'],
+                insight: 'In the Ge\'ez/LXX Psalter, the Shepherd Psalm is Psalm 22 (መዝሙር ፳፪), corresponding to Psalm 23 in KJV/NKJV.'
+            },
+            {
+                id: 'pa_100_3', points: 100, minTier: 'hitsanat',
+                prompt: 'What numbers do the Ethiopic numerals "፯" and "፲" represent?',
+                answer: '7 and 10',
+                options: ['7 and 10', '4 and 8', '12 and 20', '50 and 100'],
+                insight: '፯ = 7 (days of creation & canonical hours of prayer) and ፲ = 10 (Ten Commandments).'
+            },
+            {
                 id: 'pa_200_1', points: 200, minTier: 'st_arsema',
                 prompt: 'According to St. Athanasius\' Guide to the Psalms, which famous Psalm of repentance did King David pray when he repented before God ("Have mercy upon me, O God, according to Your lovingkindness")?',
                 answer: 'Psalm 50 LXX (Psalm 51 KJV)',
                 options: ['Psalm 50 LXX (Psalm 51 KJV)', 'Psalm 1', 'Psalm 150', 'Psalm 100'],
                 insight: 'Psalm 50 (LXX/Ge\'ez) — "ተሣሃለኒ እግዚኦ በከመ ዓቢይ ምሕረትከ" — is prayed daily in Morning Prayer!'
+            },
+            {
+                id: 'pa_200_2', points: 200, minTier: 'st_arsema',
+                prompt: 'Which Psalm of protection ("He who dwells in the shelter of the Most High...") does the Church pray at bedtime and in times of fear?',
+                answer: 'Psalm 90 LXX (Psalm 91 KJV)',
+                options: ['Psalm 90 LXX (Psalm 91 KJV)', 'Psalm 15', 'Psalm 136', 'Psalm 1'],
+                insight: 'Psalm 90 LXX ("ዘየኃድር በረድኤተ ልዑል") promises that God commands His angels to guard us in all our ways.'
+            },
+            {
+                id: 'pa_200_3', points: 200, minTier: 'st_arsema',
+                prompt: 'What number does the Ethiopic numeral "፲፪" represent (the number of the Holy Apostles)?',
+                answer: '12 (፲ = 10 + ፪ = 2)',
+                options: ['12 (፲ = 10 + ፪ = 2)', '21', '102', '22'],
+                insight: 'Ethiopic numerals combine tens and ones side-by-side: ፲ (10) + ፪ (2) = ፲፪ (12).'
             },
             {
                 id: 'pa_300_1', points: 300, minTier: 'st_arsema',
@@ -1356,6 +2055,20 @@
                 insight: 'In Ge\'ez numerals, ፲ = 10, ፶ = 50, and ፻ = 100. The Ge\'ez Psalter includes Psalm 151 ("አነ ንኡስ እምአኃውየ").'
             },
             {
+                id: 'pa_300_2', points: 300, minTier: 'st_arsema',
+                prompt: 'Which joyful Psalm repeats the refrain "For His mercy endures forever" ("እስመ ለዓለም ምሕረቱ") in every single verse?',
+                answer: 'Psalm 135 LXX (Psalm 136 KJV)',
+                options: ['Psalm 135 LXX (Psalm 136 KJV)', 'Psalm 22 LXX', 'Psalm 50 LXX', 'Psalm 117 LXX'],
+                insight: 'Psalm 135 LXX recounts God\'s creation and deliverance of Israel with the rhythmic refrain "እስመ ለዓለም ምሕረቱ."'
+            },
+            {
+                id: 'pa_300_3', points: 300, minTier: 'st_arsema',
+                prompt: 'What number does the Ethiopic numeral "፵" represent (the number of days Moses, Elijah, and Christ fasted)?',
+                answer: '40',
+                options: ['40', '4', '14', '400'],
+                insight: 'The Ethiopic tens are: ፲=10, ፳=20, ፴=30, ፵=40, ፶=50, ፷=60, ፸=70, ፹=80, ፺=90.'
+            },
+            {
                 id: 'pa_400_1', points: 400, minTier: 'st_john',
                 prompt: 'For most Psalms between Psalm 10 and Psalm 146, how does the Septuagint / Ge\'ez (LXX) chapter number compare to the Masoretic / English (KJV/NKJV) chapter number?',
                 answer: 'The Ge\'ez / Septuagint (LXX) number is 1 less than the English (KJV/NKJV) number (e.g., Psalm 22 LXX = Psalm 23 KJV)',
@@ -1368,6 +2081,30 @@
                 insight: 'Because the Septuagint and Ge\'ez Bible combine Psalms 9 and 10 into a single Psalm, LXX numbering is 1 behind MT from Psalm 10 to 146!'
             },
             {
+                id: 'pa_400_2', points: 400, minTier: 'st_john',
+                prompt: 'In the traditional Ethiopian Psalter ("መዝሙረ ዳዊት"), what biblical hymns immediately follow Psalm 151 before Wudase Maryam?',
+                answer: 'The 15 Songs of the Prophets (መኃልየ ነቢያት) and the Song of Songs',
+                options: [
+                    'The 15 Songs of the Prophets (መኃልየ ነቢያት) and the Song of Songs',
+                    'The Epistles of St. Paul',
+                    'The Book of Genesis',
+                    'The Book of Revelation'
+                ],
+                insight: 'The Dawit (Psalter) includes the 151 Psalms, the 15 biblical canticles (Moses, Hannah, Isaiah, Jonah, Three Holy Youth, Mary, Zechariah, Simeon), Song of Songs, Wudase Maryam, and Anqetse Birhan.'
+            },
+            {
+                id: 'pa_400_3', points: 400, minTier: 'st_john',
+                prompt: 'To whom did St. Athanasius of Alexandria write his famous 4th-century letter explaining which Psalm to pray for every emotion and trial of the soul?',
+                answer: 'Marcellinus ("Letter to Marcellinus on the Interpretation of the Psalms")',
+                options: [
+                    'Marcellinus ("Letter to Marcellinus on the Interpretation of the Psalms")',
+                    'Emperor Constantine',
+                    'St. Anthony the Great',
+                    'King Ezana of Aksum'
+                ],
+                insight: 'St. Athanasius taught that while other Bible books speak TO us, the Psalms become our own words spoken back TO God!'
+            },
+            {
                 id: 'pa_500_1', points: 500, minTier: 'st_john',
                 prompt: 'In Psalm 118:164 LXX (119:164 KJV) — the verse on the footer of Mount of Mercy ("ስብዐ ለዕለትየ እሴብሐከ") — how many times a day does the Psalmist praise God, inspiring the 7 canonical hours of prayer?',
                 answer: 'Seven times a day ("ስብዐ ለዕለትየ")',
@@ -1378,6 +2115,30 @@
                     'Twelve times a year'
                 ],
                 insight: '"ስብዐ ለዕለትየ እሴብሐከ" — "Seven times a day I praise You" (Psalm 118:164 LXX).'
+            },
+            {
+                id: 'pa_500_2', points: 500, minTier: 'st_john',
+                prompt: 'What is the subject of Psalm 151 — preserved in the Ge\'ez and Septuagint Psalter ("አነ ንኡስ እምአኃውየ" — "I was small among my brothers")?',
+                answer: 'Young David tending his father\'s sheep, being anointed by Samuel, and defeating Goliath',
+                options: [
+                    'Young David tending his father\'s sheep, being anointed by Samuel, and defeating Goliath',
+                    'King Solomon dedicating the Temple in Jerusalem',
+                    'Prophet Daniel in the lions\' den',
+                    'The return of Israel from Babylon'
+                ],
+                insight: 'Found in the Dead Sea Scrolls, the Septuagint, and the Ge\'ez Bible, Psalm 151 celebrates God choosing the humble shepherd David.'
+            },
+            {
+                id: 'pa_500_3', points: 500, minTier: 'st_john',
+                prompt: 'Which Psalm does St. Athanasius prescribe in Section 14 of his Letter to Marcellinus "if you are being persecuted by your own people, and have many who rise up against you"?',
+                answer: 'Psalm 3 (David\'s psalm when fleeing Absalom)',
+                options: [
+                    'Psalm 3 (David\'s psalm when fleeing Absalom)',
+                    'Psalm 100',
+                    'Psalm 150',
+                    'Psalm 116'
+                ],
+                insight: 'Psalm 3 ("Lord, how they have increased who trouble me... But You, O Lord, are a shield for me") was composed when David fled Absalom.'
             }
         ]
     };

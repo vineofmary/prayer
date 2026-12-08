@@ -182,6 +182,59 @@ describe('Learning & Games Module, Interlinear Ge\'ez, and Header/Sidebar Reorga
 
       state.selectedClassId = 'st_michael';
     });
+
+    it('Generate New Board button visibly rotates categories and serves fresh non-repeating clues across clicks', () => {
+      // Every curated category must have at least 3 clues per point tier (100..500)
+      for (const [catId, clues] of Object.entries(lexicon.CURATED_JEOPARDY_CLUES)) {
+        for (const pts of [100, 200, 300, 400, 500]) {
+          const tierCount = clues.filter(c => c.points === pts).length;
+          expect(tierCount, `${catId} @ ${pts}pts`).toBeGreaterThanOrEqual(3);
+        }
+      }
+
+      learning.toggleLearningMode(true);
+      const learningView = document.getElementById('learning-view');
+      const state = learning.getState();
+      state.selectedClassId = 'st_michael';
+      state.activeTab = 'jeopardy';
+      state.userCustomizedCategories = false;
+      state.prioritizeSelectedReadings = true;
+      learning.buildProceduralJeopardyBoard();
+
+      const board1 = learning.getState().jeopardyBoard.map(col => ({
+        categoryId: col.categoryId,
+        clueIds: col.clues.map(c => c.id)
+      }));
+      const board1ClueIds = new Set(board1.flatMap(c => c.clueIds));
+      const board1CatIds = board1.map(c => c.categoryId);
+
+      // Re-render and click the real "Generate New Board" button
+      const jeopardyTabBtn = learningView.querySelector('[data-tab="jeopardy"]');
+      if (jeopardyTabBtn) jeopardyTabBtn.click();
+
+      const newBoardBtn = learningView.querySelector('#jeopardy-new-board-btn');
+      expect(newBoardBtn).not.toBeNull();
+      newBoardBtn.click();
+
+      const board2 = learning.getState().jeopardyBoard.map(col => ({
+        categoryId: col.categoryId,
+        clueIds: col.clues.map(c => c.id)
+      }));
+      const board2ClueIds = board2.flatMap(c => c.clueIds);
+      const board2CatIds = board2.map(c => c.categoryId);
+
+      // Categories should rotate (bringing in unseen categories while keeping active_lectionary first)
+      expect(board2CatIds[0]).toBe('active_lectionary');
+      expect(board2CatIds).not.toEqual(board1CatIds);
+
+      // Every clue on the new board should be fresh compared to the previous board
+      const overlapCount = board2ClueIds.filter(id => board1ClueIds.has(id)).length;
+      expect(overlapCount).toBe(0);
+
+      // Button shows immediate confirmation feedback
+      const refreshedBtn = document.querySelector('#jeopardy-new-board-btn');
+      expect(refreshedBtn.textContent).toBe('✓ New Board!');
+    });
   });
 
   describe('Refined Learning Games UI, Mascot, Themes, Scoreboard, and Tab Filtering', () => {

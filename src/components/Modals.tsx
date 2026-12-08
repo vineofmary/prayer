@@ -295,20 +295,20 @@ export const Modals: React.FC = () => {
                     <img src="/img/Abune-Theophilus.png" alt="Portrait of His Grace Abune Theophilus" className="hierarchy-portrait-img" loading="lazy" />
                   </button>
                   <div className="hierarchy-card-title">His Grace Abune Theophilus</div>
-                  <div className="hierarchy-card-role">Archbishop of the Diocese of Northern California, Nevada, and Arizona</div>
+                  <div className="hierarchy-card-role">Archbishop of Northern California, Nevada, and Arizona</div>
                 </div>
 
                 <div className="hierarchy-card">
-                  <button type="button" className="hierarchy-portrait-wrap hierarchy-portrait-btn" aria-label="Expand full portrait of Qomos Abba Tesfa-Maryam" title="Click to view full portrait">
-                    <img src="/img/Qomos-Abba-Tesfa-Maryam.png?v=2" alt="Portrait of Qomos Abba Tesfa-Maryam" className="hierarchy-portrait-img" loading="lazy" />
+                  <button type="button" className="hierarchy-portrait-wrap hierarchy-portrait-btn" aria-label="Expand full portrait of His Reverence Abba Tesfa-Maryam" title="Click to view full portrait">
+                    <img src="/img/Qomos-Abba-Tesfa-Maryam.png?v=2" alt="Portrait of His Reverence Abba Tesfa-Maryam" className="hierarchy-portrait-img" loading="lazy" />
                   </button>
-                  <div className="hierarchy-card-title">Qomos Abba Tesfa-Maryam</div>
-                  <div className="hierarchy-card-role">Administrator and Archpriest of Oakland DMKM EOTC</div>
+                  <div className="hierarchy-card-title">His Reverence Abba Tesfa-Maryam</div>
+                  <div className="hierarchy-card-role">Archpriest (<em>Qomos</em>), Messenger of Peace (<em>Mel’ake Selam</em>), and Administrator of Oakland DMKM EOTC</div>
                 </div>
               </div>
 
               <div className="spiritual-father-attribution-box">
-                This spiritual service is made with love, for the glory of God and His saints, under the spiritual guidance of <strong>Liqe Siyuman Kesis Nebiyou Elias Abebe</strong>, by the sinful and weak servants, Gebre-Selassie, Atsede-Maryam, and Habte-Gabriel. We have prepared this for you to the extent of the strength and ability God has given us, so behold, receive it in love. To all previous servants who labored to preserve, compile, translate, and publish the prayers of the Church, we offer our gratitude.
+                This spiritual service is made with love, for the glory of God and His saints, under the spiritual guidance of the <strong>Chief of the Appointed Ones (<em>Liqe Siyuman</em>) Kesis Nebiyou Elias Abebe</strong>, by the sinful and weak servants, Gebre-Selassie, Atsede-Maryam, and Habte-Gabriel. We have prepared this for you to the extent of the strength and ability God has given us, so behold, receive it in love. To all previous servants who labored to preserve, compile, translate, and publish the prayers of the Church, we offer our gratitude.
               </div>
 
               <div className="parish-support-zelle-box web-only-zelle" id="about-parish-zelle-box">

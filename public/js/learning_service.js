@@ -24,7 +24,7 @@
 
     const STORAGE_KEY_SETTINGS = 'mom_learning_settings_v1';
     const STORAGE_KEY_JEOPARDY_HISTORY = 'mom_jeopardy_played_clues_v1';
-    const MAX_HISTORY_IDS = 120;
+    const MAX_HISTORY_IDS = 240;
 
     const DEFAULT_TEAMS = [
         { name: 'Team #1', score: 0 },
@@ -76,8 +76,12 @@
 
         // Jeopardy state
         selectedCategoryIds: ['active_lectionary', 'geez_vocab', 'qidase_responses', 'liturgy_order', 'loanwords'],
+        userCustomizedCategories: false,
         prioritizeSelectedReadings: true,
         jeopardyBoard: [], // Array of { categoryId, title, ethiopic, clues: [...] }
+        jeopardyBoardVersion: 0,
+        lectionaryVariantOffset: 0,
+        boardJustRefreshed: false,
         activeClue: null, // { colIdx, rowIdx, categoryTitle, clue, showOptions, revealedAnswer, pickedOption }
         showCategoryPickerModal: false,
         playedClueIds: [],
@@ -136,8 +140,11 @@
                 }
                 state.celebrationEffects = true;
                 if (Array.isArray(parsed.teams) && parsed.teams.length >= 4) state.teams = parsed.teams;
-                if (Array.isArray(parsed.selectedCategoryIds) && parsed.selectedCategoryIds.length >= 3) {
+                if (Array.isArray(parsed.selectedCategoryIds) && parsed.selectedCategoryIds.length >= 1) {
                     state.selectedCategoryIds = parsed.selectedCategoryIds;
+                }
+                if (typeof parsed.userCustomizedCategories === 'boolean') {
+                    state.userCustomizedCategories = parsed.userCustomizedCategories;
                 }
             }
             const rawHistory = localStorage.getItem(STORAGE_KEY_JEOPARDY_HISTORY);
@@ -160,7 +167,8 @@
                 gameTheme: state.gameTheme,
                 celebrationEffects: state.celebrationEffects,
                 teams: state.teams,
-                selectedCategoryIds: state.selectedCategoryIds
+                selectedCategoryIds: state.selectedCategoryIds,
+                userCustomizedCategories: state.userCustomizedCategories
             }));
         } catch (e) {}
     }
@@ -192,7 +200,8 @@
     // ========================================================================
     // DYNAMIC CLUE GENERATOR FROM SELECTED LITURGICAL READINGS IN THE APP
     // ========================================================================
-    function generateSelectedReadingsClues() {
+    function generateSelectedReadingsClues(variantOffset = 0) {
+        const variant = ((Number(variantOffset) || 0) % 3 + 3) % 3;
         const clues = [];
         const appBridge = (typeof window !== 'undefined' && window.__mountOfMercy) ? window.__mountOfMercy : null;
         const snapshot = (appBridge && typeof appBridge.getActiveLectionaryReadingsSnapshot === 'function')
@@ -209,41 +218,107 @@
             morningGospel: 'Matthew 24:30-36'
         };
 
-        // 1. 100 pts: Holy Gospel Book & Evangelist identification
+        // 1. 100 pts: Holy Gospel Book, Evangelist & Liturgical Practice
         const gospelRef = refs.gospel || 'Luke 18:1-9';
         const gospelBookMatch = gospelRef.match(/^(Matthew|Mark|Luke|John)/i);
         const gospelEvangelist = gospelBookMatch ? gospelBookMatch[1] : 'Luke';
         const allEvangelists = ['Matthew', 'Mark', 'Luke', 'John'];
-        clues.push({
-            id: 'dyn_gospel_' + gospelRef.replace(/\s+/g, '_'),
-            points: 100,
-            minTier: 'hitsanat',
-            prompt: 'In today\'s selected Divine Liturgy readings (' + gospelRef + '), from which of the Four Evangelists is the Holy Gospel proclaimed?',
-            answer: 'St. ' + gospelEvangelist + ' (' + gospelRef + ')',
-            options: allEvangelists.map(ev => 'St. ' + ev + ' (' + gospelRef + ')'),
-            insight: 'Today\'s appointed Liturgy Gospel reading in the app is ' + gospelRef + ', proclaimed from the Gospel according to St. ' + gospelEvangelist + '.'
-        });
+        const evangelistSymbols = {
+            Matthew: 'Human / Angelic Face (Christ\'s Incarnation)',
+            Mark: 'Winged Lion (Christ\'s Royal Resurrection)',
+            Luke: 'Winged Ox (Christ\'s Priestly Sacrifice)',
+            John: 'Soaring Eagle (Christ\'s Lofty Divinity)'
+        };
+        if (variant === 0) {
+            clues.push({
+                id: 'dyn_gospel_' + gospelRef.replace(/\s+/g, '_'),
+                points: 100,
+                minTier: 'hitsanat',
+                prompt: 'In today\'s selected Divine Liturgy readings (' + gospelRef + '), from which of the Four Evangelists is the Holy Gospel proclaimed?',
+                answer: 'St. ' + gospelEvangelist + ' (' + gospelRef + ')',
+                options: allEvangelists.map(ev => 'St. ' + ev + ' (' + gospelRef + ')'),
+                insight: 'Today\'s appointed Liturgy Gospel reading in the app is ' + gospelRef + ', proclaimed from the Gospel according to St. ' + gospelEvangelist + '.'
+            });
+        } else if (variant === 1) {
+            const symAnswer = evangelistSymbols[gospelEvangelist] || evangelistSymbols.Luke;
+            clues.push({
+                id: 'dyn_gospel_v1_' + gospelRef.replace(/\s+/g, '_'),
+                points: 100,
+                minTier: 'hitsanat',
+                prompt: 'Today\'s Liturgy Gospel is ' + gospelRef + ' (St. ' + gospelEvangelist + '). Which of the Four Living Creatures is the traditional iconographic symbol of St. ' + gospelEvangelist + '?',
+                answer: symAnswer,
+                options: Object.values(evangelistSymbols),
+                insight: 'The Four Evangelists are represented by the Four Living Creatures of Ezekiel 1 and Revelation 4: Matthew (Human), Mark (Lion), Luke (Ox), and John (Eagle).'
+            });
+        } else {
+            clues.push({
+                id: 'dyn_gospel_v2_' + gospelRef.replace(/\s+/g, '_'),
+                points: 100,
+                minTier: 'hitsanat',
+                prompt: 'Who proclaims today\'s Holy Gospel (' + gospelRef + ') during the Qidase, and what do the faithful hold or do while listening?',
+                answer: 'The Chief Priest proclaims it while all stand reverently with lighted candles/tapers',
+                options: [
+                    'The Chief Priest proclaims it while all stand reverently with lighted candles/tapers',
+                    'The Subdeacon reads it silently while everyone sits',
+                    'It is read only at the very end after dismissal',
+                    'Only the choir sings it from behind a closed door'
+                ],
+                insight: 'Because the Gospel (' + gospelRef + ') contains the living words of Christ, the Chief Priest proclaims it with candles and incense.'
+            });
+        }
 
-        // 2. 200 pts: Pauline Epistle Book identification
+        // 2. 200 pts: Pauline Epistle identification & liturgical role
         const paulineRef = refs.pauline || 'Romans 9:17-30';
         const paulineBook = paulineRef.replace(/\s+\d+:.*$/, '').trim();
         const paulineDistractors = ['Romans', '1 Corinthians', 'Ephesians', 'Hebrews', 'Galatians', 'Philippians']
             .filter(b => b.toLowerCase() !== paulineBook.toLowerCase())
             .slice(0, 3);
-        clues.push({
-            id: 'dyn_pauline_' + paulineRef.replace(/\s+/g, '_'),
-            points: 200,
-            minTier: 'hitsanat',
-            prompt: 'Today\'s selected Pauline Epistle reading is "' + paulineRef + '". To which church or recipient did St. Paul write this epistle, and when is it read in the Qidase?',
-            answer: paulineBook + ' — Read as the 1st Scripture reading of the Divine Liturgy',
-            options: shuffleArray([
-                paulineBook + ' — Read as the 1st Scripture reading of the Divine Liturgy',
-                ...paulineDistractors.map(d => d + ' — Read after the Gospel')
-            ]),
-            insight: 'St. Paul\'s Epistle (' + paulineRef + ') is always the first of the five lectionary readings in the Qidase.'
-        });
+        if (variant === 0) {
+            clues.push({
+                id: 'dyn_pauline_' + paulineRef.replace(/\s+/g, '_'),
+                points: 200,
+                minTier: 'hitsanat',
+                prompt: 'Today\'s selected Pauline Epistle reading is "' + paulineRef + '". To which church or recipient did St. Paul write this epistle, and when is it read in the Qidase?',
+                answer: paulineBook + ' — Read as the 1st Scripture reading of the Divine Liturgy',
+                options: shuffleArray([
+                    paulineBook + ' — Read as the 1st Scripture reading of the Divine Liturgy',
+                    ...paulineDistractors.map(d => d + ' — Read after the Gospel')
+                ]),
+                insight: 'St. Paul\'s Epistle (' + paulineRef + ') is always the first of the five lectionary readings in the Qidase.'
+            });
+        } else if (variant === 1) {
+            clues.push({
+                id: 'dyn_pauline_v1_' + paulineRef.replace(/\s+/g, '_'),
+                points: 200,
+                minTier: 'hitsanat',
+                prompt: 'Who reads today\'s Pauline Epistle (' + paulineRef + ') in the Divine Liturgy, and what is its Ge\'ez liturgical title?',
+                answer: 'The Chief Deacon — titled መልእክተ ጳውሎስ (Mel\'ikte Pawlos)',
+                options: [
+                    'The Chief Deacon — titled መልእክተ ጳውሎስ (Mel\'ikte Pawlos)',
+                    'The Assistant Priest — titled ግብረ ሐዋርያት (Gbre Ḥawaryat)',
+                    'The Bishop only — titled ጸሎተ ኪዳን (Tselote Kīdan)',
+                    'The Choir Leader — titled ውዳሴ ማርያም (Wdase Maryam)'
+                ],
+                insight: 'In the EOTC Qidase, the Chief Deacon proclaims the Pauline Epistle (' + paulineRef + ') as the very first New Testament reading.'
+            });
+        } else {
+            clues.push({
+                id: 'dyn_pauline_v2_' + paulineRef.replace(/\s+/g, '_'),
+                points: 200,
+                minTier: 'hitsanat',
+                prompt: 'Immediately after today\'s Pauline Epistle (' + paulineRef + '), which of the five Liturgy Scripture readings comes 2nd?',
+                answer: 'The Universal / Catholic Epistle (' + (refs.universal || 'Universal Epistle') + ')',
+                options: [
+                    'The Universal / Catholic Epistle (' + (refs.universal || 'Universal Epistle') + ')',
+                    'The Holy Gospel (' + gospelRef + ')',
+                    'The Dismissal Blessing',
+                    'The Prayer of Penitence'
+                ],
+                insight: 'The fixed 5-step Liturgy of the Word order is: (1) Pauline → (2) Universal Epistle → (3) Acts → (4) Misbak Psalm → (5) Holy Gospel.'
+            });
+        }
 
-        // 3. 300 pts: Universal Epistle Author Attribution
+        // 3. 300 pts: Universal Epistle Author & Order
         const universalRef = refs.universal || 'Jude 1:6-14';
         const univBook = universalRef.replace(/\s+\d+:.*$/, '').trim();
         let univAuthor = 'Jude';
@@ -260,21 +335,53 @@
             univAuthor = 'James';
         }
         const actsLabel = refs.acts || 'Acts';
-        const univAnswer = 'Apostle ' + univAuthor + ' (' + universalRef + ') — followed by Acts (' + actsLabel + ')';
-        clues.push({
-            id: 'dyn_universal_' + universalRef.replace(/\s+/g, '_'),
-            points: 300,
-            minTier: 'st_arsema',
-            prompt: 'Today\'s selected Universal (Catholic) Epistle is ' + universalRef + '. Which Apostle authored this epistle, and what comes immediately after it in the Liturgy?',
-            answer: univAnswer,
-            options: [
-                univAnswer,
-                'St. Paul — followed by the Prayer of the Covenant',
-                'St. Luke — followed by the Dismissal Blessing',
-                'King David — followed by the Nicene Creed'
-            ],
-            insight: 'The Universal Epistle (' + universalRef + ') is the 2nd reading of the Qidase and is followed immediately by Acts of the Apostles (' + actsLabel + ').'
-        });
+        if (variant === 0) {
+            const univAnswer = 'Apostle ' + univAuthor + ' (' + universalRef + ') — followed by Acts (' + actsLabel + ')';
+            clues.push({
+                id: 'dyn_universal_' + universalRef.replace(/\s+/g, '_'),
+                points: 300,
+                minTier: 'st_arsema',
+                prompt: 'Today\'s selected Universal (Catholic) Epistle is ' + universalRef + '. Which Apostle authored this epistle, and what comes immediately after it in the Liturgy?',
+                answer: univAnswer,
+                options: [
+                    univAnswer,
+                    'St. Paul — followed by the Prayer of the Covenant',
+                    'St. Luke — followed by the Dismissal Blessing',
+                    'King David — followed by the Nicene Creed'
+                ],
+                insight: 'The Universal Epistle (' + universalRef + ') is the 2nd reading of the Qidase and is followed immediately by Acts of the Apostles (' + actsLabel + ').'
+            });
+        } else if (variant === 1) {
+            clues.push({
+                id: 'dyn_universal_v1_' + universalRef.replace(/\s+/g, '_'),
+                points: 300,
+                minTier: 'st_arsema',
+                prompt: 'Why are books like today\'s reading "' + universalRef + '" (by St. ' + univAuthor + ') called "Universal" (Catholic) Epistles in the Liturgy?',
+                answer: 'Because they were addressed to the universal Church everywhere, not just one single city',
+                options: [
+                    'Because they were addressed to the universal Church everywhere, not just one single city',
+                    'Because they were written in Old Testament times before Christ',
+                    'Because they are read only once a year on Easter',
+                    'Because they contain only Psalms and hymns'
+                ],
+                insight: 'The seven Universal Epistles (James, 1–2 Peter, 1–3 John, and Jude) address believers across the entire Church.'
+            });
+        } else {
+            clues.push({
+                id: 'dyn_universal_v2_' + universalRef.replace(/\s+/g, '_'),
+                points: 300,
+                minTier: 'st_arsema',
+                prompt: 'Who proclaims today\'s Universal Epistle (' + universalRef + ') in the EOTC Qidase, and which reading comes immediately BEFORE it?',
+                answer: 'The Assistant Deacon — preceded by the Pauline Epistle (' + paulineRef + ')',
+                options: [
+                    'The Assistant Deacon — preceded by the Pauline Epistle (' + paulineRef + ')',
+                    'The Chief Priest — preceded by the Holy Gospel',
+                    'The Congregation — preceded by the Nicene Creed',
+                    'The Assistant Priest — preceded by the Misbak Psalm'
+                ],
+                insight: 'After the Chief Deacon finishes ' + paulineRef + ', the Assistant Deacon proclaims the Universal Epistle (' + universalRef + ').'
+            });
+        }
 
         // 4. 400 pts: Liturgy Psalm (Misbak) & LXX/MT Numbering
         const psalmRef = refs.psalm || 'Psalms 33:16-17';
@@ -301,21 +408,54 @@
             }
         }
 
-        const misbakAnswer = lxxInfo + ' — Chanted between Acts (' + actsLabel + ') and the Gospel (' + gospelRef + ')';
-        clues.push({
-            id: 'dyn_misbak_' + psalmRef.replace(/\s+/g, '_'),
-            points: 400,
-            minTier: 'st_john',
-            prompt: 'Today\'s selected Liturgy Psalm (ምስባክ / Misbak) is ' + psalmRef + ' (NKJV)' + typicalIncipit + '. What is its Septuagint / Ge\'ez Psalm chapter number and liturgical role?',
-            answer: misbakAnswer,
-            options: [
-                misbakAnswer,
-                'Psalm 150 — Chanted only after Holy Communion',
-                'Psalm 1 — Read silently by the Deacon before vesting',
-                'Psalm 119 — Chanted only on Good Friday'
-            ],
-            insight: 'Today\'s Misbak is ' + psalmRef + ' (' + lxxInfo + '), chanted responsorially between the Deacon and People right before the Gospel.'
-        });
+        if (variant === 0) {
+            const misbakAnswer = lxxInfo + ' — Chanted between Acts (' + actsLabel + ') and the Gospel (' + gospelRef + ')';
+            clues.push({
+                id: 'dyn_misbak_' + psalmRef.replace(/\s+/g, '_'),
+                points: 400,
+                minTier: 'st_john',
+                prompt: 'Today\'s selected Liturgy Psalm (ምስባክ / Misbak) is ' + psalmRef + ' (NKJV)' + typicalIncipit + '. What is its Septuagint / Ge\'ez Psalm chapter number and liturgical role?',
+                answer: misbakAnswer,
+                options: [
+                    misbakAnswer,
+                    'Psalm 150 — Chanted only after Holy Communion',
+                    'Psalm 1 — Read silently by the Deacon before vesting',
+                    'Psalm 119 — Chanted only on Good Friday'
+                ],
+                insight: 'Today\'s Misbak is ' + psalmRef + ' (' + lxxInfo + '), chanted responsorially between the Deacon and People right before the Gospel.'
+            });
+        } else if (variant === 1) {
+            clues.push({
+                id: 'dyn_misbak_v1_' + psalmRef.replace(/\s+/g, '_'),
+                points: 400,
+                minTier: 'st_john',
+                prompt: 'How is today\'s Misbak (' + psalmRef + ' / ' + lxxInfo + ') chanted during the Divine Liturgy?',
+                answer: 'The Deacon chants each verse and the congregation repeats it right before the Holy Gospel (' + gospelRef + ')',
+                options: [
+                    'The Deacon chants each verse and the congregation repeats it right before the Holy Gospel (' + gospelRef + ')',
+                    'The Priest whispers it silently behind the sanctuary veil',
+                    'It is read before the Pauline Epistle while everyone sits',
+                    'It is sung only after the final dismissal blessing'
+                ],
+                insight: 'The Misbak bridges Old Testament prophecy (King David\'s Psalms) directly into the New Testament Gospel (' + gospelRef + ').'
+            });
+        } else {
+            const morningPsRef = refs.morningPsalm || psalmRef;
+            clues.push({
+                id: 'dyn_misbak_v2_' + psalmRef.replace(/\s+/g, '_'),
+                points: 400,
+                minTier: 'st_john',
+                prompt: 'Today\'s Qidase Misbak is ' + psalmRef + ' (' + lxxInfo + '). What does the Ge\'ez word "ምስባክ" (Misbak) literally mean in liturgical worship?',
+                answer: 'Proclamation / Preaching Psalm — announcing the theme of the coming Gospel (' + gospelRef + ')',
+                options: [
+                    'Proclamation / Preaching Psalm — announcing the theme of the coming Gospel (' + gospelRef + ')',
+                    'The wooden lectern used in the sanctuary',
+                    'The final incense prayer after Communion',
+                    'The fasting rule for Wednesdays and Fridays'
+                ],
+                insight: 'From the Ge\'ez root ሰበከ (to preach/proclaim), the Misbak (today ' + psalmRef + ', Morning: ' + morningPsRef + ') proclaims the Gospel\'s message in advance.'
+            });
+        }
 
         // 5. 500 pts: Selected Anaphora & Acts Reading synthesis
         const anaphoraName = snapshot && snapshot.selectedAnaphora === 'mary'
@@ -324,52 +464,311 @@
                 ? 'The Anaphora of St. Jacob of Serug (ቅዳሴ ያዕቆብ ዘሥሩግ)'
                 : 'The Anaphora of the Apostles (ቅዳሴ ሐዋርያት)');
         const actsRef = refs.acts || 'Acts 10:3-9';
-        const synthAnswer = 'Read by the Assistant Priest (' + actsRef + ') • Selected Anaphora: ' + anaphoraName;
-        clues.push({
-            id: 'dyn_synthesis_' + actsRef.replace(/\s+/g, '_') + '_' + (snapshot ? snapshot.selectedAnaphora : 'apostles'),
-            points: 500,
-            minTier: 'st_john',
-            prompt: 'In the app\'s current Liturgy configuration, the 3rd reading is ' + actsRef + ' (ግብረ ሐዋርያት). Who reads Acts of the Apostles in the Qidase, and which Anaphora (ፍሬ ቅዳሴ) is currently selected?',
-            answer: synthAnswer,
-            options: [
-                synthAnswer,
-                'Read by the Subdeacon • Selected Anaphora: Anaphora of St. Mark',
-                'Chanted by the Choir • Selected Anaphora: Prayer of Manasseh',
-                'Read by the Lay Reader • Selected Anaphora: Book of the Hours'
-            ],
-            insight: 'In the EOTC Qidase, the Assistant Priest reads Acts of the Apostles (' + actsRef + '), whereas the Deacons read the Pauline and Universal Epistles.'
-        });
+        if (variant === 0) {
+            const synthAnswer = 'Read by the Assistant Priest (' + actsRef + ') • Selected Anaphora: ' + anaphoraName;
+            clues.push({
+                id: 'dyn_synthesis_' + actsRef.replace(/\s+/g, '_') + '_' + (snapshot ? snapshot.selectedAnaphora : 'apostles'),
+                points: 500,
+                minTier: 'st_john',
+                prompt: 'In the app\'s current Liturgy configuration, the 3rd reading is ' + actsRef + ' (ግብረ ሐዋርያት). Who reads Acts of the Apostles in the Qidase, and which Anaphora (ፍሬ ቅዳሴ) is currently selected?',
+                answer: synthAnswer,
+                options: [
+                    synthAnswer,
+                    'Read by the Subdeacon • Selected Anaphora: Anaphora of St. Mark',
+                    'Chanted by the Choir • Selected Anaphora: Prayer of Manasseh',
+                    'Read by the Lay Reader • Selected Anaphora: Book of the Hours'
+                ],
+                insight: 'In the EOTC Qidase, the Assistant Priest reads Acts of the Apostles (' + actsRef + '), whereas the Deacons read the Pauline and Universal Epistles.'
+            });
+        } else if (variant === 1) {
+            clues.push({
+                id: 'dyn_synthesis_v1_' + actsRef.replace(/\s+/g, '_') + '_' + (snapshot ? snapshot.selectedAnaphora : 'apostles'),
+                points: 500,
+                minTier: 'st_john',
+                prompt: 'Which Evangelist authored the Book of Acts (today\'s 3rd reading: ' + actsRef + '), and what is the Ge\'ez title of this book?',
+                answer: 'St. Luke the Evangelist — titled ግብረ ሐዋርያት (Gbre Ḥawaryat)',
+                options: [
+                    'St. Luke the Evangelist — titled ግብረ ሐዋርያት (Gbre Ḥawaryat)',
+                    'St. Matthew — titled ወንጌል ቅዱስ (Wengél Ḳdus)',
+                    'St. John — titled ራእየ ዮሐንስ (Ra\'ye Yoḥanns)',
+                    'St. Mark — titled መዝሙረ ዳዊት (Mezmure Dawīt)'
+                ],
+                insight: 'St. Luke wrote both his Gospel and Acts of the Apostles (ግብረ ሐዋርያት), chronicling the early Church empowered by the Holy Spirit.'
+            });
+        } else {
+            const anaphoraAuthor = snapshot && snapshot.selectedAnaphora === 'mary'
+                ? 'Abba Heryacos, Bishop of Behnesa (for ' + anaphoraName + ')'
+                : (snapshot && snapshot.selectedAnaphora === 'jacob'
+                    ? 'St. Jacob (James) of Serug (for ' + anaphoraName + ')'
+                    : 'The Holy Apostles (for ' + anaphoraName + ')');
+            clues.push({
+                id: 'dyn_synthesis_v2_' + actsRef.replace(/\s+/g, '_') + '_' + (snapshot ? snapshot.selectedAnaphora : 'apostles'),
+                points: 500,
+                minTier: 'st_john',
+                prompt: 'Today\'s selected Anaphora in the app is ' + anaphoraName + '. Who is its author/tradition, and where does the Anaphora begin in the Divine Liturgy?',
+                answer: anaphoraAuthor + ' — begins after the Nicene Creed & Kiss of Peace',
+                options: [
+                    anaphoraAuthor + ' — begins after the Nicene Creed & Kiss of Peace',
+                    'King Solomon — begins before the Pauline Epistle (' + paulineRef + ')',
+                    'Prophet Isaiah — read instead of Acts (' + actsRef + ')',
+                    'St. Ephrem — prayed only at Sunset'
+                ],
+                insight: 'After the Readings (' + paulineRef + ', ' + universalRef + ', ' + actsRef + ', ' + psalmRef + ', ' + gospelRef + '), Creed, and Kiss of Peace, the church enters ' + anaphoraName + '.'
+            });
+        }
 
         return clues;
     }
 
     // ========================================================================
-    // PROCEDURAL JEOPARDY BOARD BUILDER (WITH ANTI-REPEAT MEMORY)
+    // PROCEDURAL SUPPLEMENTAL CLUE GENERATORS (FROM LIVE LEXICON & DATASETS)
     // ========================================================================
-    function buildProceduralJeopardyBoard() {
+    function buildProceduralCategoryClues(catId, lex) {
+        const extra = [];
+        const appBridge = (typeof window !== 'undefined' && window.__mountOfMercy) ? window.__mountOfMercy : null;
+
+        if (catId === 'geez_vocab' && lex && Array.isArray(lex.MATCHER_PACKS)) {
+            const allPairs = [];
+            lex.MATCHER_PACKS.forEach(pack => {
+                (pack.pairs || []).forEach(pair => {
+                    if (pair && pair.geez && pair.english && pair.english.length <= 55) {
+                        allPairs.push(pair);
+                    }
+                });
+            });
+            const uniqueByGeez = [];
+            const seenG = new Set();
+            allPairs.forEach(p => {
+                if (!seenG.has(p.geez)) {
+                    seenG.add(p.geez);
+                    uniqueByGeez.push(p);
+                }
+            });
+            uniqueByGeez.forEach((pair, idx) => {
+                const wrongPool = shuffleArray(
+                    uniqueByGeez.filter(o => o.english !== pair.english).map(o => o.english)
+                );
+                if (wrongPool.length < 3) return;
+                const pts = [100, 200, 300][idx % 3];
+                extra.push({
+                    id: 'proc_vocab_' + pair.id,
+                    points: pts,
+                    minTier: pts === 100 ? 'hitsanat' : 'st_arsema',
+                    prompt: 'What is the English meaning of the liturgical Ge\'ez expression "' + pair.geez + '" (' + (pair.phonetic || pair.geez) + ')?',
+                    answer: pair.english,
+                    options: shuffleArray([pair.english, wrongPool[0], wrongPool[1], wrongPool[2]]),
+                    insight: pair.note || ('"' + pair.geez + '" (' + (pair.phonetic || '') + ') means "' + pair.english + '".')
+                });
+            });
+        }
+
+        if (catId === 'loanwords' && typeof window !== 'undefined' && window.LOANWORD_MAPPING) {
+            const entries = Object.entries(window.LOANWORD_MAPPING).filter(([, v]) =>
+                v && v.lang && v.meaning && v.geez && v.original && v.meaning.length <= 55
+            );
+            const seenMeanings = new Set();
+            const distinctEntries = entries.filter(([, v]) => {
+                const key = v.meaning.toLowerCase();
+                if (seenMeanings.has(key)) return false;
+                seenMeanings.add(key);
+                return true;
+            });
+            distinctEntries.forEach(([word, data], idx) => {
+                const wrongMeanings = shuffleArray(
+                    distinctEntries.filter(([w, d]) => w !== word && d.meaning !== data.meaning).map(([, d]) => d.meaning)
+                );
+                if (wrongMeanings.length < 3) return;
+                const pts = [200, 300, 400, 500][idx % 4];
+                extra.push({
+                    id: 'proc_lw_' + word,
+                    points: pts,
+                    minTier: pts <= 200 ? 'st_arsema' : 'st_john',
+                    prompt: 'The Ge\'ez liturgical loanword "' + word + '" (' + (data.phonetic || word) + ') entered from ' + data.lang + ' (' + data.original + '). What does it mean?',
+                    answer: data.meaning,
+                    options: shuffleArray([data.meaning, wrongMeanings[0], wrongMeanings[1], wrongMeanings[2]]),
+                    insight: 'Origin: ' + data.lang + ' ' + data.original + ' • Native Ge\'ez equivalent: ' + data.geez + '.'
+                });
+            });
+        }
+
+        if (catId === 'psalms_athanasius') {
+            // Dynamic Ethiopic numeral clues (authentic biblical/liturgical numbers)
+            if (appBridge && typeof appBridge.toGeezNumeral === 'function') {
+                const iconicNums = [
+                    { n: 7, label: 'the 7 Canonical Hours of Prayer', pts: 100 },
+                    { n: 12, label: 'the 12 Holy Apostles', pts: 100 },
+                    { n: 14, label: 'the 14 EOTC Anaphoras', pts: 200 },
+                    { n: 24, label: 'the 24 Heavenly Priests (Revelation 4:4)', pts: 200 },
+                    { n: 40, label: 'the 40 days of fasting in the wilderness', pts: 300 },
+                    { n: 50, label: 'the 50 days of Pascha to Pentecost', pts: 300 },
+                    { n: 72, label: 'the 72 Disciples sent out by Christ', pts: 400 },
+                    { n: 81, label: 'the 81 books of the EOTC Biblical Canon', pts: 400 },
+                    { n: 151, label: 'the 151 Psalms in the Ge\'ez Psalter', pts: 500 },
+                    { n: 318, label: 'the 318 Orthodox Fathers at the Council of Nicaea', pts: 500 }
+                ];
+                iconicNums.forEach(item => {
+                    const gNum = appBridge.toGeezNumeral(item.n);
+                    const distractors = shuffleArray(
+                        iconicNums.filter(o => o.n !== item.n).map(o => String(o.n))
+                    ).slice(0, 3);
+                    extra.push({
+                        id: 'proc_num_' + item.n,
+                        points: item.pts,
+                        minTier: item.pts <= 200 ? 'hitsanat' : 'st_arsema',
+                        prompt: 'What Arabic number does the Ethiopic numeral "' + gNum + '" represent (remembered in the Church as ' + item.label + ')?',
+                        answer: String(item.n),
+                        options: shuffleArray([String(item.n), ...distractors]),
+                        insight: 'Ethiopic numeral ' + gNum + ' equals ' + item.n + ' (' + item.label + ').'
+                    });
+                });
+            }
+
+            // Dynamic LXX <-> KJV Psalm conversion clues
+            if (appBridge && typeof appBridge.convertMtToLxx === 'function') {
+                const famousPsalms = [
+                    { mt: 23, title: '"The Lord is my Shepherd"', pts: 200 },
+                    { mt: 27, title: '"The Lord is my light and my salvation"', pts: 300 },
+                    { mt: 34, title: '"I will bless the Lord at all times"', pts: 300 },
+                    { mt: 51, title: '"Have mercy upon me, O God" (Repentance)', pts: 200 },
+                    { mt: 91, title: '"He who dwells in the secret place of the Most High"', pts: 300 },
+                    { mt: 103, title: '"Bless the Lord, O my soul"', pts: 400 },
+                    { mt: 118, title: '"This is the day the Lord has made"', pts: 400 },
+                    { mt: 121, title: '"I will lift up my eyes to the hills"', pts: 400 },
+                    { mt: 136, title: '"For His mercy endures forever"', pts: 500 }
+                ];
+                famousPsalms.forEach(ps => {
+                    const conv = appBridge.convertMtToLxx(ps.mt, 1);
+                    const lxxCh = (conv && typeof conv === 'object') ? conv.lxxChapter : conv;
+                    if (!lxxCh) return;
+                    const gNum = (appBridge && typeof appBridge.toGeezNumeral === 'function') ? appBridge.toGeezNumeral(lxxCh) : String(lxxCh);
+                    const ans = 'Psalm ' + lxxCh + ' (መዝሙር ' + gNum + ')';
+                    const wrongNums = [lxxCh + 1, lxxCh + 2, Math.max(1, lxxCh - 2)];
+                    extra.push({
+                        id: 'proc_lxx_' + ps.mt,
+                        points: ps.pts,
+                        minTier: 'st_arsema',
+                        prompt: 'In English Bibles (KJV/NKJV), ' + ps.title + ' is Psalm ' + ps.mt + '. What is its chapter number in the Ge\'ez / Septuagint (LXX) Psalter?',
+                        answer: ans,
+                        options: shuffleArray([
+                            ans,
+                            'Psalm ' + wrongNums[0],
+                            'Psalm ' + wrongNums[1],
+                            'Psalm ' + wrongNums[2]
+                        ]),
+                        insight: 'Between Psalms 10 and 146, the Ge\'ez/LXX number is 1 less than KJV/NKJV: Psalm ' + ps.mt + ' KJV = Psalm ' + lxxCh + ' LXX (መዝሙር ' + gNum + ').'
+                    });
+                });
+            }
+
+            // Dynamic St. Athanasius Psalm Prescription clues
+            if (typeof ST_ATHANASIUS_PSALMS_GUIDE !== 'undefined' && Array.isArray(ST_ATHANASIUS_PSALMS_GUIDE)) {
+                const singlePsalmEntries = ST_ATHANASIUS_PSALMS_GUIDE.filter(e =>
+                    e && e.id && e.title && Array.isArray(e.psalms) && e.psalms.length === 1 && e.prescription
+                ).slice(0, 12);
+                singlePsalmEntries.forEach((entry, idx) => {
+                    const targetPs = entry.psalms[0];
+                    const wrongPs = shuffleArray([1, 8, 19, 22, 33, 45, 62, 83, 102, 117, 135, 149].filter(n => n !== targetPs)).slice(0, 3);
+                    const ans = 'Psalm ' + targetPs + ' (LXX)';
+                    const pts = [300, 400, 500][idx % 3];
+                    extra.push({
+                        id: 'proc_ath_' + entry.id,
+                        points: pts,
+                        minTier: 'st_john',
+                        prompt: 'According to St. Athanasius\' Letter to Marcellinus, which Psalm (LXX) should you pray for: "' + entry.title + '"?',
+                        answer: ans,
+                        options: shuffleArray([ans, 'Psalm ' + wrongPs[0] + ' (LXX)', 'Psalm ' + wrongPs[1] + ' (LXX)', 'Psalm ' + wrongPs[2] + ' (LXX)']),
+                        insight: entry.prescription
+                    });
+                });
+            }
+        }
+
+        return extra;
+    }
+
+    // ========================================================================
+    // PROCEDURAL JEOPARDY BOARD BUILDER (WITH ANTI-REPEAT MEMORY & ROTATION)
+    // ========================================================================
+    function buildProceduralJeopardyBoard(options = {}) {
         const lex = getLexicon();
         if (!lex) return [];
 
+        const rotateCategories = Boolean(options && options.rotateCategories);
         const classMeta = getCurrentClassMeta();
         const gridCount = classMeta.boardSize || 5; // 3, 4, or 5 categories & rows
         const pointTiers = [100, 200, 300, 400, 500].slice(0, gridCount);
 
-        let chosenCatIds = [...state.selectedCategoryIds];
-        if (state.prioritizeSelectedReadings && !chosenCatIds.includes('active_lectionary')) {
-            chosenCatIds.unshift('active_lectionary');
+        const prevBoard = Array.isArray(state.jeopardyBoard) ? state.jeopardyBoard : [];
+        const prevCatIds = prevBoard.map(col => col.categoryId);
+        const prevClueIds = new Set();
+        prevBoard.forEach(col => {
+            (col.clues || []).forEach(c => {
+                if (c && c.id) prevClueIds.add(c.id);
+            });
+        });
+
+        if (rotateCategories) {
+            state.jeopardyBoardVersion = (state.jeopardyBoardVersion || 0) + 1;
+            state.lectionaryVariantOffset = ((state.lectionaryVariantOffset || 0) + 1) % 3;
+            state.boardJustRefreshed = true;
         }
-        if (chosenCatIds.length < gridCount) {
-            for (const meta of lex.JEOPARDY_CATEGORIES_META) {
-                if (!chosenCatIds.includes(meta.id)) {
-                    chosenCatIds.push(meta.id);
-                }
+
+        const allMetaIds = lex.JEOPARDY_CATEGORIES_META.map(m => m.id);
+        let chosenCatIds = [];
+
+        if (rotateCategories) {
+            const nonLectionaryAll = allMetaIds.filter(id => id !== 'active_lectionary');
+            const candidatePool = state.userCustomizedCategories
+                ? state.selectedCategoryIds.filter(id => id !== 'active_lectionary' && allMetaIds.includes(id))
+                : nonLectionaryAll;
+
+            if (state.prioritizeSelectedReadings) {
+                chosenCatIds.push('active_lectionary');
+            }
+
+            const slotsRemaining = Math.max(0, gridCount - chosenCatIds.length);
+            const unseenFirst = shuffleArray(candidatePool.filter(id => !prevCatIds.includes(id)));
+            const seenNext = shuffleArray(candidatePool.filter(id => prevCatIds.includes(id)));
+            let rotated = [...unseenFirst, ...seenNext];
+
+            // If user locked a small subset and same exact order came back, rotate order so board visibly updates
+            if (rotated.length > 1 && rotated.slice(0, slotsRemaining).every((id, i) => id === prevCatIds[i + (state.prioritizeSelectedReadings ? 1 : 0)])) {
+                rotated = [...rotated.slice(1), rotated[0]];
+            }
+
+            for (const cid of rotated) {
+                if (!chosenCatIds.includes(cid)) chosenCatIds.push(cid);
                 if (chosenCatIds.length >= gridCount) break;
             }
+            if (chosenCatIds.length < gridCount) {
+                for (const cid of shuffleArray(nonLectionaryAll)) {
+                    if (!chosenCatIds.includes(cid)) chosenCatIds.push(cid);
+                    if (chosenCatIds.length >= gridCount) break;
+                }
+            }
+            chosenCatIds = chosenCatIds.slice(0, gridCount);
+            if (!state.userCustomizedCategories) {
+                state.selectedCategoryIds = [...chosenCatIds];
+            }
+        } else {
+            chosenCatIds = [...state.selectedCategoryIds];
+            if (state.prioritizeSelectedReadings && !chosenCatIds.includes('active_lectionary')) {
+                chosenCatIds.unshift('active_lectionary');
+            }
+            if (chosenCatIds.length < gridCount) {
+                for (const meta of lex.JEOPARDY_CATEGORIES_META) {
+                    if (!chosenCatIds.includes(meta.id)) {
+                        chosenCatIds.push(meta.id);
+                    }
+                    if (chosenCatIds.length >= gridCount) break;
+                }
+            }
+            chosenCatIds = chosenCatIds.slice(0, gridCount);
         }
-        chosenCatIds = chosenCatIds.slice(0, gridCount);
 
         const playedSet = new Set(state.playedClueIds);
-        const dynamicLectionaryClues = generateSelectedReadingsClues();
+        const dynamicLectionaryClues = generateSelectedReadingsClues(state.lectionaryVariantOffset || 0);
+        const usedClueIdsOnNewBoard = new Set();
 
         const ddCatIdx = Math.floor(Math.random() * chosenCatIds.length);
         const ddRowIdx = Math.floor(Math.random() * pointTiers.length);
@@ -381,19 +780,39 @@
                 ethiopic: 'ትምህርተ ቤተ ክርስቲያን'
             };
 
-            const sourcePool = catId === 'active_lectionary'
+            const curatedPool = catId === 'active_lectionary'
                 ? dynamicLectionaryClues
                 : (lex.CURATED_JEOPARDY_CLUES[catId] || []);
+            const proceduralPool = catId === 'active_lectionary'
+                ? []
+                : buildProceduralCategoryClues(catId, lex);
+            const sourcePool = [...curatedPool, ...proceduralPool];
 
             const cluesForCategory = pointTiers.map((pts, rowIdx) => {
-                let candidates = sourcePool.filter(c => c.points === pts);
+                let candidates = sourcePool.filter(c => c.points === pts && !usedClueIdsOnNewBoard.has(c.id));
+                if (candidates.length === 0) {
+                    candidates = sourcePool.filter(c => !usedClueIdsOnNewBoard.has(c.id));
+                }
                 if (candidates.length === 0) {
                     candidates = sourcePool;
                 }
 
+                // 4-tier anti-repeat priority:
+                // 1) Never played AND not on the immediately preceding board
+                // 2) Not on the immediately preceding board (even if seen in an older week)
+                // 3) Never played
+                // 4) Any remaining candidate
+                const freshUnseen = candidates.filter(c => !playedSet.has(c.id) && !prevClueIds.has(c.id));
+                const notOnPrev = candidates.filter(c => !prevClueIds.has(c.id));
                 const unplayed = candidates.filter(c => !playedSet.has(c.id));
-                const pickPool = unplayed.length > 0 ? unplayed : candidates;
+                const pickPool = freshUnseen.length > 0
+                    ? freshUnseen
+                    : (notOnPrev.length > 0 ? notOnPrev : (unplayed.length > 0 ? unplayed : candidates));
+
                 const chosen = pickPool[Math.floor(Math.random() * pickPool.length)] || sourcePool[rowIdx % sourcePool.length];
+                if (chosen && chosen.id) {
+                    usedClueIdsOnNewBoard.add(chosen.id);
+                }
 
                 return {
                     ...chosen,
@@ -1155,6 +1574,9 @@
             }).join('')
         ).join('');
 
+        const refreshClass = state.boardJustRefreshed ? ' jeopardy-board-refresh' : '';
+        state.boardJustRefreshed = false;
+
         return `
             <div class="jeopardy-workspace">
                 <div class="game-top-controls">
@@ -1175,7 +1597,7 @@
                 ${pickerModalHtml}
                 ${activeClueModalHtml}
 
-                <div class="jeopardy-board-grid cols-${numCols}">
+                <div class="jeopardy-board-grid cols-${numCols}${refreshClass}" data-board-version="${state.jeopardyBoardVersion || 0}">
                     ${catHeadersHtml}
                     ${gridCellsHtml}
                 </div>
@@ -1677,6 +2099,7 @@
                 if (chosen.length >= 1) {
                     state.selectedCategoryIds = chosen;
                     state.prioritizeSelectedReadings = chosen.includes('active_lectionary');
+                    state.userCustomizedCategories = chosen.length < lex.JEOPARDY_CATEGORIES_META.length;
                 }
                 state.showCategoryPickerModal = false;
                 buildProceduralJeopardyBoard();
@@ -1688,8 +2111,19 @@
         const newBoardBtn = container.querySelector('#jeopardy-new-board-btn');
         if (newBoardBtn) {
             newBoardBtn.addEventListener('click', () => {
-                buildProceduralJeopardyBoard();
+                buildProceduralJeopardyBoard({ rotateCategories: true });
+                saveLearningSettings();
                 renderLearningView();
+                const refreshedBtn = document.querySelector('#jeopardy-new-board-btn');
+                if (refreshedBtn) {
+                    refreshedBtn.textContent = '✓ New Board!';
+                    setTimeout(() => {
+                        const btnNow = document.querySelector('#jeopardy-new-board-btn');
+                        if (btnNow && btnNow.textContent === '✓ New Board!') {
+                            btnNow.textContent = 'Generate New Board';
+                        }
+                    }, 1300);
+                }
             });
         }
 

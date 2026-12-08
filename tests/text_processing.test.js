@@ -304,6 +304,41 @@ describe('Text Processing & Liturgical Formatting', () => {
       expect(app.getUniversalEpistleAuthor('german')).toBeTruthy();
       expect(app.getUniversalEpistleAuthor('arabic')).toBeTruthy();
     });
+
+    it('appends (judgement) after wrath in specified prayers/stanzas and consolidates Melk’aKwirban-18 with Priest (People repeat)', async () => {
+      const fs = await import('fs');
+      const path = await import('path');
+
+      const prayersSrc = fs.readFileSync(path.resolve(process.cwd(), 'app/src/main/assets/js/prayers.js'), 'utf8');
+      const prayersMatches = prayersSrc.match(/wrath \(judgement\)/g) || [];
+      expect(prayersMatches.length).toBe(7);
+      expect(prayersSrc).not.toMatch(/from the wrath of her Son/);
+
+      const scriptSrc = fs.readFileSync(path.resolve(process.cwd(), 'app/src/main/assets/js/script.js'), 'utf8');
+      expect(scriptSrc).toContain('save us from His wrath (judgement) and shield us');
+      expect(scriptSrc).not.toContain('save us from His wrath and shield us');
+
+      const kidaseSrc = fs.readFileSync(path.resolve(process.cwd(), 'app/src/main/assets/js/kidase.js'), 'utf8');
+      expect(kidaseSrc).toContain('grant them rest and relief from His wrath (judgement).');
+      expect(kidaseSrc).toContain('provoking to wrath (judgement) our Lord Jesus Christ,');
+
+      // All 3 Melk’aKwirban-18 occurrences (Apostles, St.Mary, St.Jacob) use consolidated Priest (People repeat)
+      const melkaMatches = kidaseSrc.match(/"stanza": "Melk’aKwirban-18",\n\s*"english": "፨ Priest \(People repeat\): O Lord, have compassion on us, Christ\. \(3x\)\\n፨ Priest \(People repeat\): For the sake of Mary, have compassion on us, Christ\. \(3x\)"/g) || [];
+      expect(melkaMatches.length).toBe(3);
+
+      // Verify chant recognition & Ge'ez phonetic filtering work seamlessly on the consolidated card
+      const melkaCard = {
+        english: '፨ Priest (People repeat): O Lord, have compassion on us, Christ. (3x)\n፨ Priest (People repeat): For the sake of Mary, have compassion on us, Christ. (3x)',
+        geez_script: '፨ ካህን (ሕዝብ ከማሁ)፤ እግዚኦ መሐረነ ክርስቶስ። (፫ተ ጊዜ)\n፨ ካህን (ሕዝብ ከማሁ)፤ በእንተ ማርያም መሐረነ ክርስቶስ። (፫ተ ጊዜ)',
+        geez_phonetic: "፨ kahn (ḥzb kemahu): 'igzī'o meḥarene krstos. (selestute gīzé)\n፨ kahn (ḥzb kemahu): be'inte maryam meḥarene krstos. (selestute gīzé)"
+      };
+      expect(app.isChantStanza({ geez_script: melkaCard.geez_script })).toBe(true);
+      expect(app.isChantStanza({ english: melkaCard.english })).toBe(true);
+      const filteredPhonetic = app.filterGeezPhoneticForPeople(melkaCard.geez_phonetic, melkaCard);
+      expect(filteredPhonetic).toContain("'igzī'o meḥarene krstos");
+      expect(filteredPhonetic).toContain("be'inte maryam meḥarene krstos");
+    });
   });
 });
+
 

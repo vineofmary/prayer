@@ -44,13 +44,14 @@ describe('UI Cleanup, Relocated Notes & Historical Prefaces', () => {
       'The historical prefaces below from one of this app\'s primary sources may resonate with today\'s EOTC diaspora all around the world because they were published under the auspices of Echegé Gebre-Giyorgis (who later became Patriarch Abune Basilyos) when the EOTC first ministered in exile in England in 1931 A.D. Their writings below affirm that prayer ought to be offered in languages the faithful understand and the laity, as part of "the royal priesthood" (1 Peter 2:9), may offer daily morning and evening personal prayers from their homes.'
     );
 
-    const attributionText = document
-      .querySelector('#help-auspices .spiritual-father-attribution-box')
+    const attributionBox = document.querySelector('#help-auspices .spiritual-father-attribution-box');
+    const attributionText = attributionBox
       .textContent.replace(/\s+/g, ' ')
       .trim();
     expect(attributionText).toBe(
-      'This spiritual service is made with love, for the glory of God and His saints, under the spiritual guidance of Liqe Siyuman Kesis Nebiyou Elias Abebe, by the sinful and weak servants, Gebre-Selassie, Atsede-Maryam, and Habte-Gabriel. We have prepared this for you to the extent of the strength and ability God has given us, so behold, receive it in love. To all previous servants who labored to preserve, compile, translate, and publish the prayers of the Church, we offer our gratitude.'
+      'This spiritual service is made with love, for the glory of God and His saints, under the spiritual guidance of the Chief of the Appointed Ones (Liqe Siyuman) Kesis Nebiyou Elias Abebe, by the sinful and weak servants, Gebre-Selassie, Atsede-Maryam, and Habte-Gabriel. We have prepared this for you to the extent of the strength and ability God has given us, so behold, receive it in love. To all previous servants who labored to preserve, compile, translate, and publish the prayers of the Church, we offer our gratitude.'
     );
+    expect(attributionBox.querySelector('em')?.textContent).toBe('Liqe Siyuman');
 
     const translationsPane = document.getElementById('help-translations');
     const irenaeusBox = translationsPane.querySelector('.bible-verse-about.patristic-quote-about');

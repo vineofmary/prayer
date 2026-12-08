@@ -8688,6 +8688,21 @@ body.dark-mode .iw-english {
     grid-template-columns: repeat(5, minmax(0, 1fr));
 }
 
+@keyframes jeopardyBoardRefresh {
+    0% {
+        opacity: 0.45;
+        transform: scale(0.985);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.jeopardy-board-grid.jeopardy-board-refresh {
+    animation: jeopardyBoardRefresh 0.28s ease-out;
+}
+
 .jeopardy-cat-header {
     background: var(--card-background);
     border: 2px solid var(--accent-color);

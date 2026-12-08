@@ -12,12 +12,12 @@ const EXPECTED_PORTRAITS = [
   {
     file: 'Abune-Theophilus.png',
     title: 'His Grace Abune Theophilus',
-    roleSnippet: 'Archbishop of the Diocese',
+    roleSnippet: 'Archbishop of Northern California, Nevada, and Arizona',
   },
   {
     file: 'Qomos-Abba-Tesfa-Maryam.png',
-    title: 'Qomos Abba Tesfa-Maryam',
-    roleSnippet: 'Oakland DMKM EOTC',
+    title: 'His Reverence Abba Tesfa-Maryam',
+    roleSnippet: 'Archpriest (Qomos), Messenger of Peace (Mel’ake Selam), and Administrator of Oakland DMKM EOTC',
   },
 ];
 
@@ -114,11 +114,16 @@ describe('Church Hierarchy Portraits & Full-Photo Lightbox', () => {
     expect(lightbox.classList.contains('is-open')).toBe(false);
     expect(helpModal.style.display).toBe('block');
 
-    // 3. Click Qomos portrait -> opens lightbox, close via Escape key
+    // 3. Click His Reverence Abba Tesfa-Maryam portrait -> opens lightbox, close via Escape key
+    const tesfaRoleEl = document.querySelectorAll('#help-auspices .hierarchy-card-role')[2];
+    const emTexts = Array.from(tesfaRoleEl.querySelectorAll('em')).map(el => el.textContent);
+    expect(emTexts).toEqual(['Qomos', 'Mel’ake Selam']);
+
     portraitButtons[2].click();
     expect(lightbox.classList.contains('is-open')).toBe(true);
     expect(lightboxImg.getAttribute('src').split('?')[0]).toBe('img/Qomos-Abba-Tesfa-Maryam.png');
-    expect(lightboxTitle.textContent).toBe('Qomos Abba Tesfa-Maryam');
+    expect(lightboxTitle.textContent).toBe('His Reverence Abba Tesfa-Maryam');
+    expect(lightboxRole.textContent).toBe('Archpriest (Qomos), Messenger of Peace (Mel’ake Selam), and Administrator of Oakland DMKM EOTC');
 
     document.dispatchEvent(new window.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
     expect(lightbox.classList.contains('is-open')).toBe(false);
