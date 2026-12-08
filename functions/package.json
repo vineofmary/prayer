@@ -9,6 +9,9 @@
   "keywords": [],
   "author": "",
   "license": "ISC",
+  "engines": {
+    "node": "22"
+  },
   "dependencies": {
     "@google-cloud/translate": "^9.3.0",
     "firebase-admin": "^13.6.1",
