@@ -336,7 +336,7 @@ exports.targumaGemini = onRequest(
     timeoutSeconds: 60,
     memory: "512MiB",
     minInstances: 0,
-    maxInstances: 60
+    maxInstances: 10
   },
   async (req, res) => {
     res.set("Access-Control-Allow-Origin", "*");
