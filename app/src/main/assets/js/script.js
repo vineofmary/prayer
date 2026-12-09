@@ -28,6 +28,31 @@ if (typeof window !== 'undefined' && window.momAnalytics && typeof window.momAna
     }));
 }
 
+// Capture PWA install prompt early so we can invite worshippers gently after 2m of active prayer
+let _deferredPwaInstallPrompt = null;
+if (typeof window !== 'undefined' && !window.__momPwaListenersBound) {
+    window.__momPwaListenersBound = true;
+    window.addEventListener('beforeinstallprompt', (event) => {
+        event.preventDefault();
+        _deferredPwaInstallPrompt = event;
+    });
+    window.addEventListener('appinstalled', () => {
+        _deferredPwaInstallPrompt = null;
+        try {
+            localStorage.setItem('mom_pwa_installed_v1', '1');
+        } catch (_) { /* ignore storage errors */ }
+        if (typeof dismissPwaInstallPrompt === 'function') {
+            dismissPwaInstallPrompt(false);
+        }
+        if (window.momAnalytics) {
+            window.momAnalytics.trackEvent('pwa_install_action', {
+                action: 'installed',
+                platform_type: 'native_prompt'
+            });
+        }
+    });
+}
+
 // --- Application Logic ---
 
 // --- DOM Element References ---
@@ -4720,6 +4745,7 @@ function switchPrimaryTab(tabName) {
 
     if (tabName === 'learn') {
         if (typeof dismissPresetToast === 'function') dismissPresetToast();
+        if (typeof dismissAllWorshipperNudges === 'function') dismissAllWorshipperNudges();
         if (window.targumaService && window.targumaService.isTargumaMode && typeof window.targumaService.exitTargumaMode === 'function') {
             window.targumaService.exitTargumaMode();
         }
@@ -4742,6 +4768,7 @@ function switchPrimaryTab(tabName) {
 
     if (tabName === 'targuma') {
         if (typeof dismissPresetToast === 'function') dismissPresetToast();
+        if (typeof dismissAllWorshipperNudges === 'function') dismissAllWorshipperNudges();
         if (window.learningService && window.learningService.isLearningMode && typeof window.learningService.exitLearningMode === 'function') {
             window.learningService.exitLearningMode();
         }
@@ -9942,6 +9969,603 @@ function showPresetToast(message, durationMs = 5000) {
     }, durationMs);
 }
 
+// --- Worshipper Onboarding & Retention Nudges (D1 Smart Language Auto-Detect & D2 Offline PWA Install) ---
+const LANGUAGE_NUDGE_STORAGE_KEY = 'mom_lang_nudge_dismissed_v1';
+const PWA_INSTALLED_STORAGE_KEY = 'mom_pwa_installed_v1';
+const PWA_DISMISSED_AT_KEY = 'mom_pwa_prompt_dismissed_at';
+const PWA_DISMISS_COUNT_KEY = 'mom_pwa_prompt_dismiss_count';
+const PWA_PROMPT_DWELL_SEC = 120; // 2 minutes of visible foreground prayer before gently offering install
+const PWA_DISMISS_COOLDOWN_MS = 30 * 24 * 60 * 60 * 1000; // 30 days
+const PWA_MAX_DISMISSALS = 2;
+
+const LANGUAGE_NUDGE_PROFILES = {
+    spanish_pr: {
+        langKey: 'spanish_pr',
+        alreadyCoveredKeys: ['spanish_pr', 'spanish'],
+        title: '¿Prefieres orar en Español (Puerto Rico)?',
+        subtitle: 'Add Español alongside Ge\'ez & English in 1 tap',
+        actionLabel: 'Activar Español',
+        confirmText: 'Español (Puerto Rico) enabled!'
+    },
+    spanish: {
+        langKey: 'spanish',
+        alreadyCoveredKeys: ['spanish', 'spanish_pr'],
+        title: '¿Prefieres orar en Español?',
+        subtitle: 'Add Español alongside Ge\'ez & English in 1 tap',
+        actionLabel: 'Activar Español',
+        confirmText: 'Español enabled!'
+    },
+    amharic_script: {
+        langKey: 'amharic_script',
+        alreadyCoveredKeys: ['amharic_script', 'amharic_phonetic'],
+        title: 'በአማርኛ መጸለይ ይፈልጋሉ?',
+        subtitle: 'Add Amharic (አማርኛ) alongside Ge\'ez & English',
+        actionLabel: 'አማርኛ አብራ',
+        confirmText: 'አማርኛ (Amharic) enabled!'
+    },
+    tigrinya_script: {
+        langKey: 'tigrinya_script',
+        alreadyCoveredKeys: ['tigrinya_script', 'tigrinya_phonetic'],
+        title: 'ብትግርኛ ክትጽልዩ ትደልዩ ዶ?',
+        subtitle: 'Add Tigrinya (ትግርኛ) alongside Ge\'ez & English',
+        actionLabel: 'ትግርኛ ኣብርህ',
+        confirmText: 'ትግርኛ (Tigrinya) enabled!'
+    },
+    french: {
+        langKey: 'french',
+        alreadyCoveredKeys: ['french'],
+        title: 'Souhaitez-vous prier en Français ?',
+        subtitle: 'Add Français alongside Ge\'ez & English',
+        actionLabel: 'Activer',
+        confirmText: 'Français enabled!'
+    },
+    german: {
+        langKey: 'german',
+        alreadyCoveredKeys: ['german'],
+        title: 'Möchten Sie auf Deutsch beten?',
+        subtitle: 'Add Deutsch alongside Ge\'ez & English',
+        actionLabel: 'Aktivieren',
+        confirmText: 'Deutsch enabled!'
+    },
+    arabic: {
+        langKey: 'arabic',
+        alreadyCoveredKeys: ['arabic'],
+        title: 'هل ترغب في الصلاة باللغة العربية؟',
+        subtitle: 'Add Arabic (العربية) alongside Ge\'ez & English',
+        actionLabel: 'تفعيل العربية',
+        confirmText: 'العربية (Arabic) enabled!'
+    }
+};
+
+let _languageNudgeTimer = null;
+let _activeLanguageNudgeSuggestion = null;
+let _pwaDwellIntervalId = null;
+let _pwaVisibleDwellSec = 0;
+let _pwaPromptShownThisSession = false;
+
+function detectSuggestedLanguageFromLocale(env) {
+    const win = (env && env.window) || (typeof window !== 'undefined' ? window : null);
+    const nav = (env && env.navigator) || (win && win.navigator) || (typeof navigator !== 'undefined' ? navigator : null);
+    let timeZone = (env && env.timeZone !== undefined) ? env.timeZone : '';
+    if (!timeZone) {
+        try {
+            timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+        } catch (_) {
+            timeZone = '';
+        }
+    }
+
+    const rawLangs = [];
+    if (nav && Array.isArray(nav.languages) && nav.languages.length > 0) {
+        nav.languages.forEach((l) => { if (l) rawLangs.push(String(l)); });
+    }
+    if (nav && nav.language) {
+        rawLangs.push(String(nav.language));
+    }
+
+    for (const raw of rawLangs) {
+        const tag = raw.trim().toLowerCase().replace(/_/g, '-');
+        if (!tag) continue;
+        if (tag === 'es-pr' || ((tag === 'es' || tag.startsWith('es-')) && timeZone === 'America/Puerto_Rico')) {
+            return { ...LANGUAGE_NUDGE_PROFILES.spanish_pr, matchSource: 'locale', matchedLocale: tag };
+        }
+        if (tag === 'es' || tag.startsWith('es-')) {
+            return { ...LANGUAGE_NUDGE_PROFILES.spanish, matchSource: 'locale', matchedLocale: tag };
+        }
+        if (tag === 'am' || tag.startsWith('am-')) {
+            return { ...LANGUAGE_NUDGE_PROFILES.amharic_script, matchSource: 'locale', matchedLocale: tag };
+        }
+        if (tag === 'ti' || tag.startsWith('ti-')) {
+            return { ...LANGUAGE_NUDGE_PROFILES.tigrinya_script, matchSource: 'locale', matchedLocale: tag };
+        }
+        if (tag === 'fr' || tag.startsWith('fr-')) {
+            return { ...LANGUAGE_NUDGE_PROFILES.french, matchSource: 'locale', matchedLocale: tag };
+        }
+        if (tag === 'de' || tag.startsWith('de-')) {
+            return { ...LANGUAGE_NUDGE_PROFILES.german, matchSource: 'locale', matchedLocale: tag };
+        }
+        if (tag === 'ar' || tag.startsWith('ar-')) {
+            return { ...LANGUAGE_NUDGE_PROFILES.arabic, matchSource: 'locale', matchedLocale: tag };
+        }
+    }
+
+    // Timezone fallback for phones set to English UI in Puerto Rico, Ethiopia, or Eritrea
+    if (timeZone === 'America/Puerto_Rico') {
+        return { ...LANGUAGE_NUDGE_PROFILES.spanish_pr, matchSource: 'timezone', matchedLocale: timeZone };
+    }
+    if (timeZone === 'Africa/Addis_Ababa') {
+        return { ...LANGUAGE_NUDGE_PROFILES.amharic_script, matchSource: 'timezone', matchedLocale: timeZone };
+    }
+    if (timeZone === 'Africa/Asmara') {
+        return { ...LANGUAGE_NUDGE_PROFILES.tigrinya_script, matchSource: 'timezone', matchedLocale: timeZone };
+    }
+
+    return null;
+}
+
+function shouldShowLanguageNudge(env) {
+    const storage = (env && env.storage !== undefined)
+        ? env.storage
+        : (typeof localStorage !== 'undefined' ? localStorage : null);
+    try {
+        if (storage && storage.getItem(LANGUAGE_NUDGE_STORAGE_KEY)) {
+            return null;
+        }
+    } catch (_) {
+        return null;
+    }
+
+    const loc = (env && env.location) || (typeof window !== 'undefined' ? window.location : {});
+    const search = String(loc.search || '');
+    const hash = String(loc.hash || '');
+    // Respect explicitly shared language/state links without overriding the sender's selection
+    if (/[?&]langs=/.test(search) || hash.startsWith('#s=') || hash.startsWith('#id=')) {
+        return null;
+    }
+
+    if (displayOptions && displayOptions.presentationMode === 'slides') return null;
+    if (typeof window !== 'undefined') {
+        if (window.learningService && window.learningService.isLearningMode) return null;
+        if (window.targumaService && window.targumaService.isTargumaMode) return null;
+    }
+
+    const suggestion = detectSuggestedLanguageFromLocale(env);
+    if (!suggestion) return null;
+
+    const activeLangs = (env && env.displayedLanguages) || displayedLanguages || {};
+    const covered = Array.isArray(suggestion.alreadyCoveredKeys) ? suggestion.alreadyCoveredKeys : [suggestion.langKey];
+    if (covered.some((k) => Boolean(activeLangs[k]))) {
+        return null;
+    }
+
+    return suggestion;
+}
+
+function dismissLanguageNudge(persistReason = null) {
+    clearTimeout(_languageNudgeTimer);
+    _languageNudgeTimer = null;
+    const prevSuggestion = _activeLanguageNudgeSuggestion;
+    _activeLanguageNudgeSuggestion = null;
+
+    if (persistReason && prevSuggestion) {
+        try {
+            localStorage.setItem(LANGUAGE_NUDGE_STORAGE_KEY, `${persistReason}:${prevSuggestion.langKey}`);
+        } catch (_) { /* ignore storage errors */ }
+        if (window.momAnalytics && persistReason === 'dismissed') {
+            window.momAnalytics.trackEvent('language_nudge_action', {
+                action: 'dismissed',
+                suggested_lang: prevSuggestion.langKey,
+                match_source: prevSuggestion.matchSource || 'locale'
+            });
+        }
+    }
+
+    if (typeof document !== 'undefined') {
+        const el = document.getElementById('language-nudge-banner');
+        if (el) el.remove();
+    }
+}
+
+function acceptLanguageNudge(suggestion) {
+    const target = suggestion || _activeLanguageNudgeSuggestion;
+    if (!target || !target.langKey || !LANGUAGE_REGISTRY[target.langKey]) return false;
+
+    displayedLanguages[target.langKey] = true;
+    try {
+        localStorage.setItem(LANGUAGE_NUDGE_STORAGE_KEY, `accepted:${target.langKey}`);
+    } catch (_) { /* ignore storage errors */ }
+
+    if (typeof updateLanguageToggles === 'function' && languageTogglesDiv && unofficialLanguageTogglesDiv) {
+        updateLanguageToggles();
+    }
+    if (typeof updateLanguageOrderList === 'function') {
+        updateLanguageOrderList();
+    }
+    if (typeof updateTranslationOverrideVisibility === 'function') {
+        updateTranslationOverrideVisibility();
+    }
+    if (typeof checkAndEnforceLayoutRules === 'function') {
+        checkAndEnforceLayoutRules();
+    }
+    saveSettings();
+    renderPrayers();
+    dismissLanguageNudge(null);
+
+    if (typeof showCopyNotification === 'function') {
+        showCopyNotification(target.confirmText || 'Language enabled!', 3000);
+    }
+    if (window.momAnalytics) {
+        window.momAnalytics.syncUserProperties();
+        window.momAnalytics.trackEvent('language_nudge_action', {
+            action: 'accepted',
+            suggested_lang: target.langKey,
+            match_source: target.matchSource || 'locale'
+        });
+    }
+    return true;
+}
+
+function showLanguageNudge(suggestionOverride) {
+    if (typeof document === 'undefined' || !document.body) return false;
+    const suggestion = suggestionOverride || shouldShowLanguageNudge();
+    if (!suggestion) return false;
+
+    // Never stack with PWA prompt
+    if (document.getElementById('pwa-install-banner')) return false;
+
+    const existing = document.getElementById('language-nudge-banner');
+    if (existing) existing.remove();
+
+    _activeLanguageNudgeSuggestion = suggestion;
+
+    const banner = document.createElement('div');
+    banner.id = 'language-nudge-banner';
+    banner.className = 'worshipper-nudge-banner';
+    banner.setAttribute('role', 'region');
+    banner.setAttribute('aria-label', 'Language suggestion');
+
+    const row = document.createElement('div');
+    row.className = 'worshipper-nudge-row';
+
+    const copy = document.createElement('div');
+    copy.className = 'worshipper-nudge-copy';
+
+    const title = document.createElement('div');
+    title.className = 'worshipper-nudge-title';
+    title.textContent = suggestion.title;
+    copy.appendChild(title);
+
+    if (suggestion.subtitle) {
+        const sub = document.createElement('div');
+        sub.className = 'worshipper-nudge-subtitle';
+        sub.textContent = suggestion.subtitle;
+        copy.appendChild(sub);
+    }
+
+    const actions = document.createElement('div');
+    actions.className = 'worshipper-nudge-actions';
+
+    const acceptBtn = document.createElement('button');
+    acceptBtn.id = 'language-nudge-accept-btn';
+    acceptBtn.type = 'button';
+    acceptBtn.className = 'worshipper-nudge-cta';
+    acceptBtn.textContent = suggestion.actionLabel;
+    acceptBtn.addEventListener('click', () => acceptLanguageNudge(suggestion));
+
+    const closeBtn = document.createElement('button');
+    closeBtn.id = 'language-nudge-close-btn';
+    closeBtn.type = 'button';
+    closeBtn.className = 'worshipper-nudge-close';
+    closeBtn.setAttribute('aria-label', 'Dismiss language suggestion');
+    closeBtn.innerHTML = '&times;';
+    closeBtn.addEventListener('click', () => dismissLanguageNudge('dismissed'));
+
+    actions.appendChild(acceptBtn);
+    actions.appendChild(closeBtn);
+    row.appendChild(copy);
+    row.appendChild(actions);
+    banner.appendChild(row);
+    document.body.appendChild(banner);
+
+    banner.classList.add('show');
+
+    if (window.momAnalytics) {
+        window.momAnalytics.trackEvent('language_nudge_action', {
+            action: 'shown',
+            suggested_lang: suggestion.langKey,
+            match_source: suggestion.matchSource || 'locale'
+        });
+    }
+    return true;
+}
+
+function scheduleLanguageNudge(delayMs = 6000) {
+    clearTimeout(_languageNudgeTimer);
+    if (!shouldShowLanguageNudge()) return;
+    _languageNudgeTimer = setTimeout(() => {
+        showLanguageNudge();
+    }, delayMs);
+    if (_languageNudgeTimer && typeof _languageNudgeTimer.unref === 'function') {
+        _languageNudgeTimer.unref();
+    }
+}
+
+function evaluatePwaInstallEligibility(env) {
+    const win = (env && env.window) || (typeof window !== 'undefined' ? window : null);
+    const nav = (env && env.navigator) || (win && win.navigator) || (typeof navigator !== 'undefined' ? navigator : null);
+    const loc = (env && env.location) || (win && win.location) || {};
+    const storage = (env && env.storage !== undefined)
+        ? env.storage
+        : (typeof localStorage !== 'undefined' ? localStorage : null);
+    const nowMs = (env && typeof env.nowMs === 'number') ? env.nowMs : Date.now();
+    const deferredPrompt = (env && env.deferredPrompt !== undefined)
+        ? env.deferredPrompt
+        : _deferredPwaInstallPrompt;
+
+    const hostname = String(loc.hostname || '').toLowerCase();
+    const ua = String((nav && nav.userAgent) || '');
+
+    // Never show inside Android Play Store WebView
+    if (hostname === 'appassets.androidplatform.net' || (win && win.AndroidTargumaBridge) || /;\s*wv\)/i.test(ua)) {
+        return { eligible: false, reason: 'android_webview' };
+    }
+
+    // Never show if already installed / running standalone
+    try {
+        const isStandalone =
+            (nav && nav.standalone === true) ||
+            (win && typeof win.matchMedia === 'function' && win.matchMedia('(display-mode: standalone)').matches);
+        if (isStandalone || (storage && storage.getItem(PWA_INSTALLED_STORAGE_KEY) === '1')) {
+            return { eligible: false, reason: 'already_installed' };
+        }
+    } catch (_) {
+        // ignore matchMedia/storage errors
+    }
+
+    // Never show to automated crawlers/bots
+    if (typeof window !== 'undefined' && window.momAnalytics && typeof window.momAnalytics.isLikelyAutomatedClient === 'function') {
+        if (window.momAnalytics.isLikelyAutomatedClient({ navigator: nav, window: win, hostname })) {
+            return { eligible: false, reason: 'bot_or_crawler' };
+        }
+    }
+
+    // Respect dismissal count & 30-day cooldown
+    try {
+        if (storage) {
+            const dismissCount = parseInt(storage.getItem(PWA_DISMISS_COUNT_KEY) || '0', 10) || 0;
+            if (dismissCount >= PWA_MAX_DISMISSALS) {
+                return { eligible: false, reason: 'max_dismissals_reached' };
+            }
+            const dismissedAt = parseInt(storage.getItem(PWA_DISMISSED_AT_KEY) || '0', 10) || 0;
+            if (dismissedAt > 0 && (nowMs - dismissedAt) < PWA_DISMISS_COOLDOWN_MS) {
+                return { eligible: false, reason: 'cooldown_active' };
+            }
+        }
+    } catch (_) {
+        // ignore storage errors
+    }
+
+    if (deferredPrompt && typeof deferredPrompt.prompt === 'function') {
+        return { eligible: true, mode: 'native_prompt' };
+    }
+
+    const isIosDevice = /iphone|ipad|ipod/i.test(ua) ||
+        (nav && nav.platform === 'MacIntel' && typeof nav.maxTouchPoints === 'number' && nav.maxTouchPoints > 1);
+    if (isIosDevice) {
+        return { eligible: true, mode: 'ios_safari' };
+    }
+
+    return { eligible: false, reason: 'no_install_trigger' };
+}
+
+function dismissPwaInstallPrompt(recordDismissal = true) {
+    if (recordDismissal) {
+        try {
+            const prevCount = parseInt(localStorage.getItem(PWA_DISMISS_COUNT_KEY) || '0', 10) || 0;
+            localStorage.setItem(PWA_DISMISS_COUNT_KEY, String(prevCount + 1));
+            localStorage.setItem(PWA_DISMISSED_AT_KEY, String(Date.now()));
+        } catch (_) { /* ignore storage errors */ }
+        if (window.momAnalytics) {
+            const banner = typeof document !== 'undefined' ? document.getElementById('pwa-install-banner') : null;
+            window.momAnalytics.trackEvent('pwa_install_action', {
+                action: 'dismissed',
+                platform_type: (banner && banner.dataset.installMode) || 'unknown'
+            });
+        }
+    }
+    if (typeof document !== 'undefined') {
+        const el = document.getElementById('pwa-install-banner');
+        if (el) el.remove();
+    }
+}
+
+function showPwaInstallPrompt(eligibilityOverride) {
+    if (typeof document === 'undefined' || !document.body) return false;
+    if (displayOptions && displayOptions.presentationMode === 'slides') return false;
+    if (typeof window !== 'undefined') {
+        if (window.learningService && window.learningService.isLearningMode) return false;
+        if (window.targumaService && window.targumaService.isTargumaMode) return false;
+    }
+    // Never overlap with the language nudge or preset toast
+    if (document.getElementById('language-nudge-banner')) return false;
+    const presetToast = document.getElementById('preset-toast-popup');
+    if (presetToast && presetToast.classList.contains('show')) return false;
+
+    const eligibility = eligibilityOverride || evaluatePwaInstallEligibility();
+    if (!eligibility || !eligibility.eligible) return false;
+
+    const existing = document.getElementById('pwa-install-banner');
+    if (existing) existing.remove();
+
+    _pwaPromptShownThisSession = true;
+
+    const banner = document.createElement('div');
+    banner.id = 'pwa-install-banner';
+    banner.className = 'worshipper-nudge-banner';
+    banner.dataset.installMode = eligibility.mode;
+    banner.setAttribute('role', 'region');
+    banner.setAttribute('aria-label', 'Add Mount of Mercy to Home Screen');
+
+    const row = document.createElement('div');
+    row.className = 'worshipper-nudge-row';
+
+    const icon = document.createElement('img');
+    icon.className = 'worshipper-nudge-icon';
+    icon.src = 'icons/icon-192x192.png';
+    icon.alt = '';
+    icon.setAttribute('aria-hidden', 'true');
+
+    const copy = document.createElement('div');
+    copy.className = 'worshipper-nudge-copy';
+
+    const title = document.createElement('div');
+    title.className = 'worshipper-nudge-title';
+    title.textContent = 'Add Mount of Mercy to Home Screen';
+
+    const subtitle = document.createElement('div');
+    subtitle.className = 'worshipper-nudge-subtitle';
+    subtitle.textContent = '1-tap Sunday Liturgy & offline prayer';
+
+    copy.appendChild(title);
+    copy.appendChild(subtitle);
+
+    const actions = document.createElement('div');
+    actions.className = 'worshipper-nudge-actions';
+
+    const ctaBtn = document.createElement('button');
+    ctaBtn.id = 'pwa-install-cta-btn';
+    ctaBtn.type = 'button';
+    ctaBtn.className = 'worshipper-nudge-cta';
+    ctaBtn.textContent = eligibility.mode === 'native_prompt' ? 'Install' : 'How to Add';
+
+    const closeBtn = document.createElement('button');
+    closeBtn.id = 'pwa-install-close-btn';
+    closeBtn.type = 'button';
+    closeBtn.className = 'worshipper-nudge-close';
+    closeBtn.setAttribute('aria-label', 'Dismiss install suggestion');
+    closeBtn.innerHTML = '&times;';
+    closeBtn.addEventListener('click', () => dismissPwaInstallPrompt(true));
+
+    const iosSteps = document.createElement('div');
+    iosSteps.id = 'pwa-install-ios-steps';
+    iosSteps.className = 'worshipper-nudge-ios-steps hidden';
+    iosSteps.textContent = 'Tap the Share button (⎋) in Safari, then choose "Add to Home Screen" for 1-tap offline access.';
+
+    ctaBtn.addEventListener('click', async () => {
+        if (eligibility.mode === 'native_prompt' && _deferredPwaInstallPrompt) {
+            const promptEvent = _deferredPwaInstallPrompt;
+            _deferredPwaInstallPrompt = null;
+            if (window.momAnalytics) {
+                window.momAnalytics.trackEvent('pwa_install_action', {
+                    action: 'install_clicked',
+                    platform_type: 'native_prompt'
+                });
+            }
+            try {
+                await promptEvent.prompt();
+                const choice = await promptEvent.userChoice;
+                const accepted = choice && choice.outcome === 'accepted';
+                if (accepted) {
+                    try { localStorage.setItem(PWA_INSTALLED_STORAGE_KEY, '1'); } catch (_) { /* ignore */ }
+                    dismissPwaInstallPrompt(false);
+                } else {
+                    dismissPwaInstallPrompt(true);
+                }
+                if (window.momAnalytics) {
+                    window.momAnalytics.trackEvent('pwa_install_action', {
+                        action: accepted ? 'accepted' : 'declined',
+                        platform_type: 'native_prompt'
+                    });
+                }
+            } catch (_) {
+                dismissPwaInstallPrompt(false);
+            }
+        } else {
+            if (iosSteps.classList.contains('hidden')) {
+                iosSteps.classList.remove('hidden');
+                ctaBtn.textContent = 'Got it';
+                if (window.momAnalytics) {
+                    window.momAnalytics.trackEvent('pwa_install_action', {
+                        action: 'ios_guide_opened',
+                        platform_type: 'ios_safari'
+                    });
+                }
+            } else {
+                dismissPwaInstallPrompt(true);
+            }
+        }
+    });
+
+    actions.appendChild(ctaBtn);
+    actions.appendChild(closeBtn);
+    row.appendChild(icon);
+    row.appendChild(copy);
+    row.appendChild(actions);
+    banner.appendChild(row);
+    banner.appendChild(iosSteps);
+    document.body.appendChild(banner);
+
+    banner.classList.add('show');
+
+    if (window.momAnalytics) {
+        window.momAnalytics.trackEvent('pwa_install_action', {
+            action: 'shown',
+            platform_type: eligibility.mode
+        });
+    }
+    return true;
+}
+
+function initPwaInstallPrompt(dwellThresholdSec = PWA_PROMPT_DWELL_SEC) {
+    if (_pwaDwellIntervalId || _pwaPromptShownThisSession) return;
+    _pwaVisibleDwellSec = 0;
+    _pwaDwellIntervalId = setInterval(() => {
+        if (_pwaPromptShownThisSession) {
+            clearInterval(_pwaDwellIntervalId);
+            _pwaDwellIntervalId = null;
+            return;
+        }
+        if (typeof document !== 'undefined' && document.visibilityState && document.visibilityState !== 'visible') {
+            return;
+        }
+        _pwaVisibleDwellSec += 5;
+        if (_pwaVisibleDwellSec >= dwellThresholdSec) {
+            const shown = showPwaInstallPrompt();
+            if (shown) {
+                clearInterval(_pwaDwellIntervalId);
+                _pwaDwellIntervalId = null;
+            }
+        }
+    }, 5000);
+    if (_pwaDwellIntervalId && typeof _pwaDwellIntervalId.unref === 'function') {
+        _pwaDwellIntervalId.unref();
+    }
+}
+
+function dismissAllWorshipperNudges() {
+    dismissLanguageNudge(null);
+    dismissPwaInstallPrompt(false);
+}
+
+function resetWorshipperNudgesForTests() {
+    clearTimeout(_languageNudgeTimer);
+    _languageNudgeTimer = null;
+    _activeLanguageNudgeSuggestion = null;
+    if (_pwaDwellIntervalId) {
+        clearInterval(_pwaDwellIntervalId);
+        _pwaDwellIntervalId = null;
+    }
+    _pwaVisibleDwellSec = 0;
+    _pwaPromptShownThisSession = false;
+    _deferredPwaInstallPrompt = null;
+    if (typeof document !== 'undefined') {
+        const langEl = document.getElementById('language-nudge-banner');
+        if (langEl) langEl.remove();
+        const pwaEl = document.getElementById('pwa-install-banner');
+        if (pwaEl) pwaEl.remove();
+    }
+}
+
 function syncSectionTreeVisibility(container) {
     if (!container || (displayOptions && displayOptions.presentationMode === 'slides')) return;
     const parentGroupStack = []; // [{ indent: number, collapsed: boolean }]
@@ -14042,6 +14666,7 @@ function togglePresentationMode(targetCardIdentifier) {
 
     if (isEnteringSlides) {
         dismissPresetToast();
+        dismissAllWorshipperNudges();
         displayOptions.showPrayerLabels = true; // Ensure labels are on for context
         collapseSidebar();
         // Set pending target BEFORE renderPrayers so that setupSlides() can use it
@@ -16500,6 +17125,9 @@ async function initApp() {
 
     if (isDirectLearnRoute && window.learningService && typeof window.learningService.openLearnFromUrlRoute === 'function') {
         window.learningService.openLearnFromUrlRoute();
+    } else {
+        scheduleLanguageNudge();
+        initPwaInstallPrompt();
     }
 
     window.addEventListener('resize', () => {
@@ -17913,6 +18541,28 @@ const appCoreExports = {
     syncSectionTreeVisibility,
     showPresetToast,
     dismissPresetToast,
+    LANGUAGE_NUDGE_STORAGE_KEY,
+    PWA_INSTALLED_STORAGE_KEY,
+    PWA_DISMISSED_AT_KEY,
+    PWA_DISMISS_COUNT_KEY,
+    PWA_PROMPT_DWELL_SEC,
+    PWA_DISMISS_COOLDOWN_MS,
+    PWA_MAX_DISMISSALS,
+    LANGUAGE_NUDGE_PROFILES,
+    detectSuggestedLanguageFromLocale,
+    shouldShowLanguageNudge,
+    showLanguageNudge,
+    acceptLanguageNudge,
+    dismissLanguageNudge,
+    scheduleLanguageNudge,
+    evaluatePwaInstallEligibility,
+    showPwaInstallPrompt,
+    dismissPwaInstallPrompt,
+    initPwaInstallPrompt,
+    dismissAllWorshipperNudges,
+    resetWorshipperNudgesForTests,
+    setDeferredPwaInstallPrompt: (evt) => { _deferredPwaInstallPrompt = evt; },
+    getDisplayedLanguages: () => ({ ...displayedLanguages }),
     findDeepLinkTargetCard,
     applyDeepLinkNavigation,
     getFocusedPrayerItemsForTarget,
