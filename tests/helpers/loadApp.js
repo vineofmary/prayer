@@ -12,6 +12,7 @@ export function loadApp() {
     'app/src/main/assets/js/zaima_notation_data.js',
     'app/src/main/assets/js/liturgy_guide_data.js',
     'app/src/main/assets/js/liturgy_tracker.js',
+    'app/src/main/assets/js/analytics_service.js',
   ];
   for (const rel of auxModules) {
     const modPath = path.resolve(process.cwd(), rel);

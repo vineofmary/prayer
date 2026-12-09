@@ -459,6 +459,9 @@ export const Modals: React.FC = () => {
                   <p>
                     <strong>Optional Opt-In Feedback:</strong> Only if you explicitly submit feedback (via the Feedback tab or by clicking <em>&ldquo;Share Anonymized Transcript&rdquo;</em> after a Targuma session) are text notes or anonymized text captions saved to help our parish servants improve accuracy. We never sell data, run ad trackers, or require an account to pray.
                   </p>
+                  <p>
+                    <strong>Anonymous Usage Analytics:</strong> To help our parish stewards understand which languages, prayers, and devices are most helpful worldwide, Mount of Mercy collects aggregated, anonymous usage statistics via Firebase Analytics (such as active languages, sections opened, and country/city). We never collect personal names, raw search queries, or cross-site ad profiles, and you can permanently opt out on any device by opening <code>?notrack=1</code>.
+                  </p>
                 </div>
               </div>
             </div>

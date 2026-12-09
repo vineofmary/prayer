@@ -16,15 +16,16 @@ firebase.initializeApp(firebaseConfig);
 const auth = firebase.auth();
 const db = firebase.firestore();
 
+// Privacy-first, bot-filtered deferred Firebase Analytics (GA4).
+// Initializes firebase.analytics() only on production hosts after a real human signal.
 let analytics = null;
-try {
-    if (window.location.protocol.startsWith('http') && typeof firebase.analytics === 'function') {
-        analytics = firebase.analytics();
-    } else {
-        console.warn("Firebase Analytics is blocked by ad-blocker or not in http/https environment. Skipping.");
-    }
-} catch (e) {
-    console.warn("Firebase Analytics initialization failed:", e);
+if (typeof window !== 'undefined' && window.momAnalytics && typeof window.momAnalytics.init === 'function') {
+    window.momAnalytics.init(() => ({
+        activeTab: typeof activePrimaryTab !== 'undefined' ? activePrimaryTab : 'pray',
+        presentationMode: (typeof displayOptions !== 'undefined' && displayOptions) ? displayOptions.presentationMode : 'scroll',
+        displayedLanguages: typeof displayedLanguages !== 'undefined' ? displayedLanguages : null,
+        theme: typeof currentTheme !== 'undefined' ? currentTheme : null
+    }));
 }
 
 // --- Application Logic ---
@@ -4247,6 +4248,13 @@ async function generateShortLink() {
         const shortUrl = await createShortLinkUrl();
         await navigator.clipboard.writeText(shortUrl);
         showCopyNotification('Short link copied to clipboard!');
+        if (window.momAnalytics) {
+            window.momAnalytics.trackEvent('prayer_shared', {
+                share_method: 'short_link',
+                content_type: activePrimaryTab || 'pray',
+                content_label: activePrimaryTab === 'liturgy' ? (selectedAnaphora || 'liturgy') : 'prayer_state'
+            });
+        }
     } catch (e) {
         console.error("Failed to generate short link:", e);
         showCopyNotification('Failed to generate link.', 3000);
@@ -4393,6 +4401,13 @@ async function shareScriptures() {
         
         await navigator.clipboard.writeText(text.trim());
         showCopyNotification('Link and scriptures copied!');
+        if (window.momAnalytics) {
+            window.momAnalytics.trackEvent('prayer_shared', {
+                share_method: 'share_scriptures',
+                content_type: 'lectionary',
+                content_label: activePrimaryTab || 'liturgy'
+            });
+        }
     } catch (e) {
         console.error("Failed to generate scriptures text:", e);
         showCopyNotification('Failed to copy.', 3000);
@@ -4620,6 +4635,14 @@ function syncActiveTabFromLiturgyToggles() {
 function switchPrimaryTab(tabName) {
     if (!tabName) return;
 
+    const previousTab = (window.learningService && window.learningService.isLearningMode)
+        ? 'learn'
+        : (window.targumaService && window.targumaService.isTargumaMode)
+            ? 'targuma'
+            : (header && header.classList.contains('search-active'))
+                ? 'search'
+                : activePrimaryTab;
+
     const wasInFocusedDeepLink = Boolean(_focusedDeepLinkTarget);
     if (wasInFocusedDeepLink) {
         _focusedDeepLinkTarget = null;
@@ -4684,6 +4707,12 @@ function switchPrimaryTab(tabName) {
         if (isReclickingActiveTab && typeof window.scrollTo === 'function') {
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
+        if (!isReclickingActiveTab && window.momAnalytics) {
+            window.momAnalytics.trackEvent('tab_switch', {
+                tab_name: tabName,
+                previous_tab: previousTab
+            });
+        }
         _lastPresetToastShownKey = null;
         renderPrayers();
         return;
@@ -4702,6 +4731,12 @@ function switchPrimaryTab(tabName) {
         }
         const isLearnActive = !!(window.learningService && window.learningService.isLearningMode);
         updatePrimaryNavTabsUI(isLearnActive ? 'learn' : activePrimaryTab);
+        if (isLearnActive && window.momAnalytics) {
+            window.momAnalytics.trackEvent('tab_switch', {
+                tab_name: 'learn',
+                previous_tab: previousTab
+            });
+        }
         return;
     }
 
@@ -4718,6 +4753,12 @@ function switchPrimaryTab(tabName) {
         }
         const isTargumaActive = !!(window.targumaService && window.targumaService.isTargumaMode);
         updatePrimaryNavTabsUI(isTargumaActive ? 'targuma' : activePrimaryTab);
+        if (isTargumaActive && window.momAnalytics) {
+            window.momAnalytics.trackEvent('tab_switch', {
+                tab_name: 'targuma',
+                previous_tab: previousTab
+            });
+        }
         return;
     }
 
@@ -4735,6 +4776,12 @@ function switchPrimaryTab(tabName) {
                 header.classList.remove('header-hidden');
                 updatePrimaryNavTabsUI('search');
                 if (searchInput) searchInput.focus();
+                if (window.momAnalytics) {
+                    window.momAnalytics.trackEvent('tab_switch', {
+                        tab_name: 'search',
+                        previous_tab: previousTab
+                    });
+                }
             } else {
                 closeSearch();
             }
@@ -5371,6 +5418,9 @@ function updateLanguageToggles() {
             checkAndEnforceLayoutRules();
             saveSettings();
             renderPrayers();
+            if (window.momAnalytics) {
+                window.momAnalytics.trackLanguageProfileDebounced(displayedLanguages, id, checkbox.checked);
+            }
         });
     });
 
@@ -10139,6 +10189,12 @@ function _renderPrayersSync() {
                     }
                     if (!isCollapsed) {
                         areAllSectionsCollapsed = false;
+                        if (window.momAnalytics) {
+                            window.momAnalytics.trackEvent('section_expand', {
+                                section_name: window.momAnalytics.normalizeSectionName(stateKey),
+                                active_tab: activePrimaryTab || 'pray'
+                            });
+                        }
                     }
                     saveSettings();
                     syncSectionTreeVisibility(prayerDisplay);
@@ -10663,6 +10719,14 @@ function copyPrayer(prayer, cardId) {
     const textToCopy = buildPrayerShareText(prayer, cardId);
     const toastMsg = 'Prayer & direct link copied!';
 
+    if (window.momAnalytics) {
+        window.momAnalytics.trackEvent('prayer_shared', {
+            share_method: 'copy_prayer',
+            content_type: 'prayer_card',
+            content_label: (prayer && (prayer.category || prayer.id)) || cardId || 'prayer'
+        });
+    }
+
     if (navigator.clipboard && window.isSecureContext) {
         navigator.clipboard.writeText(textToCopy).then(() => {
             showCopyNotification(toastMsg);
@@ -10732,6 +10796,14 @@ function buildPsalmShareText(verse, lxxChapter) {
 function copyPsalm(verse, lxxChapter) {
     const textToCopy = buildPsalmShareText(verse, lxxChapter);
     const toastMsg = 'Psalm & direct link copied!';
+
+    if (window.momAnalytics) {
+        window.momAnalytics.trackEvent('prayer_shared', {
+            share_method: 'copy_psalm',
+            content_type: 'psalm',
+            content_label: `Psalm ${lxxChapter}`
+        });
+    }
 
     if (navigator.clipboard && window.isSecureContext) {
         navigator.clipboard.writeText(textToCopy).then(() => {
@@ -11351,6 +11423,11 @@ function performSearch() {
         searchResultsDrawer.innerHTML = '';
     }
     updateSearchMatches();
+    if (searchInput && searchInput.value.trim() && window.momAnalytics) {
+        const inlineCount = (typeof searchMatches !== 'undefined' && searchMatches) ? searchMatches.length : 0;
+        const drawerCount = searchResultsDrawer ? searchResultsDrawer.querySelectorAll('.search-drawer-item').length : 0;
+        window.momAnalytics.trackSearchUsedDebounced(Math.max(inlineCount, drawerCount));
+    }
 }
 
 function closeSearch(skipPerformSearch) {
@@ -13986,6 +14063,15 @@ function togglePresentationMode(targetCardIdentifier) {
     updateAllTogglesInSettingsPanel();
     saveSettings();
 
+    if (isEnteringSlides && window.momAnalytics) {
+        const compactLangs = window.momAnalytics.formatCompactLanguageCodes(displayedLanguages);
+        window.momAnalytics.trackEvent('slides_mode_enter', {
+            active_tab: activePrimaryTab || 'pray',
+            active_languages: compactLangs,
+            language_count: compactLangs ? compactLangs.split(',').length : 0
+        });
+    }
+
     if (isEnteringSlides) {
         // setupSlides() inside renderPrayers() already resolved the target.
         // But do a final verification here in case it didn't find the target.
@@ -15336,12 +15422,28 @@ safeOn(themeToggle, 'click', () => {
     currentTheme.mode = currentTheme.mode === 'light' ? 'dark' : 'light';
     applyTheme();
     saveSettings();
+    if (window.momAnalytics) {
+        window.momAnalytics.syncUserProperties();
+        window.momAnalytics.trackEvent('theme_changed', {
+            theme_palette: currentTheme.palette,
+            theme_mode: currentTheme.mode,
+            app_theme: `${currentTheme.palette}_${currentTheme.mode}`
+        });
+    }
 });
 
 safeOn(paletteSelector, 'change', (event) => {
     currentTheme.palette = event.target.value;
     applyTheme();
     saveSettings();
+    if (window.momAnalytics) {
+        window.momAnalytics.syncUserProperties();
+        window.momAnalytics.trackEvent('theme_changed', {
+            theme_palette: currentTheme.palette,
+            theme_mode: currentTheme.mode,
+            app_theme: `${currentTheme.palette}_${currentTheme.mode}`
+        });
+    }
 });
 
 safeOn(geezFontSizeSlider, 'input', () => {
@@ -15522,6 +15624,12 @@ safeOn(anaphoraSelector, 'change', () => {
     selectedAnaphora = anaphoraSelector.value;
     saveSettings();
     smoothRender();
+    if (window.momAnalytics) {
+        window.momAnalytics.trackEvent('anaphora_selected', {
+            anaphora_key: selectedAnaphora,
+            active_tab: activePrimaryTab || 'liturgy'
+        });
+    }
 });
 
 
@@ -16358,6 +16466,15 @@ async function initApp() {
     updateProphetSongsSummary();
     updateLanguageOrderList();
     applyTheme(); // Explicitly apply theme after settings are loaded
+    if (window.momAnalytics) {
+        window.momAnalytics.syncUserProperties();
+        const aState = window.momAnalytics.getState();
+        if (aState && aState.optOutQueryAction === 'disabled') {
+            showCopyNotification('Analytics disabled on this device.', 4000);
+        } else if (aState && aState.optOutQueryAction === 'enabled') {
+            showCopyNotification('Analytics re-enabled on this device.', 4000);
+        }
+    }
 
     if (deepLinkTarget && wantsImmediateFullApp) {
         renderPrayers().then(() => {

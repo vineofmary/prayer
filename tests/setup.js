@@ -25,6 +25,7 @@ globalThis.firebase = {
   }),
   analytics: () => ({
     logEvent: () => {},
+    setUserProperties: () => {},
   }),
 };
 

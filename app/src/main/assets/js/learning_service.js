@@ -1745,6 +1745,13 @@
         buildProceduralJeopardyBoard();
         saveLearningSettings();
         renderLearningView();
+        if (window.momAnalytics) {
+            window.momAnalytics.trackEvent('learn_activity_used', {
+                class_tier: state.selectedClassId,
+                activity_tab: state.activeTab || 'jeopardy',
+                action: 'select_class'
+            });
+        }
     }
 
     function bindLearningEvents(container) {
@@ -1820,6 +1827,13 @@
                 renderLearningView();
                 if (typeof window.syncStateToUrl === 'function') {
                     window.syncStateToUrl();
+                }
+                if (window.momAnalytics) {
+                    window.momAnalytics.trackEvent('learn_activity_used', {
+                        class_tier: state.selectedClassId,
+                        activity_tab: state.activeTab || 'jeopardy',
+                        action: 'switch_activity'
+                    });
                 }
             });
         });
@@ -2431,6 +2445,13 @@
             const mascotImg = container.querySelector('.learning-plushy-icon');
             if (mascotImg) {
                 mascotImg.classList.add('plushy-squish-anim');
+            }
+            if (window.momAnalytics) {
+                window.momAnalytics.trackEvent('learn_activity_used', {
+                    class_tier: state.selectedClassId,
+                    activity_tab: state.activeTab || 'jeopardy',
+                    action: 'open'
+                });
             }
             window.scrollTo(0, 0);
         }

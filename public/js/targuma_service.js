@@ -1892,6 +1892,15 @@
         }
 
         startIdleProtectionWatchdog();
+        if (window.momAnalytics) {
+            window.momAnalytics.trackEvent('targuma_session_start', {
+                source_lang: state.sourceLang || 'am',
+                target_lang: state.targetLang || 'en',
+                model_id: state.geminiModel || 'gemini-3-flash-preview',
+                input_mode: effectiveInputMode,
+                is_miracle_detect: Boolean(isMiracleOnlySession)
+            });
+        }
     }
 
     function stopLocalListening(updateBanner = true, keepMiracleFlag = false, showSummaryIfMeaningful = false) {
