@@ -725,27 +725,106 @@ describe('Canonical 1938 AD EOTC Annual Lectionary (All 13 Months / 366 Days)', 
       expect(ordWed.primaryFast?.id).toBe('tsome_dihnet');
     });
 
-    it('surfaces Zemene Tsige Tach Bet / Lay Bet Sunday Mezmur toggles, Pentecost -> Tinsae rubric, and Pascha Qidase', () => {
-      // Tikimt 15, 2019 E.C. is a Sunday in Zemene Tsige (3rd Sunday of Tsige -> offers Tach Bet Tsige 2 & Lay Bet Tsige 4 + Daily!)
+    it('surfaces clean Sunday Mezmur toggles (Default, Prev Sunday, Next Sunday, Daily), Pentecost -> Tinsae rubric, and 1938 Prayer Book chapter-diff filter', () => {
+      // Tikimt 15, 2019 E.C. is a Sunday in Zemene Tsige (3rd Sunday of Tsige -> Default, Prev Sunday, Next Sunday, Daily)
       const tsigeSun = ethToGregDate(2019, 2, 15, { forWazemaEvening: false, hours: 8, minutes: 0 });
       app.setCustomDateTimeOverride(tsigeSun);
       const tsigeProfiles = app.getActiveKidaseProfilesForDate();
       const labels = tsigeProfiles.map(p => p.shortLabel);
-      expect(labels[0]).toBe('Sunday (Tsige 3)');
-      expect(labels).toContain('Tach Bet (Tsige 2)');
-      expect(labels).toContain('Lay Bet (Tsige 4)');
+      expect(labels[0]).toBe('Default');
+      expect(labels).toContain('Prev Sunday');
+      expect(labels).toContain('Next Sunday');
       expect(labels).toContain('Daily (Tikimt 15)');
+      expect(tsigeProfiles[0].subtitle).toContain('Zemene Tsige Week 3');
+
+      // Hidar 27, 2019 E.C. (4th Sunday of Astemhiro): 1938 Qidase has identical 4 core readings
+      // and differs only by 1 Psalm verse (39:1 vs 39:1-2), so 1938 Prayer Book is omitted cleanly!
+      const hidar27Profiles = window.getEotcKidaseProfilesForDate(
+        2019, 3, 27, 0,
+        (lxx) => window.convertLxxPsalmRefToMt(lxx, app.getMtFromLxx),
+        window.EOTC_LECTIONARY['3/27']
+      );
+      expect(hidar27Profiles.map(p => p.shortLabel)).toEqual([
+        'Default',
+        'Prev Sunday',
+        'Next Sunday',
+        'Daily (Hidar 27)'
+      ]);
+      expect(hidar27Profiles[0].subtitle).toContain('Astemhiro Week 4');
+
+      // Tikimt 8, 2019 E.C.: 1938 Qidase has genuinely different chapters/books, so 1938 Prayer Book IS surfaced!
+      const tikimt8Profiles = window.getEotcKidaseProfilesForDate(
+        2019, 2, 8, null,
+        (lxx) => window.convertLxxPsalmRefToMt(lxx, app.getMtFromLxx),
+        window.EOTC_LECTIONARY['2/8']
+      );
+      expect(tikimt8Profiles.map(p => p.shortLabel)).toContain('1938 Prayer Book');
+
+      // All 365 days of 2019 E.C. have unique profile labels (zero duplicate pill/dropdown labels)
+      // and 1938 Prayer Book only appears on days with genuine chapter/book differences (~56 days).
+      let legacyDays = 0;
+      for (let m = 1; m <= 13; m++) {
+        const maxD = m === 13 ? 5 : 30;
+        for (let d = 1; d <= maxD; d++) {
+          const dayProfs = window.getEotcKidaseProfilesForDate(
+            2019, m, d, null,
+            (lxx) => window.convertLxxPsalmRefToMt(lxx, app.getMtFromLxx),
+            window.EOTC_LECTIONARY[`${m}/${d}`]
+          );
+          const dayLabels = dayProfs.map(p => p.shortLabel);
+          expect(new Set(dayLabels).size).toBe(dayLabels.length);
+          if (dayProfs.some(p => p.category === 'legacy-1938')) legacyDays++;
+        }
+      }
+      expect(legacyDays).toBeGreaterThanOrEqual(45);
+      expect(legacyDays).toBeLessThanOrEqual(65);
 
       // Pentecost Sunday (Ginbot 23, 2018 E.C.) -> automatically resolves empty 8th Sunday liturgy to Tinsae Resurrection Qidase!
       const pentecostProfiles = window.getEotcKidaseProfilesForDate(2018, 9, 23, 0, (lxx) => window.convertLxxPsalmRefToMt(lxx, app.getMtFromLxx));
       expect(pentecostProfiles[0].id).toBe('sunday-pentecost-tinsae');
+      expect(pentecostProfiles[0].shortLabel).toBe('Default');
+      expect(pentecostProfiles[0].subtitle).toContain('Pentecost');
       expect(pentecostProfiles[0].refs.pauline).toBe('1 Corinthians 15:20-41');
       expect(pentecostProfiles[0].refs.gospel).toBe('John 20:1-19');
 
       // Zewerede (1st Sunday of Great Lent, Yekatit 8, 2018 E.C., dayOffset = -1 before Monday of Lent!)
       const zeweredeProfiles = window.getEotcKidaseProfilesForDate(2018, 6, 8, 0, (lxx) => window.convertLxxPsalmRefToMt(lxx, app.getMtFromLxx));
-      expect(zeweredeProfiles[0].shortLabel).toBe('Zewerede (1st Lent)');
+      expect(zeweredeProfiles[0].shortLabel).toBe('Default');
+      expect(zeweredeProfiles[0].subtitle).toContain('Zewerede (1st Lent)');
       expect(zeweredeProfiles[0].category).toBe('fast');
+    });
+
+    it('renders compact Slides Mode dropdown without card captions and omits redundant Lectionary label in Right Sidebar', () => {
+      const hidar27Sun = ethToGregDate(2019, 3, 27, { forWazemaEvening: false, hours: 8, minutes: 0 });
+      app.setCustomDateTimeOverride(hidar27Sun, { render: false });
+      app.switchPrimaryTab('liturgy');
+      app._renderPrayersSync();
+
+      // Right Sidebar shows concise pills without redundant "Lectionary:" prefix + keeps caption below pills
+      const sidebarContainer = document.getElementById('kidase-reading-set-container');
+      const sidebarPill = sidebarContainer?.querySelector('.lectionary-set-pill');
+      expect(sidebarPill).toBeTruthy();
+      expect(sidebarPill.querySelector('.lectionary-set-pill-label')).toBeNull();
+      const btnLabels = Array.from(sidebarPill.querySelectorAll('.lectionary-set-pill-btn')).map(b => b.textContent);
+      expect(btnLabels).toEqual(['Default', 'Prev Sunday', 'Next Sunday', 'Daily (Hidar 27)']);
+      expect(sidebarContainer.querySelector('.kidase-active-profile-caption')?.textContent).toContain('Astemhiro Week 4');
+
+      // Compact Slides Mode <select> dropdown has identical concise options & switches profile on change
+      const selectEl = sidebarPill.querySelector('.lectionary-set-select');
+      expect(selectEl).toBeTruthy();
+      const optLabels = Array.from(selectEl.options).map(o => o.textContent);
+      expect(optLabels).toEqual(['Default', 'Prev Sunday', 'Next Sunday', 'Daily (Hidar 27)']);
+      expect(selectEl.value).toBe('0');
+
+      // No caption is ever injected into prayer/psalm card footers
+      expect(document.querySelector('#prayer-display .kidase-active-profile-caption')).toBeNull();
+
+      // Switching via the <select> dropdown updates the active lectionary profile immediately
+      selectEl.value = '1';
+      selectEl.dispatchEvent(new window.Event('change', { bubbles: true }));
+      const snapAfter = app.getActiveLectionaryReadingsSnapshot();
+      expect(snapAfter.selectedKidaseReadingSetIndex).toBe(1);
+      expect(document.querySelector('#kidase-reading-set-container .kidase-active-profile-caption')?.textContent).toContain('Astemhiro Week 3');
     });
 
     it('keeps 1938 continuous Bible Reading Plan on Pray tab while serving 2013/14 Gitsawe + Scroll & Slides toggles on Liturgy tab', async () => {
@@ -783,22 +862,22 @@ describe('Canonical 1938 AD EOTC Annual Lectionary (All 13 Months / 366 Days)', 
 
       const sidebarPill = document.querySelector('#kidase-reading-set-container .lectionary-set-pill');
       expect(sidebarPill).toBeTruthy();
-      expect(sidebarPill.querySelector('.lectionary-set-pill-label')?.textContent).toBe('Lectionary:');
-      expect(sidebarPill.textContent).toContain('Meskel (2014 Edition)');
-      expect(sidebarPill.textContent).toContain('Alternate (ዓዲ)');
-      expect(sidebarPill.textContent).toContain('Sunday (Meskel Sunday)');
+      expect(sidebarPill.querySelector('.lectionary-set-pill-label')).toBeNull();
+      const sidebarBtnLabels = Array.from(sidebarPill.querySelectorAll('.lectionary-set-pill-btn')).map(b => b.textContent);
+      expect(sidebarBtnLabels).toEqual(['Default', 'Alternative', 'Sunday']);
 
       const gospelOpeningCard = document.querySelector('.prayer-card[data-reading-type="gospel"]');
       expect(gospelOpeningCard).toBeTruthy();
       expect(gospelOpeningCard.querySelector('.lectionary-set-pill')).toBeTruthy();
+      expect(gospelOpeningCard.querySelector('.lectionary-set-select')).toBeTruthy();
       expect(gospelOpeningCard.textContent).toContain('Matthew 8:16-28');
 
       // Multi-verse Gospel cards (verses 2..N) also carry compact .slide-only-lectionary-pill-wrap for Slides Mode!
       const allGospelVerseCards = document.querySelectorAll('.prayer-card[data-reading-slot="gospel"]');
       expect(allGospelVerseCards.length).toBeGreaterThan(3);
-      expect(allGospelVerseCards[2].querySelector('.slide-only-lectionary-pill-wrap .lectionary-set-pill')).toBeTruthy();
+      expect(allGospelVerseCards[2].querySelector('.slide-only-lectionary-pill-wrap .lectionary-set-select')).toBeTruthy();
 
-      // 3. Enter Slides Mode on Gospel, advance to Verse 3, and click "Alternate (ዓዲ)" right from Verse 3's slide pill!
+      // 3. Enter Slides Mode on Gospel, advance to Verse 3, and switch to "Alternative" (ዓዲ) via the compact dropdown!
       app.togglePresentationMode({ readingType: 'gospel' });
       expect(app.getDisplayOptions().presentationMode).toBe('slides');
       app.nextSlide();
@@ -809,11 +888,13 @@ describe('Canonical 1938 AD EOTC Annual Lectionary (All 13 Months / 366 Days)', 
       expect(verse3Slide.dataset.readingSlot).toBe('gospel');
       expect(verse3Slide.dataset.readingType).toBeUndefined();
 
-      const altBtnOnVerse3 = Array.from(verse3Slide.querySelectorAll('.lectionary-set-pill-btn'))
-        .find(b => b.textContent === 'Alternate (ዓዲ)');
-      expect(altBtnOnVerse3).toBeTruthy();
-      altBtnOnVerse3.click();
-      // Wait for async renderPrayers() DOM rebuild triggered by pill click
+      const selectOnVerse3 = verse3Slide.querySelector('.lectionary-set-select');
+      expect(selectOnVerse3).toBeTruthy();
+      const altOpt = Array.from(selectOnVerse3.options).find(o => o.textContent === 'Alternative');
+      expect(altOpt).toBeTruthy();
+      selectOnVerse3.value = altOpt.value;
+      selectOnVerse3.dispatchEvent(new window.Event('change', { bubbles: true }));
+      // Wait for async renderPrayers() DOM rebuild triggered by dropdown change
       await new Promise(resolve => setTimeout(resolve, 150));
 
       // Verify Slides Mode switched to John 19:25-28 AND stayed anchored on the Gospel opening slide!

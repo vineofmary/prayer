@@ -234,7 +234,8 @@ describe('State Serialization & Unicode URL Encoding', () => {
       const matinsKidanHdr = getHeader('<i>Matins</i> — Morning Prayer | ጸሎተ ነግህ::→ <i>Kidan</i> — Prayer of the Covenant | ጸሎተ ኪዳን');
       const kidaseHdr = getHeader('<i>Ḳidasé</i> — Liturgy | ቅዳሴ');
       const kidaseOrderHdr = getHeader('<i>Ḳidasé</i> — Liturgy | ቅዳሴ::→ Order of the Liturgy | ሥርዓተ ቅዳሴ');
-      const kidaseAnaphoraHdr = getHeader('<i>Ḳidasé</i> — Liturgy | ቅዳሴ::→ Anaphora of the Apostles | ቅዳሴ ሐዋርያት');
+      const kidaseAnaphoraHdr = Array.from(prayerDisplay.querySelectorAll('.section-title[data-state-key^="<i>Ḳidasé</i> — Liturgy | ቅዳሴ::→ "]'))
+        .find(el => (el.dataset.stateKey || '').includes('Anaphora'));
 
       expect(dailyHdr?.classList.contains('collapsed')).toBe(true);
       expect(vespersHdr?.classList.contains('collapsed')).toBe(true);

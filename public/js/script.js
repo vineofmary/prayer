@@ -11361,7 +11361,7 @@ async function loadBibleData() {
     await ensureActiveBibleDataLoaded();
 }
 
-function createKidaseReadingSetPillElement(readingKey = null, { compact = false } = {}) {
+function createKidaseReadingSetPillElement(readingKey = null, { compact = false, showLabel = true } = {}) {
     const profiles = getActiveKidaseProfilesForDate(getEffectiveDate());
     if (!Array.isArray(profiles) || profiles.length <= 1) {
         return null;
@@ -11386,10 +11386,17 @@ function createKidaseReadingSetPillElement(readingKey = null, { compact = false 
     wrapper.setAttribute('role', 'tablist');
     wrapper.setAttribute('aria-label', 'Lectionary Edition Options');
 
-    const labelSpan = document.createElement('span');
-    labelSpan.className = 'lectionary-set-pill-label';
-    labelSpan.textContent = 'Lectionary:';
-    wrapper.appendChild(labelSpan);
+    if (showLabel) {
+        const labelSpan = document.createElement('span');
+        labelSpan.className = 'lectionary-set-pill-label';
+        labelSpan.textContent = 'Lectionary:';
+        wrapper.appendChild(labelSpan);
+    }
+
+    const selectEl = document.createElement('select');
+    selectEl.className = 'lectionary-set-select';
+    selectEl.setAttribute('aria-label', 'Select Lectionary Reading');
+    selectEl.title = 'Switch Lectionary Reading';
 
     profiles.forEach((prof, idx) => {
         const btn = document.createElement('button');
@@ -11416,7 +11423,29 @@ function createKidaseReadingSetPillElement(readingKey = null, { compact = false 
             selectKidaseReadingSet(idx, { targetReadingType: readingKey });
         });
         wrapper.appendChild(btn);
+
+        const opt = document.createElement('option');
+        opt.value = String(idx);
+        opt.textContent = prof.shortLabel || `Set ${idx + 1}`;
+        if (prof.id) opt.dataset.profileId = prof.id;
+        if (prof.category) opt.dataset.profileCategory = prof.category;
+        if (isActive) opt.selected = true;
+        selectEl.appendChild(opt);
     });
+
+    selectEl.value = String(activeIdx);
+    selectEl.addEventListener('click', (e) => {
+        e.stopPropagation();
+    });
+    selectEl.addEventListener('change', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        const nextIdx = parseInt(selectEl.value, 10);
+        if (!Number.isNaN(nextIdx)) {
+            selectKidaseReadingSet(nextIdx, { targetReadingType: readingKey });
+        }
+    });
+    wrapper.appendChild(selectEl);
 
     return wrapper;
 }
@@ -11540,7 +11569,7 @@ function renderSidebarKidaseReadingSetPill() {
     if (!container) return;
     container.innerHTML = '';
     const profiles = getActiveKidaseProfilesForDate(getEffectiveDate());
-    const pill = createKidaseReadingSetPillElement(null);
+    const pill = createKidaseReadingSetPillElement(null, { showLabel: false });
     if (pill) {
         container.appendChild(pill);
         const activeIdx = Math.max(0, Math.min(profiles.length - 1, Number(selectedKidaseReadingSetIndex) || 0));
@@ -16027,7 +16056,7 @@ if (sendFeedbackButtonModal) {
 
 safeOn(mainContent, 'click', (e) => {
     if (displayOptions.presentationMode !== 'slides') return;
-    if (e.target.closest('button, a, select, option, label, .info-panel, .info-toggle, .share-btn, .language-order-handle, .card-inline-lectionary-picker, .inline-liturgical-date-pill, .modal')) return;
+    if (e.target.closest('button, a, select, option, label, .info-panel, .info-toggle, .share-btn, .language-order-handle, .card-inline-lectionary-picker, .inline-liturgical-date-pill, .lectionary-set-pill, .slide-only-lectionary-pill-wrap, .modal')) return;
 
     const rect = mainContent.getBoundingClientRect();
     const clickX = e.clientX - rect.left;

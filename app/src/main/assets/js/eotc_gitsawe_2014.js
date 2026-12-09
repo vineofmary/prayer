@@ -439,17 +439,17 @@ function getEotc2014SundayMatches(ethYear, ethMonth, ethDay, explicitWeekdayIdx 
         if (rangeMatch) pushAlt(rangeMatch, 'Seasonal Sunday');
     }
 
-    // For ordinal seasonal Sundays (e.g. Zemene Tsige, Post-Nativity, Post-Tinsae, Kiremt),
-    // include adjacent ordinal Mezmur sections (n-1 and n+1) in the same file so both
-    // Tach Bet and Lay Bet parish Sunday counts are 1 tap away!
+    // For ordinal seasonal Sundays (e.g. Zemene Tsige, Astemhiro, Epiphany, Pascha, Kiremt),
+    // include adjacent ordinal Mezmur sections (n-1 and n+1) so parishes whose Sunday
+    // count differs by ±1 week can switch in 1 tap.
     const activeOrdinal = ordinalMatch || (primary && primary.rule.kind === 'ordinal' ? primary : null);
     if (activeOrdinal) {
         const n = activeOrdinal.rule.ordinal;
         const src = activeOrdinal.source;
         const prevSec = EOTC_GITSAWE_2014_SUNDAYS.find(s => s.source === src && s.rule.kind === 'ordinal' && s.rule.ordinal === n - 1);
         const nextSec = EOTC_GITSAWE_2014_SUNDAYS.find(s => s.source === src && s.rule.kind === 'ordinal' && s.rule.ordinal === n + 1);
-        if (prevSec) pushAlt(prevSec, src === 'sunday_tikimt' ? 'Tach Bet / Prev Mezmur' : 'Prev Sunday Mezmur');
-        if (nextSec) pushAlt(nextSec, src === 'sunday_tikimt' ? 'Lay Bet / Next Mezmur' : 'Next Sunday Mezmur');
+        if (prevSec) pushAlt(prevSec, 'Prev Sunday');
+        if (nextSec) pushAlt(nextSec, 'Next Sunday');
     }
 
     return { primary, alternates };
@@ -484,35 +484,51 @@ const _LENT_SUNDAY_LABELS = {
     62:   { en: 'Dagim Tinsae',        gz: 'ዳግም ትንሣኤ' }
 };
 
-function _formatSundayShortLabel(sec, rolePrefix = '') {
-    if (!sec) return rolePrefix || 'Sunday';
+function _formatSundayContext(sec) {
+    if (!sec) return 'Sunday';
     const src = sec.source || '';
     const r = sec.rule || {};
-    let base = 'Sunday';
     if (src === 'sunday_tikimt') {
-        base = r.kind === 'ordinal' ? `Tsige ${r.ordinal}` : 'Tsige Sunday';
-    } else if (src === 'sunday_tahsas') {
-        if (r.kind === 'beforeFeast') {
-            base = r.ordinal === 3 ? 'Sibket' : (r.ordinal === 2 ? 'Birhan' : 'Nolawi');
-        } else {
-            base = 'Tahsas Sunday';
-        }
-    } else if (src === 'sunday_tir_yekatit') {
-        base = r.kind === 'ordinal' ? `Epiphany ${r.ordinal}` : 'Sunday';
-    } else if (src === 'sunday_trinsae') {
-        if (r.kind === 'ordinal') {
-            base = r.ordinal === 8 ? 'Pentecost' : `Pascha ${r.ordinal}`;
-        } else {
-            base = 'Sunday';
-        }
-    } else if (src === 'sunday_kiremet') {
-        base = r.kind === 'ordinal' ? `Kiremt ${r.ordinal}` : 'Kiremt Sunday';
-    } else if (src === 'sunday_meskerem') {
-        base = (r.from >= 16 && r.to <= 25) ? 'Meskel Sunday' : 'Meskerem Sunday';
-    } else if (src === 'sunday_hidar') {
-        base = 'Hidar Sunday';
+        return r.kind === 'ordinal' ? `Zemene Tsige Week ${r.ordinal}` : 'Zemene Tsige Sunday';
     }
-    return rolePrefix ? `${rolePrefix} (${base})` : `Sunday (${base})`;
+    if (src === 'sunday_hidar') {
+        return r.kind === 'ordinal' ? `Astemhiro Week ${r.ordinal}` : 'Hidar Sunday';
+    }
+    if (src === 'sunday_tahsas') {
+        if (r.kind === 'beforeFeast') {
+            return r.ordinal === 3 ? 'Sibket' : (r.ordinal === 2 ? 'Birhan' : 'Nolawi');
+        }
+        return 'Tahsas Sunday';
+    }
+    if (src === 'sunday_tir_yekatit') {
+        return r.kind === 'ordinal' ? `Epiphany Week ${r.ordinal}` : 'Epiphany Sunday';
+    }
+    if (src === 'sunday_trinsae') {
+        if (r.kind === 'ordinal') {
+            return r.ordinal === 8 ? 'Pentecost' : `Pascha Week ${r.ordinal}`;
+        }
+        return 'Pascha Sunday';
+    }
+    if (src === 'sunday_kiremet') {
+        return r.kind === 'ordinal' ? `Kiremt Week ${r.ordinal}` : 'Kiremt Sunday';
+    }
+    if (src === 'sunday_meskerem') {
+        return (r.from >= 16 && r.to <= 25) ? 'Meskel Sunday' : 'Meskerem Sunday';
+    }
+    return 'Sunday';
+}
+
+function _normalizeBookChapterKey(ref) {
+    const s = String(ref || '').trim();
+    const m = s.match(/^(.+?)\s+(\d+)(?::|$)/);
+    return m ? `${m[1].trim().toLowerCase()} ${m[2]}` : s.toLowerCase();
+}
+
+function _bookChapterSignature4(refs) {
+    if (!refs) return '';
+    return [refs.pauline, refs.universal, refs.acts, refs.gospel]
+        .map(_normalizeBookChapterKey)
+        .join('|');
 }
 
 function _parseLxxStringMeta(psalmLxx, psalmText) {
@@ -639,12 +655,16 @@ function getEotcKidaseProfilesForDate(ethYear, ethMonth, ethDay, explicitWeekday
 
     const profiles = [];
     const seenSignatures = new Set();
+    const seenChapterSigs4 = new Set();
+
+    const hasLabel = (lbl) => profiles.some(p => p.shortLabel === lbl);
 
     const addProfile = (prof, allowDuplicateSig = false) => {
         if (!prof || !prof.refs) return;
         const sig = _signatureOfRefs(prof.refs);
         if (!allowDuplicateSig && seenSignatures.has(sig)) return;
         seenSignatures.add(sig);
+        seenChapterSigs4.add(_bookChapterSignature4(prof.refs));
         profiles.push(prof);
     };
 
@@ -695,9 +715,9 @@ function getEotcKidaseProfilesForDate(ethYear, ethMonth, ethDay, explicitWeekday
                 addProfile(_buildProfileFromDayNode({
                     id: `fast-${fastMatch.fastId}-${fastMatch.dayOffset}`,
                     category: 'fast',
-                    shortLabel: primaryTitle,
+                    shortLabel: profiles.length === 0 ? 'Default' : primaryTitle,
                     shortLabelGeez: primaryGz,
-                    subtitle: `${fDay.sectionName}${mergedNode.qidase.liturgyType ? ' • ' + mergedNode.qidase.liturgyType : ''}`,
+                    subtitle: `${primaryTitle} • ${fDay.sectionName}${mergedNode.qidase.liturgyType ? ' • ' + mergedNode.qidase.liturgyType : ''}`,
                     commemoration: fDay.sectionName,
                     dayNode: mergedNode,
                     fallbackDayNode: daily2014,
@@ -705,13 +725,22 @@ function getEotcKidaseProfilesForDate(ethYear, ethMonth, ethDay, explicitWeekday
                 }));
             }
 
+            const extraLabelTotals = {};
+            extraSubs.forEach(({ grpLabel, sub }) => {
+                const raw = sub.label || grpLabel;
+                extraLabelTotals[raw] = (extraLabelTotals[raw] || 0) + 1;
+            });
+            const extraLabelSeen = {};
             for (let idx = 0; idx < extraSubs.length; idx++) {
                 const { grpLabel, sub } = extraSubs[idx];
+                const raw = sub.label || grpLabel;
+                extraLabelSeen[raw] = (extraLabelSeen[raw] || 0) + 1;
+                const uniqueLbl = extraLabelTotals[raw] > 1 ? `${raw} (${extraLabelSeen[raw]})` : raw;
                 addProfile(_buildProfileFromDayNode({
                     id: `fast-${fastMatch.fastId}-${fastMatch.dayOffset}-sub-${idx}`,
                     category: 'fast-alt',
-                    shortLabel: sub.label || grpLabel,
-                    shortLabelGeez: sub.label || grpLabel,
+                    shortLabel: uniqueLbl,
+                    shortLabelGeez: uniqueLbl,
                     subtitle: `${fDay.sectionName} — ${grpLabel}`,
                     commemoration: sub.commemoration || sub.label,
                     dayNode: sub,
@@ -730,9 +759,9 @@ function getEotcKidaseProfilesForDate(ethYear, ethMonth, ethDay, explicitWeekday
             addProfile(_buildProfileFromDayNode({
                 id: `fast-${fastMatch.fastId}-${fastMatch.dayOffset}`,
                 category: 'fast',
-                shortLabel: shortLbl,
+                shortLabel: profiles.length === 0 ? 'Default' : shortLbl,
                 shortLabelGeez: shortGz,
-                subtitle: `${fastMatch.fastName} — ${fDay.sectionName}`,
+                subtitle: `${shortLbl} • ${fDay.sectionName}`,
                 commemoration: fDay.commemoration || fDay.sectionName,
                 dayNode: fDay,
                 fallbackDayNode: daily2014,
@@ -743,9 +772,9 @@ function getEotcKidaseProfilesForDate(ethYear, ethMonth, ethDay, explicitWeekday
                 addProfile(_buildProfileFromDayNode({
                     id: `fast-${fastMatch.fastId}-${fastMatch.dayOffset}-alt`,
                     category: 'fast-alt',
-                    shortLabel: `${shortLbl} (ዓዲ)`,
+                    shortLabel: hasLabel('Alternative') ? `${shortLbl} Alt` : 'Alternative',
                     shortLabelGeez: 'ዓዲ',
-                    subtitle: `${fDay.sectionName} — Alternate (ዓዲ)`,
+                    subtitle: `${shortLbl} — Alternative (ዓዲ)`,
                     commemoration: fDay.commemoration || fDay.sectionName,
                     dayNode: fDay,
                     fallbackDayNode: daily2014,
@@ -760,15 +789,14 @@ function getEotcKidaseProfilesForDate(ethYear, ethMonth, ethDay, explicitWeekday
     const appendDaily2014 = (isPrimaryOnDay = false) => {
         if (!daily2014 || !daily2014.qidase) return;
         const hasAlt = Boolean(daily2014.qidase.alt);
-        const primaryPillLabel = isPrimaryOnDay
-            ? (m === 1 && d === 17 ? 'Meskel (2014 Edition)' : '2014 Edition')
-            : dailyLabel;
+        const primaryPillLabel = isPrimaryOnDay ? 'Default' : dailyLabel;
+        const feastPrefix = (isPrimaryOnDay && m === 1 && d === 17) ? 'Meskel • ' : '';
         addProfile(_buildProfileFromDayNode({
             id: `daily-2014-${m}-${d}`,
             category: 'daily',
             shortLabel: primaryPillLabel,
             shortLabelGeez: `${monthNameGz} ${d}`,
-            subtitle: `${monthNameEn} ${d}${daily2014.commemoration ? ' • ' + daily2014.commemoration : ''}`,
+            subtitle: `${feastPrefix}${monthNameEn} ${d}${daily2014.commemoration ? ' • ' + daily2014.commemoration : ''}`,
             commemoration: daily2014.commemoration,
             dayNode: daily2014,
             fallbackDayNode: daily2014,
@@ -779,9 +807,9 @@ function getEotcKidaseProfilesForDate(ethYear, ethMonth, ethDay, explicitWeekday
             addProfile(_buildProfileFromDayNode({
                 id: `daily-2014-${m}-${d}-alt`,
                 category: 'daily-alt',
-                shortLabel: isPrimaryOnDay ? 'Alternate (ዓዲ)' : `${dailyLabel} · ዓዲ`,
+                shortLabel: !hasLabel('Alternative') ? 'Alternative' : 'Daily Alt',
                 shortLabelGeez: 'ዓዲ',
-                subtitle: `${monthNameEn} ${d} — Alternate Readings (ዓዲ)`,
+                subtitle: `${monthNameEn} ${d} — Alternative (ዓዲ)`,
                 commemoration: daily2014.commemoration,
                 dayNode: daily2014,
                 fallbackDayNode: daily2014,
@@ -801,6 +829,7 @@ function getEotcKidaseProfilesForDate(ethYear, ethMonth, ethDay, explicitWeekday
         const sunMatches = getEotc2014SundayMatches(y, m, d, 0);
         if (sunMatches.primary) {
             const pSec = sunMatches.primary;
+            const sunCtx = _formatSundayContext(pSec);
             // Special rubric: 8th Sunday of Tinsae (Pentecost / Paraclete) has empty liturgy -> "say the Resurrection reading!"
             if (!pSec.qidase && pSec.source === 'sunday_trinsae' && pSec.rule.ordinal === 8) {
                 const tinsaeDay = EOTC_GITSAWE_2014_FASTS.abiyTsom?.days?.find(x => x.dayOffset === 55);
@@ -809,9 +838,9 @@ function getEotcKidaseProfilesForDate(ethYear, ethMonth, ethDay, explicitWeekday
                     addProfile(_buildProfileFromDayNode({
                         id: 'sunday-pentecost-tinsae',
                         category: 'sunday',
-                        shortLabel: 'Pentecost (Tinsae)',
+                        shortLabel: profiles.length === 0 ? 'Default' : 'Sunday',
                         shortLabelGeez: 'ጰራቅሊጦስ',
-                        subtitle: `${pSec.sectionIdentifier} • የትንሣኤን ምንባብ በል`,
+                        subtitle: `Pentecost • ${pSec.sectionIdentifier} • የትንሣኤን ምንባብ በል`,
                         commemoration: pSec.commemoration || pSec.sectionIdentifier,
                         dayNode: tinsaeQidaseSub,
                         fallbackDayNode: daily2014,
@@ -822,9 +851,9 @@ function getEotcKidaseProfilesForDate(ethYear, ethMonth, ethDay, explicitWeekday
                 addProfile(_buildProfileFromDayNode({
                     id: `sunday-${pSec.index}`,
                     category: 'sunday',
-                    shortLabel: _formatSundayShortLabel(pSec, ''),
+                    shortLabel: profiles.length === 0 ? 'Default' : 'Sunday',
                     shortLabelGeez: pSec.commemoration || 'ዘሰንበት',
-                    subtitle: `${pSec.sectionIdentifier}${pSec.commemoration ? ' — ' + pSec.commemoration : ''}`,
+                    subtitle: `${sunCtx} • ${pSec.sectionIdentifier}${pSec.commemoration ? ' — ' + pSec.commemoration : ''}`,
                     commemoration: pSec.commemoration || pSec.sectionIdentifier,
                     dayNode: pSec,
                     fallbackDayNode: daily2014,
@@ -834,9 +863,9 @@ function getEotcKidaseProfilesForDate(ethYear, ethMonth, ethDay, explicitWeekday
                     addProfile(_buildProfileFromDayNode({
                         id: `sunday-${pSec.index}-alt`,
                         category: 'sunday-alt',
-                        shortLabel: `${_formatSundayShortLabel(pSec, '')} · ዓዲ`,
+                        shortLabel: !hasLabel('Alternative') ? 'Alternative' : 'Sunday Alt',
                         shortLabelGeez: 'ዓዲ',
-                        subtitle: `${pSec.sectionIdentifier} — Alternate (ዓዲ)`,
+                        subtitle: `${sunCtx} — Alternative (ዓዲ)`,
                         commemoration: pSec.commemoration,
                         dayNode: pSec,
                         fallbackDayNode: daily2014,
@@ -846,18 +875,19 @@ function getEotcKidaseProfilesForDate(ethYear, ethMonth, ethDay, explicitWeekday
                 }
             }
 
-            // Append alternate Sunday Mezmur options (e.g. Tach Bet / Lay Bet adjacent Mezmur in Tsige/seasons!)
+            // Append alternate Sunday Mezmur options (Prev Sunday / Next Sunday / Seasonal Sunday)
             for (const altItem of sunMatches.alternates) {
                 const aSec = altItem.section;
-                const housePrefix = altItem.reason.includes('Tach Bet')
-                    ? 'Tach Bet'
-                    : (altItem.reason.includes('Lay Bet') ? 'Lay Bet' : 'Alt Sunday');
+                const altCtx = _formatSundayContext(aSec);
+                const altLabel = (altItem.reason === 'Prev Sunday' || altItem.reason === 'Next Sunday')
+                    ? altItem.reason
+                    : 'Seasonal Sunday';
                 addProfile(_buildProfileFromDayNode({
                     id: `sunday-alt-${aSec.index}`,
                     category: 'sunday-alt',
-                    shortLabel: _formatSundayShortLabel(aSec, housePrefix),
+                    shortLabel: altLabel,
                     shortLabelGeez: aSec.commemoration || '',
-                    subtitle: `${altItem.reason}: ${aSec.sectionIdentifier}${aSec.commemoration ? ' — ' + aSec.commemoration : ''}`,
+                    subtitle: `${altLabel} • ${altCtx} • ${aSec.sectionIdentifier}${aSec.commemoration ? ' — ' + aSec.commemoration : ''}`,
                     commemoration: aSec.commemoration || aSec.sectionIdentifier,
                     dayNode: aSec,
                     fallbackDayNode: daily2014,
@@ -870,7 +900,8 @@ function getEotcKidaseProfilesForDate(ethYear, ethMonth, ethDay, explicitWeekday
     // 4. Append Fixed Daily 2014 Gitsawe (primary on ordinary Mon–Sat, or parish Tabot/Saint option on Sundays & Fasts!)
     appendDaily2014(profiles.length === 0);
 
-    // 5. Append 1938 Legacy Edition set(s) ONLY if their Qidase readings differ from all 2014 profiles above!
+    // 5. Append 1938 Prayer Book Qidase set(s) ONLY when at least one of the 4 core Scripture
+    // readings (Pauline, Universal, Acts, Gospel) differs by book or chapter from all 2014 profiles above.
     const legacy = legacy1938Entry || (typeof window !== 'undefined' && typeof window.getEotcLectionaryEntry === 'function'
         ? window.getEotcLectionaryEntry(m, d)
         : null);
@@ -883,6 +914,7 @@ function getEotcKidaseProfilesForDate(ethYear, ethMonth, ethDay, explicitWeekday
             }
             return null;
         };
+        const eligibleLegacy = [];
         legacy.qidase.sets.forEach((s, idx) => {
             const legMornPs = (legacy.matins && legacy.matins.psalmLxx && toMt(legacy.matins.psalmLxx)) || DEFAULT_MATINS_REFS.morningPsalm;
             const legMornGo = (legacy.matins && legacy.matins.gospel) || DEFAULT_MATINS_REFS.morningGospel;
@@ -897,12 +929,20 @@ function getEotcKidaseProfilesForDate(ethYear, ethMonth, ethDay, explicitWeekday
                 eveningPsalm: DEFAULT_MATINS_REFS.eveningPsalm,
                 eveningGospel: DEFAULT_MATINS_REFS.eveningGospel
             };
+            const legChSig = _bookChapterSignature4(legRefs);
+            if (!seenChapterSigs4.has(legChSig)) {
+                seenChapterSigs4.add(legChSig);
+                eligibleLegacy.push({ s, idx, legRefs });
+            }
+        });
+        eligibleLegacy.forEach(({ s, idx, legRefs }, eIdx) => {
+            const multi = eligibleLegacy.length > 1;
             addProfile({
                 id: `legacy-1938-${idx}`,
                 category: 'legacy-1938',
-                shortLabel: legacy.qidase.sets.length > 1 ? `1938 Edition (${idx + 1})` : '1938 Edition',
+                shortLabel: multi ? `1938 Prayer Book (${eIdx + 1})` : '1938 Prayer Book',
                 shortLabelGeez: '፲፱፻፴፰',
-                subtitle: `1938 E.C. Prayer Book Lectionary${legacy.qidase.sets.length > 1 ? ` — Set ${idx + 1}` : ''}`,
+                subtitle: `1938 Prayer Book Lectionary${multi ? ` — Set ${eIdx + 1}` : ''}`,
                 commemoration: '',
                 anaphoraId: legacy.qidase.anaphora || 1,
                 anaphoraAlts: [],
