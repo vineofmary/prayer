@@ -2516,6 +2516,15 @@ function applyTheme() {
         themeToggle.innerHTML = `<span class="theme-toggle-icon">${modeIcon}</span><span class="theme-toggle-label">${modeLabel}</span>`;
         themeToggle.title = modeLabel;
     }
+
+    // Keep iOS Safari / Android browser toolbar chrome harmonized with the active theme
+    try {
+        const themeMeta = document.querySelector('meta[name="theme-color"]');
+        if (themeMeta && typeof window.getComputedStyle === 'function') {
+            const bg = window.getComputedStyle(body).getPropertyValue('--card-background').trim();
+            themeMeta.setAttribute('content', bg || (currentTheme.mode === 'light' ? '#ffffff' : '#2c2c2c'));
+        }
+    } catch (_) { /* ignore computed style errors in minimal DOMs */ }
 }
 
 // --- Deep Hashing (URL State Persistence) ---
@@ -4263,6 +4272,58 @@ async function createShortLinkUrl() {
     }
 }
 
+async function copyAsyncTextToClipboard(textPromise, { shareTitle = 'The Mount of Mercy', isUrlOnly = false } = {}) {
+    const nav = (typeof window !== 'undefined' && window.navigator) || (typeof navigator !== 'undefined' ? navigator : null);
+    const ClipboardItemCtor = (typeof window !== 'undefined' && window.ClipboardItem) || (typeof ClipboardItem !== 'undefined' ? ClipboardItem : null);
+    const isSecure = typeof window === 'undefined' || window.isSecureContext !== false;
+
+    // 1. iOS Safari-safe async write: bind ClipboardItem(Promise<Blob>) synchronously during click gesture
+    if (
+        nav &&
+        nav.clipboard &&
+        typeof nav.clipboard.write === 'function' &&
+        typeof ClipboardItemCtor === 'function' &&
+        isSecure
+    ) {
+        try {
+            const blobPromise = Promise.resolve(textPromise).then((str) => new Blob([String(str || '')], { type: 'text/plain' }));
+            await nav.clipboard.write([new ClipboardItemCtor({ 'text/plain': blobPromise })]);
+            return { copied: true, method: 'clipboard_item' };
+        } catch (_) {
+            // Fall through to standard writeText / fallback / native share
+        }
+    }
+
+    const text = String(await textPromise || '');
+    if (!text) return { copied: false, method: 'empty' };
+
+    if (nav && nav.clipboard && typeof nav.clipboard.writeText === 'function' && isSecure) {
+        try {
+            await nav.clipboard.writeText(text);
+            return { copied: true, method: 'write_text' };
+        } catch (_) {
+            // Fall through to execCommand / Web Share API
+        }
+    }
+
+    if (typeof fallbackCopyTextToClipboard === 'function' && fallbackCopyTextToClipboard(text, null)) {
+        return { copied: true, method: 'exec_command' };
+    }
+
+    if (nav && typeof nav.share === 'function') {
+        try {
+            await nav.share(isUrlOnly ? { title: shareTitle, url: text } : { title: shareTitle, text });
+            return { copied: true, method: 'web_share' };
+        } catch (err) {
+            if (err && err.name === 'AbortError') {
+                return { copied: false, method: 'share_aborted' };
+            }
+        }
+    }
+
+    throw new Error('Clipboard and share APIs unavailable');
+}
+
 async function generateShortLink() {
     if (!shareLinkButton) return;
     const originalContent = shareLinkButton.innerHTML;
@@ -4270,15 +4331,20 @@ async function generateShortLink() {
     shareLinkButton.disabled = true;
 
     try {
-        const shortUrl = await createShortLinkUrl();
-        await navigator.clipboard.writeText(shortUrl);
-        showCopyNotification('Short link copied to clipboard!');
-        if (window.momAnalytics) {
-            window.momAnalytics.trackEvent('prayer_shared', {
-                share_method: 'short_link',
-                content_type: activePrimaryTab || 'pray',
-                content_label: activePrimaryTab === 'liturgy' ? (selectedAnaphora || 'liturgy') : 'prayer_state'
-            });
+        const urlPromise = createShortLinkUrl();
+        const result = await copyAsyncTextToClipboard(urlPromise, {
+            shareTitle: 'The Mount of Mercy',
+            isUrlOnly: true
+        });
+        if (result.copied) {
+            showCopyNotification(result.method === 'web_share' ? 'Link shared!' : 'Short link copied to clipboard!');
+            if (window.momAnalytics) {
+                window.momAnalytics.trackEvent('prayer_shared', {
+                    share_method: 'short_link',
+                    content_type: activePrimaryTab || 'pray',
+                    content_label: activePrimaryTab === 'liturgy' ? (selectedAnaphora || 'liturgy') : 'prayer_state'
+                });
+            }
         }
     } catch (e) {
         console.error("Failed to generate short link:", e);
@@ -4296,6 +4362,7 @@ async function shareScriptures() {
     shareScripturesButton.disabled = true;
 
     try {
+        const textPromise = (async () => {
         if (!bibleData.loaded) {
             await loadBibleData();
         }
@@ -4423,15 +4490,22 @@ async function shareScriptures() {
         }
         
         text += `\n${shortUrl}`;
-        
-        await navigator.clipboard.writeText(text.trim());
-        showCopyNotification('Link and scriptures copied!');
-        if (window.momAnalytics) {
-            window.momAnalytics.trackEvent('prayer_shared', {
-                share_method: 'share_scriptures',
-                content_type: 'lectionary',
-                content_label: activePrimaryTab || 'liturgy'
-            });
+        return text.trim();
+        })();
+
+        const result = await copyAsyncTextToClipboard(textPromise, {
+            shareTitle: 'Liturgical Scripture Readings — The Mount of Mercy',
+            isUrlOnly: false
+        });
+        if (result.copied) {
+            showCopyNotification(result.method === 'web_share' ? 'Scriptures shared!' : 'Link and scriptures copied!');
+            if (window.momAnalytics) {
+                window.momAnalytics.trackEvent('prayer_shared', {
+                    share_method: 'share_scriptures',
+                    content_type: 'lectionary',
+                    content_label: activePrimaryTab || 'liturgy'
+                });
+            }
         }
     } catch (e) {
         console.error("Failed to generate scriptures text:", e);
@@ -11244,26 +11318,41 @@ function showCopyNotification(message = 'Prayer copied to clipboard!', duration 
 }
 
 
-function fallbackCopyTextToClipboard(text) {
+function fallbackCopyTextToClipboard(text, toastMessage = undefined) {
     const textArea = document.createElement("textarea");
     textArea.value = text;
-    textArea.style.top = "0";
-    textArea.style.left = "0";
+    textArea.setAttribute('readonly', '');
     textArea.style.position = "fixed";
+    textArea.style.top = "0";
+    textArea.style.left = "-9999px";
+    textArea.style.fontSize = "16px"; // Avoid iOS Safari zoom on programmatic focus
+    textArea.style.opacity = "0";
     document.body.appendChild(textArea);
-    textArea.focus();
-    textArea.select();
+    let successful = false;
     try {
-        const successful = document.execCommand('copy');
-        if (successful) {
-            showCopyNotification();
-        } else {
-            showCopyNotification('Failed to copy!', 3000);
+        textArea.focus({ preventScroll: true });
+        textArea.select();
+        if (typeof textArea.setSelectionRange === 'function') {
+            textArea.setSelectionRange(0, text.length);
+        }
+        successful = Boolean(document.execCommand('copy'));
+        if (toastMessage !== null) {
+            if (successful) {
+                showCopyNotification(toastMessage);
+            } else {
+                showCopyNotification('Failed to copy!', 3000);
+            }
         }
     } catch (err) {
-        showCopyNotification('Failed to copy!', 3000);
+        if (toastMessage !== null) {
+            showCopyNotification('Failed to copy!', 3000);
+        }
+    } finally {
+        if (textArea.parentNode) {
+            document.body.removeChild(textArea);
+        }
     }
-    document.body.removeChild(textArea);
+    return successful;
 }
 
 
@@ -15862,15 +15951,28 @@ let touchEndX = 0;
 let touchEndY = 0;
 
 function handleTouchStart(e) {
-    if (e.target && e.target.closest && e.target.closest('select, option, button, label, .card-inline-lectionary-picker')) {
+    // Ignore multi-touch pinch-zoom gestures on iOS Safari
+    if (e.touches && e.touches.length > 1) {
+        touchStartX = 0;
+        touchStartY = 0;
+        return;
+    }
+    if (e.target && e.target.closest && e.target.closest('select, option, button, label, input, textarea, .card-inline-lectionary-picker, .header-feast-mobile-line, .lectionary-set-pill')) {
         touchStartX = 0;
         touchStartY = 0;
         return;
     }
     const touch = e.changedTouches[0];
+    if (!touch) return;
     if (displayOptions.presentationMode === 'slides' && !e.target.closest('.sidebar')) {
         touchStartX = touch.screenX;
         touchStartY = touch.screenY;
+        return;
+    }
+    // Preserve iOS Safari's native left-edge swipe-back navigation zone (< 24px) in Scroll Mode
+    if (typeof touch.clientX === 'number' && touch.clientX < 24) {
+        touchStartX = 0;
+        touchStartY = 0;
         return;
     }
     if (e.target.closest('.sidebar:not(.collapsed)')) return;
@@ -16993,8 +17095,30 @@ safeOn(window, 'scroll', function () {
         return;
     }
 
-    let scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-    const isScrollingDown = scrollTop > lastScrollTop && scrollTop > header.offsetHeight;
+    const rawScrollTop = window.pageYOffset || document.documentElement.scrollTop || 0;
+    // Always show chrome during iOS Safari top elastic bounce (scrollTop <= 0)
+    if (rawScrollTop <= 0) {
+        header.classList.remove('header-hidden');
+        if (bottomNavBar) bottomNavBar.classList.remove('nav-hidden');
+        if (prayerFloatingControls) prayerFloatingControls.classList.remove('floating-hidden');
+        lastScrollTop = 0;
+        return;
+    }
+
+    // Ignore iOS Safari bottom elastic rubber-band bounce so bars do not flicker
+    const maxScrollTop = Math.max(0, (document.documentElement.scrollHeight || 0) - (window.innerHeight || 0));
+    if (maxScrollTop > 0 && rawScrollTop >= maxScrollTop - 2) {
+        lastScrollTop = Math.min(rawScrollTop, maxScrollTop);
+        return;
+    }
+
+    // Ignore tiny momentum micro-oscillations (< 8px)
+    const delta = rawScrollTop - lastScrollTop;
+    if (Math.abs(delta) < 8) {
+        return;
+    }
+
+    const isScrollingDown = delta > 0 && rawScrollTop > (header ? header.offsetHeight : 70);
     if (isScrollingDown) {
         header.classList.add('header-hidden');
         if (bottomNavBar) bottomNavBar.classList.add('nav-hidden');
@@ -17004,12 +17128,58 @@ safeOn(window, 'scroll', function () {
         if (bottomNavBar) bottomNavBar.classList.remove('nav-hidden');
         if (prayerFloatingControls) prayerFloatingControls.classList.remove('floating-hidden');
     }
-    lastScrollTop = scrollTop <= 0 ? 0 : scrollTop;
-}, false);
+    lastScrollTop = rawScrollTop;
+}, { passive: true });
 
 
 }
 // --- Initial Load ---
+
+function dismissSplashScreenSafely(splashScreen, appContainer, immediate = false) {
+    if (appContainer) appContainer.classList.remove('hidden');
+    try {
+        sessionStorage.setItem('splashShown', 'true');
+    } catch (_) { /* ignore strict iOS Private Browsing storage errors */ }
+
+    if (!splashScreen) return;
+    if (immediate) {
+        splashScreen.classList.add('hidden');
+        return;
+    }
+
+    // Allow touches immediately while fading out and guarantee removal even if iOS skips transitionend
+    splashScreen.style.pointerEvents = 'none';
+    let finished = false;
+    const finalize = () => {
+        if (finished) return;
+        finished = true;
+        splashScreen.classList.add('hidden');
+    };
+    splashScreen.addEventListener('transitionend', finalize, { once: true });
+
+    const prefersReducedMotion =
+        typeof window !== 'undefined' &&
+        typeof window.matchMedia === 'function' &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (prefersReducedMotion) {
+        finalize();
+        return;
+    }
+
+    if (typeof requestAnimationFrame === 'function') {
+        requestAnimationFrame(() => {
+            splashScreen.style.opacity = '0';
+        });
+    } else {
+        splashScreen.style.opacity = '0';
+    }
+
+    const fallbackTimer = setTimeout(finalize, 750);
+    if (fallbackTimer && typeof fallbackTimer.unref === 'function') {
+        fallbackTimer.unref();
+    }
+}
 
 async function initApp() {
 
@@ -17032,19 +17202,18 @@ async function initApp() {
         } catch (_) { /* ignore */ }
     }
 
-    if (isDirectLearnRoute || deepLinkTarget || sessionStorage.getItem('splashShown')) {
-        if (splashScreen) splashScreen.classList.add('hidden');
-        if (appContainer) appContainer.classList.remove('hidden');
-        sessionStorage.setItem('splashShown', 'true');
-    } else {
-        splashScreen.addEventListener('transitionend', () => {
-            splashScreen.classList.add('hidden');
-            appContainer.classList.remove('hidden');
-            sessionStorage.setItem('splashShown', 'true');
-        }, { once: true });
-
-        splashScreen.style.opacity = '0';
+    let alreadyShownSplash = false;
+    try {
+        alreadyShownSplash = Boolean(sessionStorage.getItem('splashShown'));
+    } catch (_) {
+        alreadyShownSplash = false;
     }
+
+    dismissSplashScreenSafely(
+        splashScreen,
+        appContainer,
+        Boolean(isDirectLearnRoute || deepLinkTarget || alreadyShownSplash)
+    );
 
     if (deepLinkTarget) {
         if (typeof history !== 'undefined' && 'scrollRestoration' in history) {
@@ -17074,7 +17243,11 @@ async function initApp() {
     renderLiturgicalCalendarBar();
     setInterval(renderLiturgicalCalendarBar, 60000);
 
-    await loadBibleData(); // Load data on startup
+    // Only block initial paint on multi-MB Bible JSON when a deep link specifically targets a Psalm/Scripture route.
+    // Otherwise let renderPrayers() paint local prayers immediately on frame 1 and hydrate Bible JSON in the background!
+    if (deepLinkTarget && (deepLinkTarget.type === 'psalm' || deepLinkTarget.psalmChapter)) {
+        await loadBibleData();
+    }
 
     if (deepLinkTarget) {
         applyDeepLinkStateBeforeRender(deepLinkTarget);
@@ -18561,6 +18734,9 @@ const appCoreExports = {
     initPwaInstallPrompt,
     dismissAllWorshipperNudges,
     resetWorshipperNudgesForTests,
+    dismissSplashScreenSafely,
+    copyAsyncTextToClipboard,
+    fallbackCopyTextToClipboard,
     setDeferredPwaInstallPrompt: (evt) => { _deferredPwaInstallPrompt = evt; },
     getDisplayedLanguages: () => ({ ...displayedLanguages }),
     findDeepLinkTargetCard,

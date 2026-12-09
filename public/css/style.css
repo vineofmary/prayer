@@ -1,23 +1,35 @@
+html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
 #splash-screen {
     position: fixed;
     top: 0;
     left: 0;
     width: 100%;
     height: 100vh;
+    height: 100dvh;
     background-color: #1a1a1a;
     display: flex;
     justify-content: center;
     align-items: center;
     z-index: 9999;
     opacity: 1;
-    transition: opacity 1.5s ease-out;
+    transition: opacity 0.5s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #splash-screen {
+        transition: none;
+    }
 }
 
 #splash-screen img {
     max-width: 90%;
     max-height: 90%;
     object-fit: contain;
-    animation: fadeIn 0.4s ease-in;
+    animation: fadeIn 0.3s ease-in;
 }
 
 @keyframes fadeIn {
@@ -504,13 +516,13 @@ body.language-colors-vibrant.theme-eritrea-dark {
 
 body {
     font-family: var(--english-font-family, serif);
-margin: 0;
+    margin: 0;
     padding: 0;
-background-color: var(--background-color, #f4f4f4);
-color: var(--text-color, #333);
-transition: background-color var(--transition-speed) ease, color var(--transition-speed) ease;
+    background-color: var(--background-color, #f4f4f4);
+    color: var(--text-color, #333);
+    transition: background-color var(--transition-speed) ease, color var(--transition-speed) ease;
     overflow-x: hidden;
-    padding-top: var(--header-height); /* Make space for fixed header */
+    padding-top: calc(var(--header-height) + env(safe-area-inset-top, 0px)); /* Make space for fixed header + iOS notch */
 }
 
 .psalm-superscription {
@@ -536,8 +548,8 @@ body.bold-text .language-text {
 header {
     background-color: var(--card-background, #ffffff);
     border-bottom: 1px solid var(--border-color, #eee);
-    padding: 0.35rem 1.25rem;
-    min-height: var(--header-height);
+    padding: max(0.35rem, env(safe-area-inset-top, 0px)) max(1.25rem, env(safe-area-inset-right, 0px)) 0.35rem max(1.25rem, env(safe-area-inset-left, 0px));
+    min-height: calc(var(--header-height) + env(safe-area-inset-top, 0px));
     height: auto;
     box-sizing: border-box;
     box-shadow: 0 2px 4px rgba(0,0,0,0.05);
@@ -715,8 +727,9 @@ header.search-active .header-nav-tab {
     display: flex;
     flex-direction: column;
     height: calc(100vh - var(--header-height));
+    height: calc(100dvh - var(--header-height) - env(safe-area-inset-top, 0px));
     position: fixed;
-    top: var(--header-height);
+    top: calc(var(--header-height) + env(safe-area-inset-top, 0px));
 }
 
 .sidebar-left {
@@ -761,8 +774,9 @@ body.sidebar-right-open #sidebar-backdrop {
 }
 
 .settings-panel {
-    padding: 1rem;
+    padding: 1rem 1rem calc(1.25rem + env(safe-area-inset-bottom, 0px));
     overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
     flex-grow: 1;
 }
 
@@ -935,6 +949,7 @@ input[type="range"], select {
     flex-grow: 1;
     padding: 1rem 2rem;
     min-height: calc(100vh - var(--header-height) - 2rem);
+    min-height: calc(100dvh - var(--header-height) - 2rem);
     position: relative; /* Needed for slide navigation arrows */
     transition: margin-left var(--transition-speed) ease, margin-right var(--transition-speed) ease;
 }
@@ -1996,6 +2011,7 @@ body.presentation-mode-slides .main-content {
     overflow: hidden;
     padding: 0;
     height: 100vh;
+    height: 100dvh;
 }
 body.presentation-mode-slides .section-title {
     height: 100%;
@@ -2112,6 +2128,8 @@ body.presentation-mode-slides .prayer-card {
     border-radius: 0;
     border: none;
     box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -2205,7 +2223,7 @@ body.presentation-mode-slides .prayer-content.layout-row .language-section {
     }
 
     header {
-        padding: 0.3rem 0.5rem;
+        padding: max(0.3rem, env(safe-area-inset-top, 0px)) max(0.5rem, env(safe-area-inset-right, 0px)) 0.3rem max(0.5rem, env(safe-area-inset-left, 0px));
     }
 
     .header-content h1 {
@@ -2222,6 +2240,18 @@ body.presentation-mode-slides .prayer-content.layout-row .language-section {
         padding-right: 0.25rem;
     }
 
+    /* Prevent iOS Safari forced viewport auto-zoom when focusing inputs/selects (< 16px) */
+    #search-input,
+    .settings-panel input[type="text"],
+    .settings-panel select,
+    .modal-content input[type="text"],
+    .modal-content textarea,
+    .modal-content select,
+    #feedback-textarea,
+    .targuma-summary-textarea {
+        font-size: 16px;
+    }
+
     #search-input { padding: 0.38rem 0.7rem; }
 
     .sidebar {
@@ -2231,7 +2261,7 @@ body.presentation-mode-slides .prayer-content.layout-row .language-section {
         width: var(--sidebar-width);
         box-shadow: 0 0 10px rgba(0,0,0,0.2);
         transform: translateX(0);
-        padding-top: var(--header-height);
+        padding-top: calc(var(--header-height) + env(safe-area-inset-top, 0px));
         box-sizing: border-box;
     }
     .sidebar-left {
@@ -4378,6 +4408,8 @@ body.targuma-mode-active .prayer-floating-controls {
     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.16);
     cursor: pointer;
     backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    touch-action: manipulation;
     opacity: 0.95;
     transition: all 0.2s ease;
 }
@@ -4411,14 +4443,15 @@ body.targuma-mode-active .prayer-floating-controls {
     left: 0;
     right: 0;
     bottom: 0;
-    height: 60px;
+    height: calc(60px + env(safe-area-inset-bottom, 0px));
     background-color: var(--card-background);
     border-top: 1px solid var(--border-color);
     box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.12);
     z-index: 950;
     justify-content: space-around;
     align-items: center;
-    padding: 0 0.25rem;
+    padding: 0 0.25rem env(safe-area-inset-bottom, 0px);
+    box-sizing: border-box;
     transition: transform 0.3s ease;
 }
 
@@ -4447,6 +4480,7 @@ body.slides-mode .bottom-nav-bar {
     font-weight: 600;
     padding: 0;
     cursor: pointer;
+    touch-action: manipulation;
     position: relative;
     transition: color 0.2s ease, opacity 0.2s ease, transform 0.15s ease;
 }
@@ -4558,7 +4592,7 @@ body.slides-mode .bottom-nav-bar {
 
 @media (max-width: 899px) {
     .preset-toast-popup {
-        bottom: 72px;
+        bottom: calc(72px + env(safe-area-inset-bottom, 0px));
     }
 }
 
@@ -4648,6 +4682,7 @@ body.slides-mode .preset-toast-popup {
     font-weight: 600;
     line-height: 1.2;
     cursor: pointer;
+    touch-action: manipulation;
     white-space: nowrap;
     transition: opacity 0.15s ease, transform 0.12s ease;
 }
@@ -4691,7 +4726,7 @@ body.slides-mode .preset-toast-popup {
 
 @media (max-width: 899px) {
     .worshipper-nudge-banner {
-        bottom: 72px;
+        bottom: calc(72px + env(safe-area-inset-bottom, 0px));
     }
 }
 
@@ -4772,12 +4807,12 @@ body.targuma-mode-active .worshipper-nudge-banner {
     }
 
     .main-content {
-        padding-bottom: 4.5rem;
+        padding-bottom: calc(4.5rem + env(safe-area-inset-bottom, 0px));
     }
 
     .prayer-floating-controls {
         margin-bottom: -1.7rem;
-        top: calc(var(--header-height) + 0.35rem);
+        top: calc(var(--header-height) + env(safe-area-inset-top, 0px) + 0.35rem);
     }
 }
 
@@ -10388,6 +10423,7 @@ body[class*="dark"] .zi-item-glyph.is-izzel {
     z-index: 12000;
     background: rgba(0, 0, 0, 0.62);
     backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
     align-items: center;
     justify-content: center;
     padding: 1rem;
@@ -10397,6 +10433,7 @@ body[class*="dark"] .zi-item-glyph.is-izzel {
     width: 920px;
     max-width: 96vw;
     max-height: 88vh;
+    max-height: 88dvh;
     display: flex;
     flex-direction: column;
     padding: 1.2rem 1.35rem;
