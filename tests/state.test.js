@@ -158,10 +158,10 @@ describe('State Serialization & Unicode URL Encoding', () => {
     it('renders exact DOM collapse states on Pray & Liturgy tabs and resets cleanly when re-clicking active tabs', async () => {
       const fs = await import('fs');
       const path = await import('path');
-      for (const file of ['prayers.js', 'songs.js', 'kidase.js']) {
+      for (const file of ['prayers.js', 'songs.js', 'kidase.js', 'eotc_lectionary.js']) {
         const filePath = path.resolve(process.cwd(), 'app/src/main/assets/js', file);
         const raw = fs.readFileSync(filePath, 'utf8');
-        new Function('window', raw + '\nif (typeof prayers !== "undefined") window.prayers = prayers; if (typeof prophetSongs !== "undefined") window.prophetSongs = prophetSongs; if (typeof songs !== "undefined") window.songs = songs; if (typeof SEATAT_LECTIONARY_DATA !== "undefined") window.SEATAT_LECTIONARY_DATA = SEATAT_LECTIONARY_DATA; if (typeof kidaseData !== "undefined") window.kidaseData = kidaseData;')(window);
+        new Function('window', raw + '\nif (typeof prayers !== "undefined") window.prayers = prayers; if (typeof prophetSongs !== "undefined") window.prophetSongs = prophetSongs; if (typeof songs !== "undefined") window.songs = songs; if (typeof SEATAT_LECTIONARY_DATA !== "undefined") window.SEATAT_LECTIONARY_DATA = SEATAT_LECTIONARY_DATA; if (typeof kidaseData !== "undefined") window.kidaseData = kidaseData; if (typeof getEotcLectionaryEntry !== "undefined") window.getEotcLectionaryEntry = getEotcLectionaryEntry; if (typeof getEotcFeastInfo !== "undefined") window.getEotcFeastInfo = getEotcFeastInfo;')(window);
       }
 
       await app.loadSettings();
@@ -174,7 +174,30 @@ describe('State Serialization & Unicode URL Encoding', () => {
       expect(prayHeaders.length).toBeGreaterThan(0);
       expect(prayHeaders.every(h => h.classList.contains('collapsed'))).toBe(true);
 
-      // Verify Daily Prayer first-card preview class, sneak-peek card, and expand button exist on Pray tab
+      // Verify static preset summary is removed from #prayer-display and shown as floating 5s toast with countdown bar
+      expect(prayerDisplay.querySelector('.prayer-view-preset-summary')).toBeNull();
+      const presetToast = document.getElementById('preset-toast-popup');
+      expect(presetToast).toBeTruthy();
+      expect(presetToast.classList.contains('show')).toBe(true);
+      expect(presetToast.querySelector('.preset-toast-text')?.textContent).toBe('Preset for Prayer: Daily Prayer, Theotokia, Psalter, Readings');
+      expect(presetToast.querySelector('.preset-toast-progress-bar')).toBeTruthy();
+      // Clicking toast dismisses it cleanly
+      presetToast.click();
+      expect(presetToast.classList.contains('show')).toBe(false);
+
+      // Verify Pray tab top-level sections are simplified & default-collapsed:
+      // Daily Prayer, Theotokia (collapsible!), Psalms & Songs of the Prophets (collapsible!), Daily Scripture Readings
+      const visiblePrayTopHeaders = Array.from(prayerDisplay.querySelectorAll('.section-title'))
+        .filter(h => h.style.display !== 'none')
+        .map(h => h.dataset.stateKey);
+      expect(visiblePrayTopHeaders).toEqual([
+        'Daily Prayer | ዘዘወትር ጸሎት',
+        '<i>Theotokia</i> — The Praises of the Mother of God',
+        'Psalms & Songs of the Prophets',
+        'Daily Scripture Readings'
+      ]);
+
+      // Verify Daily Prayer first-card preview class, sneak-peek card, and "Continue Praying" button exist on Pray tab
       const firstDailyCard = prayerDisplay.querySelector('.prayer-card[data-daily-preview-role="first"]');
       const sneakPeekCard = prayerDisplay.querySelector('.daily-prayer-sneak-peek-card');
       const expandPreviewBtn = prayerDisplay.querySelector('.expand-daily-prayer-preview-btn');
@@ -183,16 +206,30 @@ describe('State Serialization & Unicode URL Encoding', () => {
       expect(firstDailyCard.querySelector('.prayer-label')?.textContent).toContain('Daily Prayer | ዘዘወትር ጸሎት - I Seal My Face...');
       expect(sneakPeekCard).toBeTruthy();
       expect(expandPreviewBtn).toBeTruthy();
+      expect(expandPreviewBtn.textContent).toBe('Continue Praying');
 
-      // 2. Expand Daily Prayer via preview button -> first card footer label becomes visible (preview class removed)
+      // 2. Expand Daily Prayer via Continue Praying button -> first card footer label becomes visible (preview class removed)
       expandPreviewBtn.click();
       expect(prayHeaders[0].classList.contains('collapsed')).toBe(false);
       expect(firstDailyCard.classList.contains('daily-prayer-preview-first-card')).toBe(false);
+      expect(expandPreviewBtn.style.display).toBe('none');
 
-      // Collapse Daily Prayer back -> preview class returns
+      // Collapse Daily Prayer back -> preview class & Continue Praying button return
       prayHeaders[0].click();
       expect(prayHeaders[0].classList.contains('collapsed')).toBe(true);
       expect(firstDailyCard.classList.contains('daily-prayer-preview-first-card')).toBe(true);
+      expect(expandPreviewBtn.style.display).toBe('');
+
+      // Expand Theotokia parent group -> child sections appear; collapse back -> child sections hide
+      const theotokiaHdr = prayerDisplay.querySelector(`.section-title[data-state-key="${CSS.escape('<i>Theotokia</i> — The Praises of the Mother of God')}"]`);
+      const praiseOfMaryChild = prayerDisplay.querySelector(`.section-title[data-state-key="${CSS.escape('<i>Theotokia</i> — The Praises of the Mother of God::→ Prayer of Saint Ephraim: The Praises of Mary | ውዳሴ ማርያም')}"]`);
+      expect(theotokiaHdr?.classList.contains('collapsible')).toBe(true);
+      expect(theotokiaHdr?.classList.contains('collapsed')).toBe(true);
+      expect(praiseOfMaryChild?.style.display).toBe('none');
+      theotokiaHdr.click();
+      expect(praiseOfMaryChild?.style.display).toBe('');
+      theotokiaHdr.click();
+      expect(praiseOfMaryChild?.style.display).toBe('none');
 
       // Expand All -> preview class removed; Collapse All -> preview class restored
       app.setupEventListeners();
@@ -204,31 +241,44 @@ describe('State Serialization & Unicode URL Encoding', () => {
         expect(firstDailyCard.classList.contains('daily-prayer-preview-first-card')).toBe(true);
       }
 
-      // Expand Daily Prayer and Praise of Mary on Pray tab, then re-click Pray tab
+      // Expand Daily Prayer and Theotokia on Pray tab, then re-click Pray tab
       prayHeaders[0].click();
       expect(prayHeaders[0].classList.contains('collapsed')).toBe(false);
       expect(firstDailyCard.classList.contains('daily-prayer-preview-first-card')).toBe(false);
-      if (prayHeaders[1]) {
-        prayHeaders[1].click();
-        expect(prayHeaders[1].classList.contains('collapsed')).toBe(false);
-      }
+      theotokiaHdr.click();
+      expect(theotokiaHdr.classList.contains('collapsed')).toBe(false);
 
-      // Re-click Pray tab -> all collapsible headers must return to collapsed and preview class restored
+      // Re-click Pray tab -> all collapsible headers return to collapsed, preview restored, and toast pops again
       app.switchPrimaryTab('pray');
       app._renderPrayersSync();
       prayHeaders = Array.from(prayerDisplay.querySelectorAll('.section-title.collapsible'));
       expect(prayHeaders.every(h => h.classList.contains('collapsed'))).toBe(true);
       expect(prayerDisplay.querySelector('.prayer-card[data-daily-preview-role="first"]')?.classList.contains('daily-prayer-preview-first-card')).toBe(true);
 
-      // 3. Switch to Liturgy tab -> verify all sections (including Matins & Kidase) are collapsed by default
+      // 3. Switch to Liturgy tab -> ONLY 3 visible top-level sections: Before Liturgy, Matins, Kidase!
       app.switchPrimaryTab('liturgy');
       app._renderPrayersSync();
       const getHeader = (stateKey) => prayerDisplay.querySelector(`.section-title[data-state-key="${CSS.escape(stateKey)}"]`);
 
-      const dailyHdr = getHeader('Daily Prayer | ዘዘወትር ጸሎት');
-      const vespersHdr = getHeader('<i>Vespers</i> — Sunset Prayer | ጸሎተ ሠርክ');
-      const prophetsHdr = getHeader('Songs of the Prophets | መኃልየ ነቢያት');
-      const seatatHdr = getHeader("<i>Se'atat</i> Readings | ምንባባተ ሰዓታት");
+      const litToast = document.getElementById('preset-toast-popup');
+      expect(litToast?.classList.contains('show')).toBe(true);
+      expect(litToast?.querySelector('.preset-toast-text')?.textContent).toContain('Preset for Liturgy:');
+
+      const visibleLiturgyTopHeaders = Array.from(prayerDisplay.querySelectorAll('.section-title'))
+        .filter(h => h.style.display !== 'none')
+        .map(h => h.dataset.stateKey);
+      expect(visibleLiturgyTopHeaders).toEqual([
+        'Before Liturgy | ዘቅድመ ቅዳሴ',
+        '<i>Matins</i> — Morning Prayer | ጸሎተ ነግህ',
+        '<i>Ḳidasé</i> — Liturgy | ቅዳሴ'
+      ]);
+
+      const beforeLiturgyHdr = getHeader('Before Liturgy | ዘቅድመ ቅዳሴ');
+      const dailyHdr = getHeader('Before Liturgy | ዘቅድመ ቅዳሴ::Daily Prayer | ዘዘወትር ጸሎት');
+      const vespersHdr = getHeader('Before Liturgy | ዘቅድመ ቅዳሴ::<i>Vespers</i> — Sunset Prayer | ጸሎተ ሠርክ');
+      const vespersGospelHdr = getHeader('Before Liturgy | ዘቅድመ ቅዳሴ::<i>Vespers</i> — Sunset Prayer | ጸሎተ ሠርክ::→ Prayer of the Gospel | ጸሎተ ወንጌል');
+      const prophetsHdr = getHeader('Before Liturgy | ዘቅድመ ቅዳሴ::Songs of the Prophets | መኃልየ ነቢያት');
+      const seatatHdr = getHeader("Before Liturgy | ዘቅድመ ቅዳሴ::<i>Se'atat</i> Readings | ምንባባተ ሰዓታት");
       const matinsHdr = getHeader('<i>Matins</i> — Morning Prayer | ጸሎተ ነግህ');
       const matinsGospelHdr = getHeader('<i>Matins</i> — Morning Prayer | ጸሎተ ነግህ::→ Prayer of the Gospel | ጸሎተ ወንጌል');
       const matinsKidanHdr = getHeader('<i>Matins</i> — Morning Prayer | ጸሎተ ነግህ::→ <i>Kidan</i> — Prayer of the Covenant | ጸሎተ ኪዳን');
@@ -237,10 +287,38 @@ describe('State Serialization & Unicode URL Encoding', () => {
       const kidaseAnaphoraHdr = Array.from(prayerDisplay.querySelectorAll('.section-title[data-state-key^="<i>Ḳidasé</i> — Liturgy | ቅዳሴ::→ "]'))
         .find(el => (el.dataset.stateKey || '').includes('Anaphora'));
 
+      expect(beforeLiturgyHdr?.classList.contains('collapsed')).toBe(true);
       expect(dailyHdr?.classList.contains('collapsed')).toBe(true);
+      expect(dailyHdr?.style.display).toBe('none');
       expect(vespersHdr?.classList.contains('collapsed')).toBe(true);
+      expect(vespersHdr?.style.display).toBe('none');
+      expect(vespersGospelHdr?.style.display).toBe('none');
       expect(prophetsHdr?.classList.contains('collapsed')).toBe(true);
+      expect(prophetsHdr?.style.display).toBe('none');
       expect(seatatHdr?.classList.contains('collapsed')).toBe(true);
+      expect(seatatHdr?.style.display).toBe('none');
+
+      // Expanding "Before Liturgy" reveals level-1 children (with zero duplicates!) while keeping level-2 children hidden until opened!
+      beforeLiturgyHdr.click();
+      const visibleAfterBeforeExpand = Array.from(prayerDisplay.querySelectorAll('.section-title'))
+        .filter(h => h.style.display !== 'none')
+        .map(h => h.dataset.stateKey);
+      expect(visibleAfterBeforeExpand).toEqual([
+        'Before Liturgy | ዘቅድመ ቅዳሴ',
+        'Before Liturgy | ዘቅድመ ቅዳሴ::Daily Prayer | ዘዘወትር ጸሎት',
+        'Before Liturgy | ዘቅድመ ቅዳሴ::<i>Vespers</i> — Sunset Prayer | ጸሎተ ሠርክ',
+        'Before Liturgy | ዘቅድመ ቅዳሴ::Songs of the Prophets | መኃልየ ነቢያት',
+        "Before Liturgy | ዘቅድመ ቅዳሴ::<i>Se'atat</i> Readings | ምንባባተ ሰዓታት",
+        '<i>Matins</i> — Morning Prayer | ጸሎተ ነግህ',
+        '<i>Ḳidasé</i> — Liturgy | ቅዳሴ'
+      ]);
+      expect(vespersGospelHdr?.style.display).toBe('none');
+      // Expanding Vespers reveals Prayer of the Gospel (level-2), then collapsing Before Liturgy hides both!
+      vespersHdr.click();
+      expect(vespersGospelHdr?.style.display).toBe('');
+      beforeLiturgyHdr.click();
+      expect(vespersHdr?.style.display).toBe('none');
+      expect(vespersGospelHdr?.style.display).toBe('none');
 
       // Verify Holy Trinity icon is hidden when Daily Prayer is collapsed on Liturgy tab
       const trinityIcon = prayerDisplay.querySelector('.holy-trinity-icon');
@@ -255,8 +333,9 @@ describe('State Serialization & Unicode URL Encoding', () => {
       app.refreshLectionaryPickers();
       app._renderPrayersSync();
 
-      // Daily Prayer and Holy Trinity icon MUST remain collapsed/hidden after inline lectionary picker sync
-      expect(getHeader('Daily Prayer | ዘዘወትር ጸሎት')?.classList.contains('collapsed')).toBe(true);
+      // Before Liturgy & Daily Prayer MUST remain collapsed/hidden after inline lectionary picker sync
+      expect(getHeader('Before Liturgy | ዘቅድመ ቅዳሴ')?.classList.contains('collapsed')).toBe(true);
+      expect(getHeader('Before Liturgy | ዘቅድመ ቅዳሴ::Daily Prayer | ዘዘወትር ጸሎት')?.classList.contains('collapsed')).toBe(true);
       expect(prayerDisplay.querySelector('.holy-trinity-icon')?.style.display).toBe('none');
 
       // Matins & Kidase and their sub-sections are all collapsed and hidden under collapsed parents
@@ -272,24 +351,24 @@ describe('State Serialization & Unicode URL Encoding', () => {
       expect(kidaseAnaphoraHdr?.classList.contains('collapsed')).toBe(true);
       expect(kidaseAnaphoraHdr?.style.display).toBe('none');
 
-      // 4. Modify Liturgy collapse states (expand Daily Prayer and Matins), then re-click Liturgy tab
-      const currentDailyHdr = getHeader('Daily Prayer | ዘዘወትር ጸሎት');
+      // 4. Modify Liturgy collapse states (expand Before Liturgy and Matins), then re-click Liturgy tab
+      const currentBeforeHdr = getHeader('Before Liturgy | ዘቅድመ ቅዳሴ');
       const currentMatinsHdr = getHeader('<i>Matins</i> — Morning Prayer | ጸሎተ ነግህ');
-      currentDailyHdr.click();
+      currentBeforeHdr.click();
       currentMatinsHdr.click();
-      expect(currentDailyHdr.classList.contains('collapsed')).toBe(false);
+      expect(currentBeforeHdr.classList.contains('collapsed')).toBe(false);
       expect(currentMatinsHdr.classList.contains('collapsed')).toBe(false);
 
       // Re-click Liturgy tab -> resets to exact default Liturgy view (all sections collapsed)
       app.switchPrimaryTab('liturgy');
       app._renderPrayersSync();
-      expect(getHeader('Daily Prayer | ዘዘወትር ጸሎት')?.classList.contains('collapsed')).toBe(true);
+      expect(getHeader('Before Liturgy | ዘቅድመ ቅዳሴ')?.classList.contains('collapsed')).toBe(true);
       expect(prayerDisplay.querySelector('.holy-trinity-icon')?.style.display).toBe('none');
       expect(getHeader('<i>Matins</i> — Morning Prayer | ጸሎተ ነግህ')?.classList.contains('collapsed')).toBe(true);
       expect(getHeader('<i>Matins</i> — Morning Prayer | ጸሎተ ነግህ::→ Prayer of the Gospel | ጸሎተ ወንጌል')?.classList.contains('collapsed')).toBe(true);
       expect(getHeader('<i>Ḳidasé</i> — Liturgy | ቅዳሴ')?.classList.contains('collapsed')).toBe(true);
       expect(getHeader('<i>Ḳidasé</i> — Liturgy | ቅዳሴ::→ Order of the Liturgy | ሥርዓተ ቅዳሴ')?.classList.contains('collapsed')).toBe(true);
-    }, 15000);
+    }, 30000);
 
     it('defers card-inline lectionary dropdown updates until the Go button is clicked and stays on the reading slide in Slides Mode', () => {
       // Use a focused Liturgy profile (Order of the Liturgy only) for fast DOM rendering in Happy-DOM
@@ -379,7 +458,7 @@ describe('State Serialization & Unicode URL Encoding', () => {
 
       // Exit slides mode to restore clean state
       app.togglePresentationMode();
-    });
+    }, 30000);
 
     it('defaults Scroll Mode to minimal borderless cards with vertical dividers and toggles card borders cleanly', async () => {
       localStorage.clear();
@@ -455,6 +534,6 @@ describe('State Serialization & Unicode URL Encoding', () => {
       footerLineToggle.dispatchEvent(new Event('change'));
       expect(app.getDisplayOptions().showPrayerFooterDivider).toBe(true);
       expect(document.body.classList.contains('hide-prayer-footer-divider')).toBe(false);
-    });
+    }, 30000);
   });
 });

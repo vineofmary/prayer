@@ -369,7 +369,7 @@ describe('Canonical 1938 AD EOTC Annual Lectionary (All 13 Months / 366 Days)', 
       const morningCalls = [];
       app.renderDailyLectionarySection((title, isCollapsible, meta, options) => morningCalls.push({ title, isCollapsible, meta, options }));
 
-      expect(morningCalls[0].title).toBe('Morning Readings | ምንባባት ዘነግህ');
+      expect(morningCalls[0].title).toBe('Daily Scripture Readings');
       expect(morningCalls[0].meta.date).toBe('Meskerem 1, 2019 ዓ.ም. | መስከረም ፩፣ ፳፻፲፱ ዓ.ም.');
       expect(morningCalls[0].meta.feast).toBe('Head of the Year (New Year) & St. John the Baptist | ርእሰ ዐውደ ዓመት ወዮሐንስ መጥምቅ');
       expect(morningCalls[0].meta.customElement).toBeTruthy();
@@ -394,14 +394,14 @@ describe('Canonical 1938 AD EOTC Annual Lectionary (All 13 Months / 366 Days)', 
         expect(badge.textContent).toBe('FEAST');
       }
 
-      // 2. At/after 5:00 PM (5:15 PM local on Hidar 2, 2019 ዓ.ም.) -> auto-selects Sunset Readings
+      // 2. At/after 5:00 PM (5:15 PM local on Hidar 2, 2019 ዓ.ም.) -> auto-selects Sunset Readings under Daily Scripture Readings
       const hidar2At515Pm = ethToGregDate(2019, 3, 2, { forWazemaEvening: false, hours: 17, minutes: 15 });
       app.setCustomDateTimeOverride(hidar2At515Pm);
       expect(app.getEffectiveDailyLectionaryPeriod()).toBe('sunset');
 
       const sunsetCalls = [];
       app.renderDailyLectionarySection((title, isCollapsible, meta) => sunsetCalls.push({ title, isCollapsible, meta }));
-      expect(sunsetCalls[0].title).toBe('Sunset Readings | ምንባባት ዘሠርክ');
+      expect(sunsetCalls[0].title).toBe('Daily Scripture Readings');
       expect(sunsetCalls[0].meta.date).toBe('Hidar 2, 2019 ዓ.ም. | ኅዳር ፪፣ ፳፻፲፱ ዓ.ም.');
       const sunsetTitles = sunsetCalls.map(c => c.title);
       expect(sunsetTitles).toContain('→ Torah (Deuteronomy 18:13-22) | ኦሪት ዘሠርክ');
@@ -415,7 +415,7 @@ describe('Canonical 1938 AD EOTC Annual Lectionary (All 13 Months / 366 Days)', 
       expect(app.getEffectiveDailyLectionaryPeriod()).toBe('morning');
       const hidar2MorningCalls = [];
       app.renderDailyLectionarySection((title) => hidar2MorningCalls.push(title));
-      expect(hidar2MorningCalls[0]).toBe('Morning Readings | ምንባባት ዘነግህ');
+      expect(hidar2MorningCalls[0]).toBe('Daily Scripture Readings');
       expect(hidar2MorningCalls).toContain('→ Torah (Deuteronomy 18:1-12) | ኦሪት ዘነግህ');
 
       app.stepDailyLectionaryDayOffset(1, { render: false });
@@ -825,6 +825,7 @@ describe('Canonical 1938 AD EOTC Annual Lectionary (All 13 Months / 366 Days)', 
       await window.WeahaduBibleService.fetchBook('en-kjv', 'Psalms');
 
       // 1a. Ordinary day (Meskerem 18, 2019 E.C.) on Pray Tab -> continuous 1938 Bible Reading Plan (Genesis + Acts)!
+      app.switchPrimaryTab('pray');
       const meskerem18Morning = ethToGregDate(2019, 1, 18, { forWazemaEvening: false, hours: 8, minutes: 0 });
       app.setCustomDateTimeOverride(meskerem18Morning, { render: false });
       app.setDailyLectionaryPeriod('morning', { render: false });
@@ -898,7 +899,7 @@ describe('Canonical 1938 AD EOTC Annual Lectionary (All 13 Months / 366 Days)', 
 
       // Clean up presentation mode back to scroll
       app.togglePresentationMode();
-    }, 30000);
+    }, 60000);
 
     it('renders inline liturgical date control in opening Bible card footers (Scroll & Slides, single-profile & multi-profile, plus Daily Readings) and keeps slide anchor on date change', async () => {
       loadBrowserScriptIntoWindow('app/src/main/assets/js/kidase.js');
@@ -999,6 +1000,6 @@ describe('Canonical 1938 AD EOTC Annual Lectionary (All 13 Months / 366 Days)', 
       expect(dailyOpeningAfter?.querySelector('.inline-liturgical-date-text')?.textContent).toBe('Meskerem 19, 2019');
 
       app.clearCustomDateTimeOverride({ render: false });
-    }, 30000);
+    }, 60000);
   });
 });

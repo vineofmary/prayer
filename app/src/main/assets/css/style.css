@@ -4362,14 +4362,98 @@ body.slides-mode .bottom-nav-bar {
     background-color: var(--accent-color);
 }
 
-.prayer-view-preset-summary {
-    margin-top: 0.25rem;
-    margin-bottom: -1.75rem;
-    color: var(--speaker-label-color);
+@keyframes preset-toast-countdown {
+    from {
+        transform: scaleX(1);
+    }
+    to {
+        transform: scaleX(0);
+    }
 }
 
-body.presentation-mode-slides .prayer-view-preset-summary,
-body.slides-mode .prayer-view-preset-summary {
+.preset-toast-popup {
+    position: fixed;
+    left: 50%;
+    bottom: 1.25rem;
+    transform: translateX(-50%) translateY(14px);
+    z-index: 960;
+    width: max-content;
+    max-width: min(92vw, 540px);
+    background-color: var(--card-background);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    box-shadow: 0 6px 22px rgba(0, 0, 0, 0.24);
+    overflow: hidden;
+    opacity: 0;
+    pointer-events: none;
+    cursor: pointer;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+.preset-toast-popup.show {
+    opacity: 0.96;
+    pointer-events: auto;
+    transform: translateX(-50%) translateY(0);
+}
+
+.preset-toast-content {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.55rem 0.75rem 0.52rem 0.85rem;
+}
+
+.preset-toast-text {
+    font-size: 0.78rem;
+    font-style: italic;
+    line-height: 1.35;
+    color: var(--speaker-label-color, var(--text-color));
+    flex: 1 1 auto;
+}
+
+.preset-toast-close {
+    background: none;
+    border: none;
+    color: var(--text-color);
+    opacity: 0.55;
+    font-size: 1.05rem;
+    line-height: 1;
+    padding: 0 0.15rem;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: opacity 0.15s ease;
+}
+
+.preset-toast-close:hover {
+    opacity: 1;
+}
+
+.preset-toast-progress-track {
+    width: 100%;
+    height: 2.5px;
+    background-color: rgba(128, 128, 128, 0.18);
+    overflow: hidden;
+}
+
+.preset-toast-progress-bar {
+    width: 100%;
+    height: 100%;
+    background-color: var(--accent-color);
+    transform-origin: left center;
+    will-change: transform;
+}
+
+@media (max-width: 899px) {
+    .preset-toast-popup {
+        bottom: 72px;
+    }
+}
+
+body.presentation-mode-slides .preset-toast-popup,
+body.slides-mode .preset-toast-popup {
     display: none !important;
 }
 

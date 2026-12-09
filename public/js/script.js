@@ -1424,6 +1424,7 @@ function applyLiturgicalDateChange(dateOrNull, { targetReadingType = null, targe
     }
 
     if (resolvedDailyIndex !== null && !isNaN(resolvedDailyIndex)) {
+        collapsedSections["Daily Scripture Readings"] = false;
         collapsedSections["Morning Readings | ምንባባት ዘነግህ"] = false;
         collapsedSections["Sunset Readings | ምንባባት ዘሠርክ"] = false;
         collapsedSections["Daily Readings | ምንባባት ዘለለዕለቱ"] = false;
@@ -3425,19 +3426,23 @@ function applyDeepLinkStateBeforeRender(target) {
 }
 
 function getOwningSectionHeadersForElement(targetEl) {
-    if (!targetEl) return { immediateHeader: null, parentGroupHeader: null };
+    if (!targetEl) return { immediateHeader: null, parentGroupHeader: null, ancestorGroupHeaders: [] };
     let immediateHeader = null;
-    let parentGroupHeader = null;
+    const ancestorGroupHeaders = [];
+    let minIndentSeen = Infinity;
     let prev = targetEl.previousElementSibling;
     while (prev) {
         if (prev.classList && prev.classList.contains('section-title')) {
+            const indent = parseInt(prev.dataset.indentLevel || '0', 10);
             if (!immediateHeader) {
                 immediateHeader = prev;
-            }
-            const indent = parseInt(prev.dataset.indentLevel || '0', 10);
-            if (prev.dataset.isParentGroup === 'true') {
-                parentGroupHeader = prev;
-                break;
+                minIndentSeen = indent;
+                if (prev.dataset.isParentGroup === 'true') {
+                    ancestorGroupHeaders.unshift(prev);
+                }
+            } else if (prev.dataset.isParentGroup === 'true' && indent < minIndentSeen) {
+                ancestorGroupHeaders.unshift(prev);
+                minIndentSeen = indent;
             }
             if (indent === 0) {
                 break;
@@ -3445,19 +3450,22 @@ function getOwningSectionHeadersForElement(targetEl) {
         }
         prev = prev.previousElementSibling;
     }
-    return { immediateHeader, parentGroupHeader };
+    const parentGroupHeader = ancestorGroupHeaders.length > 0 ? ancestorGroupHeaders[0] : null;
+    return { immediateHeader, parentGroupHeader, ancestorGroupHeaders };
 }
 
 function expandSectionAncestorsForElement(targetEl) {
     if (!targetEl) return false;
-    const { immediateHeader, parentGroupHeader } = getOwningSectionHeadersForElement(targetEl);
+    const { immediateHeader, ancestorGroupHeaders } = getOwningSectionHeadersForElement(targetEl);
     let expandedAny = false;
 
-    if (parentGroupHeader && parentGroupHeader.classList.contains('collapsible') && parentGroupHeader.classList.contains('collapsed')) {
-        parentGroupHeader.click();
-        expandedAny = true;
-    }
-    if (immediateHeader && immediateHeader !== parentGroupHeader && immediateHeader.classList.contains('collapsible') && immediateHeader.classList.contains('collapsed')) {
+    ancestorGroupHeaders.forEach(groupHeader => {
+        if (groupHeader && groupHeader.classList.contains('collapsible') && groupHeader.classList.contains('collapsed')) {
+            groupHeader.click();
+            expandedAny = true;
+        }
+    });
+    if (immediateHeader && !ancestorGroupHeaders.includes(immediateHeader) && immediateHeader.classList.contains('collapsible') && immediateHeader.classList.contains('collapsed')) {
         immediateHeader.click();
         expandedAny = true;
     }
@@ -3970,13 +3978,18 @@ async function enterFullAppFromDeepLink(targetOverride) {
     return true;
 }
 
+let _lastSyncedUrlHash = null;
+
 function syncStateToUrl() {
     if (isInitializing || _preserveCleanDeepLinkUrl) return;
     try {
         const state = buildUrlStateObject(false);
         const encoded = toBase64(JSON.stringify(state));
         if (encoded) {
-            history.replaceState(null, null, "#s=" + encoded);
+            const nextHash = "#s=" + encoded;
+            if (window.location.hash === nextHash) return;
+            _lastSyncedUrlHash = nextHash;
+            history.replaceState(null, null, nextHash);
         }
     } catch (e) {
         console.error("Failed to sync state to URL:", e);
@@ -3995,10 +4008,14 @@ const SECTION_SLUGS = {
     "Anaphora of Our Lady Mary | አኰቴተ ቍርባን ዘእግዝእትነ ማርያም": "am",
     "Anaphora of St. Jacob of Serug | ቅዳሴ ያዕቆብ ዘሥሩግ": "aj",
     "→ Anaphora of St. Jacob of Serug | ቅዳሴ ያዕቆብ ዘሥሩግ": "aj",
+    "Daily Scripture Readings": "dr",
     "Daily Readings | ምንባባት ዘለለዕለቱ": "dr",
     "Morning Readings | ምንባባት ዘነግህ": "dr",
     "Sunset Readings | ምንባባት ዘሠርክ": "dr",
     "Daily Lectionary | ምንባባት ዘየዕለቱ": "dr",
+    "Psalms & Songs of the Prophets": "ps",
+    "<i>Theotokia</i> — The Praises of the Mother of God": "theo",
+    "Before Liturgy | ዘቅድመ ቅዳሴ": "bl",
     "Sunday | ዘእሁድ": "d_sun",
     "Monday | ዘሰኑይ": "d_mon",
     "Tuesday | ዘሠሉስ": "d_tue",
@@ -4012,8 +4029,7 @@ function slugifyTitle(title) {
     if (!title) return "";
     if (SECTION_SLUGS[title]) return SECTION_SLUGS[title];
     if (title.includes('::')) {
-        const [parentPart, childPart] = title.split('::');
-        return `${slugifyTitle(parentPart)}__${slugifyTitle(childPart)}`;
+        return title.split('::').map(part => slugifyTitle(part)).join('__');
     }
     return title.split('|')[0].trim().toLowerCase().replace(/[^a-z0-9]/g, '').substring(0, 12);
 }
@@ -4444,10 +4460,14 @@ function getLiturgyTabDefaultProfile() {
         showGeezPhoneticChants: true,
         areAllSectionsCollapsed: true,
         collapsedSections: {
+            "Before Liturgy | ዘቅድመ ቅዳሴ": true,
             "Daily Prayer | ዘዘወትር ጸሎት": true,
+            "<i>Theotokia</i> — The Praises of the Mother of God": true,
             "<i>Vespers</i> — Sunset Prayer | ጸሎተ ሠርክ": true,
             "Songs of the Prophets | መኃልየ ነቢያት": true,
+            "Psalms & Songs of the Prophets": true,
             "Psalms | መዝሙር ዘዳዊት": true,
+            "Daily Scripture Readings": true,
             "Daily Readings | ምንባባት ዘለለዕለቱ": true,
             "Morning Readings | ምንባባት ዘነግህ": true,
             "Sunset Readings | ምንባባት ዘሠርክ": true,
@@ -4660,11 +4680,13 @@ function switchPrimaryTab(tabName) {
         if (isReclickingActiveTab && typeof window.scrollTo === 'function') {
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
+        _lastPresetToastShownKey = null;
         renderPrayers();
         return;
     }
 
     if (tabName === 'learn') {
+        if (typeof dismissPresetToast === 'function') dismissPresetToast();
         if (window.targumaService && window.targumaService.isTargumaMode && typeof window.targumaService.exitTargumaMode === 'function') {
             window.targumaService.exitTargumaMode();
         }
@@ -4680,6 +4702,7 @@ function switchPrimaryTab(tabName) {
     }
 
     if (tabName === 'targuma') {
+        if (typeof dismissPresetToast === 'function') dismissPresetToast();
         if (window.learningService && window.learningService.isLearningMode && typeof window.learningService.exitLearningMode === 'function') {
             window.learningService.exitLearningMode();
         }
@@ -4695,6 +4718,7 @@ function switchPrimaryTab(tabName) {
     }
 
     if (tabName === 'search') {
+        if (typeof dismissPresetToast === 'function') dismissPresetToast();
         if (window.learningService && window.learningService.isLearningMode && typeof window.learningService.exitLearningMode === 'function') {
             window.learningService.exitLearningMode();
         }
@@ -7429,8 +7453,13 @@ function openCalendarInfoModal(actionType, modalOptions = {}) {
                 selectPsalmCombination(comboKey);
                 closeModal();
                 setTimeout(() => {
-                    const psalmsHeader = Array.from(prayerDisplay.querySelectorAll('.section-title')).find(h => h.textContent.includes('Psalms | መዝሙር ዘዳዊት'));
+                    const psalmsHeader = Array.from(prayerDisplay.querySelectorAll('.section-title')).find(h =>
+                        h.textContent.includes('Psalms & Songs of the Prophets') || h.textContent.includes('Psalms | መዝሙር ዘዳዊት')
+                    );
                     if (psalmsHeader) {
+                        if (psalmsHeader.classList.contains('collapsed')) {
+                            psalmsHeader.click();
+                        }
                         psalmsHeader.scrollIntoView({ behavior: 'smooth', block: 'start' });
                     }
                 }, 250);
@@ -8726,9 +8755,19 @@ function renderSelectedMiracle(addSectionTitleCallback, renderKidaseSectionCallb
 let collapsedSections = {};
 
 function renderSelectedKidase(addSectionTitleCallback, options = {}) {
+    if (options.onlyPrepPsalms) {
+        if (showPrepPsalms && bibleData.loaded) {
+            addSectionTitleCallback("Pre-Liturgy Psalms | መዝሙር ዘዳዊት ዘቅድመ ቅዳሴ", true, null, { isParentGroup: true, defaultCollapsed: true });
+            renderSelectedPsalmsWithDoxology((psalmNum) => {
+                addSectionTitleCallback(`→ Psalm ${psalmNum} | መዝሙር ዘዳዊት ${toGeez(psalmNum)}`, true, null, { defaultCollapsed: true });
+            }, PREP_PSALMS_LIST);
+        }
+        return;
+    }
+
     if (typeof kidaseData === 'undefined') return;
     const renderVespersHere = !options.skipVespers && showVespers;
-    const renderPostSeatatHere = !options.onlyVespers && (showPrepPsalms || showMatins || showTeklil || isKidaseModeActive || showAnaphora);
+    const renderPostSeatatHere = !options.onlyVespers && ((!options.skipPrepPsalms && showPrepPsalms) || showMatins || showTeklil || isKidaseModeActive || showAnaphora);
     if (!renderVespersHere && !renderPostSeatatHere) return;
 
     const allOrderPrayers = kidaseData.order;
@@ -8798,7 +8837,7 @@ function renderSelectedKidase(addSectionTitleCallback, options = {}) {
     if (options.onlyVespers) return;
 
     // A2. Pre-Liturgy Psalms before Liturgy (መዝሙር ዘዳዊት ዘቅድመ ቅዳሴ: LXX Psalms 24, 60, 101, 102, 129, 130)
-    if (showPrepPsalms && bibleData.loaded) {
+    if (!options.skipPrepPsalms && showPrepPsalms && bibleData.loaded) {
         addSectionTitleCallback("Pre-Liturgy Psalms | መዝሙር ዘዳዊት ዘቅድመ ቅዳሴ", true, null, { isParentGroup: true, defaultCollapsed: true });
         renderSelectedPsalmsWithDoxology((psalmNum) => {
             addSectionTitleCallback(`→ Psalm ${psalmNum} | መዝሙር ዘዳዊት ${toGeez(psalmNum)}`, true, null, { defaultCollapsed: true });
@@ -9773,6 +9812,126 @@ function getActivePrayerViewPresetSummary() {
     return null;
 }
 
+let _presetToastTimer = null;
+let _lastPresetToastShownKey = null;
+
+function dismissPresetToast() {
+    clearTimeout(_presetToastTimer);
+    _presetToastTimer = null;
+    if (typeof document === 'undefined') return;
+    const toast = document.getElementById('preset-toast-popup');
+    if (toast) {
+        toast.classList.remove('show');
+    }
+}
+
+function showPresetToast(message, durationMs = 5000) {
+    if (typeof document === 'undefined' || !document.body || !message) return;
+    if (displayOptions && displayOptions.presentationMode === 'slides') {
+        dismissPresetToast();
+        return;
+    }
+
+    let toast = document.getElementById('preset-toast-popup');
+    if (!toast) {
+        toast = document.createElement('div');
+        toast.id = 'preset-toast-popup';
+        toast.className = 'preset-toast-popup';
+        toast.setAttribute('role', 'status');
+        toast.setAttribute('aria-live', 'polite');
+
+        const content = document.createElement('div');
+        content.className = 'preset-toast-content';
+
+        const textEl = document.createElement('span');
+        textEl.className = 'preset-toast-text';
+        content.appendChild(textEl);
+
+        const closeBtn = document.createElement('button');
+        closeBtn.type = 'button';
+        closeBtn.className = 'preset-toast-close';
+        closeBtn.setAttribute('aria-label', 'Dismiss preset notice');
+        closeBtn.innerHTML = '&times;';
+        closeBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            dismissPresetToast();
+        });
+        content.appendChild(closeBtn);
+
+        const track = document.createElement('div');
+        track.className = 'preset-toast-progress-track';
+        const bar = document.createElement('div');
+        bar.className = 'preset-toast-progress-bar';
+        track.appendChild(bar);
+
+        toast.appendChild(content);
+        toast.appendChild(track);
+        toast.addEventListener('click', () => dismissPresetToast());
+        document.body.appendChild(toast);
+    }
+
+    const textEl = toast.querySelector('.preset-toast-text');
+    if (textEl) textEl.textContent = message;
+
+    const bar = toast.querySelector('.preset-toast-progress-bar');
+    if (bar) {
+        bar.style.animation = 'none';
+        // Force reflow so the 5s countdown restarts cleanly every time
+        void bar.offsetWidth;
+        bar.style.animation = `preset-toast-countdown ${durationMs}ms linear forwards`;
+    }
+
+    toast.classList.add('show');
+    clearTimeout(_presetToastTimer);
+    _presetToastTimer = setTimeout(() => {
+        dismissPresetToast();
+    }, durationMs);
+}
+
+function syncSectionTreeVisibility(container) {
+    if (!container || (displayOptions && displayOptions.presentationMode === 'slides')) return;
+    const parentGroupStack = []; // [{ indent: number, collapsed: boolean }]
+    let currentOwnerCollapsed = false;
+    let currentOwnerIsDailyPreview = false;
+
+    Array.from(container.children).forEach(el => {
+        if (el.classList && el.classList.contains('section-title')) {
+            const indent = parseInt(el.dataset.indentLevel || '0', 10);
+            while (parentGroupStack.length > 0 && parentGroupStack[parentGroupStack.length - 1].indent >= indent) {
+                parentGroupStack.pop();
+            }
+            const hiddenByAncestor = parentGroupStack.some(p => p.collapsed);
+            el.style.display = hiddenByAncestor ? 'none' : '';
+
+            const isSelfCollapsed = el.classList.contains('collapsed');
+            if (el.dataset.isParentGroup === 'true') {
+                parentGroupStack.push({ indent, collapsed: isSelfCollapsed });
+            }
+            currentOwnerCollapsed = hiddenByAncestor || isSelfCollapsed;
+            currentOwnerIsDailyPreview = (
+                activePrimaryTab === 'pray' &&
+                el.dataset.stateKey === 'Daily Prayer | ዘዘወትር ጸሎት' &&
+                !hiddenByAncestor
+            );
+        } else {
+            if (el.classList && el.classList.contains('expand-daily-prayer-preview-btn')) {
+                el.style.display = (currentOwnerIsDailyPreview && currentOwnerCollapsed) ? '' : 'none';
+            } else if (el.dataset && el.dataset.dailyPreviewRole === 'first' && currentOwnerIsDailyPreview) {
+                el.style.display = '';
+                el.classList.toggle('daily-prayer-preview-first-card', currentOwnerCollapsed);
+            } else if (el.dataset && el.dataset.dailyPreviewRole === 'sneak-peek' && currentOwnerIsDailyPreview) {
+                el.style.display = '';
+                el.classList.toggle('daily-prayer-sneak-peek-card', currentOwnerCollapsed);
+            } else {
+                if (el.classList) {
+                    el.classList.remove('daily-prayer-sneak-peek-card', 'daily-prayer-preview-first-card');
+                }
+                el.style.display = currentOwnerCollapsed ? 'none' : '';
+            }
+        }
+    });
+}
+
 function _renderPrayersSync() {
     if (!prayerDisplay || typeof prayers === 'undefined' || !Array.isArray(prayers)) return;
     if (displayOptions.presentationMode === 'slides' && !_pendingSlideReadingType && _pendingSlideDailyReadingIndex === null && !_pendingSlideSignature && !_pendingSlideId) {
@@ -9797,6 +9956,7 @@ function _renderPrayersSync() {
     }
 
     if (_focusedDeepLinkTarget) {
+        dismissPresetToast();
         renderFocusedDeepLinkView(_focusedDeepLinkTarget);
         if (displayOptions.presentationMode === 'slides') {
             setupSlides();
@@ -9808,62 +9968,80 @@ function _renderPrayersSync() {
         document.body.classList.remove('focused-deeplink-view');
     }
 
+    // Subtle 5-second auto-dismissing floating toast (never permanently occupies prayer canvas)
     const presetSummaryText = getActivePrayerViewPresetSummary();
     if (presetSummaryText && displayOptions.presentationMode !== 'slides') {
-        const presetSummaryEl = document.createElement('div');
-        presetSummaryEl.className = 'section-metadata prayer-view-preset-summary';
-        presetSummaryEl.innerHTML = `<i>${presetSummaryText}</i>`;
-        prayerDisplay.appendChild(presetSummaryEl);
+        const toastKey = `${activePrimaryTab}|${presetSummaryText}`;
+        if (_lastPresetToastShownKey !== toastKey) {
+            _lastPresetToastShownKey = toastKey;
+            showPresetToast(presetSummaryText, 5000);
+        }
+    } else if (displayOptions.presentationMode === 'slides') {
+        dismissPresetToast();
     }
 
     let lastSectionTitle = null;
     let currentNonCollapsibleTitleHtml = null;
-    let currentParentGroupKey = null;
-    let isCurrentParentGroupCollapsed = false;
+    let beforeLiturgyIndentOffset = 0;
+    const parentGroupStack = []; // [{ indent: number, key: string, collapsed: boolean }]
 
     const addSectionTitle = (title, isCollapsible = true, metadata = null, options = {}) => {
-        if (title && title !== lastSectionTitle) {
-            if (title === "→ Prayer of Saint Ephraim: The Praises of Mary | ውዳሴ ማርያም") {
-                hasRenderedPraiseOfMaryMainTitle = true;
-            }
-            const titleEl = document.createElement('h2');
-            titleEl.classList.add('section-title');
-            
-            let actualTitle = title;
-            let indentLevel = 0;
-            if (actualTitle.startsWith("→ → → ")) {
-                indentLevel = 3;
-                actualTitle = actualTitle.substring(6);
-            } else if (actualTitle.startsWith("→ → ")) {
-                indentLevel = 2;
-                actualTitle = actualTitle.substring(4);
-            } else if (actualTitle.startsWith("→ ")) {
-                indentLevel = 1;
-                actualTitle = actualTitle.substring(2);
-            }
-            if (options && typeof options.indentLevel === 'number') {
-                indentLevel = options.indentLevel;
-            }
+        if (!title) return;
+        let actualTitle = title;
+        let baseIndent = 0;
+        if (actualTitle.startsWith("→ → → ")) {
+            baseIndent = 3;
+            actualTitle = actualTitle.substring(6);
+        } else if (actualTitle.startsWith("→ → ")) {
+            baseIndent = 2;
+            actualTitle = actualTitle.substring(4);
+        } else if (actualTitle.startsWith("→ ")) {
+            baseIndent = 1;
+            actualTitle = actualTitle.substring(2);
+        }
+        if (options && typeof options.indentLevel === 'number') {
+            baseIndent = options.indentLevel;
+        }
+        const indentLevel = (options && options.ignoreBeforeLiturgyOffset)
+            ? baseIndent
+            : (baseIndent + beforeLiturgyIndentOffset);
 
-            if (indentLevel === 0 || (options && options.resetParentGroup)) {
-                if (options && options.isParentGroup) {
-                    currentParentGroupKey = title;
-                } else {
-                    currentParentGroupKey = null;
-                    isCurrentParentGroupCollapsed = false;
+        let candidateParent = null;
+        if (!(options && options.resetParentGroup && indentLevel === 0)) {
+            for (let i = parentGroupStack.length - 1; i >= 0; i--) {
+                if (parentGroupStack[i].indent < indentLevel) {
+                    candidateParent = parentGroupStack[i];
+                    break;
                 }
             }
+        }
+        const stateKey = (indentLevel > 0 && candidateParent)
+            ? `${candidateParent.key}::${title}`
+            : title;
 
-            const stateKey = (indentLevel > 0 && currentParentGroupKey)
-                ? `${currentParentGroupKey}::${title}`
-                : title;
+        if (stateKey === lastSectionTitle) return;
 
-            titleEl.dataset.indentLevel = String(indentLevel);
-            titleEl.dataset.stateKey = stateKey;
-            if (options && options.isParentGroup) {
-                titleEl.classList.add('parent-section-group');
-                titleEl.dataset.isParentGroup = 'true';
+        if (title === "→ Prayer of Saint Ephraim: The Praises of Mary | ውዳሴ ማርያም") {
+            hasRenderedPraiseOfMaryMainTitle = true;
+        }
+        const titleEl = document.createElement('h2');
+        titleEl.classList.add('section-title');
+
+        // Pop any parent groups at the same or deeper indent level
+        if (options && options.resetParentGroup && indentLevel === 0) {
+            parentGroupStack.length = 0;
+        } else {
+            while (parentGroupStack.length > 0 && parentGroupStack[parentGroupStack.length - 1].indent >= indentLevel) {
+                parentGroupStack.pop();
             }
+        }
+
+        titleEl.dataset.indentLevel = String(indentLevel);
+        titleEl.dataset.stateKey = stateKey;
+        if (options && options.isParentGroup) {
+            titleEl.classList.add('parent-section-group');
+            titleEl.dataset.isParentGroup = 'true';
+        }
             
             const titleContent = document.createElement('div');
             titleContent.classList.add('sub-title-content');
@@ -9901,7 +10079,7 @@ function _renderPrayersSync() {
             ];
             const isPsalm = /^Psalm \d+/.test(actualTitle);
             const isProphetSong = typeof prophetSongs !== 'undefined' && prophetSongs.some(s => actualTitle.startsWith(s.name));
-            if (indentLevel === 3) {
+            if (indentLevel >= 3) {
                 titleEl.classList.add('sub-sub-sub-section-title');
             } else if (indentLevel === 2) {
                 titleEl.classList.add('sub-sub-section-title');
@@ -9926,8 +10104,10 @@ function _renderPrayersSync() {
                 isInitiallyCollapsed = Boolean(areAllSectionsCollapsed);
             }
 
+            const isAncestorCollapsed = parentGroupStack.some(p => p.collapsed);
+
             if (options && options.isParentGroup) {
-                isCurrentParentGroupCollapsed = isInitiallyCollapsed;
+                parentGroupStack.push({ indent: indentLevel, key: stateKey, collapsed: isInitiallyCollapsed });
             }
 
             if (isCollapsible) {
@@ -9957,45 +10137,7 @@ function _renderPrayersSync() {
                         areAllSectionsCollapsed = false;
                     }
                     saveSettings();
-
-                    if (titleEl.dataset.isParentGroup === 'true') {
-                        let nextEl = titleEl.nextElementSibling;
-                        let currentChildSeen = false;
-                        let currentChildCollapsed = false;
-                        while (nextEl) {
-                            if (nextEl.classList.contains('section-title')) {
-                                const nextIndent = parseInt(nextEl.dataset.indentLevel || '0', 10);
-                                if (nextIndent === 0) break;
-                                currentChildSeen = true;
-                                currentChildCollapsed = nextEl.classList.contains('collapsed');
-                                nextEl.style.display = isCollapsed ? 'none' : '';
-                            } else {
-                                if (currentChildSeen) {
-                                    nextEl.style.display = (isCollapsed || currentChildCollapsed) ? 'none' : '';
-                                } else {
-                                    nextEl.style.display = isCollapsed ? 'none' : '';
-                                }
-                            }
-                            nextEl = nextEl.nextElementSibling;
-                        }
-                    } else {
-                        let nextEl = titleEl.nextElementSibling;
-                        while (nextEl && !nextEl.classList.contains('section-title')) {
-                            if (nextEl.classList.contains('expand-daily-prayer-preview-btn')) {
-                                nextEl.style.display = isCollapsed ? '' : 'none';
-                            } else if (nextEl.dataset && nextEl.dataset.dailyPreviewRole === 'first' && activePrimaryTab === 'pray') {
-                                nextEl.style.display = '';
-                                nextEl.classList.toggle('daily-prayer-preview-first-card', isCollapsed);
-                            } else if (nextEl.dataset && nextEl.dataset.dailyPreviewRole === 'sneak-peek' && activePrimaryTab === 'pray') {
-                                nextEl.style.display = '';
-                                nextEl.classList.toggle('daily-prayer-sneak-peek-card', isCollapsed);
-                            } else {
-                                nextEl.classList.remove('daily-prayer-sneak-peek-card', 'daily-prayer-preview-first-card');
-                                nextEl.style.display = isCollapsed ? 'none' : '';
-                            }
-                            nextEl = nextEl.nextElementSibling;
-                        }
-                    }
+                    syncSectionTreeVisibility(prayerDisplay);
                     updateExpandCollapseAllIcon(true);
                 });
             }
@@ -10011,14 +10153,14 @@ function _renderPrayersSync() {
             });
             titleEl.appendChild(exitSlidesBtn);
 
-            if (indentLevel > 0 && isCurrentParentGroupCollapsed && displayOptions.presentationMode !== 'slides') {
+            if (isAncestorCollapsed && displayOptions.presentationMode !== 'slides') {
                 titleEl.style.display = 'none';
             }
 
             prayerDisplay.appendChild(titleEl);
 
             // This is a marker to help createPrayerCardElement know if it should be hidden
-            const effectiveCollapsed = (indentLevel > 0 && isCurrentParentGroupCollapsed) || isInitiallyCollapsed;
+            const effectiveCollapsed = isAncestorCollapsed || isInitiallyCollapsed;
             titleEl.dataset.isCollapsed = effectiveCollapsed;
 
             if (metadata) {
@@ -10086,7 +10228,6 @@ function _renderPrayersSync() {
             }
             lastSectionTitle = stateKey;
             window.isRenderingCollapsed = effectiveCollapsed;
-        }
     };
 
     const addSectionTitleIfNeeded = (prayer) => {
@@ -10173,6 +10314,40 @@ function _renderPrayersSync() {
     mainPrayers.length = 0;
     mapped.forEach(item => mainPrayers.push(item.value));
 
+    const psalmsRendered = selectedPsalms.length > 0 && bibleData.loaded;
+    const prophetSongsRendered = selectedProphetSongs.length > 0;
+    const hasSeatatRendered = Boolean(
+        showSeatatReadings &&
+        selectedSeatatLectionaryDay !== 'None' &&
+        typeof SEATAT_LECTIONARY_DATA !== 'undefined' &&
+        SEATAT_LECTIONARY_DATA[selectedSeatatLectionaryDay]
+    );
+    const hasBeforeLiturgySections = Boolean(
+        mainPrayers.length > 0 ||
+        showVespers ||
+        psalmsRendered ||
+        prophetSongsRendered ||
+        showDailyLectionary ||
+        displayOptions.showSupplications ||
+        hasSeatatRendered ||
+        (showPrepPsalms && bibleData.loaded)
+    );
+    const wrapBeforeLiturgy = (
+        activePrimaryTab === 'liturgy' &&
+        hasBeforeLiturgySections &&
+        (showMatins || isKidaseModeActive || showAnaphora || showTeklil)
+    );
+
+    if (wrapBeforeLiturgy) {
+        addSectionTitle("Before Liturgy | ዘቅድመ ቅዳሴ", true, null, {
+            isParentGroup: true,
+            resetParentGroup: true,
+            defaultCollapsed: true,
+            ignoreBeforeLiturgyOffset: true
+        });
+        beforeLiturgyIndentOffset = 1;
+    }
+
     let hasRenderedTheotokiaTitle = false;
     let hasRenderedPraiseOfMaryMainTitle = false;
 
@@ -10183,7 +10358,11 @@ function _renderPrayersSync() {
         const isPraiseOfMaryDay = ['Sun', 'Mon', 'Tue', 'Wed', 'Thurs', 'Fri', 'Sat'].includes(prayer.chapter);
 
         if (isTheotokia && !hasRenderedTheotokiaTitle && selectedWidaseMaryamDay !== 'None') {
-            addSectionTitle("<i>Theotokia</i> — The Praises of the Mother of God", false, null, { resetParentGroup: true });
+            addSectionTitle("<i>Theotokia</i> — The Praises of the Mother of God", true, null, {
+                isParentGroup: true,
+                resetParentGroup: !wrapBeforeLiturgy,
+                defaultCollapsed: true
+            });
             hasRenderedTheotokiaTitle = true;
         }
 
@@ -10209,32 +10388,21 @@ function _renderPrayersSync() {
                 prayerCard.dataset.dailyPreviewRole = 'sneak-peek';
             }
 
-            const isCurrentSectionCollapsed = Boolean(window.isRenderingCollapsed);
-            if (displayOptions.presentationMode !== 'slides' && isCurrentSectionCollapsed) {
-                // On the Pray tab, keep the 1st Daily card ("I seal my face...") visible and the 2nd ("In the Holy Trinity...") as a sneak peek
-                if (isDailyFirstCard && activePrimaryTab === 'pray') {
-                    prayerCard.style.display = '';
-                    prayerCard.classList.add('daily-prayer-preview-first-card');
-                } else if (isDailySneakPeekCard && activePrimaryTab === 'pray') {
-                    prayerCard.style.display = '';
-                    prayerCard.classList.add('daily-prayer-sneak-peek-card');
-                    const expandPreviewBtn = document.createElement('button');
-                    expandPreviewBtn.type = 'button';
-                    expandPreviewBtn.className = 'expand-daily-prayer-preview-btn';
-                    expandPreviewBtn.textContent = 'Expand Full Daily Prayer';
-                    expandPreviewBtn.addEventListener('click', () => {
-                        let prev = expandPreviewBtn.previousElementSibling;
-                        while (prev && !prev.classList.contains('section-title')) {
-                            prev = prev.previousElementSibling;
-                        }
-                        if (prev && prev.classList.contains('collapsed')) {
-                            prev.click();
-                        }
-                    });
-                    prayerDisplay.appendChild(expandPreviewBtn);
-                } else {
-                    prayerCard.style.display = 'none';
-                }
+            if (displayOptions.presentationMode !== 'slides' && isDailySneakPeekCard && activePrimaryTab === 'pray') {
+                const expandPreviewBtn = document.createElement('button');
+                expandPreviewBtn.type = 'button';
+                expandPreviewBtn.className = 'expand-daily-prayer-preview-btn';
+                expandPreviewBtn.textContent = 'Continue Praying';
+                expandPreviewBtn.addEventListener('click', () => {
+                    let prev = expandPreviewBtn.previousElementSibling;
+                    while (prev && !prev.classList.contains('section-title')) {
+                        prev = prev.previousElementSibling;
+                    }
+                    if (prev && prev.classList.contains('collapsed')) {
+                        prev.click();
+                    }
+                });
+                prayerDisplay.appendChild(expandPreviewBtn);
             }
         }
     });
@@ -10245,15 +10413,16 @@ function _renderPrayersSync() {
     }
 
     // Conditionally render Psalm-related prayers
-    const psalmsRendered = selectedPsalms.length > 0 && bibleData.loaded;
-    const prophetSongsRendered = selectedProphetSongs.length > 0;
-
     if (psalmsRendered || prophetSongsRendered) {
-        const psalmsOrProphetsTitle = (!psalmsRendered && prophetSongsRendered)
+        const isProphetsOnlyGroup = (selectedPsalms.length === 0 && prophetSongsRendered);
+        const psalmsOrProphetsTitle = isProphetsOnlyGroup
             ? "Songs of the Prophets | መኃልየ ነቢያት"
-            : "Psalms | መዝሙር ዘዳዊት";
-        const isProphetsOnlyGroup = (!psalmsRendered && prophetSongsRendered);
-        addSectionTitle(psalmsOrProphetsTitle, isProphetsOnlyGroup, null, isProphetsOnlyGroup ? { isParentGroup: true, defaultCollapsed: true } : { resetParentGroup: true });
+            : "Psalms & Songs of the Prophets";
+        addSectionTitle(psalmsOrProphetsTitle, true, null, {
+            isParentGroup: true,
+            resetParentGroup: !wrapBeforeLiturgy,
+            defaultCollapsed: true
+        });
 
         // Inject preset combination subtitle if matched
         const stringifiedSelectedPsalms = JSON.stringify(selectedPsalms);
@@ -10276,9 +10445,6 @@ function _renderPrayersSync() {
             subtitleEl.style.marginBottom = '1.5rem';
             subtitleEl.style.color = 'var(--speaker-label-color)';
             subtitleEl.innerHTML = `<i>Preset: ${matchedCombinationName}</i>`;
-            if (isCurrentParentGroupCollapsed && displayOptions.presentationMode !== 'slides') {
-                subtitleEl.style.display = 'none';
-            }
             prayerDisplay.appendChild(subtitleEl);
         }
 
@@ -10288,9 +10454,6 @@ function _renderPrayersSync() {
             psalmIntroPrayers.forEach(prayer => {
                 const prayerCard = createPrayerCardElement(prayer, -1);
                 prayerDisplay.appendChild(prayerCard);
-                if (displayOptions.presentationMode !== 'slides' && window.isRenderingCollapsed) {
-                    prayerCard.style.display = 'none';
-                }
             });
         }
     }
@@ -10327,34 +10490,38 @@ function _renderPrayersSync() {
             closingPrayers.forEach(prayer => {
                 const prayerCard = createPrayerCardElement(prayer, -1);
                 prayerDisplay.appendChild(prayerCard);
-                if (displayOptions.presentationMode !== 'slides' && window.isRenderingCollapsed) {
-                    prayerCard.style.display = 'none';
-                }
             });
         }
     }
 
-    // Render Daily Lectionary immediately after the Psalms section (before Supplications & Se'atat)
+    // Render Daily Scripture Readings immediately after the Psalms section (before Supplications & Se'atat)
     renderDailyLectionarySection(addSectionTitle);
 
     // Render Supplicatory Prayers immediately at the end of the Closing Prayer of the Psalms (before Se'atat & Liturgy sections)
     if (displayOptions.showSupplications) {
         const supplications = getSupplicatoryPrayers();
-        addSectionTitle("Supplications | ምሕላ", true, null, { resetParentGroup: true, defaultCollapsed: true });
+        addSectionTitle("Supplications | ምሕላ", true, null, { resetParentGroup: !wrapBeforeLiturgy, defaultCollapsed: true });
         supplications.forEach((prayer, index) => {
             const prayerCard = createPrayerCardElement(prayer, index);
             prayerDisplay.appendChild(prayerCard);
-            if (displayOptions.presentationMode !== 'slides' && window.isRenderingCollapsed) {
-                prayerCard.style.display = 'none';
-            }
         });
     }
 
     // Render Se'atat Lectionary Scripture Readings
     renderSelectedSeatatLectionary(addSectionTitle);
 
-    // Render Preparatory Psalms, Matins, Order of the Liturgy, and Anaphora (Vespers already rendered above)
-    renderSelectedKidase(addSectionTitle, { skipVespers: true });
+    // Render Pre-Liturgy Psalms inside "Before Liturgy | ዘቅድመ ቅዳሴ" on Liturgy tab
+    if (showPrepPsalms) {
+        renderSelectedKidase(addSectionTitle, { onlyPrepPsalms: true });
+    }
+
+    // Close the "Before Liturgy" parent wrapper before Matins, Teklil, Order of the Liturgy, and Anaphora
+    if (wrapBeforeLiturgy) {
+        beforeLiturgyIndentOffset = 0;
+    }
+
+    // Render Matins, Teklil, Order of the Liturgy, and Anaphora at top level (indent 0)
+    renderSelectedKidase(addSectionTitle, { skipVespers: true, skipPrepPsalms: true });
 
     // Always render the standard prayer sequence at the very end
     renderSequence();
@@ -10365,6 +10532,7 @@ function _renderPrayersSync() {
         adjustSlideFontSize();
     } else {
         removeSlides();
+        syncSectionTreeVisibility(prayerDisplay);
     }
     updateExpandCollapseAllIcon(true);
     updateSearchMatches();
@@ -11764,6 +11932,7 @@ function getEffectiveDailyLectionaryPeriod(dateObj = getEffectiveDate()) {
 function setDailyLectionaryPeriod(period, { keepExpanded = false, render = true } = {}) {
     dailyLectionaryPeriodOverride = (period === 'sunset' || period === 'morning') ? period : null;
     if (keepExpanded) {
+        collapsedSections["Daily Scripture Readings"] = false;
         collapsedSections["Morning Readings | ምንባባት ዘነግህ"] = false;
         collapsedSections["Sunset Readings | ምንባባት ዘሠርክ"] = false;
         collapsedSections["Daily Readings | ምንባባት ዘለለዕለቱ"] = false;
@@ -11777,6 +11946,7 @@ function setDailyLectionaryPeriod(period, { keepExpanded = false, render = true 
 function stepDailyLectionaryDayOffset(delta, { reset = false, keepExpanded = false, render = true } = {}) {
     dailyLectionaryDayOffset = reset ? 0 : (dailyLectionaryDayOffset + (parseInt(delta, 10) || 0));
     if (keepExpanded) {
+        collapsedSections["Daily Scripture Readings"] = false;
         collapsedSections["Morning Readings | ምንባባት ዘነግህ"] = false;
         collapsedSections["Sunset Readings | ምንባባት ዘሠርክ"] = false;
         collapsedSections["Daily Readings | ምንባባት ዘለለዕለቱ"] = false;
@@ -11899,9 +12069,7 @@ function renderDailyLectionarySection(addSectionTitleCallback) {
     if (!hasMorning && !hasMatins && !hasEvening) return;
 
     const period = getEffectiveDailyLectionaryPeriod(baseDate);
-    const sectionTitle = period === 'sunset'
-        ? "Sunset Readings | ምንባባት ዘሠርክ"
-        : "Morning Readings | ምንባባት ዘነግህ";
+    const sectionTitle = "Daily Scripture Readings";
     const dateDesc = `${eth.monthName} ${eth.ethDay}, ${eth.ethYear} ዓ.ም. | ${eth.geezMonth} ${eth.geezDate}፣ ${eth.geezYear} ዓ.ም.`;
     const feastInfo = hasMatins ? getActiveEotcFeastLookup(eth.ethMonth, eth.ethDay) : null;
 
@@ -13792,6 +13960,7 @@ function togglePresentationMode(targetCardIdentifier) {
     displayOptions.presentationMode = isEnteringSlides ? 'slides' : 'scroll';
 
     if (isEnteringSlides) {
+        dismissPresetToast();
         displayOptions.showPrayerLabels = true; // Ensure labels are on for context
         collapseSidebar();
         // Set pending target BEFORE renderPrayers so that setupSlides() can use it
@@ -15627,36 +15796,12 @@ safeOn(expandCollapseAllButton, 'click', () => {
     if (!shouldCollapseAll) {
         collapsedSections = {};
     }
-    let withinParentGroup = false;
     sections.forEach(section => {
         const stateKey = section.dataset.stateKey || section.textContent;
-        const indentLevel = parseInt(section.dataset.indentLevel || '0', 10);
-        if (indentLevel === 0) {
-            withinParentGroup = section.dataset.isParentGroup === 'true';
-        }
         section.classList.toggle('collapsed', shouldCollapseAll);
         collapsedSections[stateKey] = shouldCollapseAll;
-        if (indentLevel > 0 && withinParentGroup) {
-            section.style.display = shouldCollapseAll ? 'none' : '';
-        }
-
-        let nextEl = section.nextElementSibling;
-        while (nextEl && !nextEl.classList.contains('section-title')) {
-            if (nextEl.classList.contains('expand-daily-prayer-preview-btn')) {
-                nextEl.style.display = (shouldCollapseAll && activePrimaryTab === 'pray') ? '' : 'none';
-            } else if (nextEl.dataset && nextEl.dataset.dailyPreviewRole === 'first' && activePrimaryTab === 'pray') {
-                nextEl.style.display = '';
-                nextEl.classList.toggle('daily-prayer-preview-first-card', shouldCollapseAll);
-            } else if (nextEl.dataset && nextEl.dataset.dailyPreviewRole === 'sneak-peek' && activePrimaryTab === 'pray') {
-                nextEl.style.display = '';
-                nextEl.classList.toggle('daily-prayer-sneak-peek-card', shouldCollapseAll);
-            } else {
-                nextEl.classList.remove('daily-prayer-sneak-peek-card', 'daily-prayer-preview-first-card');
-                nextEl.style.display = shouldCollapseAll ? 'none' : '';
-            }
-            nextEl = nextEl.nextElementSibling;
-        }
     });
+    syncSectionTreeVisibility(prayerDisplay);
     updateExpandCollapseAllIcon(true);
     saveSettings();
 });
@@ -17222,8 +17367,12 @@ async function initApp() {
     }
 
     // Handle back/forward and manual hash changes
-    window.addEventListener('hashchange', () => {
-        if (loadStateFromUrl()) {
+    window.addEventListener('hashchange', async () => {
+        if (_lastSyncedUrlHash && window.location.hash === _lastSyncedUrlHash) {
+            return;
+        }
+        _lastSyncedUrlHash = null;
+        if (await loadStateFromUrl()) {
             applyTheme();
             updateLanguageToggles();
             updateAllTogglesInSettingsPanel();
@@ -17640,6 +17789,9 @@ const appCoreExports = {
     applyDeepLinkStateBeforeRender,
     getOwningSectionHeadersForElement,
     expandSectionAncestorsForElement,
+    syncSectionTreeVisibility,
+    showPresetToast,
+    dismissPresetToast,
     findDeepLinkTargetCard,
     applyDeepLinkNavigation,
     getFocusedPrayerItemsForTarget,
