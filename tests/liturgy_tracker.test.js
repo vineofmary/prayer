@@ -54,6 +54,7 @@ describe('Kidase Audio Auto-Navigation, Sanctuary Interlude & Dual Red-Dot Track
 
     it('renders the Auto-Follow split button immediately to the left of .share-btn inside .prayer-actions in Slides Mode', () => {
       app.togglePresentationMode();
+      app._renderPrayersSync();
       const firstCard = document.querySelector('#prayer-display .prayer-card');
       expect(firstCard).toBeTruthy();
 

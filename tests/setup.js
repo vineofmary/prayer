@@ -35,8 +35,20 @@ globalThis.Audio = class {
   load() {}
 };
 
+// Default offline fetch stub to prevent ECONNREFUSED sockets and Happy-DOM teardown AbortErrors.
+// Suites requiring local Bible fixtures (e.g. tests/lectionary.test.js) override globalThis.fetch in beforeAll().
+const defaultOfflineFetch = () =>
+  Promise.resolve({
+    ok: false,
+    status: 404,
+    json: async () => null,
+    text: async () => '',
+  });
+globalThis.fetch = defaultOfflineFetch;
+
 if (typeof window !== 'undefined') {
   window.firebase = globalThis.firebase;
+  window.fetch = defaultOfflineFetch;
 
   // Mock Notification API
   window.Notification = {

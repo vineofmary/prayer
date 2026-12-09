@@ -1,11 +1,31 @@
 'use strict';
 
 const http = require('node:http');
-const { WebSocketServer, WebSocket } = require('ws');
-const speechPkg = require('@google-cloud/speech');
-const { v2: speechV2, protos } = speechPkg;
-const { TranslationServiceClient } = require('@google-cloud/translate');
-const { GoogleAuth, OAuth2Client } = require('google-auth-library');
+
+let _wsMod = null;
+let _speechPkg = null;
+let _translatePkg = null;
+let _googleAuthPkg = null;
+
+function getWsModule() {
+  if (!_wsMod) _wsMod = require('ws');
+  return _wsMod;
+}
+
+function getSpeechPkg() {
+  if (!_speechPkg) _speechPkg = require('@google-cloud/speech');
+  return _speechPkg;
+}
+
+function getTranslatePkg() {
+  if (!_translatePkg) _translatePkg = require('@google-cloud/translate');
+  return _translatePkg;
+}
+
+function getGoogleAuthPkg() {
+  if (!_googleAuthPkg) _googleAuthPkg = require('google-auth-library');
+  return _googleAuthPkg;
+}
 
 const PORT = Number(process.env.PORT || 8080);
 const PROJECT_ID =
@@ -333,9 +353,14 @@ const CLAUSE_ENDER_WORDS = new Set([
   'ነው', 'ናት', 'ናቸው', 'ነበር', 'ይባላል', 'ይላል', 'ይሆናል', 'ማለት', 'ማርያም', 'ክርስቶስ'
 ]);
 
-// --- Cloud Clients ---
+// --- Cloud Clients (lazily initialized at runtime / container boot) ---
+let _speechClient = null;
+let _translateClient = null;
+let _vertexAuth = null;
+
 function buildAuthOptions() {
   if (process.env.GOOGLE_ACCESS_TOKEN) {
+    const { OAuth2Client } = getGoogleAuthPkg();
     const oauth = new OAuth2Client();
     oauth.setCredentials({ access_token: process.env.GOOGLE_ACCESS_TOKEN });
     return { authClient: oauth, projectId: PROJECT_ID };
@@ -343,15 +368,38 @@ function buildAuthOptions() {
   return { projectId: PROJECT_ID };
 }
 
-const authOpts = buildAuthOptions();
-const speechClient = new speechV2.SpeechClient({
-  apiEndpoint: `${SPEECH_LOCATION}-speech.googleapis.com`,
-  ...authOpts
-});
-const translateClient = new TranslationServiceClient(authOpts);
-const vertexAuth = new GoogleAuth({
-  scopes: ['https://www.googleapis.com/auth/cloud-platform']
-});
+function getSpeechClient() {
+  if (!_speechClient) {
+    const { v2: speechV2 } = getSpeechPkg();
+    _speechClient = new speechV2.SpeechClient({
+      apiEndpoint: `${SPEECH_LOCATION}-speech.googleapis.com`,
+      ...buildAuthOptions()
+    });
+  }
+  return _speechClient;
+}
+
+function getTranslateClient() {
+  if (!_translateClient) {
+    const { TranslationServiceClient } = getTranslatePkg();
+    _translateClient = new TranslationServiceClient(buildAuthOptions());
+  }
+  return _translateClient;
+}
+
+function getVertexAuth() {
+  if (!_vertexAuth) {
+    const { GoogleAuth } = getGoogleAuthPkg();
+    _vertexAuth = new GoogleAuth({
+      scopes: ['https://www.googleapis.com/auth/cloud-platform']
+    });
+  }
+  return _vertexAuth;
+}
+
+function hasInitializedCloudClients() {
+  return Boolean(_speechClient || _translateClient || _vertexAuth || _wsMod || _speechPkg || _translatePkg || _googleAuthPkg);
+}
 
 let cachedVertexAuthClient = null;
 async function getVertexAccessToken() {
@@ -359,7 +407,7 @@ async function getVertexAccessToken() {
     return process.env.GOOGLE_ACCESS_TOKEN;
   }
   if (!cachedVertexAuthClient) {
-    cachedVertexAuthClient = await vertexAuth.getClient();
+    cachedVertexAuthClient = await getVertexAuth().getClient();
   }
   const tokenResp = await cachedVertexAuthClient.getAccessToken();
   return tokenResp.token || tokenResp;
@@ -387,7 +435,7 @@ async function fastCloudTranslate(text, sourceLang, targetLang) {
     return nmtCache.get(cacheKey);
   }
 
-  const [response] = await translateClient.translateText({
+  const [response] = await getTranslateClient().translateText({
     parent: `projects/${PROJECT_ID}/locations/us-central1`,
     contents: [clean],
     mimeType: 'text/plain',
@@ -1468,6 +1516,7 @@ async function handleTargumaHttp(req, res) {
 // WebSocket Handler: Confident Clause-by-Clause Chirp 3 USM + Parallel Ordered LLM Polish (v4)
 // ============================================================================
 function attachChirp3WebSocketServer(httpServer) {
+  const { WebSocketServer, WebSocket } = getWsModule();
   const wss = new WebSocketServer({ server: httpServer, path: '/ws' });
 
   wss.on('connection', (ws) => {
@@ -1710,7 +1759,7 @@ function attachChirp3WebSocketServer(httpServer) {
         return null;
       }
 
-      const stream = speechClient._streamingRecognize({
+      const stream = getSpeechClient()._streamingRecognize({
         otherArgs: {
           headers: {
             'x-goog-request-params': `recognizer=${encodeURIComponent(SPEECH_RECOGNIZER)}`,
@@ -1810,7 +1859,7 @@ function attachChirp3WebSocketServer(httpServer) {
 
       const recognitionConfig = {
         explicitDecodingConfig: {
-          encoding: protos.google.cloud.speech.v2.ExplicitDecodingConfig.AudioEncoding.LINEAR16,
+          encoding: getSpeechPkg().protos.google.cloud.speech.v2.ExplicitDecodingConfig.AudioEncoding.LINEAR16,
           sampleRateHertz: sampleRate,
           audioChannelCount: 1
         },
@@ -2012,6 +2061,12 @@ function attachChirp3WebSocketServer(httpServer) {
 
 // Export pure helpers for unit testing while starting server when run directly
 if (require.main === module) {
+  // Fail fast at Cloud Run container startup if any runtime dependency or GCP client cannot initialize
+  getWsModule();
+  getSpeechClient();
+  getTranslateClient();
+  getVertexAuth();
+
   const server = http.createServer((req, res) => {
     handleTargumaHttp(req, res).catch((err) => {
       console.error('HTTP handler error:', err);
@@ -2044,5 +2099,6 @@ module.exports = {
   computePcm16Rms,
   containsProfanity,
   maskProfanity,
-  translateImmutableClause
+  translateImmutableClause,
+  hasInitializedCloudClients
 };

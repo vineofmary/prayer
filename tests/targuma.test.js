@@ -17,7 +17,8 @@ const {
   findConfidentClauseSplitIndex,
   containsProfanity: serverContainsProfanity,
   maskProfanity: serverMaskProfanity,
-  translateImmutableClause
+  translateImmutableClause,
+  hasInitializedCloudClients
 } = require('../services/targuma-stream/server.js');
 
 describe('Targuma Immutable-Clause Streaming Engine, Sanctuary UI & VAD Suite', () => {
@@ -60,6 +61,12 @@ describe('Targuma Immutable-Clause Streaming Engine, Sanctuary UI & VAD Suite', 
       const androidSw = fs.readFileSync(path.resolve(process.cwd(), 'app/src/main/assets/service-worker.js'), 'utf8');
       const webSw = fs.readFileSync(path.resolve(process.cwd(), 'public/service-worker.js'), 'utf8');
       expect(androidSw).toBe(webSw);
+    });
+
+    it('imports pure helpers from services/targuma-stream/server.js without eagerly loading Cloud SDK clients', () => {
+      expect(hasInitializedCloudClients()).toBe(false);
+      expect(typeof resolveModelConfig).toBe('function');
+      expect(typeof translateImmutableClause).toBe('function');
     });
   });
 
