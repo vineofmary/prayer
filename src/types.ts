@@ -1,5 +1,5 @@
 export type ThemeMode = 'light' | 'dark';
-export type ThemePalette = 'traditional' | 'sepia' | 'oceanic' | 'legacy' | 'high-contrast';
+export type ThemePalette = 'traditional' | 'ethiopia' | 'eritrea' | 'sepia' | 'oceanic' | 'legacy' | 'high-contrast';
 export type PresentationMode = 'scroll' | 'slides';
 export type LayoutMode = 'column' | 'row';
 

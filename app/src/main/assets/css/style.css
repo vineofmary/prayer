@@ -171,6 +171,104 @@ body.theme-high-contrast-dark {
     --accent-text-color: #000000;
 }
 
+/* --- Ethiopia Palette (Highland Green, Axumite Gold & Meskel Crimson) --- */
+body.theme-ethiopia-light {
+    --text-color: #1e2b21;
+    --background-color: #f5f7f2;
+    --card-background: #ffffff;
+    --border-color: #d8e2d5;
+    --accent-color: #1b6b3a;
+    --hover-color: #ebf2e9;
+    --speaker-label-color: #566650;
+    --rubric-red: #c62828;
+    --rubric-gold: #946d00;
+    --highlight-bg: #f6d54a;
+    --highlight-text: #1a241c;
+    --nav-arrow-bg: rgba(27, 107, 58, 0.28);
+    --accent-text-color: #ffffff;
+    --theme-heritage-ribbon: linear-gradient(90deg, #1b6b3a 0%, #1b6b3a 33.33%, #d4a017 33.33%, #d4a017 66.66%, #c62828 66.66%, #c62828 100%);
+}
+body.theme-ethiopia-dark {
+    --text-color: #eaf0ea;
+    --background-color: #151e18;
+    --card-background: #1f2c23;
+    --border-color: #34493a;
+    --accent-color: #5ec27e;
+    --hover-color: #2a3b2f;
+    --speaker-label-color: #b6c7b9;
+    --rubric-red: #ff6e6e;
+    --rubric-gold: #f2c94c;
+    --highlight-bg: #b88a00;
+    --highlight-text: #ffffff;
+    --nav-arrow-bg: rgba(234, 240, 234, 0.2);
+    --accent-text-color: #0d1a11;
+    --theme-heritage-ribbon: linear-gradient(90deg, #2e9e5b 0%, #2e9e5b 33.33%, #eab925 33.33%, #eab925 66.66%, #e04343 66.66%, #e04343 100%);
+}
+
+/* --- Eritrea Palette (Red Sea Crimson, Golden Olive, Highland Emerald & Sky Blue) --- */
+body.theme-eritrea-light {
+    --text-color: #1a2733;
+    --background-color: #f3f7fb;
+    --card-background: #ffffff;
+    --border-color: #d3e0ec;
+    --accent-color: #b51d32;
+    --hover-color: #e8f0f7;
+    --speaker-label-color: #4c6275;
+    --rubric-red: #c81e32;
+    --rubric-gold: #946d00;
+    --highlight-bg: #f8d855;
+    --highlight-text: #1a2733;
+    --nav-arrow-bg: rgba(29, 120, 193, 0.28);
+    --accent-text-color: #ffffff;
+    --theme-heritage-ribbon: linear-gradient(90deg, #16803c 0%, #16803c 28%, #c81e32 28%, #c81e32 48%, #d9a300 48%, #d9a300 52%, #c81e32 52%, #c81e32 72%, #1d78c1 72%, #1d78c1 100%);
+}
+body.theme-eritrea-dark {
+    --text-color: #ebf1f7;
+    --background-color: #131c27;
+    --card-background: #1c2939;
+    --border-color: #31465e;
+    --accent-color: #f4687a;
+    --hover-color: #26374b;
+    --speaker-label-color: #aec2d6;
+    --rubric-red: #ff7282;
+    --rubric-gold: #f5ca45;
+    --highlight-bg: #b88a00;
+    --highlight-text: #ffffff;
+    --nav-arrow-bg: rgba(235, 241, 247, 0.2);
+    --accent-text-color: #131c27;
+    --theme-heritage-ribbon: linear-gradient(90deg, #2fb35c 0%, #2fb35c 28%, #e63b4f 28%, #e63b4f 48%, #f5c842 48%, #f5c842 52%, #e63b4f 52%, #e63b4f 72%, #47a3ec 72%, #47a3ec 100%);
+}
+
+/* Signature woven heritage ribbon hairlines for Ethiopia & Eritrea themes */
+body[class*="theme-ethiopia-"] header,
+body[class*="theme-eritrea-"] header {
+    border-top: 0;
+    border-left: 0;
+    border-right: 0;
+    border-bottom: 3px solid transparent;
+    border-image: var(--theme-heritage-ribbon) 1;
+}
+body[class*="theme-ethiopia-"]:not(.presentation-mode-slides) .section-title.collapsible,
+body[class*="theme-eritrea-"]:not(.presentation-mode-slides) .section-title.collapsible {
+    border-top: 0;
+    border-left: 0;
+    border-right: 0;
+    border-bottom: 2.5px solid transparent;
+    border-image: var(--theme-heritage-ribbon) 1;
+}
+body[class*="theme-ethiopia-"] .bottom-nav-bar,
+body[class*="theme-eritrea-"] .bottom-nav-bar {
+    border-bottom: 0;
+    border-left: 0;
+    border-right: 0;
+    border-top: 2px solid transparent;
+    border-image: var(--theme-heritage-ribbon) 1;
+}
+body[class*="theme-ethiopia-"] .preset-toast-progress-bar,
+body[class*="theme-eritrea-"] .preset-toast-progress-bar {
+    background: var(--theme-heritage-ribbon);
+}
+
 /* --- Legacy Palette --- */
 body.theme-legacy-light {
     --text-color: #000000;
@@ -361,7 +459,9 @@ body.language-colors-vibrant {
 body.language-colors-greyscale.theme-traditional-dark,
 body.language-colors-greyscale.theme-sepia-dark,
 body.language-colors-greyscale.theme-oceanic-dark,
-body.language-colors-greyscale.theme-high-contrast-dark {
+body.language-colors-greyscale.theme-high-contrast-dark,
+body.language-colors-greyscale.theme-ethiopia-dark,
+body.language-colors-greyscale.theme-eritrea-dark {
     --lang-font-color-1: #f5f5f5;
     --lang-font-color-2: #e0e0e0;
     --lang-font-color-3: #bdbdbd;
@@ -371,7 +471,12 @@ body.language-colors-greyscale.theme-high-contrast-dark {
     --lang-font-color-7: #424242;
 }
 /* Pastel (Dark) */
-body.language-colors-pastel.theme-traditional-dark, body.language-colors-pastel.theme-sepia-dark, body.language-colors-pastel.theme-oceanic-dark, body.language-colors-pastel.theme-high-contrast-dark {
+body.language-colors-pastel.theme-traditional-dark,
+body.language-colors-pastel.theme-sepia-dark,
+body.language-colors-pastel.theme-oceanic-dark,
+body.language-colors-pastel.theme-high-contrast-dark,
+body.language-colors-pastel.theme-ethiopia-dark,
+body.language-colors-pastel.theme-eritrea-dark {
     --lang-font-color-1: #81d4fa; /* Light Blue */
     --lang-font-color-2: #a5d6a7; /* Light Green */
     --lang-font-color-3: #fff59d; /* Light Yellow */
@@ -381,7 +486,12 @@ body.language-colors-pastel.theme-traditional-dark, body.language-colors-pastel.
     --lang-font-color-7: #c5e1a5; /* Light Lime */
 }
 /* Vibrant (Dark) */
-body.language-colors-vibrant.theme-traditional-dark, body.language-colors-vibrant.theme-sepia-dark, body.language-colors-vibrant.theme-oceanic-dark, body.language-colors-vibrant.theme-high-contrast-dark {
+body.language-colors-vibrant.theme-traditional-dark,
+body.language-colors-vibrant.theme-sepia-dark,
+body.language-colors-vibrant.theme-oceanic-dark,
+body.language-colors-vibrant.theme-high-contrast-dark,
+body.language-colors-vibrant.theme-ethiopia-dark,
+body.language-colors-vibrant.theme-eritrea-dark {
     --lang-font-color-1: #4fc3f7;
     --lang-font-color-2: #81c784;
     --lang-font-color-3: #fff176;

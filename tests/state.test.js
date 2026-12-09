@@ -535,5 +535,80 @@ describe('State Serialization & Unicode URL Encoding', () => {
       expect(app.getDisplayOptions().showPrayerFooterDivider).toBe(true);
       expect(document.body.classList.contains('hide-prayer-footer-divider')).toBe(false);
     }, 30000);
+
+    it('supports Ethiopia and Eritrea theme presets in Light & Dark modes with persistence and Android/Web parity', async () => {
+      const fs = await import('fs');
+      const path = await import('path');
+
+      localStorage.clear();
+      await app.loadSettings();
+      app.setupEventListeners();
+
+      const paletteSel = document.getElementById('palette-selector');
+      const themeBtn = document.getElementById('theme-toggle');
+      expect(paletteSel).toBeTruthy();
+      expect(themeBtn).toBeTruthy();
+
+      const optionMap = Object.fromEntries(Array.from(paletteSel.options).map(o => [o.value, o.textContent.trim()]));
+      expect(optionMap.ethiopia).toBe('Ethiopia');
+      expect(optionMap.eritrea).toBe('Eritrea');
+
+      // Verify React LeftSidebar.tsx keeps exact option parity
+      const reactSidebarSrc = fs.readFileSync(path.resolve(process.cwd(), 'src/components/LeftSidebar.tsx'), 'utf8');
+      expect(reactSidebarSrc).toContain('<option value="ethiopia">Ethiopia</option>');
+      expect(reactSidebarSrc).toContain('<option value="eritrea">Eritrea</option>');
+
+      // Verify live Ethiopia Dark & Light switching via #palette-selector & #theme-toggle
+      paletteSel.value = 'ethiopia';
+      paletteSel.dispatchEvent(new Event('change'));
+      expect(document.body.classList.contains('theme-ethiopia-dark')).toBe(true);
+
+      themeBtn.click();
+      expect(document.body.classList.contains('theme-ethiopia-light')).toBe(true);
+
+      // Verify Ethiopia restores cleanly from saved localStorage theme
+      localStorage.setItem('settingsVersion', '4.5.5');
+      localStorage.setItem('theme', JSON.stringify({ palette: 'ethiopia', mode: 'light' }));
+      await app.loadSettings();
+      expect(document.body.classList.contains('theme-ethiopia-light')).toBe(true);
+      expect(paletteSel.value).toBe('ethiopia');
+
+      // Verify live Eritrea Light & Dark switching via #palette-selector & #theme-toggle
+      paletteSel.value = 'eritrea';
+      paletteSel.dispatchEvent(new Event('change'));
+      expect(document.body.classList.contains('theme-eritrea-light')).toBe(true);
+
+      themeBtn.click();
+      expect(document.body.classList.contains('theme-eritrea-dark')).toBe(true);
+
+      // Verify Eritrea restores cleanly from saved localStorage theme
+      localStorage.setItem('settingsVersion', '4.5.5');
+      localStorage.setItem('theme', JSON.stringify({ palette: 'eritrea', mode: 'dark' }));
+      await app.loadSettings();
+      expect(document.body.classList.contains('theme-eritrea-dark')).toBe(true);
+      expect(paletteSel.value).toBe('eritrea');
+
+      // Verify CSS defines both palettes (Light & Dark), heritage ribbon accents, and dark language-color rules
+      const cssSrc = fs.readFileSync(path.resolve(process.cwd(), 'app/src/main/assets/css/style.css'), 'utf8');
+      for (const selector of [
+        'body.theme-ethiopia-light',
+        'body.theme-ethiopia-dark',
+        'body.theme-eritrea-light',
+        'body.theme-eritrea-dark',
+        'body.language-colors-greyscale.theme-ethiopia-dark',
+        'body.language-colors-greyscale.theme-eritrea-dark',
+        'body.language-colors-pastel.theme-ethiopia-dark',
+        'body.language-colors-pastel.theme-eritrea-dark',
+        'body.language-colors-vibrant.theme-ethiopia-dark',
+        'body.language-colors-vibrant.theme-eritrea-dark'
+      ]) {
+        expect(cssSrc).toContain(selector);
+      }
+      expect(cssSrc).toContain('--theme-heritage-ribbon:');
+
+      // Restore Traditional Light default
+      paletteSel.value = 'traditional';
+      paletteSel.dispatchEvent(new Event('change'));
+    }, 30000);
   });
 });

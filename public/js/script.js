@@ -2480,6 +2480,10 @@ function applyTheme() {
         body.classList.add('paragraph-mode');
     }
 
+    if (paletteSelector && currentTheme.palette && paletteSelector.value !== currentTheme.palette) {
+        paletteSelector.value = currentTheme.palette;
+    }
+
     if (themeToggle) {
         const modeLabel = currentTheme.mode === 'light' ? 'Switch to Dark Mode' : 'Switch to Light Mode';
         const modeIcon = currentTheme.mode === 'light' ? moonIcon : sunIcon;

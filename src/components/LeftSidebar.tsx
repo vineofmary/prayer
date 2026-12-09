@@ -87,6 +87,8 @@ export const LeftSidebar: React.FC = () => {
           <h3>Pick Theme</h3>
           <select id="palette-selector" defaultValue="traditional" aria-label="Theme Palette">
             <option value="traditional">Traditional</option>
+            <option value="ethiopia">Ethiopia</option>
+            <option value="eritrea">Eritrea</option>
             <option value="sepia">Brown</option>
             <option value="oceanic">Ocean</option>
             <option value="legacy">Legacy</option>
