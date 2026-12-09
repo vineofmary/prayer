@@ -28,7 +28,7 @@
     <meta name="twitter:description" content="Multilingual Ge'ez Rite Orthodox Daily Prayers, Wudase Maryam, Divine Liturgy (Qidase), and Psalms in Ge'ez, Amharic, Tigrinya, English, Spanish, French, and Arabic.">
     <meta name="twitter:image" content="https://mountofmercy.app/img/With-her-beloved-Son.png">
     <!-- SEO_META_END -->
-    <link rel="stylesheet" href="css/style.css?v=59">
+    <link rel="stylesheet" href="css/style.css?v=60">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic&display=swap" rel="stylesheet">
@@ -153,6 +153,11 @@
             <!-- Left Sidebar: General Settings -->
             <aside id="left-sidebar" class="sidebar sidebar-left">
                 <div class="settings-panel">
+                    <div class="sidebar-tour-bar">
+                        <button type="button" id="left-sidebar-tour-btn" class="sidebar-tour-btn" title="Take a 15-second guided tour of Display & Languages">
+                            <span aria-hidden="true">✦</span> Tour Display Settings
+                        </button>
+                    </div>
                     <div class="setting-group">
                         <div class="title-with-info" style="margin-bottom: 1rem;">
                             <h3>Select Languages</h3>
@@ -397,6 +402,11 @@
             <!-- Right Sidebar: Prayer Selection -->
             <aside id="right-sidebar" class="sidebar sidebar-right collapsed">
                 <div class="settings-panel">
+                    <div class="sidebar-tour-bar">
+                        <button type="button" id="right-sidebar-tour-btn" class="sidebar-tour-btn" title="Take a 15-second guided tour of Prayers & Liturgy">
+                            <span aria-hidden="true">✦</span> Tour Prayers &amp; Liturgy
+                        </button>
+                    </div>
                     <div id="kidase-gated-section" class="setting-group">
                         <h3>Add Prayers</h3>
                         
@@ -1136,6 +1146,47 @@
                             Divine Liturgy (Kidasé) with lectionary readings in multiple languages, including Amharic,
                             Coptic, English, French, Ge'ez, Spanish, and Tigrinya with phonetic transliterations to
                             assist in learning and pronunciation.</p>
+
+                        <div class="help-tutorials-section" id="help-tutorials-launcher">
+                            <div class="help-tutorials-header">
+                                <h3>✦ Interactive Guided Tours</h3>
+                                <button type="button" id="reset-all-tutorials-btn" class="help-tutorials-reset-btn">Reset All</button>
+                            </div>
+                            <p class="help-tutorials-intro">Take a quick 15–20 second interactive walkthrough of any tab or settings panel:</p>
+                            <div class="tour-launcher-grid">
+                                <button type="button" class="tour-launcher-card" data-tour-launch="pray">
+                                    <span class="tour-launcher-title">Pray Tab</span>
+                                    <span class="tour-launcher-desc">Daily prayers, languages &amp; Slides</span>
+                                    <span class="tour-launcher-status">20s</span>
+                                </button>
+                                <button type="button" class="tour-launcher-card" data-tour-launch="liturgy">
+                                    <span class="tour-launcher-title">Divine Liturgy</span>
+                                    <span class="tour-launcher-desc">Lectionary, Anaphoras &amp; Slides</span>
+                                    <span class="tour-launcher-status">20s</span>
+                                </button>
+                                <button type="button" class="tour-launcher-card" data-tour-launch="learn">
+                                    <span class="tour-launcher-title">Learn &amp; Sunday School</span>
+                                    <span class="tour-launcher-desc">Class tiers, Jeopardy &amp; Ge'ez study</span>
+                                    <span class="tour-launcher-status">15s</span>
+                                </button>
+                                <button type="button" class="tour-launcher-card" data-tour-launch="targuma">
+                                    <span class="tour-launcher-title">Targuma Captions</span>
+                                    <span class="tour-launcher-desc">Live sermon translation &amp; TV mode</span>
+                                    <span class="tour-launcher-status">15s</span>
+                                </button>
+                                <button type="button" class="tour-launcher-card" data-tour-launch="display_settings">
+                                    <span class="tour-launcher-title">Display &amp; Languages</span>
+                                    <span class="tour-launcher-desc">Themes, fonts, layout &amp; sharing</span>
+                                    <span class="tour-launcher-status">15s</span>
+                                </button>
+                                <button type="button" class="tour-launcher-card" data-tour-launch="prayers_panel">
+                                    <span class="tour-launcher-title">Prayers &amp; Liturgy Panel</span>
+                                    <span class="tour-launcher-desc">Sections, Miracles &amp; Liturgy Map</span>
+                                    <span class="tour-launcher-status">15s</span>
+                                </button>
+                            </div>
+                        </div>
+
                         <h3>📱 Install App to Your Phone</h3>
                         <p>For easy access and offline use, you can install this web app to your mobile home screen:</p>
                         <ul>
@@ -1803,7 +1854,8 @@
     <script src="js/liturgy_guide_data.js?v=2"></script>
     <script src="js/liturgy_tracker.js?v=3"></script>
     <script src="js/analytics_service.js?v=1"></script>
-    <script src="js/script.js?v=72"></script>
+    <script src="js/tutorial_service.js?v=1"></script>
+    <script src="js/script.js?v=73"></script>
     <script src="js/targuma_service.js?v=9"></script>
     <script src="js/geez_lexicon.js?v=2"></script>
     <script src="js/learning_service.js?v=7"></script>

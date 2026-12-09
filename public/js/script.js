@@ -4814,6 +4814,9 @@ function switchPrimaryTab(tabName) {
         }
         _lastPresetToastShownKey = null;
         renderPrayers();
+        if (tabName === 'liturgy' && window.momTutorials && typeof window.momTutorials.onTabActivated === 'function') {
+            window.momTutorials.onTabActivated('liturgy');
+        }
         return;
     }
 
@@ -4837,6 +4840,9 @@ function switchPrimaryTab(tabName) {
                 previous_tab: previousTab
             });
         }
+        if (isLearnActive && window.momTutorials && typeof window.momTutorials.onTabActivated === 'function') {
+            window.momTutorials.onTabActivated('learn');
+        }
         return;
     }
 
@@ -4859,6 +4865,9 @@ function switchPrimaryTab(tabName) {
                 tab_name: 'targuma',
                 previous_tab: previousTab
             });
+        }
+        if (isTargumaActive && window.momTutorials && typeof window.momTutorials.onTabActivated === 'function') {
+            window.momTutorials.onTabActivated('targuma');
         }
         return;
     }
@@ -10284,8 +10293,8 @@ function showLanguageNudge(suggestionOverride) {
     const suggestion = suggestionOverride || shouldShowLanguageNudge();
     if (!suggestion) return false;
 
-    // Never stack with PWA prompt
-    if (document.getElementById('pwa-install-banner')) return false;
+    // Never stack with PWA prompt or active Guided Tour
+    if (document.getElementById('pwa-install-banner') || document.getElementById('pray-tour-prompt-banner') || document.getElementById('mom-tour-root')) return false;
 
     const existing = document.getElementById('language-nudge-banner');
     if (existing) existing.remove();
@@ -10460,8 +10469,8 @@ function showPwaInstallPrompt(eligibilityOverride) {
         if (window.learningService && window.learningService.isLearningMode) return false;
         if (window.targumaService && window.targumaService.isTargumaMode) return false;
     }
-    // Never overlap with the language nudge or preset toast
-    if (document.getElementById('language-nudge-banner')) return false;
+    // Never overlap with the language nudge, active guided tour, or preset toast
+    if (document.getElementById('language-nudge-banner') || document.getElementById('pray-tour-prompt-banner') || document.getElementById('mom-tour-root')) return false;
     const presetToast = document.getElementById('preset-toast-popup');
     if (presetToast && presetToast.classList.contains('show')) return false;
 
@@ -10619,6 +10628,17 @@ function initPwaInstallPrompt(dwellThresholdSec = PWA_PROMPT_DWELL_SEC) {
 function dismissAllWorshipperNudges() {
     dismissLanguageNudge(null);
     dismissPwaInstallPrompt(false);
+    if (typeof window !== 'undefined' && window.momTutorials) {
+        if (typeof window.momTutorials.dismissPrayTourPrompt === 'function') {
+            window.momTutorials.dismissPrayTourPrompt(false);
+        }
+        if (displayOptions && displayOptions.presentationMode === 'slides' && typeof window.momTutorials.stopTour === 'function') {
+            const tState = window.momTutorials.getState();
+            if (tState && tState.activeTourId) {
+                window.momTutorials.stopTour({ completed: false });
+            }
+        }
+    }
 }
 
 function resetWorshipperNudgesForTests() {
@@ -15016,6 +15036,9 @@ function openModal(modal) {
     }
     modal.style.display = 'block';
     modal.style.zIndex = '3000';
+    if (modal.id === 'help-modal' && window.momTutorials && typeof window.momTutorials.bindStaticButtons === 'function') {
+        window.momTutorials.bindStaticButtons();
+    }
     if (modalBackdrop) {
         modalBackdrop.style.display = 'block';
         modalBackdrop.style.zIndex = '2999';
@@ -17296,11 +17319,18 @@ async function initApp() {
         renderPrayers();
     }
 
+    if (window.momTutorials && typeof window.momTutorials.init === 'function') {
+        window.momTutorials.init();
+    }
+
     if (isDirectLearnRoute && window.learningService && typeof window.learningService.openLearnFromUrlRoute === 'function') {
         window.learningService.openLearnFromUrlRoute();
     } else {
         scheduleLanguageNudge();
         initPwaInstallPrompt();
+        if (window.momTutorials && typeof window.momTutorials.schedulePrayTourPrompt === 'function') {
+            window.momTutorials.schedulePrayTourPrompt();
+        }
     }
 
     window.addEventListener('resize', () => {
@@ -18735,6 +18765,11 @@ const appCoreExports = {
     dismissAllWorshipperNudges,
     resetWorshipperNudgesForTests,
     dismissSplashScreenSafely,
+    openLeftSidebar,
+    openRightSidebar,
+    collapseSidebar,
+    closeModal,
+    showCopyNotification,
     copyAsyncTextToClipboard,
     fallbackCopyTextToClipboard,
     setDeferredPwaInstallPrompt: (evt) => { _deferredPwaInstallPrompt = evt; },

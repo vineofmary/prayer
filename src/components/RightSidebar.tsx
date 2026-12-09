@@ -4,6 +4,16 @@ export const RightSidebar: React.FC = () => {
   return (
     <aside id="right-sidebar" className="sidebar sidebar-right collapsed">
       <div className="settings-panel">
+        <div className="sidebar-tour-bar">
+          <button
+            type="button"
+            id="right-sidebar-tour-btn"
+            className="sidebar-tour-btn"
+            title="Take a 15-second guided tour of Prayers & Liturgy"
+          >
+            <span aria-hidden="true">✦</span> Tour Prayers &amp; Liturgy
+          </button>
+        </div>
         <div id="kidase-gated-section" className="setting-group">
           <h3>Add Prayers</h3>
 

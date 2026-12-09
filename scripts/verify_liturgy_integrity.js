@@ -55,6 +55,7 @@ const PARITY_PAIRS = [
   ['app/src/main/assets/js/servants.js', 'public/js/servants.js'],
   ['app/src/main/assets/js/bible_service.js', 'public/js/bible_service.js'],
   ['app/src/main/assets/js/analytics_service.js', 'public/js/analytics_service.js'],
+  ['app/src/main/assets/js/tutorial_service.js', 'public/js/tutorial_service.js'],
   ['app/src/main/assets/js/script.js', 'public/js/script.js'],
   ['app/src/main/assets/css/style.css', 'public/css/style.css'],
 ];

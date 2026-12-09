@@ -256,6 +256,49 @@ export const Modals: React.FC = () => {
           <div className="help-tab-content">
             <div id="help-general" className="help-pane active">
               <p>This web app is designed to help bring Orthodox Christians and catechumens towards a life of unceasing prayer. It provides access to essential daily prayers, Theotokia, Psalms, and the Divine Liturgy (Kidasé) with lectionary readings in multiple languages, including Amharic, Coptic, English, French, Ge&apos;ez, Spanish, and Tigrinya with phonetic transliterations to assist in learning and pronunciation.</p>
+
+              <div className="help-tutorials-section" id="help-tutorials-launcher">
+                <div className="help-tutorials-header">
+                  <h3>✦ Interactive Guided Tours</h3>
+                  <button type="button" id="reset-all-tutorials-btn" className="help-tutorials-reset-btn">
+                    Reset All
+                  </button>
+                </div>
+                <p className="help-tutorials-intro">Take a quick 15–20 second interactive walkthrough of any tab or settings panel:</p>
+                <div className="tour-launcher-grid">
+                  <button type="button" className="tour-launcher-card" data-tour-launch="pray">
+                    <span className="tour-launcher-title">Pray Tab</span>
+                    <span className="tour-launcher-desc">Daily prayers, languages &amp; Slides</span>
+                    <span className="tour-launcher-status">20s</span>
+                  </button>
+                  <button type="button" className="tour-launcher-card" data-tour-launch="liturgy">
+                    <span className="tour-launcher-title">Divine Liturgy</span>
+                    <span className="tour-launcher-desc">Lectionary, Anaphoras &amp; Slides</span>
+                    <span className="tour-launcher-status">20s</span>
+                  </button>
+                  <button type="button" className="tour-launcher-card" data-tour-launch="learn">
+                    <span className="tour-launcher-title">Learn &amp; Sunday School</span>
+                    <span className="tour-launcher-desc">Class tiers, Jeopardy &amp; Ge&apos;ez study</span>
+                    <span className="tour-launcher-status">15s</span>
+                  </button>
+                  <button type="button" className="tour-launcher-card" data-tour-launch="targuma">
+                    <span className="tour-launcher-title">Targuma Captions</span>
+                    <span className="tour-launcher-desc">Live sermon translation &amp; TV mode</span>
+                    <span className="tour-launcher-status">15s</span>
+                  </button>
+                  <button type="button" className="tour-launcher-card" data-tour-launch="display_settings">
+                    <span className="tour-launcher-title">Display &amp; Languages</span>
+                    <span className="tour-launcher-desc">Themes, fonts, layout &amp; sharing</span>
+                    <span className="tour-launcher-status">15s</span>
+                  </button>
+                  <button type="button" className="tour-launcher-card" data-tour-launch="prayers_panel">
+                    <span className="tour-launcher-title">Prayers &amp; Liturgy Panel</span>
+                    <span className="tour-launcher-desc">Sections, Miracles &amp; Liturgy Map</span>
+                    <span className="tour-launcher-status">15s</span>
+                  </button>
+                </div>
+              </div>
+
               <h3>📱 Install App to Your Phone</h3>
               <p>For easy access and offline use, you can install this web app to your mobile home screen:</p>
               <ul>

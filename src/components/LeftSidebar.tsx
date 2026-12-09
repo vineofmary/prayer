@@ -4,6 +4,16 @@ export const LeftSidebar: React.FC = () => {
   return (
     <aside id="left-sidebar" className="sidebar sidebar-left">
       <div className="settings-panel">
+        <div className="sidebar-tour-bar">
+          <button
+            type="button"
+            id="left-sidebar-tour-btn"
+            className="sidebar-tour-btn"
+            title="Take a 15-second guided tour of Display & Languages"
+          >
+            <span aria-hidden="true">✦</span> Tour Display Settings
+          </button>
+        </div>
         <div className="setting-group">
           <div className="title-with-info" style={{ marginBottom: '1rem' }}>
             <h3>Select Languages</h3>
