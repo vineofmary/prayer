@@ -271,20 +271,18 @@ describe('Canonical 1938 AD EOTC Annual Lectionary (All 13 Months / 366 Days)', 
     });
 
     it('switches Qidase reading profiles cleanly on multi-reading feast & Sunday days (e.g. 1/17 Meskel & 2/6)', () => {
-      // Meskerem 17, 2019 E.C. is a Sunday Meskel -> exposes Meskel (2014), Alternate (ዓዲ), Sunday (Meskel Sunday), and 1938 Ed.
+      // Meskerem 17, 2019 E.C. is a Sunday Meskel -> exposes Default, Alternative (ዓዲ), and Sunday (Meskel Sunday)
       const meskelGreg = ethToGregDate(2019, 1, 17, { forWazemaEvening: false, hours: 8, minutes: 0 });
       app.setCustomDateTimeOverride(meskelGreg);
 
       const meskelProfiles = app.getActiveKidaseProfilesForDate();
-      expect(meskelProfiles.map(p => p.shortLabel)).toEqual(
-        expect.arrayContaining(['Meskel (2014 Edition)', 'Alternate (ዓዲ)', 'Sunday (Meskel Sunday)'])
-      );
+      expect(meskelProfiles.map(p => p.shortLabel)).toEqual(['Default', 'Alternative', 'Sunday']);
 
       let snap = app.getActiveLectionaryReadingsSnapshot();
       expect(snap.kidaseLectionaryRefs.psalm).toBe('Psalms 60:4-5');
       expect(snap.kidaseLectionaryRefs.gospel).toBe('Matthew 8:16-28');
 
-      // Switch to Alternate (ዓዲ) on Meskel (1/17) -> Ps 131:6-7 LXX (Psalms 132:6-7) & John 19:25-28
+      // Switch to Alternative (ዓዲ) on Meskel (1/17) -> Ps 131:6-7 LXX (Psalms 132:6-7) & John 19:25-28
       app.selectKidaseReadingSet(1);
       snap = app.getActiveLectionaryReadingsSnapshot();
       expect(snap.selectedKidaseReadingSetIndex).toBe(1);
@@ -298,7 +296,7 @@ describe('Canonical 1938 AD EOTC Annual Lectionary (All 13 Months / 366 Days)', 
       expect(snap.kidaseLectionaryRefs.pauline).toBe('1 Corinthians 1:10-End');
       expect(snap.kidaseLectionaryRefs.gospel).toBe('Mark 8:27-End');
 
-      // Check Tikimt 6 = 2/6 (2014 Primary A-4 St. Mary + 1938 Legacy alternates)
+      // Check Tikimt 6 = 2/6 (2014 Primary A-4 St. Mary + 1938 Prayer Book alternate for Prophetess Hannah)
       const tikimt6Greg = ethToGregDate(2019, 2, 6, { forWazemaEvening: false, hours: 8, minutes: 0 });
       app.setCustomDateTimeOverride(tikimt6Greg);
       snap = app.getActiveLectionaryReadingsSnapshot();
@@ -307,23 +305,14 @@ describe('Canonical 1938 AD EOTC Annual Lectionary (All 13 Months / 366 Days)', 
       expect(snap.kidaseLectionaryRefs.gospel).toBe('Matthew 10:32-End');
 
       const tikimt6Profiles = app.getActiveKidaseProfilesForDate();
-      expect(tikimt6Profiles[0].shortLabel).toBe('2014 Edition');
-      // 1938 Legacy Set 2 for Prophetess Hannah on Tikimt 6 -> Ps 112:9 LXX (Psalms 113:9) & Luke 2:36-39
-      const legacySet2Idx = tikimt6Profiles.findIndex(p => p.shortLabel === '1938 Edition (2)');
-      expect(legacySet2Idx).toBeGreaterThan(0);
-      app.selectKidaseReadingSet(legacySet2Idx);
+      expect(tikimt6Profiles[0].shortLabel).toBe('Default');
+      // 1938 Prayer Book set for Prophetess Hannah on Tikimt 6 has a genuine Gospel book difference (Luke 2:36-39)
+      const legacyIdx = tikimt6Profiles.findIndex(p => p.shortLabel === '1938 Prayer Book');
+      expect(legacyIdx).toBeGreaterThan(0);
+      app.selectKidaseReadingSet(legacyIdx);
       snap = app.getActiveLectionaryReadingsSnapshot();
-      expect(snap.selectedKidaseReadingSetIndex).toBe(legacySet2Idx);
+      expect(snap.selectedKidaseReadingSetIndex).toBe(legacyIdx);
       expect(snap.kidaseLectionaryRefs.psalm).toBe('Psalms 113:9');
-      expect(snap.kidaseLectionaryRefs.gospel).toBe('Luke 2:36-39');
-
-      // 1938 Legacy Set 3 is also preserved -> Psalms 102:3-5 & Luke 2:36-39
-      const legacySet3Idx = tikimt6Profiles.findIndex(p => p.refs.psalm === 'Psalms 102:3-5');
-      expect(legacySet3Idx).toBeGreaterThan(legacySet2Idx);
-      app.selectKidaseReadingSet(legacySet3Idx);
-      snap = app.getActiveLectionaryReadingsSnapshot();
-      expect(snap.selectedKidaseReadingSetIndex).toBe(legacySet3Idx);
-      expect(snap.kidaseLectionaryRefs.psalm).toBe('Psalms 102:3-5');
       expect(snap.kidaseLectionaryRefs.gospel).toBe('Luke 2:36-39');
     });
 
