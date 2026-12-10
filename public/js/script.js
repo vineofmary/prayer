@@ -3590,9 +3590,7 @@ function applyDeepLinkNavigation(target, options = {}) {
         if (typeof currentEl.scrollIntoView === 'function') {
             currentEl.scrollIntoView({ block: 'start', behavior: 'instant' });
         }
-        if (header) header.classList.remove('header-hidden');
-        if (bottomNavBar) bottomNavBar.classList.remove('nav-hidden');
-        if (prayerFloatingControls) prayerFloatingControls.classList.remove('floating-hidden');
+        setChromeBarsHidden(false);
     };
 
     // Jump synchronously after DOM expansion, then re-settle on next paint frame
@@ -3952,9 +3950,7 @@ function renderFocusedDeepLinkView(target) {
         if (typeof window.scrollTo === 'function') {
             window.scrollTo({ top: 0, behavior: 'instant' });
         }
-        if (header) header.classList.remove('header-hidden');
-        if (bottomNavBar) bottomNavBar.classList.remove('nav-hidden');
-        if (prayerFloatingControls) prayerFloatingControls.classList.remove('floating-hidden');
+        setChromeBarsHidden(false);
     }
 
     return true;
@@ -4883,7 +4879,7 @@ function switchPrimaryTab(tabName) {
         if (header) {
             const isSearchOpen = header.classList.toggle('search-active');
             if (isSearchOpen) {
-                header.classList.remove('header-hidden');
+                setChromeBarsHidden(false);
                 updatePrimaryNavTabsUI('search');
                 if (searchInput) searchInput.focus();
                 if (window.momAnalytics) {
@@ -9010,7 +9006,7 @@ function renderSelectedKidase(addSectionTitleCallback, options = {}) {
 
     // B. Crowning (Matrimony / Teklil) - Render standalone if Matins is not active
     if (showTeklil && !showMatins && typeof teklilData !== 'undefined') {
-        addSectionTitleCallback("<i>Teklil</i> — Crowning (Matrimony) | ተክሊል", false, null, { resetParentGroup: true });
+        addSectionTitleCallback("<i>Teklil</i> — Crowning (Matrimony) | ተክሊል", true, null, { isParentGroup: true, resetParentGroup: true, defaultCollapsed: true });
         
         // 1. Render main block of Teklil (up to Thanksgiving) - Stanzas 1 to 75
         const mainTeklil = teklilData.prayers.filter(p => parseInt(p.stanza) <= 75);
@@ -9078,7 +9074,7 @@ function renderSelectedKidase(addSectionTitleCallback, options = {}) {
         );
         renderKidaseSection(blessing);
 
-        addSectionTitleCallback("→ <i>Teklil</i> — Exhortation | ምክር");
+        addSectionTitleCallback("→ <i>Teklil</i> — Exhortation | ምክር", true, null, { defaultCollapsed: true });
         const exhortationLiturgy = allOrderPrayers.filter(p => 
             (p.chapter === '4' && parseInt(p.stanza) >= 6 && parseInt(p.stanza) <= 12) ||
             (p.chapter === '4' && parseInt(p.stanza) >= 23 && parseInt(p.stanza) <= 31) ||
@@ -9098,7 +9094,7 @@ function renderSelectedKidase(addSectionTitleCallback, options = {}) {
         }
 
         if (showTeklil && typeof teklilData !== 'undefined') {
-            addSectionTitleCallback("→ <i>Teklil</i> — Crowning (Matrimony) | ተክሊል", true, null, { defaultCollapsed: false });
+            addSectionTitleCallback("→ <i>Teklil</i> — Crowning (Matrimony) | ተክሊል", true, null, { defaultCollapsed: true });
             
             // 1. Render main block of Teklil (up to Thanksgiving) - Stanzas 1 to 75
             const mainTeklil = teklilData.prayers.filter(p => parseInt(p.stanza) <= 75);
@@ -12231,6 +12227,25 @@ function collapseSidebar() {
     saveSettings();
 }
 
+function setChromeBarsHidden(hidden, { includeBottomNav = true, includeFloating = true } = {}) {
+    const isHidden = Boolean(hidden);
+    if (header) {
+        header.classList.toggle('header-hidden', isHidden);
+    }
+    if (includeBottomNav && bottomNavBar) {
+        bottomNavBar.classList.toggle('nav-hidden', isHidden);
+    }
+    if (includeFloating && prayerFloatingControls) {
+        prayerFloatingControls.classList.toggle('floating-hidden', isHidden);
+    }
+    if (typeof document !== 'undefined' && document.body) {
+        document.body.classList.toggle('header-is-hidden', isHidden);
+        if (includeBottomNav) {
+            document.body.classList.toggle('bottom-nav-is-hidden', isHidden);
+        }
+    }
+}
+
 // --- Psalm Functions ---
 const BIBLE_FILE_SOURCES = {
     nkjv: 'bible/NKJV_New_King_James_English_Bible_1982AD.json',
@@ -14790,6 +14805,7 @@ function togglePresentationMode(targetCardIdentifier) {
     } else {
         _pendingSlideSignature = null;
         _pendingSlideReadingType = null;
+        setChromeBarsHidden(false);
     }
 
     applyTheme();
@@ -17110,9 +17126,7 @@ safeOn(document, 'touchend', handleTouchEnd, { passive: true });
 let lastScrollTop = 0;
 safeOn(window, 'scroll', function () {
     if (displayOptions.presentationMode === 'slides' || (_activeDeepLinkTarget && !_deepLinkUserInteracted)) {
-        header.classList.remove('header-hidden');
-        if (bottomNavBar) bottomNavBar.classList.remove('nav-hidden');
-        if (prayerFloatingControls) prayerFloatingControls.classList.remove('floating-hidden');
+        setChromeBarsHidden(false);
         const st = window.pageYOffset || document.documentElement.scrollTop;
         lastScrollTop = st <= 0 ? 0 : st;
         return;
@@ -17121,9 +17135,7 @@ safeOn(window, 'scroll', function () {
     const rawScrollTop = window.pageYOffset || document.documentElement.scrollTop || 0;
     // Always show chrome during iOS Safari top elastic bounce (scrollTop <= 0)
     if (rawScrollTop <= 0) {
-        header.classList.remove('header-hidden');
-        if (bottomNavBar) bottomNavBar.classList.remove('nav-hidden');
-        if (prayerFloatingControls) prayerFloatingControls.classList.remove('floating-hidden');
+        setChromeBarsHidden(false);
         lastScrollTop = 0;
         return;
     }
@@ -17142,15 +17154,7 @@ safeOn(window, 'scroll', function () {
     }
 
     const isScrollingDown = delta > 0 && rawScrollTop > (header ? header.offsetHeight : 70);
-    if (isScrollingDown) {
-        header.classList.add('header-hidden');
-        if (bottomNavBar) bottomNavBar.classList.add('nav-hidden');
-        if (prayerFloatingControls) prayerFloatingControls.classList.add('floating-hidden');
-    } else {
-        header.classList.remove('header-hidden');
-        if (bottomNavBar) bottomNavBar.classList.remove('nav-hidden');
-        if (prayerFloatingControls) prayerFloatingControls.classList.remove('floating-hidden');
-    }
+    setChromeBarsHidden(isScrollingDown);
     lastScrollTop = rawScrollTop;
 }, { passive: true });
 
@@ -18768,6 +18772,7 @@ const appCoreExports = {
     openLeftSidebar,
     openRightSidebar,
     collapseSidebar,
+    setChromeBarsHidden,
     closeModal,
     showCopyNotification,
     copyAsyncTextToClipboard,

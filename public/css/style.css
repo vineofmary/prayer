@@ -565,7 +565,9 @@ header {
 }
 
 header.header-hidden {
-    transform: translateY(-100%);
+    transform: translateY(calc(-100% - 4px));
+    box-shadow: none;
+    border-bottom-color: transparent;
 }
 
 .header-top-row {
@@ -722,7 +724,7 @@ header.search-active .header-nav-tab {
     width: var(--sidebar-width);
     background-color: var(--card-background, #ffffff);
     flex-shrink: 0;
-    transition: width var(--transition-speed) ease, padding var(--transition-speed) ease, transform var(--transition-speed) ease, margin var(--transition-speed) ease, background-color var(--transition-speed) ease;
+    transition: width var(--transition-speed) ease, top 0.3s ease-in-out, height 0.3s ease-in-out, padding 0.3s ease-in-out, transform var(--transition-speed) ease, margin var(--transition-speed) ease, background-color var(--transition-speed) ease;
     z-index: 5;
     display: flex;
     flex-direction: column;
@@ -730,6 +732,14 @@ header.search-active .header-nav-tab {
     height: calc(100dvh - var(--header-height) - env(safe-area-inset-top, 0px));
     position: fixed;
     top: calc(var(--header-height) + env(safe-area-inset-top, 0px));
+}
+
+body.header-is-hidden .sidebar,
+body.presentation-mode-slides .sidebar,
+body.slides-mode .sidebar {
+    top: env(safe-area-inset-top, 0px);
+    height: calc(100vh - env(safe-area-inset-top, 0px));
+    height: calc(100dvh - env(safe-area-inset-top, 0px));
 }
 
 .sidebar-left {
@@ -2257,11 +2267,13 @@ body.presentation-mode-slides .prayer-content.layout-row .language-section {
     .sidebar {
         position: fixed;
         top: 0;
+        height: 100vh;
         height: 100dvh;
         width: var(--sidebar-width);
         box-shadow: 0 0 10px rgba(0,0,0,0.2);
         transform: translateX(0);
         padding-top: calc(var(--header-height) + env(safe-area-inset-top, 0px));
+        padding-bottom: env(safe-area-inset-bottom, 0px);
         box-sizing: border-box;
     }
     .sidebar-left {
@@ -2270,10 +2282,31 @@ body.presentation-mode-slides .prayer-content.layout-row .language-section {
     .sidebar-right {
         right: 0;
     }
-    body.presentation-mode-slides .sidebar {
-        padding-top: 0;
+    body.header-is-hidden .sidebar,
+    body.presentation-mode-slides .sidebar,
+    body.slides-mode .sidebar {
+        top: 0;
+        height: 100vh;
+        height: 100dvh;
+        padding-top: env(safe-area-inset-top, 0px);
     }
 
+    .sidebar.sidebar-left.collapsed,
+    .sidebar.sidebar-right.collapsed {
+        width: var(--sidebar-width);
+        padding-left: 0;
+        padding-right: 0;
+        padding-top: calc(var(--header-height) + env(safe-area-inset-top, 0px));
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    body.header-is-hidden .sidebar.sidebar-left.collapsed,
+    body.header-is-hidden .sidebar.sidebar-right.collapsed,
+    body.presentation-mode-slides .sidebar.sidebar-left.collapsed,
+    body.presentation-mode-slides .sidebar.sidebar-right.collapsed,
+    body.slides-mode .sidebar.sidebar-left.collapsed,
+    body.slides-mode .sidebar.sidebar-right.collapsed {
+        padding-top: env(safe-area-inset-top, 0px);
+    }
     .sidebar-left.collapsed {
         transform: translateX(-100%);
         width: var(--sidebar-width);
@@ -4456,7 +4489,8 @@ body.targuma-mode-active .prayer-floating-controls {
 }
 
 .bottom-nav-bar.nav-hidden {
-    transform: translateY(100%);
+    transform: translateY(calc(100% + 4px));
+    box-shadow: none;
 }
 
 body.presentation-mode-slides .bottom-nav-bar,
@@ -4804,6 +4838,30 @@ body.targuma-mode-active .worshipper-nudge-banner {
 
     .bottom-nav-bar {
         display: flex;
+    }
+
+    /* Keep Left & Right settings panels fully scrollable above the fixed 60px bottom nav bar when visible */
+    .sidebar,
+    .sidebar.sidebar-left.collapsed,
+    .sidebar.sidebar-right.collapsed {
+        padding-bottom: calc(60px + env(safe-area-inset-bottom, 0px));
+    }
+
+    /* Smoothly reclaim full height when the bottom nav bar is hidden (scroll auto-hide or Slides Mode) */
+    body.bottom-nav-is-hidden .sidebar,
+    body.bottom-nav-is-hidden .sidebar.sidebar-left.collapsed,
+    body.bottom-nav-is-hidden .sidebar.sidebar-right.collapsed,
+    body.presentation-mode-slides .sidebar,
+    body.presentation-mode-slides .sidebar.sidebar-left.collapsed,
+    body.presentation-mode-slides .sidebar.sidebar-right.collapsed,
+    body.slides-mode .sidebar,
+    body.slides-mode .sidebar.sidebar-left.collapsed,
+    body.slides-mode .sidebar.sidebar-right.collapsed {
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    .settings-panel {
+        padding-bottom: 1.5rem;
     }
 
     .main-content {
