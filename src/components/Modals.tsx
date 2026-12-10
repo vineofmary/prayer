@@ -287,14 +287,14 @@ export const Modals: React.FC = () => {
                     <span className="tour-launcher-status">15s</span>
                   </button>
                   <button type="button" className="tour-launcher-card" data-tour-launch="display_settings">
-                    <span className="tour-launcher-title">Display &amp; Languages</span>
-                    <span className="tour-launcher-desc">Themes, fonts, layout &amp; sharing</span>
-                    <span className="tour-launcher-status">15s</span>
+                    <span className="tour-launcher-title">Settings Panel</span>
+                    <span className="tour-launcher-desc">Languages, fonts, themes &amp; sharing</span>
+                    <span className="tour-launcher-status">45s</span>
                   </button>
                   <button type="button" className="tour-launcher-card" data-tour-launch="prayers_panel">
-                    <span className="tour-launcher-title">Prayers &amp; Liturgy Panel</span>
-                    <span className="tour-launcher-desc">Sections, Miracles &amp; Liturgy Map</span>
-                    <span className="tour-launcher-status">15s</span>
+                    <span className="tour-launcher-title">Prayers Panel</span>
+                    <span className="tour-launcher-desc">Prayers, lectionary, Psalms &amp; songs</span>
+                    <span className="tour-launcher-status">60s</span>
                   </button>
                 </div>
               </div>

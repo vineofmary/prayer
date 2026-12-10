@@ -9,13 +9,13 @@ export const RightSidebar: React.FC = () => {
             type="button"
             id="right-sidebar-tour-btn"
             className="sidebar-tour-btn"
-            title="Take a 15-second guided tour of Prayers & Liturgy"
+            title="Take a quick guided tour of Prayers Panel"
           >
-            <span aria-hidden="true">✦</span> Tour Prayers &amp; Liturgy
+            <span aria-hidden="true">?</span> Tour Prayers
           </button>
         </div>
         <div id="kidase-gated-section" className="setting-group">
-          <h3>Add Prayers</h3>
+          <h3 id="tour-add-prayers-heading">Add Prayers</h3>
 
           <label style={{ display: 'block', marginBottom: '0.5rem' }}>
             <input type="checkbox" id="show-daily-prayer-toggle" /> <span>Daily Prayer | ዘዘወትር ጸሎት</span>
@@ -49,11 +49,11 @@ export const RightSidebar: React.FC = () => {
             </div>
           </div>
 
-          <label style={{ display: 'block', marginBottom: '0.5rem' }}>
+          <label id="tour-daily-readings-label" style={{ display: 'block', marginBottom: '0.5rem' }}>
             <input type="checkbox" id="show-daily-lectionary-toggle" /> <span>Daily Readings | ምንባባት ዘለለዕለቱ</span>
           </label>
 
-          <label style={{ display: 'block', marginBottom: '0.5rem' }}>
+          <label id="tour-seatat-readings-label" style={{ display: 'block', marginBottom: '0.5rem' }}>
             <input type="checkbox" id="show-seatat-readings-toggle" /> <span><i>Se'atat</i> Readings | ምንባባተ ሰዓታት</span>
           </label>
           <div
@@ -104,7 +104,7 @@ export const RightSidebar: React.FC = () => {
             </div>
           </div>
 
-          <label style={{ display: 'block', marginBottom: '0.5rem' }}>
+          <label id="tour-teklil-label" style={{ display: 'block', marginBottom: '0.5rem' }}>
             <input type="checkbox" id="show-teklil" /> <span>Crowning (Matrimony) | ተክሊል</span>
           </label>
           <div
@@ -123,11 +123,11 @@ export const RightSidebar: React.FC = () => {
             <input type="text" id="bride-name-input" placeholder="e.g. Wolete Mariam" />
           </div>
 
-          <label style={{ display: 'block', marginBottom: '0.5rem' }} title="Pre-Liturgy Psalms before the Divine Liturgy (LXX Psalms 24, 60, 101, 102, 129, 130)">
+          <label id="tour-prep-psalms-label" style={{ display: 'block', marginBottom: '0.5rem' }} title="Pre-Liturgy Psalms before the Divine Liturgy (LXX Psalms 24, 60, 101, 102, 129, 130)">
             <input type="checkbox" id="show-prep-psalms-toggle" /> <span>Pre-Liturgy Psalms | መዝሙር ዘዳዊት ዘቅድመ ቅዳሴ</span>
           </label>
 
-          <label style={{ display: 'block', marginBottom: '0.5rem' }}>
+          <label id="tour-matins-label" style={{ display: 'block', marginBottom: '0.5rem' }}>
             <input type="checkbox" id="show-matins" /> <span>Morning Prayer | ጸሎተ ነግህ</span>
           </label>
           <div
@@ -155,7 +155,7 @@ export const RightSidebar: React.FC = () => {
             </div>
           </div>
 
-          <div className="title-with-info" style={{ marginBottom: '0.5rem' }}>
+          <div id="tour-order-liturgy-row" className="title-with-info" style={{ marginBottom: '0.5rem' }}>
             <label style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', margin: 0 }}>
               <input type="checkbox" id="kidase-mode-toggle" /> <span>Order of the Liturgy | ሥርዓተ ቅዳሴ</span>
             </label>
@@ -180,7 +180,7 @@ export const RightSidebar: React.FC = () => {
               paddingLeft: '1rem',
             }}
           >
-            <h4 className="settings-subtitle" style={{ marginTop: '0.5rem' }}>SELECT LECTIONARY</h4>
+            <h4 id="tour-select-lectionary-heading" className="settings-subtitle" style={{ marginTop: '0.5rem' }}>SELECT LECTIONARY</h4>
             <div id="kidase-reading-set-container" style={{ display: 'none', marginBottom: '0.65rem' }}></div>
 
             <div className="kidase-lectionary-item">
@@ -238,7 +238,7 @@ export const RightSidebar: React.FC = () => {
             </select>
           </div>
 
-          <label style={{ display: 'block', marginBottom: '0.5rem' }}>
+          <label id="tour-anaphora-label" style={{ display: 'block', marginBottom: '0.5rem' }}>
             <input type="checkbox" id="show-anaphora-toggle" /> <span>Eucharistic Prayer | አኰቴተ ቍርባን</span>
           </label>
           <div
@@ -293,7 +293,7 @@ export const RightSidebar: React.FC = () => {
             </div>
           </div>
 
-          <h4 className="settings-subtitle" style={{ marginTop: '1rem', borderTop: '1px solid var(--border-color)', paddingTop: '0.75rem' }}>
+          <h4 id="tour-customizations-heading" className="settings-subtitle" style={{ marginTop: '1rem', borderTop: '1px solid var(--border-color)', paddingTop: '0.75rem' }}>
             Customizations
           </h4>
           <label style={{ display: 'block', marginBottom: '0.5rem' }}>
@@ -333,7 +333,7 @@ export const RightSidebar: React.FC = () => {
         </div>
 
         <div className="setting-group">
-          <div className="title-with-info">
+          <div id="tour-theotokia-heading" className="title-with-info">
             <h3 id="theotokia-title-btn" className="clickable-reading-title" style={{ cursor: 'pointer' }}>
               Add <i>Theotokia</i>
             </h3>
@@ -388,7 +388,7 @@ export const RightSidebar: React.FC = () => {
         </div>
 
         <div className="setting-group">
-          <div className="title-with-info">
+          <div id="tour-psalms-heading" className="title-with-info">
             <h3 id="psalms-title-btn" className="clickable-reading-title" style={{ cursor: 'pointer' }}>
               Add Psalms of David
             </h3>

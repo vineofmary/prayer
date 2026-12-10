@@ -154,12 +154,12 @@
             <aside id="left-sidebar" class="sidebar sidebar-left">
                 <div class="settings-panel">
                     <div class="sidebar-tour-bar">
-                        <button type="button" id="left-sidebar-tour-btn" class="sidebar-tour-btn" title="Take a 15-second guided tour of Display & Languages">
-                            <span aria-hidden="true">✦</span> Tour Display Settings
+                        <button type="button" id="left-sidebar-tour-btn" class="sidebar-tour-btn" title="Take a quick guided tour of Settings Panel">
+                            <span aria-hidden="true">?</span> Tour Settings
                         </button>
                     </div>
                     <div class="setting-group">
-                        <div class="title-with-info" style="margin-bottom: 1rem;">
+                        <div id="tour-select-languages-heading" class="title-with-info" style="margin-bottom: 1rem;">
                             <h3>Select Languages</h3>
                             <button type="button" id="select-languages-info-btn" class="info-toggle-btn" title="About Language Translations" aria-label="About Language Translations">
                                 <svg viewBox="0 0 24 24" width="18" height="18">
@@ -189,7 +189,7 @@
                     </div>
 
                     <div class="setting-group">
-                        <h3>Customize Fonts</h3>
+                        <h3 id="tour-customize-fonts-heading">Customize Fonts</h3>
                         <h4 class="settings-subtitle">Font Preview</h4>
                         <div id="font-preview">
                             <p class="preview-english">I seal my face</p>
@@ -249,7 +249,7 @@
                     </div>
 
                     <div class="setting-group">
-                        <h3>Customize Names</h3>
+                        <h3 id="tour-customize-names-heading">Customize Names</h3>
                         <p class="settings-subtitle" style="font-size: 0.8rem; margin-bottom: 1rem;">These names will be
                             dynamically inserted into prayers which include parts to intercede and pray for others.</p>
                         <h4 class="settings-subtitle">Servant's Name(s)</h4>
@@ -269,7 +269,7 @@
                         <input type="text" id="head-of-state-input" placeholder="e.g. President, Emperor, etc.">
                     </div>
                     <div class="setting-group">
-                        <h3 class="settings-subtitle">Advanced Display Options</h3>
+                        <h3 id="tour-advanced-display-heading" class="settings-subtitle">Advanced Display Options</h3>
                         <div id="display-options-toggles">
                             <label><input type="checkbox" id="show-hareg-ornament-toggle" checked> <span>Traditional Vine Header (Hareg)</span></label>
                             <label><input type="checkbox" id="show-trinitarian-invocation-toggle"> <span>Trinitarian Invocation</span></label>
@@ -294,7 +294,7 @@
                                     type="checkbox" id="show-loanword-origins"> <span>Show Loanword Origins
                                     (Beta)</span></label>
                             <div class="bible-translations-container" style="margin-top: 0.75rem; border-top: 1px solid var(--border-color); padding-top: 0.75rem;">
-                                <div class="title-with-info" style="margin-bottom: 0.5rem;">
+                                <div id="tour-bible-translations-heading" class="title-with-info" style="margin-bottom: 0.5rem;">
                                     <h4 class="settings-subtitle" style="margin: 0; font-weight: 600;">Bible Translations & Editions</h4>
                                     <button id="bible-translations-info-btn" class="info-toggle-btn" title="About Bible Translations & Editions">
                                         <svg viewBox="0 0 24 24" width="18" height="18">
@@ -403,12 +403,12 @@
             <aside id="right-sidebar" class="sidebar sidebar-right collapsed">
                 <div class="settings-panel">
                     <div class="sidebar-tour-bar">
-                        <button type="button" id="right-sidebar-tour-btn" class="sidebar-tour-btn" title="Take a 15-second guided tour of Prayers & Liturgy">
-                            <span aria-hidden="true">✦</span> Tour Prayers &amp; Liturgy
+                        <button type="button" id="right-sidebar-tour-btn" class="sidebar-tour-btn" title="Take a quick guided tour of Prayers Panel">
+                            <span aria-hidden="true">?</span> Tour Prayers
                         </button>
                     </div>
                     <div id="kidase-gated-section" class="setting-group">
-                        <h3>Add Prayers</h3>
+                        <h3 id="tour-add-prayers-heading">Add Prayers</h3>
                         
                         <label style="display: block; margin-bottom: 0.5rem;"><input type="checkbox"
                                 id="show-daily-prayer-toggle"> <span>Daily Prayer | ዘዘወትር ጸሎት</span></label>
@@ -430,10 +430,10 @@
                             </div>
                         </div>
 
-                        <label style="display: block; margin-bottom: 0.5rem;"><input type="checkbox"
+                        <label id="tour-daily-readings-label" style="display: block; margin-bottom: 0.5rem;"><input type="checkbox"
                                 id="show-daily-lectionary-toggle"> <span>Daily Readings | ምንባባት ዘለለዕለቱ</span></label>
 
-                        <label style="display: block; margin-bottom: 0.5rem;"><input type="checkbox"
+                        <label id="tour-seatat-readings-label" style="display: block; margin-bottom: 0.5rem;"><input type="checkbox"
                                 id="show-seatat-readings-toggle"> <span><i>Se'atat</i> Readings | ምንባባተ ሰዓታት</span></label>
                         <div id="seatat-readings-settings"
                             style="display: none; margin-left: 1rem; border-left: 1px solid var(--border-color); padding-left: 0.5rem; margin-bottom: 1rem;">
@@ -469,7 +469,7 @@
                             </div>
                         </div>
 
-                        <label style="display: block; margin-bottom: 0.5rem;"><input type="checkbox"
+                        <label id="tour-teklil-label" style="display: block; margin-bottom: 0.5rem;"><input type="checkbox"
                                 id="show-teklil"> <span>Crowning (Matrimony) | ተክሊል</span></label>
                         <div id="teklil-names-settings"
                             style="display: none; margin-bottom: 1rem; margin-left: 1rem; border-left: 1px solid var(--border-color); padding-left: 0.5rem;">
@@ -479,10 +479,10 @@
                             <input type="text" id="bride-name-input" placeholder="e.g. Wolete Mariam">
                         </div>
 
-                        <label style="display: block; margin-bottom: 0.5rem;" title="Pre-Liturgy Psalms before the Divine Liturgy (LXX Psalms 24, 60, 101, 102, 129, 130)"><input type="checkbox"
+                        <label id="tour-prep-psalms-label" style="display: block; margin-bottom: 0.5rem;" title="Pre-Liturgy Psalms before the Divine Liturgy (LXX Psalms 24, 60, 101, 102, 129, 130)"><input type="checkbox"
                                 id="show-prep-psalms-toggle"> <span>Pre-Liturgy Psalms | መዝሙር ዘዳዊት ዘቅድመ ቅዳሴ</span></label>
 
-                        <label style="display: block; margin-bottom: 0.5rem;"><input type="checkbox"
+                        <label id="tour-matins-label" style="display: block; margin-bottom: 0.5rem;"><input type="checkbox"
                                 id="show-matins"> <span>Morning Prayer | ጸሎተ ነግህ</span></label>
                         <div id="morning-psalm-gospel-settings"
                             style="display: none; margin-bottom: 1rem; margin-left: 1rem; border-left: 1px solid var(--border-color); padding-left: 0.5rem;">
@@ -499,7 +499,7 @@
                             </div>
                         </div>
 
-                        <div class="title-with-info" style="margin-bottom: 0.5rem;">
+                        <div id="tour-order-liturgy-row" class="title-with-info" style="margin-bottom: 0.5rem;">
                             <label style="display: inline-flex; align-items: center; gap: 0.35rem; margin: 0;"><input type="checkbox"
                                     id="kidase-mode-toggle"> <span>Order of the Liturgy | ሥርዓተ ቅዳሴ</span></label>
                             <button type="button" id="kidase-guide-info-btn" class="info-toggle-btn" title="Heavenly Liturgy Map, 100 Essential Words & St. Yared Zaima Guide" aria-label="Open Heavenly Liturgy Map and Guide">
@@ -508,7 +508,7 @@
                         </div>
                         <div id="kidase-settings"
                             style="display: none; margin-left: 1rem; border-left: 2px solid var(--accent-color); padding-left: 1rem;">
-                            <h4 class="settings-subtitle" style="margin-top: 0.5rem;">SELECT LECTIONARY</h4>
+                            <h4 id="tour-select-lectionary-heading" class="settings-subtitle" style="margin-top: 0.5rem;">SELECT LECTIONARY</h4>
                             <div id="kidase-reading-set-container" style="display: none; margin-bottom: 0.65rem;"></div>
 
                             <div class="kidase-lectionary-item">
@@ -561,7 +561,7 @@
                             </select>
                         </div>
 
-                        <label style="display: block; margin-bottom: 0.5rem;"><input type="checkbox"
+                        <label id="tour-anaphora-label" style="display: block; margin-bottom: 0.5rem;"><input type="checkbox"
                                 id="show-anaphora-toggle"> <span>Eucharistic Prayer | አኰቴተ ቍርባን</span></label>
                         <div id="anaphora-settings"
                             style="display: none; margin-left: 1rem; border-left: 1px solid var(--border-color); padding-left: 0.5rem; margin-bottom: 1rem;">
@@ -593,7 +593,7 @@
                             </div>
                         </div>
 
-                        <h4 class="settings-subtitle"
+                        <h4 id="tour-customizations-heading" class="settings-subtitle"
                             style="margin-top: 1rem; border-top: 1px solid var(--border-color); padding-top: 0.75rem;">
                             Customizations</h4>
                         <label style="display: block; margin-bottom: 0.5rem;"><input type="checkbox"
@@ -613,7 +613,7 @@
                     </div>
 
                     <div class="setting-group">
-                        <div class="title-with-info">
+                        <div id="tour-theotokia-heading" class="title-with-info">
                             <h3 id="theotokia-title-btn" class="clickable-reading-title" style="cursor: pointer;">Add <i>Theotokia</i></h3>
                             <button id="ephrem-story-info-btn" class="info-toggle-btn"
                                 title="The Story of the Syrian Potter">
@@ -655,7 +655,7 @@
                         </div>
                     </div>
                     <div class="setting-group">
-                        <div class="title-with-info">
+                        <div id="tour-psalms-heading" class="title-with-info">
                             <h3 id="psalms-title-btn" class="clickable-reading-title" style="cursor: pointer;">Add Psalms of David</h3>
                             <button id="eusebius-info-btn" class="info-toggle-btn" title="About the Psalms (Eusebius)">
                                 <svg viewBox="0 0 24 24" width="18" height="18">
@@ -1175,14 +1175,14 @@
                                     <span class="tour-launcher-status">15s</span>
                                 </button>
                                 <button type="button" class="tour-launcher-card" data-tour-launch="display_settings">
-                                    <span class="tour-launcher-title">Display &amp; Languages</span>
-                                    <span class="tour-launcher-desc">Themes, fonts, layout &amp; sharing</span>
-                                    <span class="tour-launcher-status">15s</span>
+                                    <span class="tour-launcher-title">Settings Panel</span>
+                                    <span class="tour-launcher-desc">Languages, fonts, themes &amp; sharing</span>
+                                    <span class="tour-launcher-status">45s</span>
                                 </button>
                                 <button type="button" class="tour-launcher-card" data-tour-launch="prayers_panel">
-                                    <span class="tour-launcher-title">Prayers &amp; Liturgy Panel</span>
-                                    <span class="tour-launcher-desc">Sections, Miracles &amp; Liturgy Map</span>
-                                    <span class="tour-launcher-status">15s</span>
+                                    <span class="tour-launcher-title">Prayers Panel</span>
+                                    <span class="tour-launcher-desc">Prayers, lectionary, Psalms &amp; songs</span>
+                                    <span class="tour-launcher-status">60s</span>
                                 </button>
                             </div>
                         </div>
@@ -1854,7 +1854,7 @@
     <script src="js/liturgy_guide_data.js?v=2"></script>
     <script src="js/liturgy_tracker.js?v=3"></script>
     <script src="js/analytics_service.js?v=1"></script>
-    <script src="js/tutorial_service.js?v=1"></script>
+    <script src="js/tutorial_service.js?v=2"></script>
     <script src="js/script.js?v=74"></script>
     <script src="js/targuma_service.js?v=9"></script>
     <script src="js/geez_lexicon.js?v=2"></script>

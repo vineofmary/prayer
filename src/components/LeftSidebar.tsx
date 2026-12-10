@@ -9,13 +9,13 @@ export const LeftSidebar: React.FC = () => {
             type="button"
             id="left-sidebar-tour-btn"
             className="sidebar-tour-btn"
-            title="Take a 15-second guided tour of Display & Languages"
+            title="Take a quick guided tour of Settings Panel"
           >
-            <span aria-hidden="true">✦</span> Tour Display Settings
+            <span aria-hidden="true">?</span> Tour Settings
           </button>
         </div>
         <div className="setting-group">
-          <div className="title-with-info" style={{ marginBottom: '1rem' }}>
+          <div id="tour-select-languages-heading" className="title-with-info" style={{ marginBottom: '1rem' }}>
             <h3>Select Languages</h3>
             <button
               type="button"
@@ -59,7 +59,7 @@ export const LeftSidebar: React.FC = () => {
         </div>
 
         <div className="setting-group">
-          <h3>Customize Fonts</h3>
+          <h3 id="tour-customize-fonts-heading">Customize Fonts</h3>
           <h4 className="settings-subtitle">Font Preview</h4>
           <div id="font-preview">
             <p className="preview-english">I seal my face</p>
@@ -123,7 +123,7 @@ export const LeftSidebar: React.FC = () => {
         </div>
 
         <div className="setting-group">
-          <h3>Customize Names</h3>
+          <h3 id="tour-customize-names-heading">Customize Names</h3>
           <p className="settings-subtitle" style={{ fontSize: '0.8rem', marginBottom: '1rem' }}>
             These names will be dynamically inserted into prayers which include parts to intercede and pray for others.
           </p>
@@ -144,7 +144,7 @@ export const LeftSidebar: React.FC = () => {
         </div>
 
         <div className="setting-group">
-          <h3 className="settings-subtitle">Advanced Display Options</h3>
+          <h3 id="tour-advanced-display-heading" className="settings-subtitle">Advanced Display Options</h3>
           <div id="display-options-toggles">
             <label><input type="checkbox" id="show-hareg-ornament-toggle" defaultChecked /> <span>Traditional Vine Header (Hareg)</span></label>
             <label><input type="checkbox" id="show-trinitarian-invocation-toggle" /> <span>Trinitarian Invocation</span></label>
@@ -166,7 +166,7 @@ export const LeftSidebar: React.FC = () => {
               <input type="checkbox" id="show-loanword-origins" /> <span>Show Loanword Origins (Beta)</span>
             </label>
             <div className="bible-translations-container" style={{ marginTop: '0.75rem', borderTop: '1px solid var(--border-color)', paddingTop: '0.75rem' }}>
-              <div className="title-with-info" style={{ marginBottom: '0.5rem' }}>
+              <div id="tour-bible-translations-heading" className="title-with-info" style={{ marginBottom: '0.5rem' }}>
                 <h4 className="settings-subtitle" style={{ margin: 0, fontWeight: 600 }}>Bible Translations &amp; Editions</h4>
                 <button id="bible-translations-info-btn" className="info-toggle-btn" title="About Bible Translations & Editions" aria-label="About Bible Translations and Editions">
                   <svg viewBox="0 0 24 24" width="18" height="18">

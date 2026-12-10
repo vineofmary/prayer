@@ -37,8 +37,8 @@ describe('Interactive Spotlight Coachmark Tutorials (window.momTutorials)', () =
     localStorage.clear();
   });
 
-  describe('1. Tour catalog & structure', () => {
-    it('defines all 6 contextual tours with 3–4 well-formed steps each', () => {
+  describe('1. Tour catalog, concise copy & panel step coverage', () => {
+    it('defines all 6 tours with concise tips and complete coverage of Settings Panel (12) and Prayers Panel (17)', () => {
       const expectedIds = [
         'pray',
         'liturgy',
@@ -48,6 +48,43 @@ describe('Interactive Spotlight Coachmark Tutorials (window.momTutorials)', () =
         'prayers_panel',
       ];
       expect(Object.keys(tutorials.TOURS)).toEqual(expectedIds);
+      expect(tutorials.TOURS.display_settings.label).toBe('Settings Panel');
+      expect(tutorials.TOURS.prayers_panel.label).toBe('Prayers Panel');
+
+      expect(tutorials.TOURS.display_settings.steps.map((s) => s.title)).toEqual([
+        'Select Languages',
+        'Language Order',
+        'Customize Fonts',
+        'Pick Theme',
+        'Customize Names',
+        'Advanced Display Options',
+        'Bible Translations & Editions',
+        'Share Link',
+        'Share Link with Scriptures',
+        'Share Feedback',
+        '? Help & User Guide',
+        'Check for Updates',
+      ]);
+
+      expect(tutorials.TOURS.prayers_panel.steps.map((s) => s.title)).toEqual([
+        'Add Prayers',
+        'Daily Readings | ምንባባት ዘለለዕለቱ',
+        "Se'atat Readings | ምንባባተ ሰዓታት",
+        'Crowning (Matrimony) | ተክሊል',
+        'Pre-Liturgy Psalms | መዝሙር ዘዳዊት ዘቅድመ ቅዳሴ',
+        'Morning Prayer | ጸሎተ ነግህ',
+        'Order of the Liturgy | ሥርዓተ ቅዳሴ',
+        'SELECT LECTIONARY',
+        'DAY OF ḲIDASÉ',
+        'TIME OF ḲIDASÉ',
+        'Eucharistic Prayer | አኰቴተ ቍርባን',
+        'Customizations',
+        'Add Theotokia',
+        'Add Psalms of David',
+        'Typical Psalm Combinations',
+        'St. Athanasius’ Guide',
+        'Add Songs of the Prophets',
+      ]);
 
       for (const id of expectedIds) {
         const tour = tutorials.TOURS[id];
@@ -55,13 +92,42 @@ describe('Interactive Spotlight Coachmark Tutorials (window.momTutorials)', () =
         expect(tour.label.length).toBeGreaterThan(2);
         expect(tour.duration).toMatch(/^\d+s$/);
         expect(tour.steps.length).toBeGreaterThanOrEqual(3);
-        expect(tour.steps.length).toBeLessThanOrEqual(4);
         for (const step of tour.steps) {
           expect(step.selector.length).toBeGreaterThan(1);
           expect(step.title.length).toBeGreaterThan(3);
           expect(step.body.length).toBeGreaterThan(15);
+          // Enforce concise, non-verbose descriptions
+          expect(step.body.length).toBeLessThanOrEqual(110);
         }
       }
+    });
+
+    it('resolves every Settings Panel and Prayers Panel step to a real DOM element (revealing nested containers temporarily)', () => {
+      // Every Settings Panel target exists in DOM
+      for (const step of tutorials.TOURS.display_settings.steps) {
+        const primarySel = step.selector.split(',')[0].trim();
+        expect(document.querySelector(primarySel)).toBeTruthy();
+      }
+
+      // Every Prayers Panel target exists in DOM, and #kidase-settings reveals temporarily on steps 8–10 then restores
+      const kidaseSettings = document.getElementById('kidase-settings');
+      kidaseSettings.style.display = 'none';
+
+      tutorials.startTour('prayers_panel', { switchTabIfNeeded: false });
+      for (let i = 0; i < tutorials.TOURS.prayers_panel.steps.length; i++) {
+        const step = tutorials.TOURS.prayers_panel.steps[i];
+        const primarySel = step.selector.split(',')[0].trim();
+        expect(document.querySelector(primarySel)).toBeTruthy();
+        if (step.revealContainer === '#kidase-settings') {
+          expect(kidaseSettings.style.display).toBe('block');
+        }
+        if (i < tutorials.TOURS.prayers_panel.steps.length - 1) {
+          tutorials.nextStep();
+        }
+      }
+      tutorials.stopTour({ completed: true });
+      // Temporarily revealed container is cleanly restored to its original hidden state
+      expect(kidaseSettings.style.display).toBe('none');
     });
   });
 
@@ -113,17 +179,17 @@ describe('Interactive Spotlight Coachmark Tutorials (window.momTutorials)', () =
 
       tutorials.startTour('display_settings', { switchTabIfNeeded: false });
       expect(document.getElementById('mom-tour-badge').textContent).toBe(
-        'Display & Languages Panel • 1 of 3'
+        'Settings Panel • 1 of 12'
       );
 
       window.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
       expect(document.getElementById('mom-tour-badge').textContent).toBe(
-        'Display & Languages Panel • 2 of 3'
+        'Settings Panel • 2 of 12'
       );
 
       window.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft', bubbles: true }));
       expect(document.getElementById('mom-tour-badge').textContent).toBe(
-        'Display & Languages Panel • 1 of 3'
+        'Settings Panel • 1 of 12'
       );
 
       window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
@@ -131,6 +197,46 @@ describe('Interactive Spotlight Coachmark Tutorials (window.momTutorials)', () =
       expect(tutorials.isTourCompleted('display_settings')).toBe(true);
       // Left sidebar restored to its open state prior to starting tour
       expect(left.classList.contains('collapsed')).toBe(false);
+    });
+
+    it('clips sidebar spotlight strictly inside .settings-panel so it never bleeds over the top header bar', () => {
+      const rightSidebar = document.getElementById('right-sidebar');
+      const rightPanel = rightSidebar.querySelector('.settings-panel');
+      const target = document.getElementById('anaphora-selector');
+      const anaphoraSettings = document.getElementById('anaphora-settings');
+      anaphoraSettings.style.display = 'none';
+
+      // Simulate desktop viewport with right sidebar starting at y = 70 (below header)
+      Object.defineProperty(window, 'innerWidth', { value: 1280, configurable: true });
+      Object.defineProperty(window, 'innerHeight', { value: 800, configurable: true });
+
+      vi.spyOn(rightSidebar, 'getBoundingClientRect').mockReturnValue({
+        top: 70, left: 930, right: 1280, bottom: 800, width: 350, height: 730,
+      });
+      vi.spyOn(rightPanel, 'getBoundingClientRect').mockReturnValue({
+        top: 70, left: 930, right: 1280, bottom: 800, width: 350, height: 730,
+      });
+
+      // Simulate target partially clipped near top of right panel (e.g. rect.top = 50, extending above panel top 70)
+      vi.spyOn(target, 'getBoundingClientRect').mockReturnValue({
+        top: 50, left: 950, right: 1250, bottom: 110, width: 300, height: 60,
+      });
+
+      tutorials.startTour('liturgy', { switchTabIfNeeded: false });
+      tutorials.nextStep(); // Step 2: Anaphora & Liturgy Sections (inside right sidebar)
+
+      expect(anaphoraSettings.style.display).toBe('block');
+      const spotlight = document.getElementById('mom-tour-spotlight');
+      const popover = document.getElementById('mom-tour-popover');
+
+      // Spotlight top MUST be clipped at or below panelRect.top (70px), NEVER bleeding onto header at y=4px!
+      expect(parseInt(spotlight.style.top, 10)).toBeGreaterThanOrEqual(70);
+      // On desktop (>= 768px), popover floats cleanly to the LEFT of the right sidebar
+      expect(parseInt(popover.style.left, 10)).toBeLessThan(930);
+
+      tutorials.stopTour({ completed: false });
+      expect(anaphoraSettings.style.display).toBe('none');
+      vi.restoreAllMocks();
     });
 
     it('refuses to start while Slides Mode is active', () => {
@@ -315,6 +421,11 @@ describe('Interactive Spotlight Coachmark Tutorials (window.momTutorials)', () =
 
       expect(androidHtml).toContain('id="left-sidebar-tour-btn"');
       expect(androidHtml).toContain('id="right-sidebar-tour-btn"');
+      expect(androidHtml).toContain('>?</span');
+      expect(androidHtml).toContain('Tour Settings');
+      expect(androidHtml).toContain('Tour Prayers');
+      expect(androidHtml).toContain('Settings Panel');
+      expect(androidHtml).toContain('Prayers Panel');
       expect(androidHtml).toContain('id="help-tutorials-launcher"');
       expect(androidHtml).toContain('id="reset-all-tutorials-btn"');
       expect(androidHtml).toContain('js/tutorial_service.js');
@@ -322,9 +433,42 @@ describe('Interactive Spotlight Coachmark Tutorials (window.momTutorials)', () =
       expect(swJs).toContain('./js/tutorial_service.js');
 
       expect(leftTsx).toContain('id="left-sidebar-tour-btn"');
+      expect(leftTsx).toContain('Tour Settings');
       expect(rightTsx).toContain('id="right-sidebar-tour-btn"');
+      expect(rightTsx).toContain('Tour Prayers');
       expect(modalsTsx).toContain('id="help-tutorials-launcher"');
+      expect(modalsTsx).toContain('Settings Panel');
+      expect(modalsTsx).toContain('Prayers Panel');
       expect(modalsTsx).toContain('id="reset-all-tutorials-btn"');
+
+      // Verify all custom tour-* anchor IDs match in both Android HTML and React sidebars
+      for (const id of [
+        'tour-select-languages-heading',
+        'tour-customize-fonts-heading',
+        'tour-customize-names-heading',
+        'tour-advanced-display-heading',
+        'tour-bible-translations-heading',
+      ]) {
+        expect(androidHtml).toContain(`id="${id}"`);
+        expect(leftTsx).toContain(`id="${id}"`);
+      }
+      for (const id of [
+        'tour-add-prayers-heading',
+        'tour-daily-readings-label',
+        'tour-seatat-readings-label',
+        'tour-teklil-label',
+        'tour-prep-psalms-label',
+        'tour-matins-label',
+        'tour-order-liturgy-row',
+        'tour-select-lectionary-heading',
+        'tour-anaphora-label',
+        'tour-customizations-heading',
+        'tour-theotokia-heading',
+        'tour-psalms-heading',
+      ]) {
+        expect(androidHtml).toContain(`id="${id}"`);
+        expect(rightTsx).toContain(`id="${id}"`);
+      }
 
       for (const tourId of Object.keys(tutorials.TOURS)) {
         expect(androidHtml).toContain(`data-tour-launch="${tourId}"`);

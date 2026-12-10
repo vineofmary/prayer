@@ -19,31 +19,31 @@
             id: 'pray',
             label: 'Pray Tab',
             duration: '20s',
-            summary: 'Daily prayers, parallel languages & Slides Mode',
+            summary: 'Daily prayers, languages & Slides Mode',
             requiredTab: 'pray',
             steps: [
                 {
                     selector: '#prayer-display .section-title, #prayer-display',
-                    title: 'Daily Prayers at a Glance',
-                    body: 'Start right away with Daily Prayer. Tap any section heading—like Theotokia, Psalms, or Daily Scripture Readings—to expand or collapse it.',
+                    title: 'Daily Prayers',
+                    body: 'Tap any section heading to expand or collapse it.',
                     sidebar: 'close'
                 },
                 {
-                    selector: '#language-toggles',
-                    title: 'Pray Side-by-Side in Your Languages',
-                    body: 'Turn on Ge\'ez, Amharic, Tigrinya, English, Spanish, French, German, Arabic, or Phonetics in parallel—and drag below to reorder them.',
+                    selector: '#tour-select-languages-heading, #language-toggles',
+                    title: 'Parallel Languages',
+                    body: 'Toggle multiple scripts and phonetic guides side by side.',
                     sidebar: 'left'
                 },
                 {
                     selector: '#presentation-mode-toggle-header',
-                    title: 'Distraction-Free Slides Mode',
-                    body: 'Tap Slides for clean, swipeable full-screen prayer cards sized for phones, tablets, or sanctuary projection.',
+                    title: 'Slides Mode',
+                    body: 'Switch to full-screen, swipeable cards for worship or projection.',
                     sidebar: 'close'
                 },
                 {
                     selector: '#prayers-panel-toggle',
-                    title: 'Customize Prayers, Psalms & Liturgy',
-                    body: 'Open the Prayers menu anytime to add Wudase Maryam days, specific Psalms, Miracles of Mary, or switch to Sunday Liturgy.',
+                    title: 'Prayers Panel',
+                    body: 'Open here to add Theotokia, Psalms, or Liturgy sections.',
                     sidebar: 'close'
                 }
             ]
@@ -57,26 +57,27 @@
             steps: [
                 {
                     selector: '#liturgical-calendar-bar',
-                    title: 'Automatic EOTC Calendar & Lectionary',
-                    body: 'Today\'s Ethiopian date, fasting season, and feast readings load automatically (advancing at 6:00 PM Wazema). Tap the clock icon to preview any Sunday.',
+                    title: 'EOTC Calendar & Lectionary',
+                    body: 'Today\'s date and readings load automatically. Tap the clock to preview any date.',
                     sidebar: 'close'
                 },
                 {
-                    selector: '#anaphora-selector, #show-anaphora-toggle',
-                    title: 'Choose Anaphora & Liturgy Sections',
-                    body: 'Switch between Anaphoras (Apostles, St. Mary, St. Jacob), customize Vespers/Matins/Qidase sections, or open the Liturgy Map & Glossary below.',
-                    sidebar: 'right'
+                    selector: '#anaphora-selector, #tour-anaphora-label, #show-anaphora-toggle',
+                    title: 'Anaphora & Liturgy Sections',
+                    body: 'Choose the Anaphora and customize which Liturgy sections appear.',
+                    sidebar: 'right',
+                    revealContainer: '#anaphora-settings'
                 },
                 {
                     selector: '#presentation-mode-toggle-header',
-                    title: 'Sanctuary Slides & Reading Switcher',
-                    body: 'Enter Slides Mode during Qidase for large sanctuary-ready text, inline reading options (Default / Prev / Next Sunday), and optional Audio Auto-Follow.',
+                    title: 'Sanctuary Slides',
+                    body: 'Use Slides Mode during Qidase for large text and quick reading options.',
                     sidebar: 'close'
                 },
                 {
                     selector: '#share-link-button',
-                    title: 'Share Today\'s Exact Liturgy',
-                    body: 'Copy a short link or today\'s Scripture readings in one tap to share with your parish or family.',
+                    title: 'Share Liturgy',
+                    body: 'Copy a short link to share today\'s setup with your parish or family.',
                     sidebar: 'left'
                 }
             ]
@@ -85,25 +86,25 @@
             id: 'learn',
             label: 'Learn & Sunday School',
             duration: '15s',
-            summary: 'Class tiers, classroom Jeopardy & Ge\'ez interlinear',
+            summary: 'Class tiers, Jeopardy & Ge\'ez study',
             requiredTab: 'learn',
             steps: [
                 {
                     selector: '#learning-class-select',
-                    title: 'Pick Your Sunday School Class Tier',
-                    body: 'Choose Hitsanat (Under 7), St. Arsema\'s Class (Ages 7–9), or St. John\'s Class (Ages 10–12) to tailor board size and difficulty automatically.',
+                    title: 'Class Tier',
+                    body: 'Pick a Sunday School class to tailor board size and difficulty.',
                     sidebar: 'close'
                 },
                 {
                     selector: '.learning-tabs-nav',
-                    title: 'Games & Word-by-Word Ge\'ez Study',
-                    body: 'Play Jeopardy (generated live from today\'s readings), Blitz, Matchy, or explore Ge\'ez roots and grammar in Chanty.',
+                    title: 'Games & Ge\'ez Study',
+                    body: 'Play Jeopardy, Blitz, and Matchy, or study Ge\'ez words in Chanty.',
                     sidebar: 'close'
                 },
                 {
                     selector: '#learning-vibe-select',
-                    title: 'Classroom Themes & Scoreboard',
-                    body: 'Switch visual vibes and track live team scores below when teaching on a parish TV or tablet.',
+                    title: 'Themes & Scoreboard',
+                    body: 'Switch classroom themes and track team scores below.',
                     sidebar: 'close'
                 }
             ]
@@ -112,79 +113,220 @@
             id: 'targuma',
             label: 'Targuma Live Captions',
             duration: '15s',
-            summary: 'Real-time sermon translation & TV Zen display',
+            summary: 'Live sermon translation & TV mode',
             requiredTab: 'targuma',
             steps: [
                 {
                     selector: '#targuma-source-lang',
-                    title: 'Choose Spoken & Caption Languages',
-                    body: 'Select the language being preached (Amharic, Tigrinya, English, or Spanish) and the real-time translation language to display.',
+                    title: 'Caption Languages',
+                    body: 'Pick the spoken language and the live translation to display.',
                     sidebar: 'close'
                 },
                 {
                     selector: '#targuma-mic-btn',
-                    title: 'Start Live Sanctuary Captions',
-                    body: 'Tap Start Listening for live, EOTC glossary-aware captions. Audio is streamed transiently and never permanently recorded.',
+                    title: 'Live Sanctuary Captions',
+                    body: 'Tap Start Listening for live EOTC captions (audio is never stored).',
                     sidebar: 'close'
                 },
                 {
                     selector: '#targuma-settings-toggle-btn',
-                    title: 'Customize Display & Sanctuary TV Mode',
-                    body: 'Adjust caption size, Orthodox icon, AI model, or hide controls for clean sanctuary TV projection.',
+                    title: 'Display & TV Mode',
+                    body: 'Adjust text size, icon, AI model, or hide controls for TV projection.',
                     sidebar: 'close'
                 }
             ]
         },
         display_settings: {
             id: 'display_settings',
-            label: 'Display & Languages Panel',
-            duration: '15s',
-            summary: 'Languages, Ethiopia/Eritrea themes, fonts & sharing',
+            label: 'Settings Panel',
+            duration: '45s',
+            summary: 'Languages, fonts, themes & sharing',
             requiredTab: null,
             steps: [
                 {
-                    selector: '#language-toggles',
-                    title: 'Parallel Languages & Phonetics',
-                    body: 'Enable any combination of Ge\'ez, Amharic, Tigrinya, English, Spanish, French, German, Arabic, and Phonetic guides, then drag below to reorder.',
+                    selector: '#tour-select-languages-heading, #language-toggles',
+                    title: 'Select Languages',
+                    body: 'Pick which scripts and phonetic guides appear side by side.',
+                    sidebar: 'left'
+                },
+                {
+                    selector: '#language-order-list, #layout-toggle-header',
+                    title: 'Language Order',
+                    body: 'Drag to reorder languages, toggle labels, or switch row/column layout.',
+                    sidebar: 'left'
+                },
+                {
+                    selector: '#tour-customize-fonts-heading, #font-preview',
+                    title: 'Customize Fonts',
+                    body: 'Adjust font sizes, styles, and bold text with a live preview.',
                     sidebar: 'left'
                 },
                 {
                     selector: '#palette-selector',
-                    title: 'Themes, Fonts & Layout',
-                    body: 'Switch between Traditional, Sepia, Oceanic, High Contrast, Ethiopia, and Eritrea palettes, toggle Light/Dark mode, and adjust text sizes.',
+                    title: 'Pick Theme',
+                    body: 'Choose a color palette, light/dark mode, and holy-name styling.',
+                    sidebar: 'left'
+                },
+                {
+                    selector: '#tour-customize-names-heading, #servant-name-input',
+                    title: 'Customize Names',
+                    body: 'Enter personal, clergy, or parish names to insert into intercessory prayers.',
+                    sidebar: 'left'
+                },
+                {
+                    selector: '#tour-advanced-display-heading, #display-options-toggles',
+                    title: 'Advanced Display Options',
+                    body: 'Fine-tune ornaments, speaker labels, card borders, and Slides Mode options.',
+                    sidebar: 'left'
+                },
+                {
+                    selector: '#tour-bible-translations-heading, .bible-translations-container',
+                    title: 'Bible Translations & Editions',
+                    body: 'Choose your preferred English, Amharic, and Ge\'ez Bible editions.',
                     sidebar: 'left'
                 },
                 {
                     selector: '#share-link-button',
-                    title: 'Save & Share Your Exact Setup',
-                    body: 'Settings stay saved on your device automatically. Use Share Link anytime to send your exact language and prayer selection.',
+                    title: 'Share Link',
+                    body: 'Copy a short link to share your current prayers and settings.',
+                    sidebar: 'left'
+                },
+                {
+                    selector: '#share-scriptures-button',
+                    title: 'Share Link with Scriptures',
+                    body: 'Copy your link together with today\'s full Scripture reading references.',
+                    sidebar: 'left'
+                },
+                {
+                    selector: '#feedback-button',
+                    title: 'Share Feedback',
+                    body: 'Report typos, suggest prayers, or send feedback to the team.',
+                    sidebar: 'left'
+                },
+                {
+                    selector: '#help-button',
+                    title: '? Help & User Guide',
+                    body: 'Open instructions, shortcuts, About info, and replay any tour.',
+                    sidebar: 'left'
+                },
+                {
+                    selector: '#hard-refresh-button',
+                    title: 'Check for Updates',
+                    body: 'Refresh cached files to load the newest version of the app.',
                     sidebar: 'left'
                 }
             ]
         },
         prayers_panel: {
             id: 'prayers_panel',
-            label: 'Prayers & Liturgy Panel',
-            duration: '15s',
-            summary: 'Prayer sections, Anaphoras, Miracles & Liturgy Map',
+            label: 'Prayers Panel',
+            duration: '60s',
+            summary: 'Prayers, lectionary, Psalms & songs',
             requiredTab: null,
             steps: [
                 {
-                    selector: '#kidase-gated-section',
-                    title: 'Build Your Prayer Rule or Full Liturgy',
-                    body: 'Toggle Daily Prayer, Vespers, Matins, Theotokia, Psalms, Songs of the Prophets, and Daily or Se\'atat Scripture readings.',
+                    selector: '#tour-add-prayers-heading, #kidase-gated-section',
+                    title: 'Add Prayers',
+                    body: 'Toggle daily prayers, liturgy services, and readings to include.',
                     sidebar: 'right'
                 },
                 {
-                    selector: '#anaphora-selector, #show-anaphora-toggle',
-                    title: 'Anaphoras, Miracles & Lectionary',
-                    body: 'Choose any Anaphora, select a Miracle of Mary (or identify it live by voice), and pick specific Scripture translations.',
+                    selector: '#tour-daily-readings-label, #show-daily-lectionary-toggle',
+                    title: 'Daily Readings | ምንባባት ዘለለዕለቱ',
+                    body: 'Show today\'s morning and evening lectionary Scripture readings.',
                     sidebar: 'right'
                 },
                 {
-                    selector: '#open-liturgy-guide-btn',
-                    title: 'Heavenly Liturgy Map & Ge\'ez Glossary',
-                    body: 'Open the 11-station Divine Liturgy map, 100 essential liturgical words, and St. Yared Zaima notation guide anytime.',
+                    selector: '#tour-seatat-readings-label, #show-seatat-readings-toggle',
+                    title: 'Se\'atat Readings | ምንባባተ ሰዓታት',
+                    body: 'Include Horologium (Book of Hours) readings by day of the week.',
+                    sidebar: 'right'
+                },
+                {
+                    selector: '#tour-teklil-label, #show-teklil',
+                    title: 'Crowning (Matrimony) | ተክሊል',
+                    body: 'Add the wedding service and enter the couple\'s baptismal names.',
+                    sidebar: 'right'
+                },
+                {
+                    selector: '#tour-prep-psalms-label, #show-prep-psalms-toggle',
+                    title: 'Pre-Liturgy Psalms | መዝሙር ዘዳዊት ዘቅድመ ቅዳሴ',
+                    body: 'Add the six preparatory Psalms recited before the Divine Liturgy.',
+                    sidebar: 'right'
+                },
+                {
+                    selector: '#tour-matins-label, #show-matins',
+                    title: 'Morning Prayer | ጸሎተ ነግህ',
+                    body: 'Include Matins prayers along with the morning Psalm and Gospel.',
+                    sidebar: 'right'
+                },
+                {
+                    selector: '#tour-order-liturgy-row, #kidase-mode-toggle',
+                    title: 'Order of the Liturgy | ሥርዓተ ቅዳሴ',
+                    body: 'Enable the full Divine Liturgy order and its Scripture readings.',
+                    sidebar: 'right'
+                },
+                {
+                    selector: '#tour-select-lectionary-heading, #kidase-settings',
+                    title: 'SELECT LECTIONARY',
+                    body: 'View or customize the Epistles, Acts, Psalm, and Gospel for Qidase.',
+                    sidebar: 'right',
+                    revealContainer: '#kidase-settings'
+                },
+                {
+                    selector: '#kidase-day-selector',
+                    title: 'DAY OF ḲIDASÉ',
+                    body: 'Switch liturgical variations for Sunday/Feasts, Saturday, or Weekdays.',
+                    sidebar: 'right',
+                    revealContainer: '#kidase-settings'
+                },
+                {
+                    selector: '#covenant-prayer-selector',
+                    title: 'TIME OF ḲIDASÉ',
+                    body: 'Match the Covenant Prayer (Kidan) to dawn, midnight, or sunset.',
+                    sidebar: 'right',
+                    revealContainer: '#kidase-settings'
+                },
+                {
+                    selector: '#tour-anaphora-label, #show-anaphora-toggle',
+                    title: 'Eucharistic Prayer | አኰቴተ ቍርባን',
+                    body: 'Choose an Anaphora, Melk\'a, and optional Miracle of Mary.',
+                    sidebar: 'right'
+                },
+                {
+                    selector: '#tour-customizations-heading, #open-liturgy-guide-btn',
+                    title: 'Customizations',
+                    body: 'Toggle chant phonetics, quiet prayers, Holy 50 Days, or the Liturgy Guide.',
+                    sidebar: 'right'
+                },
+                {
+                    selector: '#tour-theotokia-heading, #theotokia-title-btn',
+                    title: 'Add Theotokia',
+                    body: 'Add Wudase Maryam by day, Gate of Light, Angels Praise Mary, or Supplications.',
+                    sidebar: 'right'
+                },
+                {
+                    selector: '#tour-psalms-heading, #psalms-title-btn',
+                    title: 'Add Psalms of David',
+                    body: 'Select individual Psalms or set a custom praying sequence.',
+                    sidebar: 'right'
+                },
+                {
+                    selector: '#psalm-combinations-btn',
+                    title: 'Typical Psalm Combinations',
+                    body: 'Load traditional Psalm groupings for common occasions in one tap.',
+                    sidebar: 'right'
+                },
+                {
+                    selector: '#athanasius-guide-btn',
+                    title: 'St. Athanasius’ Guide',
+                    body: 'Browse St. Athanasius\' recommendations on which Psalms to pray for any need.',
+                    sidebar: 'right'
+                },
+                {
+                    selector: '#prophets-title-btn',
+                    title: 'Add Songs of the Prophets',
+                    body: 'Include the 15 biblical canticles prayed alongside the Psalter.',
                     sidebar: 'right'
                 }
             ]
@@ -197,10 +339,53 @@
         prevSidebarState: null,
         prayPromptTimer: null,
         autoTabTimer: null,
+        settleTimers: [],
+        tempRevealed: [],
         suppressAutoTab: false,
         listenersBound: false,
         repositionRaf: null
     };
+
+    function clearSettleTimers() {
+        if (!Array.isArray(state.settleTimers)) {
+            state.settleTimers = [];
+            return;
+        }
+        state.settleTimers.forEach((id) => clearTimeout(id));
+        state.settleTimers.length = 0;
+    }
+
+    function restoreTempRevealed(keepSelector = null) {
+        if (!Array.isArray(state.tempRevealed) || state.tempRevealed.length === 0) return;
+        const keepEl = (keepSelector && typeof document !== 'undefined')
+            ? document.querySelector(keepSelector)
+            : null;
+        const remaining = [];
+        for (const entry of state.tempRevealed) {
+            if (keepEl && entry.el === keepEl) {
+                remaining.push(entry);
+            } else if (entry.el) {
+                entry.el.style.display = entry.prevDisplay;
+            }
+        }
+        state.tempRevealed = remaining;
+    }
+
+    function applyTempReveal(selector) {
+        restoreTempRevealed(selector);
+        if (!selector || typeof document === 'undefined') return;
+        const el = document.querySelector(selector);
+        if (!el) return;
+        if (state.tempRevealed.some((entry) => entry.el === el)) return;
+        const computed = typeof window !== 'undefined' && typeof window.getComputedStyle === 'function'
+            ? window.getComputedStyle(el)
+            : null;
+        const isHidden = (el.style.display === 'none') || (computed && computed.display === 'none');
+        if (isHidden) {
+            state.tempRevealed.push({ el, prevDisplay: el.style.display });
+            el.style.display = 'block';
+        }
+    }
 
     function readProgress(storageOverride) {
         const storage = storageOverride !== undefined
@@ -426,6 +611,30 @@
         return null;
     }
 
+    function scrollTargetIntoContainer(target) {
+        if (!target) return;
+        const scrollPanel = typeof target.closest === 'function' ? target.closest('.settings-panel') : null;
+        if (scrollPanel && typeof scrollPanel.getBoundingClientRect === 'function' && typeof target.getBoundingClientRect === 'function') {
+            const panelRect = scrollPanel.getBoundingClientRect();
+            const targetRect = target.getBoundingClientRect();
+            if (panelRect.height > 0) {
+                const targetOffsetInPanel = (targetRect.top - panelRect.top) + scrollPanel.scrollTop;
+                const desiredTopPad = Math.min(96, Math.max(20, Math.round(panelRect.height * 0.16)));
+                const maxScroll = Math.max(0, (scrollPanel.scrollHeight || 0) - (scrollPanel.clientHeight || 0));
+                const desiredScrollTop = Math.max(0, Math.min(maxScroll, targetOffsetInPanel - desiredTopPad));
+                scrollPanel.scrollTop = desiredScrollTop;
+                return;
+            }
+        }
+        if (typeof target.scrollIntoView === 'function') {
+            try {
+                target.scrollIntoView({ behavior: 'auto', block: 'center', inline: 'nearest' });
+            } catch (_) {
+                // ignore scroll errors in minimal DOMs
+            }
+        }
+    }
+
     function ensureOverlayDOM() {
         if (typeof document === 'undefined' || !document.body) return null;
         let root = document.getElementById('mom-tour-root');
@@ -491,36 +700,78 @@
             const hasArea = rect.width > 0 && rect.height > 0;
             if (hasArea) {
                 const pad = 6;
-                const sTop = Math.max(4, rect.top - pad);
-                const sLeft = Math.max(4, rect.left - pad);
-                const sWidth = Math.min(vw - sLeft - 4, rect.width + pad * 2);
-                const sHeight = Math.min(vh - sTop - 4, Math.min(rect.height + pad * 2, vh * 0.58));
+                let clipTop = 4;
+                let clipBottom = vh - 4;
+                let clipLeft = 4;
+                let clipRight = vw - 4;
 
-                if (root) root.classList.add('has-spotlight');
-                spotlight.classList.remove('hidden');
-                spotlight.style.top = `${Math.round(sTop)}px`;
-                spotlight.style.left = `${Math.round(sLeft)}px`;
-                spotlight.style.width = `${Math.round(Math.max(24, sWidth))}px`;
-                spotlight.style.height = `${Math.round(Math.max(24, sHeight))}px`;
-
-                // Position popover below target if space allows, otherwise above, otherwise centered
-                const popRect = popover.getBoundingClientRect();
-                const popH = popRect.height || 180;
-                const popW = Math.min(vw - margin * 2, popRect.width || 330);
-
-                let popTop = sTop + sHeight + 14;
-                if (popTop + popH + margin > vh) {
-                    const aboveTop = sTop - popH - 14;
-                    popTop = aboveTop >= margin ? aboveTop : Math.max(margin, Math.round((vh - popH) / 2));
+                const scrollPanel = typeof target.closest === 'function' ? target.closest('.settings-panel') : null;
+                const sidebarEl = typeof target.closest === 'function' ? target.closest('.sidebar') : null;
+                if (scrollPanel && typeof scrollPanel.getBoundingClientRect === 'function') {
+                    const pr = scrollPanel.getBoundingClientRect();
+                    if (pr.width > 0 && pr.height > 0) {
+                        clipTop = Math.max(clipTop, pr.top + 2);
+                        clipBottom = Math.min(clipBottom, pr.bottom - 2);
+                        clipLeft = Math.max(clipLeft, pr.left + 2);
+                        clipRight = Math.min(clipRight, pr.right - 2);
+                    }
                 }
 
-                let popLeft = sLeft + (sWidth / 2) - (popW / 2);
-                popLeft = Math.max(margin, Math.min(vw - popW - margin, popLeft));
+                // Intersect target rect cleanly with visible clip region so spotlight never bleeds onto header/bottom-nav
+                const visTop = Math.max(clipTop, rect.top - pad);
+                const visLeft = Math.max(clipLeft, rect.left - pad);
+                const visRight = Math.min(clipRight, rect.right + pad);
+                const visBottom = Math.min(clipBottom, rect.bottom + pad);
 
-                popover.style.top = `${Math.round(popTop)}px`;
-                popover.style.left = `${Math.round(popLeft)}px`;
-                popover.style.transform = 'none';
-                return;
+                const isInVisibleBounds = (visRight - visLeft) >= 16 && (visBottom - visTop) >= 16;
+                if (isInVisibleBounds) {
+                    const sTop = visTop;
+                    const sLeft = visLeft;
+                    const sWidth = Math.max(24, visRight - visLeft);
+                    const sHeight = Math.min(Math.max(24, visBottom - visTop), Math.round((clipBottom - clipTop) * 0.58));
+
+                    if (root) root.classList.add('has-spotlight');
+                    spotlight.classList.remove('hidden');
+                    spotlight.style.top = `${Math.round(sTop)}px`;
+                    spotlight.style.left = `${Math.round(sLeft)}px`;
+                    spotlight.style.width = `${Math.round(sWidth)}px`;
+                    spotlight.style.height = `${Math.round(sHeight)}px`;
+
+                    const popRect = popover.getBoundingClientRect();
+                    const popH = popRect.height || 160;
+                    const popW = Math.min(vw - margin * 2, popRect.width || 320);
+
+                    let popTop;
+                    let popLeft;
+
+                    // On desktop/tablet (>= 768px), float the tip cleanly BESIDE open sidebars so controls stay visible
+                    if (sidebarEl && vw >= 768 && typeof sidebarEl.getBoundingClientRect === 'function') {
+                        const sbRect = sidebarEl.getBoundingClientRect();
+                        if (sidebarEl.id === 'left-sidebar' && (sbRect.right + 16 + popW + margin <= vw)) {
+                            popLeft = sbRect.right + 16;
+                            popTop = Math.max(clipTop, Math.min(vh - popH - margin, sTop));
+                        } else if (sidebarEl.id === 'right-sidebar' && (sbRect.left - 16 - popW >= margin)) {
+                            popLeft = sbRect.left - popW - 16;
+                            popTop = Math.max(clipTop, Math.min(vh - popH - margin, sTop));
+                        }
+                    }
+
+                    // Fallback / mobile: place below target if space allows, otherwise above, otherwise centered
+                    if (popTop === undefined || popLeft === undefined) {
+                        popTop = sTop + sHeight + 14;
+                        if (popTop + popH + margin > vh) {
+                            const aboveTop = sTop - popH - 14;
+                            popTop = aboveTop >= margin ? aboveTop : Math.max(margin, Math.round((vh - popH) / 2));
+                        }
+                        popLeft = sLeft + (sWidth / 2) - (popW / 2);
+                        popLeft = Math.max(margin, Math.min(vw - popW - margin, popLeft));
+                    }
+
+                    popover.style.top = `${Math.round(popTop)}px`;
+                    popover.style.left = `${Math.round(popLeft)}px`;
+                    popover.style.transform = 'none';
+                    return;
+                }
             }
         }
 
@@ -578,12 +829,16 @@
         const step = tour.steps[state.stepIndex];
         if (!step) return;
 
+        clearSettleTimers();
+
         const root = ensureOverlayDOM();
         if (!root) return;
 
         if (step.sidebar) {
             applyStepSidebar(step.sidebar);
         }
+
+        applyTempReveal(step.revealContainer || null);
 
         const badge = root.querySelector('#mom-tour-badge');
         const title = root.querySelector('#mom-tour-title');
@@ -598,19 +853,25 @@
         if (backBtn) backBtn.style.display = state.stepIndex === 0 ? 'none' : 'inline-flex';
         if (nextBtn) nextBtn.textContent = isLast ? 'Done' : 'Next';
 
-        const target = resolveTargetElement(step.selector);
-        if (target && typeof target.scrollIntoView === 'function') {
-            try {
-                target.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            } catch (_) {
-                // ignore scroll errors in minimal DOMs
+        const alignAndPosition = () => {
+            if (!state.activeTourId) return;
+            const currentTour = TOURS[state.activeTourId];
+            if (!currentTour || currentTour.steps[state.stepIndex] !== step) return;
+            const target = resolveTargetElement(step.selector);
+            if (target) {
+                scrollTargetIntoContainer(target);
             }
-        }
+            positionSpotlightAndPopover();
+        };
 
-        positionSpotlightAndPopover();
-        // Re-measure after sidebar transition settles (320ms)
-        const settleTimer = setTimeout(positionSpotlightAndPopover, 330);
-        if (settleTimer && typeof settleTimer.unref === 'function') settleTimer.unref();
+        alignAndPosition();
+
+        // Re-align after sidebar CSS width/transform transitions settle (140ms & 340ms)
+        [140, 340].forEach((ms) => {
+            const tid = setTimeout(alignAndPosition, ms);
+            if (tid && typeof tid.unref === 'function') tid.unref();
+            state.settleTimers.push(tid);
+        });
     }
 
     function dismissPrayTourPrompt(recordDismissal = false) {
@@ -700,6 +961,9 @@
         const tourId = state.activeTourId;
         const tour = tourId ? TOURS[tourId] : null;
         const stepIdx = state.stepIndex;
+
+        clearSettleTimers();
+        restoreTempRevealed(null);
 
         state.activeTourId = null;
         state.stepIndex = 0;
@@ -882,6 +1146,8 @@
     function resetForTests() {
         clearTimeout(state.prayPromptTimer);
         clearTimeout(state.autoTabTimer);
+        clearSettleTimers();
+        restoreTempRevealed(null);
         state.prayPromptTimer = null;
         state.autoTabTimer = null;
         state.suppressAutoTab = false;
@@ -906,6 +1172,7 @@
         nextStep,
         prevStep,
         stopTour,
+        positionSpotlightAndPopover,
         showPrayTourPrompt,
         dismissPrayTourPrompt,
         schedulePrayTourPrompt,
