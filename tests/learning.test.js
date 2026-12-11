@@ -532,5 +532,26 @@ describe('Learning & Games Module, Interlinear Ge\'ez, and Header/Sidebar Reorga
       learning.toggleLearningMode(false);
       expect(app.buildUrlStateObject().lm).toBe(false);
     });
+
+    it('keeps liturgy prayers and Hareg ornaments hidden below Learn view across applyTheme() and sidebar toggles', () => {
+      learning.toggleLearningMode(true);
+      const prayerDisplay = document.getElementById('prayer-display');
+      expect(document.body.classList.contains('learning-mode-active')).toBe(true);
+      expect(prayerDisplay.classList.contains('hidden')).toBe(true);
+
+      // Calling applyTheme() or collapsing sidebars while on Learn tab must NOT wipe learning-mode-active or reveal prayers
+      app.applyTheme();
+      expect(document.body.classList.contains('learning-mode-active')).toBe(true);
+      expect(prayerDisplay.classList.contains('hidden')).toBe(true);
+
+      app.collapseSidebar();
+      expect(document.body.classList.contains('learning-mode-active')).toBe(true);
+      expect(prayerDisplay.classList.contains('hidden')).toBe(true);
+
+      // Verify exiting Learn Mode cleanly restores prayer display visibility
+      learning.toggleLearningMode(false);
+      expect(document.body.classList.contains('learning-mode-active')).toBe(false);
+      expect(prayerDisplay.classList.contains('hidden')).toBe(false);
+    });
   });
 });

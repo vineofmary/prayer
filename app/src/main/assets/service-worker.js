@@ -1,4 +1,4 @@
-const CACHE_NAME = 'divine-liturgy-cache-v75';
+const CACHE_NAME = 'divine-liturgy-cache-v76';
 const urlsToCache = [
   './',
   './index.html',

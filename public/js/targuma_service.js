@@ -2900,7 +2900,11 @@
         document.body.classList.toggle('targuma-mode-active', state.isActive);
         container.classList.toggle('hidden', !state.isActive);
         if (prayerDisplayEl) {
-            prayerDisplayEl.classList.toggle('hidden', state.isActive);
+            const learnActive = Boolean(
+                (window.learningService && window.learningService.isLearningMode) ||
+                document.body.classList.contains('learning-mode-active')
+            );
+            prayerDisplayEl.classList.toggle('hidden', state.isActive || learnActive);
         }
 
         document.querySelectorAll('.primary-nav-tab, .header-nav-tab, .bottom-nav-item').forEach(btn => {

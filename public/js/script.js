@@ -2418,6 +2418,7 @@ function applyRubrication(text, langKey, isFirstLanguage, chapter = null) {
 
 
 function applyTheme() {
+    const hadChromeBarsHidden = body.classList.contains('chrome-bars-hidden');
     body.className = ''; // Clear all classes first
 
     // Add theme and mode
@@ -2429,6 +2430,22 @@ function applyTheme() {
     // Preserve Scribe Mode
     if (isScribeModeActive) {
         body.classList.add('scribe-mode-active');
+    }
+
+    // Preserve active primary overlay modes (Learn / Targuma / Focused deep link / Auto-hidden chrome)
+    const isLearningOverlayActive = Boolean(window.learningService && window.learningService.isLearningMode);
+    const isTargumaOverlayActive = Boolean(window.targumaService && window.targumaService.isTargumaMode);
+    if (isLearningOverlayActive) {
+        body.classList.add('learning-mode-active');
+    }
+    if (isTargumaOverlayActive) {
+        body.classList.add('targuma-mode-active');
+    }
+    if (typeof _focusedDeepLinkTarget !== 'undefined' && _focusedDeepLinkTarget) {
+        body.classList.add('focused-deeplink-view');
+    }
+    if (hadChromeBarsHidden) {
+        body.classList.add('chrome-bars-hidden');
     }
 
     // Add language color class if active
@@ -2488,11 +2505,15 @@ function applyTheme() {
     }
 
     // Handle Traditional Vine Header (Hareg) visibility immediately
-    const showHareg = displayOptions.showHaregOrnament !== undefined ? displayOptions.showHaregOrnament : (window.innerWidth < 900);
+    const isOverlayModeActive = isLearningOverlayActive || isTargumaOverlayActive;
+    const showHareg = !isOverlayModeActive && (displayOptions.showHaregOrnament !== undefined ? displayOptions.showHaregOrnament : (window.innerWidth < 900));
     body.classList.toggle('hide-hareg-ornament', !showHareg);
     document.querySelectorAll('.hareg-ornament, .hareg-header, .hareg-footer').forEach(el => {
         el.style.display = showHareg ? '' : 'none';
     });
+    if (prayerDisplay) {
+        prayerDisplay.classList.toggle('hidden', isOverlayModeActive);
+    }
 
     // Handle Scroll Mode card borders vs minimal vertical-column-divider layout
     body.classList.toggle('scroll-card-borders', Boolean(displayOptions.showScrollCardBorders));
