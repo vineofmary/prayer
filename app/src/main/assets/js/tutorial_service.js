@@ -93,27 +93,27 @@
         },
         learn: {
             id: 'learn',
-            label: 'Learn & Sunday School',
+            label: 'Home & Learning',
             duration: '15s',
-            summary: 'Class tiers, Jeopardy & Ge\'ez study',
+            summary: 'Quick prayer presets, Games & Ge\'ez',
             requiredTab: 'learn',
             steps: [
                 {
-                    selector: '#learning-class-select',
-                    title: 'Class Tier',
-                    body: 'Pick a Sunday School class to tailor board size and difficulty.',
+                    selector: '#home-hub-pray-section, #home-hub-container',
+                    title: 'One-Tap Prayer Presets',
+                    body: 'Jump straight into Daily Prayer, Sunday Liturgy, Praise of Mary, or today\'s Psalms.',
                     sidebar: 'close'
                 },
                 {
-                    selector: '.learning-tabs-nav',
-                    title: 'Games & Ge\'ez Study',
-                    body: 'Play Jeopardy, Blitz, and Matchy, or study Ge\'ez words in Chanty.',
+                    selector: '[data-hub-tile="games"], #home-hub-learn-section',
+                    title: 'Sunday School Games',
+                    body: 'Open Jeopardy, Trivia, and Matchy tailored to each Sunday School age group.',
                     sidebar: 'close'
                 },
                 {
-                    selector: '#learning-vibe-select',
-                    title: 'Themes & Scoreboard',
-                    body: 'Switch classroom themes and track team scores below.',
+                    selector: '[data-hub-tile="geez"], [data-hub-tile="liturgy_guide"]',
+                    title: 'Ge\'ez & Liturgy Study',
+                    body: 'Explore prayers word by word in Ge\'ez, or open the Heavenly Liturgy Map & Glossary.',
                     sidebar: 'close'
                 }
             ]

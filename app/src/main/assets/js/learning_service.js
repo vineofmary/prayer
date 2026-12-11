@@ -33,8 +33,106 @@
         { name: 'Team #4', score: 0 }
     ];
 
+    const HOME_HUB_SECTIONS = [
+        {
+            id: 'pray',
+            title: 'Pray',
+            ethiopic: 'ጸሎት',
+            tiles: [
+                {
+                    id: 'daily_prayer',
+                    actionType: 'preset',
+                    presetId: 'daily_prayer',
+                    defaultTitle: 'Pray Daily Prayer',
+                    defaultSubtitle: 'ዘዘወትር ጸሎት',
+                    iconSrc: 'img/holy-trinity-icon-original-unedited.jpg',
+                    iconAlt: 'Icon of the Holy Trinity',
+                    iconFit: 'cover'
+                },
+                {
+                    id: 'sunday_liturgy',
+                    actionType: 'preset',
+                    presetId: 'sunday_liturgy',
+                    defaultTitle: "Pray This Sunday's Liturgy",
+                    defaultSubtitle: 'Divine Liturgy • ቅዳሴ',
+                    iconSrc: 'img/17th-century-kidane-mihret1-original-unedited.jpg',
+                    iconAlt: 'Icon of the Covenant of Mercy (Kidane Mihret)',
+                    iconFit: 'cover'
+                },
+                {
+                    id: 'praise_of_mary',
+                    actionType: 'preset',
+                    presetId: 'praise_of_mary',
+                    defaultTitle: 'Pray the Praise of Mary',
+                    defaultSubtitle: 'Widasé Maryam • ውዳሴ ማርያም',
+                    iconSrc: 'img/With-her-beloved-Son.png',
+                    iconAlt: 'Icon of the Virgin Mary with her beloved Son',
+                    iconFit: 'cover'
+                },
+                {
+                    id: 'yaredawi_psalter',
+                    actionType: 'preset',
+                    presetId: 'yaredawi_psalter',
+                    defaultTitle: "Pray Today's Psalms",
+                    defaultSubtitle: 'Yaredawi Psalter • መዝሙረ ዳዊት',
+                    iconSrc: 'img/14th-century-intro-to-psalms-folio5r-Ethiopic-Manuscripts-No.6-St-Catherine-Mt-Sinai.jpg',
+                    iconAlt: '14th-century Ethiopic Psalter manuscript folio',
+                    iconFit: 'cover'
+                },
+                {
+                    id: 'daily_scriptures',
+                    actionType: 'preset',
+                    presetId: 'daily_scriptures',
+                    defaultTitle: "Read Today's Scriptures",
+                    defaultSubtitle: 'Daily Lectionary • ምንባባት',
+                    iconSrc: 'img/18th-19th-century-Mary-blesses-Ephrem-Thursday2-original-unedited.jpg',
+                    iconAlt: 'Ethiopian manuscript illumination',
+                    iconFit: 'cover'
+                }
+            ]
+        },
+        {
+            id: 'learn',
+            title: 'Learn',
+            ethiopic: 'ትምህርት',
+            tiles: [
+                {
+                    id: 'games',
+                    actionType: 'subview',
+                    viewMode: 'games',
+                    defaultTitle: 'Games',
+                    defaultSubtitle: 'Jeopardy, Trivia & Matchy',
+                    iconSrc: 'img/oakland_dmkm-eotc.png',
+                    iconAlt: 'Sunday School Games emblem',
+                    iconFit: 'contain'
+                },
+                {
+                    id: 'geez',
+                    actionType: 'subview',
+                    viewMode: 'geez',
+                    defaultTitle: "Ge'ez",
+                    defaultSubtitle: 'Liturgical Interlinear Explorer',
+                    iconSrc: 'img/Mary-Blesses-Ephraim.svg',
+                    iconAlt: 'St. Ephrem blessed by Our Lady Mary',
+                    iconFit: 'contain'
+                },
+                {
+                    id: 'liturgy_guide',
+                    actionType: 'modal',
+                    modal: 'liturgy_guide',
+                    defaultTitle: 'Liturgy Guide & Glossary',
+                    defaultSubtitle: 'Heavenly Liturgy Map, 100 Words & Zaima',
+                    iconSrc: 'img/hareg-header-frame1.svg',
+                    iconAlt: '15th-century Gunda Gunde Hareg manuscript frame',
+                    iconFit: 'contain'
+                }
+            ]
+        }
+    ];
+
     const state = {
         isActive: false,
+        viewMode: 'home', // 'home' | 'games' | 'geez'
         activeTab: 'jeopardy', // 'jeopardy' | 'blitz' | 'matcher' | 'interlinear'
         selectedClassId: 'st_michael', // 'st_kirkos' | 'st_arsema' | 'st_john' | 'st_michael'
         tvProjectionMode: false,
@@ -1015,6 +1113,88 @@
         }
     }
 
+    function renderHomeHubHTML() {
+        const appBridge = (typeof window !== 'undefined' && window.__mountOfMercy) ? window.__mountOfMercy : null;
+        const dynamicMeta = (appBridge && typeof appBridge.getHomePresetMetadata === 'function')
+            ? appBridge.getHomePresetMetadata()
+            : {};
+
+        const sectionsHtml = HOME_HUB_SECTIONS.map(section => {
+            const tilesHtml = section.tiles.map(tile => {
+                const live = (tile.presetId && dynamicMeta && dynamicMeta[tile.presetId]) ? dynamicMeta[tile.presetId] : null;
+                const titleText = (live && live.title) || tile.defaultTitle;
+                const subtitleText = (live && live.subtitle) || tile.defaultSubtitle || '';
+                const fitClass = tile.iconFit === 'contain' ? 'home-hub-tile-img--contain' : 'home-hub-tile-img--cover';
+
+                return `
+                    <button type="button" class="home-hub-tile" data-hub-tile="${escapeHtml(tile.id)}" data-hub-action="${escapeHtml(tile.actionType)}">
+                        <span class="home-hub-tile-art">
+                            <img src="${escapeHtml(tile.iconSrc)}" alt="${escapeHtml(tile.iconAlt || titleText)}" class="home-hub-tile-img ${fitClass}" decoding="async" />
+                        </span>
+                        <span class="home-hub-tile-copy">
+                            <span class="home-hub-tile-title">${escapeHtml(titleText)}</span>
+                            ${subtitleText ? `<span class="home-hub-tile-subtitle">${escapeHtml(subtitleText)}</span>` : ''}
+                        </span>
+                    </button>
+                `;
+            }).join('');
+
+            return `
+                <section id="home-hub-${escapeHtml(section.id)}-section" class="home-hub-section" aria-labelledby="home-hub-heading-${escapeHtml(section.id)}">
+                    <div class="home-hub-section-header">
+                        <h2 id="home-hub-heading-${escapeHtml(section.id)}" class="home-hub-section-title">${escapeHtml(section.title)}</h2>
+                        <span class="home-hub-section-ethiopic ethiopic-label">${escapeHtml(section.ethiopic)}</span>
+                    </div>
+                    <div class="home-hub-grid">
+                        ${tilesHtml}
+                    </div>
+                </section>
+            `;
+        }).join('');
+
+        return `
+            <div class="home-hub-container" id="home-hub-container">
+                ${sectionsHtml}
+            </div>
+        `;
+    }
+
+    function bindHomeHubEvents(container) {
+        if (!container) return;
+        const allTiles = HOME_HUB_SECTIONS.flatMap(sec => sec.tiles);
+        container.querySelectorAll('[data-hub-tile]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const tileId = btn.getAttribute('data-hub-tile');
+                const tile = allTiles.find(t => t.id === tileId);
+                if (!tile) return;
+
+                if (tile.actionType === 'preset' && tile.presetId) {
+                    const appBridge = (typeof window !== 'undefined' && window.__mountOfMercy) ? window.__mountOfMercy : null;
+                    if (appBridge && typeof appBridge.applyHomePreset === 'function') {
+                        appBridge.applyHomePreset(tile.presetId);
+                    }
+                    return;
+                }
+
+                if (tile.actionType === 'subview') {
+                    openLearnSubView(tile.viewMode || 'games');
+                    return;
+                }
+
+                if (tile.actionType === 'modal' && tile.modal === 'liturgy_guide') {
+                    if (typeof window !== 'undefined' && typeof window.openLiturgyGuideModal === 'function') {
+                        window.openLiturgyGuideModal('map');
+                    } else if (typeof window !== 'undefined' && window.LITURGY_GUIDE_DATA && typeof window.LITURGY_GUIDE_DATA.openLiturgyGuideModal === 'function') {
+                        window.LITURGY_GUIDE_DATA.openLiturgyGuideModal('map');
+                    }
+                    if (window.momAnalytics) {
+                        window.momAnalytics.trackEvent('home_hub_action', { tile_id: 'liturgy_guide' });
+                    }
+                }
+            });
+        });
+    }
+
     function renderLearningView() {
         const container = ensureLearningDOM();
         if (!container) return;
@@ -1022,15 +1202,50 @@
         const lex = getLexicon();
         if (!lex) return;
 
+        const currentViewMode = state.viewMode || 'home';
+        container.setAttribute('data-view-mode', currentViewMode);
+
+        // 1. HOME HUB VIEW (Default when clicking the Home tab)
+        if (currentViewMode === 'home') {
+            container.classList.remove('tv-projection-active');
+            container.setAttribute('data-game-theme', 'default');
+            container.innerHTML = renderHomeHubHTML();
+            bindHomeHubEvents(container);
+            return;
+        }
+
+        // 2. DEDICATED GE'EZ INTERLINEAR EXPLORER SUB-VIEW
+        if (currentViewMode === 'geez') {
+            container.classList.remove('tv-projection-active');
+            container.setAttribute('data-game-theme', 'default');
+            container.innerHTML = `
+                <div class="learning-header-bar learning-subview-header">
+                    <div class="learning-header-top">
+                        <button type="button" id="learning-back-home-btn" class="learning-back-home-btn" aria-label="Back to Home">
+                            ← Home
+                        </button>
+                        <h2 class="learning-subview-title">Ge'ez <span class="ethiopic-label">ግእዝ</span></h2>
+                    </div>
+                </div>
+                <div class="learning-stage-body" id="learning-stage-body">
+                    ${renderInterlinearTab()}
+                </div>
+            `;
+            bindLearningEvents(container);
+            return;
+        }
+
+        // 3. SUNDAY SCHOOL GAMES SUB-VIEW (Jeopardy, Trivia, Matchy)
         const classMeta = getCurrentClassMeta();
         container.classList.toggle('tv-projection-active', state.tvProjectionMode);
         container.setAttribute('data-game-theme', state.gameTheme || 'default');
 
-        const allowedTabs = (classMeta && Array.isArray(classMeta.allowedTabs))
+        const classAllowedTabs = (classMeta && Array.isArray(classMeta.allowedTabs))
             ? classMeta.allowedTabs
-            : ['jeopardy', 'blitz', 'matcher', 'interlinear'];
-        if (!allowedTabs.includes(state.activeTab)) {
-            state.activeTab = allowedTabs.includes('jeopardy') ? 'jeopardy' : (allowedTabs[0] || 'blitz');
+            : ['jeopardy', 'blitz', 'matcher'];
+        const allowedGameTabs = classAllowedTabs.filter(t => t !== 'interlinear');
+        if (!allowedGameTabs.includes(state.activeTab)) {
+            state.activeTab = allowedGameTabs.includes('jeopardy') ? 'jeopardy' : (allowedGameTabs[0] || 'blitz');
         }
 
         const classOptionsHtml = lex.SUNDAY_SCHOOL_CLASSES.map(cls => {
@@ -1049,15 +1264,14 @@
             return '<option value="' + escapeHtml(th.id) + '" ' + selAttr + '>' + escapeHtml(th.label) + '</option>';
         }).join('');
 
-        const allTabs = [
+        const gameTabs = [
             { id: 'jeopardy', label: 'Jeopardy' },
             { id: 'blitz', label: 'Trivia' },
-            { id: 'matcher', label: 'Matchy' },
-            { id: 'interlinear', label: 'Chanty' }
+            { id: 'matcher', label: 'Matchy' }
         ];
 
-        const tabsNavHtml = allTabs
-            .filter(t => allowedTabs.includes(t.id))
+        const tabsNavHtml = gameTabs
+            .filter(t => allowedGameTabs.includes(t.id))
             .map(t => {
                 const activeCls = state.activeTab === t.id ? 'active' : '';
                 return '<button type="button" role="tab" class="learning-tab-btn ' + activeCls + '" data-tab="' + t.id + '">' +
@@ -1080,10 +1294,15 @@
         container.innerHTML = `
             <div class="learning-header-bar">
                 <div class="learning-header-top">
-                    <div class="learning-class-selector" role="group" aria-label="Select Age Range">
-                        <select id="learning-class-select" class="learning-select learning-class-select" aria-label="Select Age Range">
-                            ${classOptionsHtml}
-                        </select>
+                    <div class="learning-header-left-group">
+                        <button type="button" id="learning-back-home-btn" class="learning-back-home-btn" aria-label="Back to Home">
+                            ← Home
+                        </button>
+                        <div class="learning-class-selector" role="group" aria-label="Select Age Range">
+                            <select id="learning-class-select" class="learning-select learning-class-select" aria-label="Select Age Range">
+                                ${classOptionsHtml}
+                            </select>
+                        </div>
                     </div>
 
                     <div class="learning-header-actions">
@@ -1757,6 +1976,13 @@
     function bindLearningEvents(container) {
         const lex = getLexicon();
 
+        const backHomeBtn = container.querySelector('#learning-back-home-btn');
+        if (backHomeBtn) {
+            backHomeBtn.addEventListener('click', () => {
+                openHomeHub();
+            });
+        }
+
         const classSelect = container.querySelector('#learning-class-select');
         if (classSelect) {
             classSelect.value = state.selectedClassId;
@@ -2308,6 +2534,24 @@
     // ========================================================================
     // MODE TOGGLE, URL ROUTING & HEADER INTEGRATION
     // ========================================================================
+    function isHomeUrlRoute(loc) {
+        try {
+            const targetLoc = loc || (typeof window !== 'undefined' ? window.location : null);
+            if (!targetLoc) return false;
+            const pathname = String(targetLoc.pathname || '').toLowerCase();
+            if (/^\/home(\/|$)/.test(pathname)) return true;
+            const hash = String(targetLoc.hash || '').toLowerCase();
+            if (hash === '#home' || hash === '#/home' || hash.startsWith('#home?') || hash.startsWith('#/home?')) return true;
+            const search = String(targetLoc.search || '');
+            if (search) {
+                const params = new URLSearchParams(search);
+                const tabParam = (params.get('tab') || params.get('mode') || '').toLowerCase();
+                if (tabParam === 'home') return true;
+            }
+        } catch (e) {}
+        return false;
+    }
+
     function isLearnUrlRoute(loc) {
         try {
             const targetLoc = loc || (typeof window !== 'undefined' ? window.location : null);
@@ -2339,20 +2583,21 @@
             const currentPath = window.location.pathname || '/';
             const currentSearch = window.location.search || '';
             const rawHash = window.location.hash || '';
-            const cleanHash = /^#\/?learn(\?|$)/i.test(rawHash) ? '' : rawHash;
+            const cleanHash = /^#\/?(learn|home)(\?|$)/i.test(rawHash) ? '' : rawHash;
             if (isEntering) {
-                if (currentPath !== '/learn') {
-                    history.replaceState(null, null, '/learn' + currentSearch + cleanHash);
+                const targetPath = state.viewMode === 'home' ? '/home' : '/learn';
+                if (currentPath !== targetPath) {
+                    history.replaceState(null, null, targetPath + currentSearch + cleanHash);
                 }
             } else {
-                if (/^\/learn(\/|$)/i.test(currentPath) || /^#\/?learn(\?|$)/i.test(rawHash)) {
+                if (/^\/(learn|home)(\/|$)/i.test(currentPath) || /^#\/?(learn|home)(\?|$)/i.test(rawHash)) {
                     history.replaceState(null, null, '/' + currentSearch + cleanHash);
                 }
             }
         } catch (e) {}
     }
 
-    function openLearnFromUrlRoute(preferredSubTab) {
+    function dismissSplashForDirectRoute() {
         try {
             const splashScreen = document.getElementById('splash-screen');
             const appContainer = document.getElementById('app-container');
@@ -2362,19 +2607,96 @@
                 sessionStorage.setItem('splashShown', 'true');
             }
         } catch (e) {}
+    }
+
+    function openHomeHub() {
+        dismissSplashForDirectRoute();
+        state.viewMode = 'home';
+        if (!state.isActive) {
+            toggleLearningMode(true, { keepViewMode: true });
+        } else {
+            syncLearnUrlState(true);
+            renderLearningView();
+            if (typeof window !== 'undefined' && typeof window.syncStateToUrl === 'function') {
+                window.syncStateToUrl();
+            }
+            if (typeof window !== 'undefined' && typeof window.scrollTo === 'function') {
+                window.scrollTo(0, 0);
+            }
+        }
+    }
+
+    function openLearnSubView(mode, preferredTab) {
+        const targetMode = mode === 'geez' ? 'geez' : 'games';
+        loadLearningSettings();
+        state.viewMode = targetMode;
+        if (targetMode === 'geez') {
+            state.activeTab = 'interlinear';
+        } else {
+            const validGameTabs = ['jeopardy', 'blitz', 'matcher'];
+            if (preferredTab && validGameTabs.includes(preferredTab)) {
+                state.activeTab = preferredTab;
+            } else if (!validGameTabs.includes(state.activeTab)) {
+                state.activeTab = 'jeopardy';
+            }
+        }
+        saveLearningSettings();
+
+        if (!state.isActive) {
+            toggleLearningMode(true, { keepViewMode: true });
+        } else {
+            if (!state.matcherCards || !state.matcherCards.left || state.matcherCards.left.length === 0) {
+                initMatcherRound();
+            }
+            if (!state.jeopardyBoard || state.jeopardyBoard.length === 0) {
+                buildProceduralJeopardyBoard();
+            }
+            if (!state.blitzQueue || state.blitzQueue.length === 0) {
+                initBlitzQueue();
+            }
+            syncLearnUrlState(true);
+            renderLearningView();
+            if (typeof window !== 'undefined' && typeof window.syncStateToUrl === 'function') {
+                window.syncStateToUrl();
+            }
+            if (window.momAnalytics) {
+                window.momAnalytics.trackEvent('learn_activity_used', {
+                    class_tier: state.selectedClassId,
+                    activity_tab: targetMode === 'geez' ? 'interlinear' : (state.activeTab || 'jeopardy'),
+                    action: 'open_subview'
+                });
+            }
+            if (typeof window !== 'undefined' && typeof window.scrollTo === 'function') {
+                window.scrollTo(0, 0);
+            }
+        }
+    }
+
+    function openLearnFromUrlRoute(preferredSubTab) {
+        dismissSplashForDirectRoute();
+
+        if (preferredSubTab === 'home') {
+            openHomeHub();
+            return;
+        }
+        if (preferredSubTab === 'interlinear' || preferredSubTab === 'geez') {
+            openLearnSubView('geez');
+            return;
+        }
 
         loadLearningSettings();
-        const validSubTabs = ['jeopardy', 'blitz', 'matcher', 'interlinear'];
-        state.activeTab = (preferredSubTab && validSubTabs.includes(preferredSubTab)) ? preferredSubTab : 'jeopardy';
+        const validGameTabs = ['jeopardy', 'blitz', 'matcher'];
+        state.viewMode = 'games';
+        state.activeTab = (preferredSubTab && validGameTabs.includes(preferredSubTab)) ? preferredSubTab : 'jeopardy';
         if (state.activeTab === 'jeopardy' && state.selectedClassId === 'st_kirkos') {
             state.selectedClassId = 'st_michael';
         }
         saveLearningSettings();
         state.jeopardyBoard = [];
-        toggleLearningMode(true);
+        toggleLearningMode(true, { keepViewMode: true });
     }
 
-    function toggleLearningMode(forceState) {
+    function toggleLearningMode(forceState, options = {}) {
         loadLearningSettings();
         const container = ensureLearningDOM();
         if (!container) return;
@@ -2383,6 +2705,12 @@
         state.isActive = nextActive;
 
         if (state.isActive) {
+            if (!options.keepViewMode) {
+                state.viewMode = 'home';
+            }
+            if (typeof window !== 'undefined' && window.__mountOfMercy && typeof window.__mountOfMercy.dismissPresetToast === 'function') {
+                window.__mountOfMercy.dismissPresetToast();
+            }
             if (typeof window.toggleTargumaMode === 'function') {
                 window.toggleTargumaMode(false);
             }
@@ -2449,7 +2777,7 @@
             if (window.momAnalytics) {
                 window.momAnalytics.trackEvent('learn_activity_used', {
                     class_tier: state.selectedClassId,
-                    activity_tab: state.activeTab || 'jeopardy',
+                    activity_tab: state.viewMode === 'home' ? 'home' : (state.viewMode === 'geez' ? 'interlinear' : (state.activeTab || 'jeopardy')),
                     action: 'open'
                 });
             }
@@ -2467,28 +2795,36 @@
         if (headerBtn && !headerBtn.dataset.learningBound && !headerBtn.classList.contains('primary-nav-tab') && !headerBtn.classList.contains('header-nav-tab')) {
             headerBtn.dataset.learningBound = 'true';
             headerBtn.addEventListener('click', () => {
-                toggleLearningMode();
+                openHomeHub();
             });
         }
         if (typeof window !== 'undefined' && !window._momLearnRouteListenersBound) {
             window._momLearnRouteListenersBound = true;
             const handleRouteChange = () => {
-                if (isLearnUrlRoute()) {
+                if (isHomeUrlRoute()) {
+                    openHomeHub();
+                } else if (isLearnUrlRoute()) {
                     openLearnFromUrlRoute();
                 }
             };
             window.addEventListener('popstate', handleRouteChange);
             window.addEventListener('hashchange', handleRouteChange);
         }
-        if (isLearnUrlRoute()) {
+        if (isHomeUrlRoute()) {
+            openHomeHub();
+        } else if (isLearnUrlRoute()) {
             openLearnFromUrlRoute();
         }
     }
 
     const LearningServiceAPI = {
+        HOME_HUB_SECTIONS,
         get isLearningMode() { return state.isActive; },
         exitLearningMode: () => toggleLearningMode(false),
         toggleLearningMode,
+        openHomeHub,
+        openLearnSubView,
+        isHomeUrlRoute,
         isLearnUrlRoute,
         openLearnFromUrlRoute,
         syncLearnUrlState,

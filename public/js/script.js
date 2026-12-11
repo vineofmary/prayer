@@ -2620,9 +2620,15 @@ function buildUrlStateObject(forShortLink = false) {
         cs: forShortLink ? {} : serializeCollapsedSections(),
         ac: forShortLink ? true : areAllSectionsCollapsed,
         lm: Boolean(window.learningService && window.learningService.isLearningMode),
-        lt: (window.learningService && typeof window.learningService.getState === 'function' && window.learningService.getState())
-            ? window.learningService.getState().activeTab
-            : undefined
+        lt: (() => {
+            const ls = window.learningService && typeof window.learningService.getState === 'function'
+                ? window.learningService.getState()
+                : null;
+            if (!ls) return undefined;
+            if (ls.viewMode === 'home') return 'home';
+            if (ls.viewMode === 'geez') return 'interlinear';
+            return ls.activeTab;
+        })()
     };
 }
 
@@ -4626,6 +4632,317 @@ function getLiturgyTabDefaultProfile() {
     };
 }
 
+function getUpcomingSundayDate(baseDate = new Date()) {
+    const base = (baseDate instanceof Date && !isNaN(baseDate.getTime())) ? new Date(baseDate.getTime()) : new Date();
+    const dow = base.getDay();
+    if (dow === 0) {
+        return { date: base, isToday: true };
+    }
+    const daysUntilSunday = 7 - dow;
+    const target = new Date(base.getFullYear(), base.getMonth(), base.getDate() + daysUntilSunday, 9, 0, 0, 0);
+    return { date: target, isToday: false };
+}
+
+function getYaredawiPsalterScheduleForDate(dateObj = new Date()) {
+    const d = (dateObj instanceof Date && !isNaN(dateObj.getTime())) ? dateObj : new Date();
+    const dow = d.getDay();
+    const map = [
+        { dayKey: 'sunday', dayName: 'Sunday', rangeLabel: '15 Songs of the Prophets' },
+        { dayKey: 'monday', dayName: 'Monday', rangeLabel: 'Psalms 1–30' },
+        { dayKey: 'tuesday', dayName: 'Tuesday', rangeLabel: 'Psalms 31–60' },
+        { dayKey: 'wednesday', dayName: 'Wednesday', rangeLabel: 'Psalms 61–80' },
+        { dayKey: 'thursday', dayName: 'Thursday', rangeLabel: 'Psalms 81–110' },
+        { dayKey: 'friday', dayName: 'Friday', rangeLabel: 'Psalms 111–130' },
+        { dayKey: 'saturday', dayName: 'Saturday', rangeLabel: 'Psalms 131–150 & Song of Songs' }
+    ];
+    const meta = map[dow] || map[1];
+    const combo = (typeof PSALM_COMBINATIONS !== 'undefined' && PSALM_COMBINATIONS[meta.dayKey]) || {};
+    return {
+        dayKey: meta.dayKey,
+        dayName: meta.dayName,
+        rangeLabel: meta.rangeLabel,
+        psalms: Array.isArray(combo.psalms) ? [...combo.psalms] : [],
+        prophetSongs: Array.isArray(combo.prophetSongs) ? [...combo.prophetSongs] : []
+    };
+}
+
+function getHomePresetMetadata(baseDate = new Date()) {
+    const now = (baseDate instanceof Date && !isNaN(baseDate.getTime())) ? baseDate : new Date();
+    const sunInfo = getUpcomingSundayDate(now);
+    const sunEth = computeEthiopianDate(sunInfo.date, { civilDateOnly: true });
+    const monthNamesShort = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const sunGreg = `Sun, ${monthNamesShort[sunInfo.date.getMonth()]} ${sunInfo.date.getDate()}`;
+    const todayEth = computeEthiopianDate(now);
+    const litDay = getSeatatLiturgicalDay(now);
+    const yaredawi = getYaredawiPsalterScheduleForDate(now);
+    const periodLabel = now.getHours() >= 17 ? 'Sunset Lectionary' : 'Morning Lectionary';
+
+    return {
+        daily_prayer: {
+            title: 'Pray Daily Prayer',
+            subtitle: 'ዘዘወትር ጸሎት'
+        },
+        sunday_liturgy: {
+            title: sunInfo.isToday ? "Pray Today's Liturgy" : "Pray This Sunday's Liturgy",
+            subtitle: `${sunGreg} • ${sunEth.monthName} ${sunEth.ethDay}`,
+            isTodaySunday: sunInfo.isToday,
+            targetDate: sunInfo.date
+        },
+        praise_of_mary: {
+            title: 'Pray the Praise of Mary',
+            subtitle: `${litDay} • Widasé Maryam`,
+            litDay
+        },
+        yaredawi_psalter: {
+            title: "Pray Today's Psalms",
+            subtitle: `${yaredawi.dayName} • ${yaredawi.rangeLabel}`,
+            schedule: yaredawi
+        },
+        daily_scriptures: {
+            title: "Read Today's Scriptures",
+            subtitle: `${periodLabel} • ${todayEth.monthName} ${todayEth.ethDay}`
+        }
+    };
+}
+
+function applyHomePreset(presetId, options = {}) {
+    const validIds = ['daily_prayer', 'sunday_liturgy', 'praise_of_mary', 'yaredawi_psalter', 'daily_scriptures'];
+    if (!validIds.includes(presetId)) return false;
+
+    const baseDate = options.baseDate ? new Date(options.baseDate) : new Date();
+    const meta = getHomePresetMetadata(baseDate);
+
+    // Clear focused deep-link view and close overlays
+    if (_focusedDeepLinkTarget) {
+        _focusedDeepLinkTarget = null;
+        _focusedViewInitialScrolled = false;
+        _preserveCleanDeepLinkUrl = false;
+        if (typeof document !== 'undefined' && document.body) {
+            document.body.classList.remove('focused-deeplink-view');
+        }
+    }
+    if (window.learningService && window.learningService.isLearningMode && typeof window.learningService.exitLearningMode === 'function') {
+        window.learningService.exitLearningMode();
+    }
+    if (window.targumaService && window.targumaService.isTargumaMode && typeof window.targumaService.exitTargumaMode === 'function') {
+        window.targumaService.exitTargumaMode();
+    }
+    if (header && header.classList.contains('search-active')) {
+        closeSearch(true);
+    }
+
+    let targetTab = 'pray';
+    let profile = null;
+    let toastMessage = '';
+
+    if (presetId === 'daily_prayer') {
+        clearCustomDateTimeOverride({ render: false });
+        const computed = getDefaultKidaseRefsAndAnaphoraForDate(getEffectiveDate(), 0);
+        targetTab = 'pray';
+        profile = {
+            showDailyPrayer: true,
+            selectedWidaseMaryamDay: 'None',
+            showGateOfLight: false,
+            showYewediswaMelaekt: false,
+            selectedPsalms: [],
+            selectedPsalmVerseRanges: {},
+            selectedProphetSongs: [],
+            showDailyLectionary: false,
+            showSeatatReadings: false,
+            selectedSeatatLectionaryDay: getSeatatLiturgicalDay(getEffectiveDate()),
+            showVespers: false,
+            showPrepPsalms: false,
+            showMatins: false,
+            isKidaseModeActive: false,
+            showAnaphora: false,
+            selectedAnaphora: computed.anaphoraKey || 'apostles',
+            selectedMiracleId: 'none',
+            showSupplications: false,
+            showGeezPhoneticChants: false,
+            areAllSectionsCollapsed: false,
+            collapsedSections: {
+                "Daily Prayer | ዘዘወትር ጸሎት": false
+            }
+        };
+        toastMessage = 'Preset: Daily Prayer';
+    } else if (presetId === 'sunday_liturgy') {
+        const sunInfo = getUpcomingSundayDate(baseDate);
+        if (sunInfo.isToday) {
+            clearCustomDateTimeOverride({ render: false });
+        } else {
+            setCustomDateTimeOverride(sunInfo.date, { render: false });
+        }
+        targetTab = 'liturgy';
+        const litDefault = getLiturgyTabDefaultProfile();
+        litDefault.areAllSectionsCollapsed = false;
+        litDefault.collapsedSections["Before Liturgy | ዘቅድመ ቅዳሴ"] = true;
+        litDefault.collapsedSections["<i>Matins</i> — Morning Prayer | ጸሎተ ነግህ"] = true;
+        litDefault.collapsedSections["<i>Ḳidasé</i> — Liturgy | ቅዳሴ"] = false;
+        litDefault.collapsedSections["<i>Ḳidasé</i> — Liturgy | ቅዳሴ::→ Order of the Liturgy | ሥርዓተ ቅዳሴ"] = false;
+        litDefault.collapsedSections["→ Order of the Liturgy | ሥርዓተ ቅዳሴ"] = false;
+        profile = litDefault;
+        toastMessage = sunInfo.isToday
+            ? `Preset: Today's Liturgy (${meta.sunday_liturgy.subtitle})`
+            : `Preset: This Sunday's Liturgy (${meta.sunday_liturgy.subtitle})`;
+    } else if (presetId === 'praise_of_mary') {
+        clearCustomDateTimeOverride({ render: false });
+        const litDay = meta.praise_of_mary.litDay || getSeatatLiturgicalDay(baseDate);
+        const computed = getDefaultKidaseRefsAndAnaphoraForDate(getEffectiveDate(), 0);
+        targetTab = 'pray';
+        profile = {
+            showDailyPrayer: false,
+            selectedWidaseMaryamDay: litDay,
+            showGateOfLight: litDay === 'Sunday',
+            showYewediswaMelaekt: true,
+            selectedPsalms: [],
+            selectedPsalmVerseRanges: {},
+            selectedProphetSongs: [],
+            showDailyLectionary: false,
+            showSeatatReadings: false,
+            selectedSeatatLectionaryDay: litDay,
+            showVespers: false,
+            showPrepPsalms: false,
+            showMatins: false,
+            isKidaseModeActive: false,
+            showAnaphora: false,
+            selectedAnaphora: computed.anaphoraKey || 'apostles',
+            selectedMiracleId: 'none',
+            showSupplications: false,
+            showGeezPhoneticChants: false,
+            areAllSectionsCollapsed: false,
+            collapsedSections: {
+                "<i>Theotokia</i> — The Praises of the Mother of God": false,
+                "→ Prayer of Saint Ephraim: The Praises of Mary | ውዳሴ ማርያም": false
+            }
+        };
+        toastMessage = `Preset: ${litDay} Praise of Mary`;
+    } else if (presetId === 'yaredawi_psalter') {
+        clearCustomDateTimeOverride({ render: false });
+        const sched = meta.yaredawi_psalter.schedule || getYaredawiPsalterScheduleForDate(baseDate);
+        const computed = getDefaultKidaseRefsAndAnaphoraForDate(getEffectiveDate(), 0);
+        targetTab = 'pray';
+        const psCollapsed = {
+            "Psalms & Songs of the Prophets": false,
+            "Psalms | መዝሙር ዘዳዊት": false,
+            "Songs of the Prophets | መኃልየ ነቢያት": false
+        };
+        if (sched.psalms.length > 0) {
+            const firstNum = sched.psalms[0];
+            psCollapsed[`→ Psalm ${firstNum} | መዝሙር ዘዳዊት ${toGeez(firstNum)}`] = false;
+        }
+        profile = {
+            showDailyPrayer: false,
+            selectedWidaseMaryamDay: 'None',
+            showGateOfLight: false,
+            showYewediswaMelaekt: false,
+            selectedPsalms: [...sched.psalms],
+            selectedPsalmVerseRanges: {},
+            selectedProphetSongs: [...sched.prophetSongs],
+            showDailyLectionary: false,
+            showSeatatReadings: false,
+            selectedSeatatLectionaryDay: getSeatatLiturgicalDay(getEffectiveDate()),
+            showVespers: false,
+            showPrepPsalms: false,
+            showMatins: false,
+            isKidaseModeActive: false,
+            showAnaphora: false,
+            selectedAnaphora: computed.anaphoraKey || 'apostles',
+            selectedMiracleId: 'none',
+            showSupplications: false,
+            showGeezPhoneticChants: false,
+            areAllSectionsCollapsed: false,
+            collapsedSections: psCollapsed
+        };
+        toastMessage = `Preset: ${sched.dayName} Yaredawi Psalter (${sched.rangeLabel})`;
+    } else if (presetId === 'daily_scriptures') {
+        clearCustomDateTimeOverride({ render: false });
+        dailyLectionaryPeriodOverride = null;
+        dailyLectionaryDayOffset = 0;
+        const computed = getDefaultKidaseRefsAndAnaphoraForDate(getEffectiveDate(), 0);
+        targetTab = 'pray';
+        profile = {
+            showDailyPrayer: false,
+            selectedWidaseMaryamDay: 'None',
+            showGateOfLight: false,
+            showYewediswaMelaekt: false,
+            selectedPsalms: [],
+            selectedPsalmVerseRanges: {},
+            selectedProphetSongs: [],
+            showDailyLectionary: true,
+            showSeatatReadings: false,
+            selectedSeatatLectionaryDay: getSeatatLiturgicalDay(getEffectiveDate()),
+            showVespers: false,
+            showPrepPsalms: false,
+            showMatins: false,
+            isKidaseModeActive: false,
+            showAnaphora: false,
+            selectedAnaphora: computed.anaphoraKey || 'apostles',
+            selectedMiracleId: 'none',
+            showSupplications: false,
+            showGeezPhoneticChants: false,
+            areAllSectionsCollapsed: false,
+            collapsedSections: {
+                "Daily Scripture Readings": false,
+                "Morning Readings | ምንባባት ዘነግህ": false,
+                "Sunset Readings | ምንባባት ዘሠርክ": false,
+                "Daily Readings | ምንባባት ዘለለዕለቱ": false
+            }
+        };
+        toastMessage = `Preset: Today's Scriptures (${meta.daily_scriptures.subtitle})`;
+    }
+
+    showTeklil = false;
+    activePrimaryTab = targetTab;
+    localStorage.setItem('activePrimaryTab', activePrimaryTab);
+
+    if (targetTab === 'pray') {
+        prayTabProfile = profile;
+        localStorage.setItem('prayTabProfile', JSON.stringify(prayTabProfile));
+    } else {
+        liturgyTabProfile = profile;
+        localStorage.setItem('liturgyTabProfile', JSON.stringify(liturgyTabProfile));
+    }
+
+    applyTabProfile(profile);
+    updatePrimaryNavTabsUI();
+    saveSettings();
+
+    // Suppress duplicate generic toast from renderPrayers; show tailored preset toast instead
+    _lastPresetToastShownKey = `home_preset|${presetId}|${Date.now()}`;
+    renderPrayers();
+
+    // Ensure inner Praise of Mary day sub-section or first Prophet Song on Sunday opens immediately
+    if (presetId === 'praise_of_mary' && prayerDisplay) {
+        const litDay = meta.praise_of_mary.litDay || '';
+        prayerDisplay.querySelectorAll('.section-title.collapsible.collapsed').forEach((hdr) => {
+            const txt = (hdr.textContent || '');
+            if (txt.includes('Praises of Mary') || (litDay && txt.includes(litDay))) {
+                hdr.click();
+            }
+        });
+    } else if (presetId === 'yaredawi_psalter' && prayerDisplay && meta.yaredawi_psalter.schedule.psalms.length === 0) {
+        const firstSongHdr = prayerDisplay.querySelector('.section-title.sub-section-title.collapsible.collapsed');
+        if (firstSongHdr) firstSongHdr.click();
+    }
+
+    if (toastMessage && displayOptions.presentationMode !== 'slides') {
+        showPresetToast(toastMessage, 4500);
+    }
+
+    if (typeof window.scrollTo === 'function') {
+        window.scrollTo({ top: 0, behavior: 'auto' });
+    }
+
+    if (window.momAnalytics) {
+        window.momAnalytics.trackEvent('home_preset_selected', {
+            preset_id: presetId,
+            target_tab: targetTab
+        });
+    }
+
+    return true;
+}
+
 function captureCurrentTabProfile() {
     return {
         showDailyPrayer: displayOptions.showDailyPrayer,
@@ -4846,12 +5163,18 @@ function switchPrimaryTab(tabName) {
         if (header && header.classList.contains('search-active')) {
             closeSearch(true);
         }
-        if (window.learningService && typeof window.learningService.toggleLearningMode === 'function') {
-            window.learningService.toggleLearningMode();
+        const wasAlreadyLearn = !!(window.learningService && window.learningService.isLearningMode);
+        if (window.learningService && typeof window.learningService.openHomeHub === 'function') {
+            window.learningService.openHomeHub();
+        } else if (window.learningService && typeof window.learningService.toggleLearningMode === 'function') {
+            window.learningService.toggleLearningMode(true);
         }
         const isLearnActive = !!(window.learningService && window.learningService.isLearningMode);
         updatePrimaryNavTabsUI(isLearnActive ? 'learn' : activePrimaryTab);
-        if (isLearnActive && window.momAnalytics) {
+        if (wasAlreadyLearn && typeof window.scrollTo === 'function') {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        if (isLearnActive && !wasAlreadyLearn && window.momAnalytics) {
             window.momAnalytics.trackEvent('tab_switch', {
                 tab_name: 'learn',
                 previous_tab: previousTab
@@ -10008,7 +10331,11 @@ function dismissPresetToast() {
 
 function showPresetToast(message, durationMs = 5000) {
     if (typeof document === 'undefined' || !document.body || !message) return;
-    if (displayOptions && displayOptions.presentationMode === 'slides') {
+    if (
+        (displayOptions && displayOptions.presentationMode === 'slides') ||
+        document.body.classList.contains('learning-mode-active') ||
+        document.body.classList.contains('targuma-mode-active')
+    ) {
         dismissPresetToast();
         return;
     }
@@ -18859,6 +19186,10 @@ const appCoreExports = {
     setDeferredPwaInstallPrompt: (evt) => { _deferredPwaInstallPrompt = evt; },
     hasDeferredPwaInstallPrompt,
     triggerNativePwaInstall,
+    getUpcomingSundayDate,
+    getYaredawiPsalterScheduleForDate,
+    getHomePresetMetadata,
+    applyHomePreset,
     getDisplayedLanguages: () => ({ ...displayedLanguages }),
     findDeepLinkTargetCard,
     applyDeepLinkNavigation,
@@ -18881,6 +19212,9 @@ const appCoreExports = {
         currentSlideIndex,
         areAllSectionsCollapsed,
         collapsedSections: JSON.parse(JSON.stringify(collapsedSections || {})),
+        showDailyPrayer: Boolean(displayOptions && displayOptions.showDailyPrayer),
+        showGateOfLight: Boolean(displayOptions && displayOptions.showGateOfLight),
+        showYewediswaMelaekt: Boolean(displayOptions && displayOptions.showYewediswaMelaekt),
         isKidaseModeActive,
         showMatins,
         showVespers,
@@ -18896,7 +19230,8 @@ const appCoreExports = {
         selectedTypicalPsalmIds: { ...(selectedTypicalPsalmIds || {}) },
         readingTranslationOverrides: JSON.parse(JSON.stringify(readingTranslationOverrides || {})),
         selectedPsalms: Array.isArray(selectedPsalms) ? [...selectedPsalms] : [],
-        selectedPsalmVerseRanges: selectedPsalmVerseRanges ? JSON.parse(JSON.stringify(selectedPsalmVerseRanges)) : {}
+        selectedPsalmVerseRanges: selectedPsalmVerseRanges ? JSON.parse(JSON.stringify(selectedPsalmVerseRanges)) : {},
+        selectedProphetSongs: Array.isArray(selectedProphetSongs) ? [...selectedProphetSongs] : []
     })
 };
 

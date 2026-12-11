@@ -44,11 +44,11 @@ export const App: React.FC = () => {
             <span className="bottom-nav-label">Liturgy</span>
           </button>
 
-          <button type="button" id="bottom-nav-learn" className="bottom-nav-item primary-nav-tab" data-nav-tab="learn" aria-label="Learn">
+          <button type="button" id="bottom-nav-learn" className="bottom-nav-item primary-nav-tab" data-nav-tab="learn" aria-label="Home">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="22px" height="22px">
               <path d="M18 12.22V9l-5-2.5V5h2V3h-2V1h-2v2H9v2h2v1.5L6 9v3.22L2 14v8h8v-5h4v5h8v-8l-4-1.78zM12 13.5c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z" />
             </svg>
-            <span className="bottom-nav-label">Learn</span>
+            <span className="bottom-nav-label">Home</span>
           </button>
 
           <button type="button" id="bottom-nav-targuma" className="bottom-nav-item primary-nav-tab" data-nav-tab="targuma" aria-label="Targuma">

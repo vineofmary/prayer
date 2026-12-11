@@ -26,10 +26,10 @@ describe('Learning & Games Module, Interlinear Ge\'ez, and Header/Sidebar Reorga
   });
 
   describe('Top Bar & Left Settings Panel Reorganization', () => {
-    it('places the text-only Learn tab button (#learning-mode-toggle-header) in the top header actions and hamburger icon on #prayers-panel-toggle', () => {
+    it('places the text-only Home tab button (#learning-mode-toggle-header) in the top header actions and hamburger icon on #prayers-panel-toggle', () => {
       const headerBtn = document.querySelector('.header-actions #learning-mode-toggle-header');
       expect(headerBtn).not.toBeNull();
-      expect(headerBtn.textContent.trim()).toBe('Learn');
+      expect(headerBtn.textContent.trim()).toBe('Home');
       expect(headerBtn.querySelector('svg')).toBeNull();
 
       const rightMenuBtn = document.getElementById('prayers-panel-toggle');
@@ -192,7 +192,7 @@ describe('Learning & Games Module, Interlinear Ge\'ez, and Header/Sidebar Reorga
         }
       }
 
-      learning.toggleLearningMode(true);
+      learning.openLearnSubView('games', 'jeopardy');
       const learningView = document.getElementById('learning-view');
       const state = learning.getState();
       state.selectedClassId = 'st_michael';
@@ -238,11 +238,16 @@ describe('Learning & Games Module, Interlinear Ge\'ez, and Header/Sidebar Reorga
   });
 
   describe('Refined Learning Games UI, Mascot, Themes, Scoreboard, and Tab Filtering', () => {
-    it('removes Learning Games title, shows Oakland plushy mascot with squish animation, and uses compact class dropdown', () => {
-      learning.toggleLearningMode(true);
+    it('shows Games sub-view with Back to Home button, compact class dropdown, and 3 game tabs (Jeopardy, Trivia, Matchy)', () => {
+      learning.openLearnSubView('games', 'jeopardy');
       const learningView = document.getElementById('learning-view');
       expect(learningView).not.toBeNull();
       expect(learningView.classList.contains('hidden')).toBe(false);
+
+      // Back to Home pill is present in Games sub-view
+      const backBtn = learningView.querySelector('#learning-back-home-btn');
+      expect(backBtn).not.toBeNull();
+      expect(backBtn.textContent).toContain('Home');
 
       // No "Learning Games" title or Ge'ez badge
       expect(learningView.querySelector('.learning-title')).toBeNull();
@@ -273,13 +278,14 @@ describe('Learning & Games Module, Interlinear Ge\'ez, and Header/Sidebar Reorga
       expect(learningView.querySelector('#learning-tv-toggle-btn')).toBeNull();
 
       const state = learning.getState();
+      expect(state.viewMode).toBe('games');
       expect(state.selectedClassId).toBe('st_michael');
       expect(state.activeTab).toBe('jeopardy');
 
-      // Hides Kidase Order tab across all classes and places Jeopardy first
+      // Games sub-view shows Jeopardy, Trivia, Matchy (Ge'ez is now its own dedicated Home tile)
       const tabBtns = Array.from(learningView.querySelectorAll('.learning-tab-btn'));
       const labels = tabBtns.map(btn => btn.querySelector('.tab-label').textContent);
-      expect(labels).toEqual(['Jeopardy', 'Trivia', 'Matchy', 'Chanty']);
+      expect(labels).toEqual(['Jeopardy', 'Trivia', 'Matchy']);
 
       // Switch to Trivia tab to verify button copy updates: "Reveal Clue" and "Next →"
       const blitzTabBtn = learningView.querySelector('.learning-tab-btn[data-tab="blitz"]');
@@ -292,10 +298,10 @@ describe('Learning & Games Module, Interlinear Ge\'ez, and Header/Sidebar Reorga
       expect(nextBtn.textContent).toBe('Next →');
     });
 
-    it('filters available tabs based on selected Sunday school class via dropdown', () => {
+    it('filters available game tabs based on selected Sunday school class via dropdown', () => {
       const learningView = document.getElementById('learning-view');
 
-      // Select St. Kirkos' Kids (Under 7): only Trivia and Match It should be visible
+      // Select St. Kirkos' Kids (Under 7): only Trivia and Matchy should be visible
       let classSelect = learningView.querySelector('#learning-class-select');
       classSelect.value = 'st_kirkos';
       classSelect.dispatchEvent(new Event('change'));
@@ -319,13 +325,13 @@ describe('Learning & Games Module, Interlinear Ge\'ez, and Header/Sidebar Reorga
       tabIds = tabBtns.map(btn => btn.getAttribute('data-tab'));
       expect(tabIds).toEqual(['jeopardy', 'blitz', 'matcher']);
 
-      // Return to St. Michael's Kids (13+): Jeopardy, Trivia, Matchy, Chanty
+      // Return to St. Michael's Kids (13+): Jeopardy, Trivia, Matchy
       classSelect = learningView.querySelector('#learning-class-select');
       classSelect.value = 'st_michael';
       classSelect.dispatchEvent(new Event('change'));
       tabBtns = Array.from(learningView.querySelectorAll('.learning-tab-btn'));
       tabIds = tabBtns.map(btn => btn.getAttribute('data-tab'));
-      expect(tabIds).toEqual(['jeopardy', 'blitz', 'matcher', 'interlinear']);
+      expect(tabIds).toEqual(['jeopardy', 'blitz', 'matcher']);
     });
 
     it('renders team scoreboard below stage body with default 2 teams and "Your Turn" badge', () => {
@@ -372,12 +378,11 @@ describe('Learning & Games Module, Interlinear Ge\'ez, and Header/Sidebar Reorga
       expect(learningView.textContent).not.toContain('Moves:');
     });
 
-    it('renders Ge\'ez Reader in BibleHub inline order (phonetic top, Ge\'ez second) with Note at bottom', () => {
+    it('renders Ge\'ez Reader directly via its dedicated sub-view in BibleHub inline order (phonetic top, Ge\'ez second) with Note at bottom', () => {
+      learning.openLearnSubView('geez');
       const learningView = document.getElementById('learning-view');
-
-      // Switch to Ge'ez Reader tab
-      const readerTabBtn = learningView.querySelector('[data-tab="interlinear"]');
-      readerTabBtn.click();
+      expect(learning.getState().viewMode).toBe('geez');
+      expect(learningView.querySelector('#learning-back-home-btn')).not.toBeNull();
 
       // Drawer should initially not be in DOM
       expect(document.getElementById('interlinear-inspector-card')).toBeNull();
@@ -409,6 +414,7 @@ describe('Learning & Games Module, Interlinear Ge\'ez, and Header/Sidebar Reorga
     });
 
     it('supports configurable Game Mode vibes and celebratory answer animations', () => {
+      learning.openLearnSubView('games', 'jeopardy');
       const learningView = document.getElementById('learning-view');
       const vibeSelect = learningView.querySelector('#learning-vibe-select');
       expect(vibeSelect).not.toBeNull();
@@ -548,10 +554,208 @@ describe('Learning & Games Module, Interlinear Ge\'ez, and Header/Sidebar Reorga
       expect(document.body.classList.contains('learning-mode-active')).toBe(true);
       expect(prayerDisplay.classList.contains('hidden')).toBe(true);
 
+      // Background preset toast must NOT appear over Home Hub / Games / Ge'ez overlays
+      app.showPresetToast('Preset for Prayer: Daily Prayer', 5000);
+      const toastEl = document.getElementById('preset-toast-popup');
+      expect(toastEl ? toastEl.classList.contains('show') : false).toBe(false);
+
       // Verify exiting Learn Mode cleanly restores prayer display visibility
       learning.toggleLearningMode(false);
       expect(document.body.classList.contains('learning-mode-active')).toBe(false);
       expect(prayerDisplay.classList.contains('hidden')).toBe(false);
     });
   });
+
+  describe('Home Hub Launchpad, Prayer Presets & Sub-View Navigation', () => {
+    it('opens to the Home Hub by default with Pray (5 tiles) and Learn (3 tiles) sections backed by real manuscript artwork', () => {
+      learning.openHomeHub();
+      const learningView = document.getElementById('learning-view');
+      expect(learning.isLearningMode).toBe(true);
+      expect(learning.getState().viewMode).toBe('home');
+      expect(learningView.getAttribute('data-view-mode')).toBe('home');
+      expect(learningView.getAttribute('data-game-theme')).toBe('default');
+
+      const praySection = learningView.querySelector('#home-hub-pray-section');
+      const learnSection = learningView.querySelector('#home-hub-learn-section');
+      expect(praySection).not.toBeNull();
+      expect(learnSection).not.toBeNull();
+
+      const prayTiles = Array.from(praySection.querySelectorAll('[data-hub-tile]'));
+      expect(prayTiles.map(el => el.getAttribute('data-hub-tile'))).toEqual([
+        'daily_prayer',
+        'sunday_liturgy',
+        'praise_of_mary',
+        'yaredawi_psalter',
+        'daily_scriptures'
+      ]);
+
+      const learnTiles = Array.from(learnSection.querySelectorAll('[data-hub-tile]'));
+      expect(learnTiles.map(el => el.getAttribute('data-hub-tile'))).toEqual([
+        'games',
+        'geez',
+        'liturgy_guide'
+      ]);
+
+      // Every tile icon path in HOME_HUB_SECTIONS must exist on disk in public/ and app/src/main/assets/
+      for (const sec of learning.HOME_HUB_SECTIONS) {
+        for (const tile of sec.tiles) {
+          expect(tile.iconSrc).toBeTruthy();
+          expect(fs.existsSync(path.resolve(process.cwd(), 'public', tile.iconSrc))).toBe(true);
+          expect(fs.existsSync(path.resolve(process.cwd(), 'app/src/main/assets', tile.iconSrc))).toBe(true);
+        }
+      }
+
+      // /home URL routing detection & URL state lt='home'
+      expect(learning.isHomeUrlRoute({ pathname: '/home', hash: '', search: '' })).toBe(true);
+      expect(learning.isHomeUrlRoute({ pathname: '/', hash: '#home', search: '' })).toBe(true);
+      expect(learning.isHomeUrlRoute({ pathname: '/', hash: '', search: '?tab=home' })).toBe(true);
+      expect(learning.isHomeUrlRoute({ pathname: '/learn', hash: '', search: '' })).toBe(false);
+      expect(app.buildUrlStateObject().lt).toBe('home');
+    });
+
+    it('computes Today\'s vs This Sunday\'s Liturgy dynamically and maps all 7 days of the Yaredawi Psalter', () => {
+      // Friday Dec 11, 2026 -> upcoming Sunday is Dec 13, 2026
+      const friday = new Date(2026, 11, 11, 10, 30, 0);
+      const friSun = app.getUpcomingSundayDate(friday);
+      expect(friSun.isToday).toBe(false);
+      expect(friSun.date.getDay()).toBe(0);
+      expect(friSun.date.getDate()).toBe(13);
+
+      const friMeta = app.getHomePresetMetadata(friday);
+      expect(friMeta.sunday_liturgy.title).toBe("Pray This Sunday's Liturgy");
+      expect(friMeta.sunday_liturgy.subtitle).toContain('Sun, Dec 13');
+      expect(friMeta.yaredawi_psalter.subtitle).toContain('Friday');
+      expect(friMeta.yaredawi_psalter.subtitle).toContain('Psalms 111–130');
+
+      // Sunday Dec 13, 2026 -> Today's Liturgy
+      const sunday = new Date(2026, 11, 13, 8, 30, 0);
+      const sunInfo = app.getUpcomingSundayDate(sunday);
+      expect(sunInfo.isToday).toBe(true);
+      const sunMeta = app.getHomePresetMetadata(sunday);
+      expect(sunMeta.sunday_liturgy.title).toBe("Pray Today's Liturgy");
+
+      // Verify all 7 days of Yaredawi Psalter schedule
+      const expectedByDow = [
+        { day: 'Sunday', psLen: 0, propLen: 15 },
+        { day: 'Monday', psLen: 30, propLen: 0, first: 1, last: 30 },
+        { day: 'Tuesday', psLen: 30, propLen: 0, first: 31, last: 60 },
+        { day: 'Wednesday', psLen: 20, propLen: 0, first: 61, last: 80 },
+        { day: 'Thursday', psLen: 30, propLen: 0, first: 81, last: 110 },
+        { day: 'Friday', psLen: 20, propLen: 0, first: 111, last: 130 },
+        { day: 'Saturday', psLen: 20, propLen: 1, first: 131, last: 150 }
+      ];
+      for (let dow = 0; dow < 7; dow++) {
+        // Dec 13, 2026 is Sunday (dow 0)
+        const d = new Date(2026, 11, 13 + dow, 9, 0, 0);
+        const sched = app.getYaredawiPsalterScheduleForDate(d);
+        expect(sched.dayName).toBe(expectedByDow[dow].day);
+        expect(sched.psalms.length).toBe(expectedByDow[dow].psLen);
+        expect(sched.prophetSongs.length).toBe(expectedByDow[dow].propLen);
+        if (expectedByDow[dow].first) {
+          expect(sched.psalms[0]).toBe(expectedByDow[dow].first);
+          expect(sched.psalms[sched.psalms.length - 1]).toBe(expectedByDow[dow].last);
+        }
+      }
+    });
+
+    it('launches each of the 5 Pray presets cleanly with target prayers pre-selected and expanded', () => {
+      const mondayDate = new Date(2026, 11, 14, 9, 0, 0); // Monday, Dec 14, 2026
+
+      // 1. Pray Daily Prayer
+      learning.openHomeHub();
+      expect(app.applyHomePreset('daily_prayer', { baseDate: mondayDate })).toBe(true);
+      let snap = app.getActiveLectionaryReadingsSnapshot();
+      expect(learning.isLearningMode).toBe(false);
+      expect(snap.activePrimaryTab).toBe('pray');
+      expect(snap.showDailyPrayer).toBe(true);
+      expect(snap.selectedWidaseMaryamDay).toBe('None');
+      expect(snap.selectedPsalms).toEqual([]);
+      expect(snap.showDailyLectionary).toBe(false);
+      expect(snap.collapsedSections['Daily Prayer | ዘዘወትር ጸሎት']).toBe(false);
+
+      // 2. Pray This Sunday's Liturgy (from Monday -> targets Sunday Dec 20)
+      learning.openHomeHub();
+      expect(app.applyHomePreset('sunday_liturgy', { baseDate: mondayDate })).toBe(true);
+      snap = app.getActiveLectionaryReadingsSnapshot();
+      expect(snap.activePrimaryTab).toBe('liturgy');
+      expect(snap.isKidaseModeActive).toBe(true);
+      expect(snap.customDateTimeOverride).toBeTruthy();
+      expect(new Date(snap.customDateTimeOverride).getDay()).toBe(0);
+      expect(snap.collapsedSections['Before Liturgy | ዘቅድመ ቅዳሴ']).toBe(true);
+      expect(snap.collapsedSections['<i>Ḳidasé</i> — Liturgy | ቅዳሴ']).toBe(false);
+
+      // 3. Pray the Praise of Mary (Monday -> clears date override & selects Monday Wudase)
+      learning.openHomeHub();
+      expect(app.applyHomePreset('praise_of_mary', { baseDate: mondayDate })).toBe(true);
+      snap = app.getActiveLectionaryReadingsSnapshot();
+      expect(snap.activePrimaryTab).toBe('pray');
+      expect(snap.customDateTimeOverride).toBeNull();
+      expect(snap.showDailyPrayer).toBe(false);
+      expect(snap.selectedWidaseMaryamDay).toBe('Monday');
+      expect(snap.showYewediswaMelaekt).toBe(true);
+      expect(snap.collapsedSections['<i>Theotokia</i> — The Praises of the Mother of God']).toBe(false);
+
+      // 4. Pray Today's Psalms (Monday Yaredawi Psalter -> Psalms 1–30)
+      learning.openHomeHub();
+      expect(app.applyHomePreset('yaredawi_psalter', { baseDate: mondayDate })).toBe(true);
+      snap = app.getActiveLectionaryReadingsSnapshot();
+      expect(snap.activePrimaryTab).toBe('pray');
+      expect(snap.showDailyPrayer).toBe(false);
+      expect(snap.selectedPsalms).toHaveLength(30);
+      expect(snap.selectedPsalms[0]).toBe(1);
+      expect(snap.selectedPsalms[29]).toBe(30);
+      expect(snap.collapsedSections['Psalms & Songs of the Prophets']).toBe(false);
+
+      // 5. Read Today's Scriptures
+      learning.openHomeHub();
+      expect(app.applyHomePreset('daily_scriptures', { baseDate: mondayDate })).toBe(true);
+      snap = app.getActiveLectionaryReadingsSnapshot();
+      expect(snap.activePrimaryTab).toBe('pray');
+      expect(snap.showDailyPrayer).toBe(false);
+      expect(snap.showDailyLectionary).toBe(true);
+      expect(snap.collapsedSections['Daily Scripture Readings']).toBe(false);
+    });
+
+    it('opens Games, Ge\'ez (even for Under-7 class), and Liturgy Guide from Home tiles and returns via Back to Home or Home tab re-click', () => {
+      const learningView = document.getElementById('learning-view');
+
+      // Click Games tile from Home Hub
+      learning.openHomeHub();
+      learningView.querySelector('[data-hub-tile="games"]').click();
+      expect(learning.getState().viewMode).toBe('games');
+      expect(learningView.querySelector('#learning-class-select')).not.toBeNull();
+      expect(learningView.querySelector('#learning-back-home-btn')).not.toBeNull();
+
+      // Switch class to Under 7 (st_kirkos), return Home via Back button
+      const classSelect = learningView.querySelector('#learning-class-select');
+      classSelect.value = 'st_kirkos';
+      classSelect.dispatchEvent(new Event('change'));
+      learningView.querySelector('#learning-back-home-btn').click();
+      expect(learning.getState().viewMode).toBe('home');
+      expect(learningView.querySelector('#home-hub-container')).not.toBeNull();
+
+      // Click Ge'ez tile — opens Ge'ez Interlinear directly even when st_kirkos was previously selected
+      learningView.querySelector('[data-hub-tile="geez"]').click();
+      expect(learning.getState().viewMode).toBe('geez');
+      expect(learningView.querySelector('.interlinear-workspace')).not.toBeNull();
+
+      // Re-clicking the Home tab via switchPrimaryTab('learn') returns cleanly to Home Hub
+      app.switchPrimaryTab('learn');
+      expect(learning.isLearningMode).toBe(true);
+      expect(learning.getState().viewMode).toBe('home');
+
+      // Click Liturgy Guide & Glossary tile -> calls window.openLiturgyGuideModal('map')
+      let guideTabOpened = null;
+      const origOpenGuide = window.openLiturgyGuideModal;
+      window.openLiturgyGuideModal = (tab) => { guideTabOpened = tab; };
+      learningView.querySelector('[data-hub-tile="liturgy_guide"]').click();
+      expect(guideTabOpened).toBe('map');
+      window.openLiturgyGuideModal = origOpenGuide;
+
+      // Restore default class & exit cleanly
+      learning.getState().selectedClassId = 'st_michael';
+      learning.toggleLearningMode(false);
+    });
+  });
 });
+

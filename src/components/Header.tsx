@@ -55,8 +55,8 @@ export const Header: React.FC = () => {
             <span className="header-nav-label">Liturgy</span>
           </button>
 
-          <button id="learning-mode-toggle-header" className="header-nav-tab primary-nav-tab" data-nav-tab="learn" title="Learning Games & Ge'ez Reader" aria-label="Toggle Learning Games Mode">
-            <span className="header-nav-label">Learn</span>
+          <button id="learning-mode-toggle-header" className="header-nav-tab primary-nav-tab" data-nav-tab="learn" title="Home — Quick Prayer Presets, Games & Ge'ez" aria-label="Home Tab">
+            <span className="header-nav-label">Home</span>
           </button>
 
           <button id="targuma-mode-toggle-header" className="header-nav-tab primary-nav-tab" data-nav-tab="targuma" title="Targuma Mode (Live Sermon & Announcement Captions)" aria-label="Toggle Targuma Live Captions Mode">

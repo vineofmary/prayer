@@ -302,8 +302,8 @@ export const Modals: React.FC = () => {
                     <span className="tour-launcher-status">20s</span>
                   </button>
                   <button type="button" className="tour-launcher-card" data-tour-launch="learn">
-                    <span className="tour-launcher-title">Learn &amp; Sunday School</span>
-                    <span className="tour-launcher-desc">Class tiers, Jeopardy &amp; Ge&apos;ez study</span>
+                    <span className="tour-launcher-title">Home &amp; Learning</span>
+                    <span className="tour-launcher-desc">Quick prayer presets, Games &amp; Ge&apos;ez</span>
                     <span className="tour-launcher-status">15s</span>
                   </button>
                   <button type="button" className="tour-launcher-card" data-tour-launch="targuma">

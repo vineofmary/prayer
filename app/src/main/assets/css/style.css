@@ -11493,3 +11493,235 @@ body[class*="-dark"] .mom-tour-install-status {
 .mom-tour-primary-btn:hover {
     opacity: 0.92;
 }
+
+/* ============================================================================
+   HOME HUB (SANCTUARY LAUNCHPAD) & LEARNING SUB-VIEW NAVIGATION
+   ============================================================================ */
+.home-hub-container {
+    width: 100%;
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 0.4rem 0.15rem 2.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.65rem;
+    box-sizing: border-box;
+}
+
+.home-hub-section {
+    display: flex;
+    flex-direction: column;
+}
+
+.home-hub-section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    padding-bottom: 0.45rem;
+    margin-bottom: 0.9rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.home-hub-section-title {
+    margin: 0;
+    font-size: 1.08rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    color: var(--accent-color);
+}
+
+.home-hub-section-ethiopic {
+    font-size: 0.92rem;
+    color: var(--text-color);
+    opacity: 0.65;
+}
+
+.home-hub-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.95rem;
+}
+
+.home-hub-tile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    text-align: center;
+    gap: 0.7rem;
+    padding: 1rem 0.8rem 0.95rem;
+    border-radius: 16px;
+    border: 1px solid var(--border-color);
+    background-color: var(--card-background);
+    color: var(--text-color);
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    font-family: inherit;
+    min-width: 0;
+}
+
+.home-hub-tile:hover {
+    border-color: var(--accent-color);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.12);
+}
+
+.home-hub-tile:active {
+    transform: scale(0.985);
+}
+
+.home-hub-tile:focus-visible {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 2px;
+}
+
+.home-hub-tile-art {
+    width: clamp(86px, 16vw, 118px);
+    height: clamp(86px, 16vw, 118px);
+    border-radius: 14px;
+    overflow: hidden;
+    background-color: var(--hover-color);
+    border: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.home-hub-tile-img {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.home-hub-tile-img--cover {
+    object-fit: cover;
+    object-position: center 20%;
+}
+
+.home-hub-tile-img--contain {
+    object-fit: contain;
+    padding: 0.45rem;
+    box-sizing: border-box;
+}
+
+.home-hub-tile-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.22rem;
+    min-width: 0;
+    width: 100%;
+}
+
+.home-hub-tile-title {
+    font-size: 0.94rem;
+    font-weight: 700;
+    line-height: 1.28;
+    color: var(--text-color);
+}
+
+.home-hub-tile-subtitle {
+    font-size: 0.74rem;
+    line-height: 1.32;
+    color: var(--speaker-label-color, var(--text-color));
+    opacity: 0.78;
+}
+
+/* Sub-view Back-to-Home Navigation */
+.learning-header-left-group {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.learning-back-home-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.38rem 0.75rem;
+    border-radius: 999px;
+    border: 1px solid var(--border-color);
+    background-color: var(--hover-color);
+    color: var(--text-color);
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+    touch-action: manipulation;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.learning-back-home-btn:hover {
+    border-color: var(--accent-color);
+}
+
+.learning-subview-header {
+    padding: 0.65rem 0.9rem;
+}
+
+.learning-subview-header .learning-header-top {
+    border-bottom: none;
+    padding-bottom: 0;
+    gap: 0.75rem;
+}
+
+.learning-subview-title {
+    margin: 0;
+    font-size: 1.04rem;
+    font-weight: 700;
+    color: var(--text-color);
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.45rem;
+}
+
+.learning-subview-title .ethiopic-label {
+    font-size: 0.92rem;
+    opacity: 0.75;
+    font-weight: 600;
+}
+
+@media (max-width: 640px) {
+    .home-hub-container {
+        gap: 1.35rem;
+        padding: 0.25rem 0.1rem 2.5rem;
+    }
+
+    .home-hub-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.72rem;
+    }
+
+    .home-hub-tile {
+        padding: 0.85rem 0.55rem 0.85rem;
+        gap: 0.55rem;
+        border-radius: 14px;
+    }
+
+    .home-hub-tile-art {
+        width: 86px;
+        height: 86px;
+        border-radius: 12px;
+    }
+
+    .home-hub-tile-title {
+        font-size: 0.86rem;
+    }
+
+    .home-hub-tile-subtitle {
+        font-size: 0.7rem;
+    }
+
+    .learning-header-top {
+        flex-wrap: wrap;
+        gap: 0.45rem;
+    }
+}
+
