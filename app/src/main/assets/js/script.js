@@ -15083,8 +15083,21 @@ function openModal(modal) {
     body.style.overflow = 'hidden';
 }
 
+function pauseHelpOverviewVideo() {
+    if (typeof document === 'undefined') return;
+    const videoEl = document.getElementById('help-overview-video');
+    if (videoEl && typeof videoEl.pause === 'function') {
+        try {
+            videoEl.pause();
+        } catch (e) {
+            // Ignore pause errors in non-media environments
+        }
+    }
+}
+
 function closeModal() {
     closeHierarchyPortraitLightbox();
+    pauseHelpOverviewVideo();
     if (typeof window !== 'undefined' && window.targumaService && typeof window.targumaService.stopMiracleLiveIdentification === 'function') {
         window.targumaService.stopMiracleLiveIdentification();
     }
@@ -15742,7 +15755,14 @@ function bindHistoricalPrefacesAndInfoModalEvents() {
 
         const helpTabBtn = target.closest('.help-tab-btn');
         if (helpTabBtn) {
+            if (helpTabBtn.getAttribute('data-tab') !== 'general') {
+                pauseHelpOverviewVideo();
+            }
             setTimeout(updateHelpModalPrefaceWidth, 0);
+        }
+
+        if (target.closest('#close-help-modal') || target === modalBackdrop) {
+            pauseHelpOverviewVideo();
         }
 
         const selectLangInfoBtn = target.closest('#select-languages-info-btn');

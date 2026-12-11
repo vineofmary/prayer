@@ -11052,6 +11052,64 @@ body.presentation-mode-slides .miracle-card-header {
     transform: scale(0.97);
 }
 
+.help-overview-video-section {
+    margin: 1rem 0 1.25rem;
+    padding: 0.9rem 1rem;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    background-color: var(--hover-color);
+}
+
+.help-overview-video-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.65rem;
+}
+
+.help-overview-video-header h3 {
+    margin: 0;
+    font-size: 1rem;
+}
+
+.help-overview-video-duration {
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 0.16rem 0.55rem;
+    border-radius: 999px;
+    border: 1px solid var(--border-color);
+    color: var(--accent-color);
+    background-color: var(--card-background);
+    letter-spacing: 0.03em;
+}
+
+.help-overview-video-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 10px;
+    overflow: hidden;
+    background-color: #090705;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+}
+
+.help-overview-video-player {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: contain;
+    background-color: #090705;
+}
+
+.help-overview-video-caption {
+    margin: 0.6rem 0 0;
+    font-size: 0.84rem;
+    line-height: 1.45;
+    opacity: 0.85;
+}
+
 .help-tutorials-section {
     margin: 1rem 0 1.25rem;
     padding: 0.9rem 1rem;

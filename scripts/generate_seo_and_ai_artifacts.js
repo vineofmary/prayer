@@ -820,6 +820,10 @@ export function generateSeoAndAiArtifacts(options = {}) {
 
   if (!skipAssetCopy) {
     copyDirRecursive(ASSETS_DIR, outDir);
+    const publicMediaDir = path.resolve(ROOT, 'public/media');
+    if (fs.existsSync(publicMediaDir)) {
+      copyDirRecursive(publicMediaDir, path.join(outDir, 'media'));
+    }
   }
 
   const catalogObj = extractDeepLinkCatalogFromScript();

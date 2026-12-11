@@ -257,6 +257,34 @@ export const Modals: React.FC = () => {
             <div id="help-general" className="help-pane active">
               <p>This web app is designed to help bring Orthodox Christians and catechumens towards a life of unceasing prayer. It provides access to essential daily prayers, Theotokia, Psalms, and the Divine Liturgy (Kidasé) with lectionary readings in multiple languages, including Amharic, Coptic, English, French, Ge&apos;ez, Spanish, and Tigrinya with phonetic transliterations to assist in learning and pronunciation.</p>
 
+              <div className="help-overview-video-section" id="help-overview-video-section">
+                <div className="help-overview-video-header">
+                  <h3>▶ 1-Minute App Overview</h3>
+                  <span className="help-overview-video-duration">1:14</span>
+                </div>
+                <div className="help-overview-video-frame">
+                  <video
+                    id="help-overview-video"
+                    className="help-overview-video-player"
+                    controls
+                    playsInline
+                    preload="none"
+                    poster="/media/mount_of_mercy_overview_poster.jpg"
+                    aria-label="The Mount of Mercy 1-minute app overview video"
+                  >
+                    <source src="/media/mount_of_mercy_overview.mp4" type="video/mp4" />
+                    <source src="https://mountofmercy.app/media/mount_of_mercy_overview.mp4" type="video/mp4" />
+                    Your browser does not support embedded video.{' '}
+                    <a href="https://mountofmercy.app/media/mount_of_mercy_overview.mp4" target="_blank" rel="noopener noreferrer">
+                      Watch the overview video
+                    </a>.
+                  </video>
+                </div>
+                <p className="help-overview-video-caption">
+                  A calm walkthrough of Daily Prayer, <em>Ḳidasé</em>, Slides Mode, Targuma, and Sunday School — accompanied by Psalm 116 (117) chanted in Ge&apos;ez.
+                </p>
+              </div>
+
               <div className="help-tutorials-section" id="help-tutorials-launcher">
                 <div className="help-tutorials-header">
                   <h3>✦ Interactive Guided Tours</h3>

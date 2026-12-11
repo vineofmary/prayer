@@ -485,5 +485,43 @@ describe('Interactive Spotlight Coachmark Tutorials (window.momTutorials)', () =
       );
       expect(androidSvc).toBe(publicSvc);
     });
+
+    it('embeds the 1-minute app overview video lazily in the Help modal across Web and Android and pauses on close or tab switch', () => {
+      const androidHtml = fs.readFileSync(
+        path.join(ROOT_DIR, 'app/src/main/assets/index.html'),
+        'utf8'
+      );
+      const modalsTsx = fs.readFileSync(
+        path.join(ROOT_DIR, 'src/components/Modals.tsx'),
+        'utf8'
+      );
+
+      expect(androidHtml).toContain('id="help-overview-video-section"');
+      expect(androidHtml).toContain('id="help-overview-video"');
+      expect(androidHtml).toContain('preload="none"');
+      expect(androidHtml).toContain('mount_of_mercy_overview.mp4');
+      expect(androidHtml).toContain('mount_of_mercy_overview_poster.jpg');
+
+      expect(modalsTsx).toContain('id="help-overview-video-section"');
+      expect(modalsTsx).toContain('id="help-overview-video"');
+      expect(modalsTsx).toContain('preload="none"');
+      expect(modalsTsx).toContain('mount_of_mercy_overview.mp4');
+      expect(modalsTsx).toContain('mount_of_mercy_overview_poster.jpg');
+
+      // Verify pause behavior on modal close and Help tab switch
+      const videoEl = document.getElementById('help-overview-video');
+      expect(videoEl).not.toBeNull();
+      const pauseSpy = vi.fn();
+      videoEl.pause = pauseSpy;
+
+      const aboutTabBtn = document.querySelector('.help-tab-btn[data-tab="auspices"]');
+      expect(aboutTabBtn).not.toBeNull();
+      aboutTabBtn.click();
+      expect(pauseSpy).toHaveBeenCalledTimes(1);
+
+      const closeBtn = document.getElementById('close-help-modal');
+      if (closeBtn) closeBtn.click();
+      expect(pauseSpy.mock.calls.length).toBeGreaterThanOrEqual(2);
+    });
   });
 });
