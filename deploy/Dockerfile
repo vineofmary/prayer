@@ -8,6 +8,7 @@ WORKDIR /build
 
 COPY package.json ./
 COPY app/src/main/assets ./app/src/main/assets
+COPY public/media ./public/media
 COPY scripts/generate_seo_and_ai_artifacts.js ./scripts/generate_seo_and_ai_artifacts.js
 
 RUN node scripts/generate_seo_and_ai_artifacts.js --out dist-web --base-url https://mountofmercy.app

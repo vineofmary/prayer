@@ -1,4 +1,4 @@
-const CACHE_NAME = 'divine-liturgy-cache-v77';
+const CACHE_NAME = 'divine-liturgy-cache-v78';
 const urlsToCache = [
   './',
   './index.html',
@@ -51,6 +51,15 @@ self.addEventListener('fetch', event => {
   }
 
   const url = new URL(event.request.url);
+
+  // Never intercept Range requests or streaming media files (preserves HTTP 206 seeking on Safari/Chrome/PWA)
+  if (
+    event.request.headers.has('range') ||
+    url.pathname.startsWith('/media/') ||
+    /\.(mp4|webm|m4a|mp3|ogg|mov)$/i.test(url.pathname)
+  ) {
+    return;
+  }
 
   // Never intercept or cache crawler / AI agent discovery endpoints
   const isSeoOrAiEndpoint =

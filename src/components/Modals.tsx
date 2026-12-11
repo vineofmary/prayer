@@ -280,9 +280,6 @@ export const Modals: React.FC = () => {
                     </a>.
                   </video>
                 </div>
-                <p className="help-overview-video-caption">
-                  A calm walkthrough of Daily Prayer, <em>Ḳidasé</em>, Slides Mode, Targuma, and Sunday School — accompanied by Psalm 116 (117) chanted in Ge&apos;ez.
-                </p>
               </div>
 
               <div className="help-tutorials-section" id="help-tutorials-launcher">

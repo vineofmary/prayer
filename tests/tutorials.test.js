@@ -486,7 +486,7 @@ describe('Interactive Spotlight Coachmark Tutorials (window.momTutorials)', () =
       expect(androidSvc).toBe(publicSvc);
     });
 
-    it('embeds the 1-minute app overview video lazily in the Help modal across Web and Android and pauses on close or tab switch', () => {
+    it('embeds the 1-minute app overview video lazily in the Help modal without caption, pauses on close/tab switch, and ships cleanly in Cloud Run & SW', () => {
       const androidHtml = fs.readFileSync(
         path.join(ROOT_DIR, 'app/src/main/assets/index.html'),
         'utf8'
@@ -495,18 +495,39 @@ describe('Interactive Spotlight Coachmark Tutorials (window.momTutorials)', () =
         path.join(ROOT_DIR, 'src/components/Modals.tsx'),
         'utf8'
       );
+      const dockerfile = fs.readFileSync(
+        path.join(ROOT_DIR, 'deploy/Dockerfile'),
+        'utf8'
+      );
+      const nginxConf = fs.readFileSync(
+        path.join(ROOT_DIR, 'deploy/nginx.conf'),
+        'utf8'
+      );
+      const swPublic = fs.readFileSync(
+        path.join(ROOT_DIR, 'public/service-worker.js'),
+        'utf8'
+      );
 
       expect(androidHtml).toContain('id="help-overview-video-section"');
       expect(androidHtml).toContain('id="help-overview-video"');
       expect(androidHtml).toContain('preload="none"');
       expect(androidHtml).toContain('mount_of_mercy_overview.mp4');
       expect(androidHtml).toContain('mount_of_mercy_overview_poster.jpg');
+      expect(androidHtml).not.toContain('help-overview-video-caption');
 
       expect(modalsTsx).toContain('id="help-overview-video-section"');
       expect(modalsTsx).toContain('id="help-overview-video"');
       expect(modalsTsx).toContain('preload="none"');
       expect(modalsTsx).toContain('mount_of_mercy_overview.mp4');
       expect(modalsTsx).toContain('mount_of_mercy_overview_poster.jpg');
+      expect(modalsTsx).not.toContain('help-overview-video-caption');
+
+      // Cloud Run Docker build + Nginx + Service Worker streaming safeguards
+      expect(dockerfile).toContain('COPY public/media ./public/media');
+      expect(nginxConf).toContain('location ^~ /media/');
+      expect(nginxConf).toContain('Accept-Ranges bytes');
+      expect(swPublic).toContain("event.request.headers.has('range')");
+      expect(swPublic).toContain("url.pathname.startsWith('/media/')");
 
       // Verify pause behavior on modal close and Help tab switch
       const videoEl = document.getElementById('help-overview-video');
