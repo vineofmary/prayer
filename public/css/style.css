@@ -11179,6 +11179,10 @@ body.presentation-mode-slides .miracle-card-header {
     transform: translateY(-1px);
 }
 
+.tour-launcher-card--full {
+    grid-column: 1 / -1;
+}
+
 .tour-launcher-title {
     font-size: 0.84rem;
     font-weight: 700;
@@ -11208,6 +11212,11 @@ body.presentation-mode-slides .miracle-card-header {
 .tour-launcher-status.completed {
     background-color: rgba(46, 125, 50, 0.16);
     color: #2e7d32;
+}
+
+body[class*="-dark"] .tour-launcher-status.completed {
+    background-color: rgba(129, 199, 132, 0.16);
+    color: #81c784;
 }
 
 /* Spotlight Coachmark Overlay */
@@ -11246,6 +11255,8 @@ body.presentation-mode-slides .miracle-card-header {
     position: fixed;
     z-index: 13002;
     width: min(calc(100vw - 24px), 340px);
+    max-height: calc(100vh - 24px);
+    overflow-y: auto;
     background-color: var(--card-background);
     color: var(--text-color);
     border: 1px solid var(--border-color);
@@ -11255,6 +11266,10 @@ body.presentation-mode-slides .miracle-card-header {
     padding: 0.85rem 1rem 0.9rem;
     box-sizing: border-box;
     transition: top 0.22s ease, left 0.22s ease;
+}
+
+.mom-tour-popover--wide {
+    width: min(calc(100vw - 24px), 372px);
 }
 
 .mom-tour-popover-header {
@@ -11302,6 +11317,125 @@ body.presentation-mode-slides .miracle-card-header {
     line-height: 1.45;
     color: var(--text-color);
     opacity: 0.9;
+}
+
+.mom-tour-extra {
+    margin: -0.2rem 0 0.85rem;
+}
+
+.mom-tour-extra.hidden {
+    display: none;
+}
+
+.mom-tour-install-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    width: 100%;
+    box-sizing: border-box;
+    margin-bottom: 0.6rem;
+    padding: 0.38rem 0.62rem;
+    border-radius: 8px;
+    background-color: rgba(46, 125, 50, 0.13);
+    border: 1px solid rgba(46, 125, 50, 0.32);
+    color: #2e7d32;
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.35;
+}
+
+body[class*="-dark"] .mom-tour-install-status {
+    background-color: rgba(129, 199, 132, 0.14);
+    border-color: rgba(129, 199, 132, 0.35);
+    color: #81c784;
+}
+
+.mom-tour-platform-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.32rem;
+    margin-bottom: 0.65rem;
+}
+
+.mom-tour-platform-tab {
+    background-color: var(--hover-color);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 0.36rem 0.3rem;
+    font-size: 0.73rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+    white-space: nowrap;
+    touch-action: manipulation;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.mom-tour-platform-tab:hover {
+    border-color: var(--accent-color);
+}
+
+.mom-tour-platform-tab.active {
+    background-color: var(--accent-color);
+    border-color: var(--accent-color);
+    color: var(--accent-text-color, #ffffff);
+}
+
+.mom-tour-install-cta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    width: 100%;
+    box-sizing: border-box;
+    margin-bottom: 0.6rem;
+    padding: 0.5rem 0.8rem;
+    border: none;
+    border-radius: 9px;
+    background-color: var(--accent-color);
+    color: var(--accent-text-color, #ffffff);
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: opacity 0.15s ease, transform 0.12s ease;
+}
+
+.mom-tour-install-cta:hover:not(:disabled) {
+    opacity: 0.93;
+    transform: translateY(-1px);
+}
+
+.mom-tour-install-cta:disabled {
+    opacity: 0.65;
+    cursor: default;
+}
+
+.mom-tour-install-steps {
+    margin: 0;
+    padding: 0.55rem 0.65rem 0.55rem 1.55rem;
+    border-radius: 9px;
+    background-color: var(--hover-color);
+    border: 1px solid var(--border-color);
+    font-size: 0.77rem;
+    line-height: 1.48;
+    color: var(--text-color);
+}
+
+.mom-tour-install-steps--bullets {
+    list-style-type: disc;
+    padding-left: 1.35rem;
+}
+
+.mom-tour-install-steps li + li {
+    margin-top: 0.34rem;
+}
+
+.mom-tour-inline-icon {
+    display: inline-block;
+    vertical-align: -2px;
+    margin: 0 0.06rem;
 }
 
 .mom-tour-footer {
@@ -11359,5 +11493,3 @@ body.presentation-mode-slides .miracle-card-header {
 .mom-tour-primary-btn:hover {
     opacity: 0.92;
 }
-
-

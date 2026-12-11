@@ -10479,6 +10479,44 @@ function dismissPwaInstallPrompt(recordDismissal = true) {
     }
 }
 
+function hasDeferredPwaInstallPrompt() {
+    return Boolean(_deferredPwaInstallPrompt && typeof _deferredPwaInstallPrompt.prompt === 'function');
+}
+
+async function triggerNativePwaInstall(source = 'tutorial') {
+    if (!hasDeferredPwaInstallPrompt()) {
+        return { supported: false, accepted: false };
+    }
+    const promptEvent = _deferredPwaInstallPrompt;
+    _deferredPwaInstallPrompt = null;
+    if (window.momAnalytics) {
+        window.momAnalytics.trackEvent('pwa_install_action', {
+            action: 'install_clicked',
+            platform_type: 'native_prompt',
+            source
+        });
+    }
+    try {
+        await promptEvent.prompt();
+        const choice = await promptEvent.userChoice;
+        const accepted = Boolean(choice && choice.outcome === 'accepted');
+        if (accepted) {
+            try { localStorage.setItem(PWA_INSTALLED_STORAGE_KEY, '1'); } catch (_) { /* ignore */ }
+            dismissPwaInstallPrompt(false);
+        }
+        if (window.momAnalytics) {
+            window.momAnalytics.trackEvent('pwa_install_action', {
+                action: accepted ? 'accepted' : 'declined',
+                platform_type: 'native_prompt',
+                source
+            });
+        }
+        return { supported: true, accepted };
+    } catch (_) {
+        return { supported: true, accepted: false };
+    }
+}
+
 function showPwaInstallPrompt(eligibilityOverride) {
     if (typeof document === 'undefined' || !document.body) return false;
     if (displayOptions && displayOptions.presentationMode === 'slides') return false;
@@ -18819,6 +18857,8 @@ const appCoreExports = {
     copyAsyncTextToClipboard,
     fallbackCopyTextToClipboard,
     setDeferredPwaInstallPrompt: (evt) => { _deferredPwaInstallPrompt = evt; },
+    hasDeferredPwaInstallPrompt,
+    triggerNativePwaInstall,
     getDisplayedLanguages: () => ({ ...displayedLanguages }),
     findDeepLinkTargetCard,
     applyDeepLinkNavigation,

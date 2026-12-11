@@ -19,7 +19,7 @@
             id: 'pray',
             label: 'Pray Tab',
             duration: '20s',
-            summary: 'Daily prayers, languages & Slides Mode',
+            summary: 'Daily prayers, languages, Slides & offline install',
             requiredTab: 'pray',
             steps: [
                 {
@@ -45,6 +45,15 @@
                     title: 'Prayers Panel',
                     body: 'Open here to add Theotokia, Psalms, or Liturgy sections.',
                     sidebar: 'close'
+                },
+                {
+                    selector: '.header-title-block, #app-header',
+                    title: 'Install for Offline Use',
+                    body: 'Save Mount of Mercy to your device for 1-tap full-screen prayer without internet.',
+                    sidebar: 'close',
+                    centered: true,
+                    widget: 'offline_install',
+                    skipIfInstalled: true
                 }
             ]
         },
@@ -330,11 +339,43 @@
                     sidebar: 'right'
                 }
             ]
+        },
+        install_offline: {
+            id: 'install_offline',
+            label: 'Install for Offline Use',
+            duration: '20s',
+            summary: 'Add to Home Screen or Dock for offline prayer',
+            requiredTab: null,
+            steps: [
+                {
+                    selector: '.header-title-block, #app-header',
+                    title: 'Why Install Offline?',
+                    body: 'Pray full-screen with zero cell signal inside church—prayers stay saved on your device.',
+                    sidebar: 'close'
+                },
+                {
+                    selector: '#app-container, #prayer-display',
+                    title: 'Install on Your Device',
+                    body: 'Follow the quick steps for your device, or switch tabs to help someone else.',
+                    sidebar: 'close',
+                    centered: true,
+                    widget: 'offline_install'
+                },
+                {
+                    selector: '#hard-refresh-button',
+                    title: 'Staying Up to Date Offline',
+                    body: 'Prayers update automatically online. Tap Check for Updates anytime to refresh now.',
+                    sidebar: 'left'
+                }
+            ]
         }
     };
 
+    const PWA_INSTALLED_STORAGE_KEY = 'mom_pwa_installed_v1';
+
     const state = {
         activeTourId: null,
+        activeSteps: [],
         stepIndex: 0,
         prevSidebarState: null,
         prayPromptTimer: null,
@@ -343,8 +384,76 @@
         tempRevealed: [],
         suppressAutoTab: false,
         listenersBound: false,
-        repositionRaf: null
+        repositionRaf: null,
+        selectedInstallTab: null,
+        justInstalledViaTour: false
     };
+
+    function isAppAlreadyInstalled(envOverride) {
+        const win = (envOverride && envOverride.window) || (typeof window !== 'undefined' ? window : null);
+        const nav = (envOverride && envOverride.navigator) || (win && win.navigator) || (typeof navigator !== 'undefined' ? navigator : null);
+        const loc = (envOverride && envOverride.location) || (win && win.location) || {};
+        const storage = (envOverride && envOverride.storage !== undefined)
+            ? envOverride.storage
+            : (typeof localStorage !== 'undefined' ? localStorage : null);
+
+        const hostname = String(loc.hostname || '').toLowerCase();
+        const ua = String((nav && nav.userAgent) || '');
+
+        if (hostname === 'appassets.androidplatform.net' || (win && win.AndroidTargumaBridge) || /;\s*wv\)/i.test(ua)) {
+            return true;
+        }
+
+        try {
+            const isStandalone =
+                Boolean(nav && nav.standalone === true) ||
+                Boolean(win && typeof win.matchMedia === 'function' && win.matchMedia('(display-mode: standalone)').matches);
+            if (isStandalone) return true;
+            if (storage && typeof storage.getItem === 'function' && storage.getItem(PWA_INSTALLED_STORAGE_KEY) === '1') {
+                return true;
+            }
+        } catch (_) {
+            // ignore matchMedia/storage errors
+        }
+        return false;
+    }
+
+    function detectInstallPlatform(envOverride) {
+        const win = (envOverride && envOverride.window) || (typeof window !== 'undefined' ? window : null);
+        const nav = (envOverride && envOverride.navigator) || (win && win.navigator) || (typeof navigator !== 'undefined' ? navigator : null);
+        const ua = String((nav && nav.userAgent) || '');
+        const platform = String((nav && nav.platform) || '');
+        const maxTouchPoints = (nav && typeof nav.maxTouchPoints === 'number') ? nav.maxTouchPoints : 0;
+
+        const isIos = /iphone|ipad|ipod/i.test(ua) || (platform === 'MacIntel' && maxTouchPoints > 1);
+        if (isIos) return 'ios';
+        if (/android/i.test(ua)) return 'android';
+        if (/safari/i.test(ua) && !/chrome|chromium|crios|edg|opr|opera|firefox|fxios/i.test(ua)) {
+            return 'desktop_safari';
+        }
+        return 'desktop_chrome';
+    }
+
+    function getInstallTabForPlatform(platformKey) {
+        if (platformKey === 'ios') return 'ios';
+        if (platformKey === 'android') return 'android';
+        return 'desktop';
+    }
+
+    function getResolvedSteps(tour, envOverride) {
+        if (!tour || !Array.isArray(tour.steps)) return [];
+        const installed = isAppAlreadyInstalled(envOverride);
+        const filtered = tour.steps.filter((step) => !(step.skipIfInstalled && installed));
+        return filtered.length > 0 ? filtered : tour.steps.slice();
+    }
+
+    function getActiveSteps() {
+        if (Array.isArray(state.activeSteps) && state.activeSteps.length > 0) {
+            return state.activeSteps;
+        }
+        const tour = state.activeTourId ? TOURS[state.activeTourId] : null;
+        return tour ? tour.steps : [];
+    }
 
     function clearSettleTimers() {
         if (!Array.isArray(state.settleTimers)) {
@@ -657,6 +766,7 @@
                 </div>
                 <h3 id="mom-tour-title" class="mom-tour-title"></h3>
                 <p id="mom-tour-body" class="mom-tour-body"></p>
+                <div id="mom-tour-extra" class="mom-tour-extra hidden"></div>
                 <div class="mom-tour-footer">
                     <button type="button" id="mom-tour-skip-btn" class="mom-tour-link-btn">Skip</button>
                     <div class="mom-tour-nav-btns">
@@ -678,17 +788,152 @@
         return root;
     }
 
+    function hasNativeInstallPrompt() {
+        return Boolean(
+            typeof window !== 'undefined' &&
+            window.__mountOfMercy &&
+            typeof window.__mountOfMercy.hasDeferredPwaInstallPrompt === 'function' &&
+            window.__mountOfMercy.hasDeferredPwaInstallPrompt()
+        );
+    }
+
+    function renderOfflineInstallWidget(container) {
+        if (!container) return;
+        const installed = isAppAlreadyInstalled();
+        const detectedPlatform = detectInstallPlatform();
+        const activeTab = state.selectedInstallTab || getInstallTabForPlatform(detectedPlatform);
+        const canTriggerNative = !installed && hasNativeInstallPrompt() && (activeTab === 'android' || activeTab === 'desktop');
+
+        const statusHtml = installed
+            ? `<div id="mom-tour-install-status" class="mom-tour-install-status" role="status">${
+                state.justInstalledViaTour
+                    ? '✓ Installed! Ready for offline prayer.'
+                    : '✓ Already installed on this device for offline use'
+            }</div>`
+            : '';
+
+        const tabs = [
+            { id: 'ios', label: 'iPhone / iPad' },
+            { id: 'android', label: 'Android' },
+            { id: 'desktop', label: 'Desktop' }
+        ];
+
+        const tabsHtml = tabs.map((tab) => {
+            const isActive = tab.id === activeTab;
+            return `<button type="button" class="mom-tour-platform-tab${isActive ? ' active' : ''}" role="tab" aria-selected="${isActive ? 'true' : 'false'}" data-install-platform="${tab.id}">${tab.label}</button>`;
+        }).join('');
+
+        const nativeCtaHtml = canTriggerNative
+            ? '<button type="button" id="mom-tour-install-btn" class="mom-tour-install-cta">⬇ Install App Now</button>'
+            : '';
+
+        let stepsHtml = '';
+        if (activeTab === 'ios') {
+            const iosShareSvg = '<svg class="mom-tour-inline-icon" viewBox="0 0 20 20" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13V3"/><path d="M6.5 6.5L10 3l3.5 3.5"/><path d="M4.5 10.5v5a1.5 1.5 0 0 0 1.5 1.5h8a1.5 1.5 0 0 0 1.5-1.5v-5"/></svg>';
+            stepsHtml = `
+                <ol class="mom-tour-install-steps">
+                    <li>Open in <strong>Safari</strong> and tap the <strong>Share</strong> icon (${iosShareSvg}).</li>
+                    <li>Scroll down and tap <strong>Add to Home Screen</strong>.</li>
+                    <li>Tap <strong>Add</strong> for full-screen, offline access.</li>
+                </ol>
+            `;
+        } else if (activeTab === 'android') {
+            const firstStep = canTriggerNative
+                ? 'Tap <strong>Install App Now</strong> above, or tap <strong>⋮</strong> in Chrome.'
+                : 'Tap the <strong>⋮</strong> menu at the top right of Chrome.';
+            stepsHtml = `
+                <ol class="mom-tour-install-steps">
+                    <li>${firstStep}</li>
+                    <li>Select <strong>Install app</strong> or <strong>Add to Home screen</strong>.</li>
+                    <li>Confirm <strong>Install</strong> for 1-tap offline prayer.</li>
+                </ol>
+            `;
+        } else {
+            const chromeItem = '<li><strong>Chrome / Edge:</strong> Click the <strong>Install</strong> icon in the address bar (or <strong>⋮ → Cast, Save, &amp; Share → Install</strong>).</li>';
+            const safariItem = '<li><strong>Safari (macOS):</strong> Click <strong>File → Add to Dock</strong> in the top menu bar.</li>';
+            stepsHtml = `
+                <ul class="mom-tour-install-steps mom-tour-install-steps--bullets">
+                    ${detectedPlatform === 'desktop_safari' ? (safariItem + chromeItem) : (chromeItem + safariItem)}
+                </ul>
+            `;
+        }
+
+        container.innerHTML = `
+            ${statusHtml}
+            <div class="mom-tour-platform-tabs" role="tablist" aria-label="Device install instructions">
+                ${tabsHtml}
+            </div>
+            ${nativeCtaHtml}
+            ${stepsHtml}
+        `;
+
+        container.querySelectorAll('[data-install-platform]').forEach((tabBtn) => {
+            tabBtn.addEventListener('click', () => {
+                const chosen = tabBtn.getAttribute('data-install-platform');
+                if (!chosen || chosen === state.selectedInstallTab) return;
+                state.selectedInstallTab = chosen;
+                renderOfflineInstallWidget(container);
+                scheduleReposition();
+            });
+        });
+
+        const installBtn = container.querySelector('#mom-tour-install-btn');
+        if (installBtn) {
+            installBtn.addEventListener('click', async () => {
+                installBtn.disabled = true;
+                installBtn.textContent = 'Opening install prompt…';
+                const trigger = window.__mountOfMercy && window.__mountOfMercy.triggerNativePwaInstall;
+                let result = { supported: false, accepted: false };
+                if (typeof trigger === 'function') {
+                    result = await trigger('tutorial');
+                }
+                if (result && result.accepted) {
+                    state.justInstalledViaTour = true;
+                }
+                if (state.activeTourId && document.body.contains(container)) {
+                    renderOfflineInstallWidget(container);
+                    scheduleReposition();
+                }
+            });
+        }
+    }
+
+    function renderStepWidget(root, step) {
+        if (!root) return;
+        const extra = root.querySelector('#mom-tour-extra');
+        const popover = root.querySelector('#mom-tour-popover');
+        if (!extra) return;
+
+        if (step && step.widget === 'offline_install') {
+            extra.classList.remove('hidden');
+            if (popover) popover.classList.add('mom-tour-popover--wide');
+            renderOfflineInstallWidget(extra);
+        } else {
+            extra.innerHTML = '';
+            extra.classList.add('hidden');
+            if (popover) popover.classList.remove('mom-tour-popover--wide');
+        }
+    }
+
     function positionSpotlightAndPopover() {
         if (!state.activeTourId || typeof document === 'undefined') return;
-        const tour = TOURS[state.activeTourId];
-        if (!tour) return;
-        const step = tour.steps[state.stepIndex];
+        const steps = getActiveSteps();
+        const step = steps[state.stepIndex];
         if (!step) return;
 
         const root = document.getElementById('mom-tour-root');
         const spotlight = document.getElementById('mom-tour-spotlight');
         const popover = document.getElementById('mom-tour-popover');
         if (!spotlight || !popover) return;
+
+        if (step.centered) {
+            if (root) root.classList.remove('has-spotlight');
+            spotlight.classList.add('hidden');
+            popover.style.top = '50%';
+            popover.style.left = '50%';
+            popover.style.transform = 'translate(-50%, -50%)';
+            return;
+        }
 
         const vw = window.innerWidth || 390;
         const vh = window.innerHeight || 844;
@@ -799,6 +1044,9 @@
             e.preventDefault();
             stopTour({ completed: false });
         } else if (e.key === 'ArrowRight' || e.key === 'Enter') {
+            if (e.key === 'Enter' && typeof document !== 'undefined' && document.activeElement && typeof document.activeElement.closest === 'function' && document.activeElement.closest('#mom-tour-extra')) {
+                return;
+            }
             e.preventDefault();
             nextStep();
         } else if (e.key === 'ArrowLeft') {
@@ -826,7 +1074,8 @@
     function renderCurrentStep() {
         const tour = TOURS[state.activeTourId];
         if (!tour) return;
-        const step = tour.steps[state.stepIndex];
+        const steps = getActiveSteps();
+        const step = steps[state.stepIndex];
         if (!step) return;
 
         clearSettleTimers();
@@ -846,20 +1095,24 @@
         const backBtn = root.querySelector('#mom-tour-back-btn');
         const nextBtn = root.querySelector('#mom-tour-next-btn');
 
-        const isLast = state.stepIndex >= tour.steps.length - 1;
-        if (badge) badge.textContent = `${tour.label} • ${state.stepIndex + 1} of ${tour.steps.length}`;
+        const isLast = state.stepIndex >= steps.length - 1;
+        if (badge) badge.textContent = `${tour.label} • ${state.stepIndex + 1} of ${steps.length}`;
         if (title) title.textContent = step.title;
         if (body) body.textContent = step.body;
         if (backBtn) backBtn.style.display = state.stepIndex === 0 ? 'none' : 'inline-flex';
         if (nextBtn) nextBtn.textContent = isLast ? 'Done' : 'Next';
 
+        renderStepWidget(root, step);
+
         const alignAndPosition = () => {
             if (!state.activeTourId) return;
-            const currentTour = TOURS[state.activeTourId];
-            if (!currentTour || currentTour.steps[state.stepIndex] !== step) return;
-            const target = resolveTargetElement(step.selector);
-            if (target) {
-                scrollTargetIntoContainer(target);
+            const currentSteps = getActiveSteps();
+            if (currentSteps[state.stepIndex] !== step) return;
+            if (!step.centered) {
+                const target = resolveTargetElement(step.selector);
+                if (target) {
+                    scrollTargetIntoContainer(target);
+                }
             }
             positionSpotlightAndPopover();
         };
@@ -879,7 +1132,7 @@
         state.prayPromptTimer = null;
         if (recordDismissal) {
             markPromptDismissed('pray');
-            trackTutorialEvent('pray', 'prompt_dismissed', 0, TOURS.pray.steps.length);
+            trackTutorialEvent('pray', 'prompt_dismissed', 0, getResolvedSteps(TOURS.pray).length);
         }
         if (typeof document !== 'undefined') {
             const el = document.getElementById('pray-tour-prompt-banner');
@@ -930,20 +1183,24 @@
         if (!state.activeTourId) {
             state.prevSidebarState = captureSidebarState();
         }
+        const resolvedSteps = getResolvedSteps(tour);
         state.activeTourId = tourId;
+        state.activeSteps = resolvedSteps;
         state.stepIndex = 0;
+        state.selectedInstallTab = null;
+        state.justInstalledViaTour = false;
 
         ensureOverlayDOM();
         bindGlobalTourListeners();
         renderCurrentStep();
-        trackTutorialEvent(tourId, 'started', 0, tour.steps.length);
+        trackTutorialEvent(tourId, 'started', 0, resolvedSteps.length);
         return true;
     }
 
     function nextStep() {
-        const tour = TOURS[state.activeTourId];
-        if (!tour) return;
-        if (state.stepIndex >= tour.steps.length - 1) {
+        const steps = getActiveSteps();
+        if (!state.activeTourId || steps.length === 0) return;
+        if (state.stepIndex >= steps.length - 1) {
             stopTour({ completed: true });
             return;
         }
@@ -959,14 +1216,17 @@
 
     function stopTour({ completed = false } = {}) {
         const tourId = state.activeTourId;
-        const tour = tourId ? TOURS[tourId] : null;
+        const totalSteps = getActiveSteps().length;
         const stepIdx = state.stepIndex;
 
         clearSettleTimers();
         restoreTempRevealed(null);
 
         state.activeTourId = null;
+        state.activeSteps = [];
         state.stepIndex = 0;
+        state.selectedInstallTab = null;
+        state.justInstalledViaTour = false;
         unbindGlobalTourListeners();
 
         if (typeof document !== 'undefined') {
@@ -979,7 +1239,7 @@
         if (tourId) {
             // Mark as seen either way so auto-trigger never nags again
             markTourCompleted(tourId);
-            trackTutorialEvent(tourId, completed ? 'completed' : 'skipped', stepIdx, tour ? tour.steps.length : 0);
+            trackTutorialEvent(tourId, completed ? 'completed' : 'skipped', stepIdx, totalSteps);
         }
     }
 
@@ -1013,7 +1273,7 @@
             <div class="worshipper-nudge-row">
                 <div class="worshipper-nudge-copy">
                     <div class="worshipper-nudge-title">New to Mount of Mercy?</div>
-                    <div class="worshipper-nudge-subtitle">Take a quick 20s tour of languages, Slides &amp; prayers</div>
+                    <div class="worshipper-nudge-subtitle">Take a quick 20s tour of prayers, Slides &amp; offline use</div>
                 </div>
                 <div class="worshipper-nudge-actions">
                     <button type="button" id="pray-tour-start-btn" class="worshipper-nudge-cta">Start Tour</button>
@@ -1032,7 +1292,7 @@
         });
 
         banner.classList.add('show');
-        trackTutorialEvent('pray', 'prompt_shown', 0, TOURS.pray.steps.length);
+        trackTutorialEvent('pray', 'prompt_shown', 0, getResolvedSteps(TOURS.pray).length);
         return true;
     }
 
@@ -1139,6 +1399,8 @@
         return {
             activeTourId: state.activeTourId,
             stepIndex: state.stepIndex,
+            activeStepCount: getActiveSteps().length,
+            selectedInstallTab: state.selectedInstallTab,
             progress: readProgress()
         };
     }
@@ -1152,8 +1414,11 @@
         state.autoTabTimer = null;
         state.suppressAutoTab = false;
         state.activeTourId = null;
+        state.activeSteps = [];
         state.stepIndex = 0;
         state.prevSidebarState = null;
+        state.selectedInstallTab = null;
+        state.justInstalledViaTour = false;
         unbindGlobalTourListeners();
         if (typeof document !== 'undefined') {
             const root = document.getElementById('mom-tour-root');
@@ -1183,6 +1448,10 @@
         markPromptDismissed,
         resetAllProgress,
         refreshHelpModalBadges,
+        isAppAlreadyInstalled,
+        detectInstallPlatform,
+        getInstallTabForPlatform,
+        getResolvedSteps,
         getState,
         resetForTests
     };

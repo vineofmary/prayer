@@ -321,6 +321,11 @@ export const Modals: React.FC = () => {
                     <span className="tour-launcher-desc">Prayers, lectionary, Psalms &amp; songs</span>
                     <span className="tour-launcher-status">60s</span>
                   </button>
+                  <button type="button" className="tour-launcher-card tour-launcher-card--full" data-tour-launch="install_offline">
+                    <span className="tour-launcher-title">Install for Offline Use</span>
+                    <span className="tour-launcher-desc">Add to Home Screen or Dock for 1-tap offline prayer</span>
+                    <span className="tour-launcher-status">20s</span>
+                  </button>
                 </div>
               </div>
 

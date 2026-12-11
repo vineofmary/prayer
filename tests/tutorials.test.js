@@ -38,7 +38,7 @@ describe('Interactive Spotlight Coachmark Tutorials (window.momTutorials)', () =
   });
 
   describe('1. Tour catalog, concise copy & panel step coverage', () => {
-    it('defines all 6 tours with concise tips and complete coverage of Settings Panel (12) and Prayers Panel (17)', () => {
+    it('defines all 7 tours with concise tips and complete coverage of Settings Panel (12), Prayers Panel (17), and Install Offline (3)', () => {
       const expectedIds = [
         'pray',
         'liturgy',
@@ -46,10 +46,17 @@ describe('Interactive Spotlight Coachmark Tutorials (window.momTutorials)', () =
         'targuma',
         'display_settings',
         'prayers_panel',
+        'install_offline',
       ];
       expect(Object.keys(tutorials.TOURS)).toEqual(expectedIds);
       expect(tutorials.TOURS.display_settings.label).toBe('Settings Panel');
       expect(tutorials.TOURS.prayers_panel.label).toBe('Prayers Panel');
+      expect(tutorials.TOURS.install_offline.label).toBe('Install for Offline Use');
+      expect(tutorials.TOURS.install_offline.steps.map((s) => s.title)).toEqual([
+        'Why Install Offline?',
+        'Install on Your Device',
+        'Staying Up to Date Offline',
+      ]);
 
       expect(tutorials.TOURS.display_settings.steps.map((s) => s.title)).toEqual([
         'Select Languages',
@@ -102,9 +109,12 @@ describe('Interactive Spotlight Coachmark Tutorials (window.momTutorials)', () =
       }
     });
 
-    it('resolves every Settings Panel and Prayers Panel step to a real DOM element (revealing nested containers temporarily)', () => {
-      // Every Settings Panel target exists in DOM
-      for (const step of tutorials.TOURS.display_settings.steps) {
+    it('resolves every Settings Panel, Prayers Panel, and Install Offline step to a real DOM element (revealing nested containers temporarily)', () => {
+      // Every Settings Panel & Install Offline target exists in DOM
+      for (const step of [
+        ...tutorials.TOURS.display_settings.steps,
+        ...tutorials.TOURS.install_offline.steps,
+      ]) {
         const primarySel = step.selector.split(',')[0].trim();
         expect(document.querySelector(primarySel)).toBeTruthy();
       }
@@ -132,7 +142,7 @@ describe('Interactive Spotlight Coachmark Tutorials (window.momTutorials)', () =
   });
 
   describe('2. Spotlight overlay lifecycle, sidebar coordination & keyboard nav', () => {
-    it('steps through the Pray tour, auto-opens & restores Left Sidebar, and persists completion on Done', () => {
+    it('steps through the 5-step Pray tour (including offline install step when not installed), auto-opens & restores Left Sidebar, and persists completion on Done', () => {
       const left = document.getElementById('left-sidebar');
       expect(left.classList.contains('collapsed')).toBe(true);
 
@@ -141,26 +151,30 @@ describe('Interactive Spotlight Coachmark Tutorials (window.momTutorials)', () =
 
       const root = document.getElementById('mom-tour-root');
       expect(root).toBeTruthy();
-      expect(document.getElementById('mom-tour-badge').textContent).toBe('Pray Tab • 1 of 4');
+      expect(document.getElementById('mom-tour-badge').textContent).toBe('Pray Tab • 1 of 5');
       expect(document.getElementById('mom-tour-back-btn').style.display).toBe('none');
       expect(document.getElementById('mom-tour-next-btn').textContent).toBe('Next');
 
       // Step 2 spotlights #language-toggles and auto-opens Left Sidebar
       document.getElementById('mom-tour-next-btn').click();
-      expect(document.getElementById('mom-tour-badge').textContent).toBe('Pray Tab • 2 of 4');
+      expect(document.getElementById('mom-tour-badge').textContent).toBe('Pray Tab • 2 of 5');
       expect(document.getElementById('mom-tour-back-btn').style.display).toBe('inline-flex');
       expect(left.classList.contains('collapsed')).toBe(false);
 
       // Back returns to step 1 and closes Left Sidebar
       document.getElementById('mom-tour-back-btn').click();
-      expect(document.getElementById('mom-tour-badge').textContent).toBe('Pray Tab • 1 of 4');
+      expect(document.getElementById('mom-tour-badge').textContent).toBe('Pray Tab • 1 of 5');
       expect(left.classList.contains('collapsed')).toBe(true);
 
-      // Advance to final step (step 4 of 4)
+      // Advance to final step (step 5 of 5: Install for Offline Use widget)
       tutorials.nextStep();
       tutorials.nextStep();
       tutorials.nextStep();
-      expect(document.getElementById('mom-tour-badge').textContent).toBe('Pray Tab • 4 of 4');
+      tutorials.nextStep();
+      expect(document.getElementById('mom-tour-badge').textContent).toBe('Pray Tab • 5 of 5');
+      expect(document.getElementById('mom-tour-title').textContent).toBe('Install for Offline Use');
+      expect(document.getElementById('mom-tour-extra').classList.contains('hidden')).toBe(false);
+      expect(document.getElementById('mom-tour-spotlight').classList.contains('hidden')).toBe(true);
       expect(document.getElementById('mom-tour-next-btn').textContent).toBe('Done');
 
       // Clicking Done finishes tour, cleans overlay, restores sidebar state, and records completion
@@ -169,6 +183,26 @@ describe('Interactive Spotlight Coachmark Tutorials (window.momTutorials)', () =
       expect(tutorials.getState().activeTourId).toBeNull();
       expect(tutorials.isTourCompleted('pray')).toBe(true);
       expect(left.classList.contains('collapsed')).toBe(true);
+    });
+
+    it('automatically skips the offline install final step in the Pray tour when app is already installed', () => {
+      localStorage.setItem(app.PWA_INSTALLED_STORAGE_KEY, '1');
+
+      const started = tutorials.startTour('pray', { switchTabIfNeeded: false });
+      expect(started).toBe(true);
+      expect(document.getElementById('mom-tour-badge').textContent).toBe('Pray Tab • 1 of 4');
+
+      tutorials.nextStep();
+      tutorials.nextStep();
+      tutorials.nextStep();
+      expect(document.getElementById('mom-tour-badge').textContent).toBe('Pray Tab • 4 of 4');
+      expect(document.getElementById('mom-tour-title').textContent).toBe('Prayers Panel');
+      expect(document.getElementById('mom-tour-extra').classList.contains('hidden')).toBe(true);
+      expect(document.getElementById('mom-tour-next-btn').textContent).toBe('Done');
+
+      document.getElementById('mom-tour-next-btn').click();
+      expect(document.getElementById('mom-tour-root')).toBeNull();
+      expect(tutorials.isTourCompleted('pray')).toBe(true);
     });
 
     it('supports keyboard navigation (ArrowRight, ArrowLeft, Escape) and restores previously open sidebar on Skip', () => {
@@ -545,4 +579,227 @@ describe('Interactive Spotlight Coachmark Tutorials (window.momTutorials)', () =
       expect(pauseSpy.mock.calls.length).toBeGreaterThanOrEqual(2);
     });
   });
+
+  describe('7. Install for Offline Use tour, platform auto-detection & 1-tap native install', () => {
+    it('detects iOS, iPadOS, Android, macOS Safari, and Desktop Chrome accurately', () => {
+      expect(
+        tutorials.detectInstallPlatform({
+          navigator: {
+            userAgent:
+              'Mozilla/5.0 (iPhone; CPU iPhone OS 17_4 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.4 Mobile/15E148 Safari/604.1',
+            platform: 'iPhone',
+            maxTouchPoints: 5,
+          },
+        })
+      ).toBe('ios');
+
+      // Modern iPadOS reports MacIntel with multi-touch
+      expect(
+        tutorials.detectInstallPlatform({
+          navigator: {
+            userAgent:
+              'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.4 Safari/605.1.15',
+            platform: 'MacIntel',
+            maxTouchPoints: 5,
+          },
+        })
+      ).toBe('ios');
+
+      expect(
+        tutorials.detectInstallPlatform({
+          navigator: {
+            userAgent:
+              'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36',
+            platform: 'Linux armv8l',
+            maxTouchPoints: 5,
+          },
+        })
+      ).toBe('android');
+
+      expect(
+        tutorials.detectInstallPlatform({
+          navigator: {
+            userAgent:
+              'Mozilla/5.0 (Macintosh; Intel Mac OS X 14_4) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.4 Safari/605.1.15',
+            platform: 'MacIntel',
+            maxTouchPoints: 0,
+          },
+        })
+      ).toBe('desktop_safari');
+
+      expect(
+        tutorials.detectInstallPlatform({
+          navigator: {
+            userAgent:
+              'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36',
+            platform: 'Win32',
+            maxTouchPoints: 0,
+          },
+        })
+      ).toBe('desktop_chrome');
+    });
+
+    it('detects installed state across standalone PWA, localStorage flag, and Android WebView', () => {
+      const emptyStorage = { getItem: () => null };
+      const installedStorage = { getItem: (k) => (k === app.PWA_INSTALLED_STORAGE_KEY ? '1' : null) };
+
+      expect(
+        tutorials.isAppAlreadyInstalled({
+          navigator: { userAgent: 'Mozilla/5.0 Chrome/125.0.0.0 Safari/537.36', standalone: false },
+          location: { hostname: 'mountofmercy.app' },
+          window: { matchMedia: () => ({ matches: false }) },
+          storage: emptyStorage,
+        })
+      ).toBe(false);
+
+      expect(
+        tutorials.isAppAlreadyInstalled({
+          navigator: { userAgent: 'Mozilla/5.0 Safari/604.1', standalone: true },
+          location: { hostname: 'mountofmercy.app' },
+          window: { matchMedia: () => ({ matches: false }) },
+          storage: emptyStorage,
+        })
+      ).toBe(true);
+
+      expect(
+        tutorials.isAppAlreadyInstalled({
+          navigator: { userAgent: 'Mozilla/5.0 Chrome/125.0.0.0', standalone: false },
+          location: { hostname: 'mountofmercy.app' },
+          window: { matchMedia: () => ({ matches: true }) },
+          storage: emptyStorage,
+        })
+      ).toBe(true);
+
+      expect(
+        tutorials.isAppAlreadyInstalled({
+          navigator: { userAgent: 'Mozilla/5.0 Chrome/125.0.0.0', standalone: false },
+          location: { hostname: 'mountofmercy.app' },
+          window: { matchMedia: () => ({ matches: false }) },
+          storage: installedStorage,
+        })
+      ).toBe(true);
+
+      expect(
+        tutorials.isAppAlreadyInstalled({
+          navigator: { userAgent: 'Mozilla/5.0 (Linux; Android 14; wv)', standalone: false },
+          location: { hostname: 'appassets.androidplatform.net' },
+          window: { matchMedia: () => ({ matches: false }) },
+          storage: emptyStorage,
+        })
+      ).toBe(true);
+    });
+
+    it('runs the 3-step Install for Offline Use tour with platform tab switching, Check for Updates spotlight, and keyboard Enter guard', () => {
+      const left = document.getElementById('left-sidebar');
+      expect(left.classList.contains('collapsed')).toBe(true);
+
+      const card = document.querySelector('[data-tour-launch="install_offline"]');
+      expect(card).toBeTruthy();
+      card.click();
+
+      // Step 1: Why Install Offline?
+      expect(tutorials.getState().activeTourId).toBe('install_offline');
+      expect(document.getElementById('mom-tour-badge').textContent).toBe(
+        'Install for Offline Use • 1 of 3'
+      );
+      expect(document.getElementById('mom-tour-extra').classList.contains('hidden')).toBe(true);
+
+      // Step 2: Install on Your Device (centered widget with platform tabs)
+      tutorials.nextStep();
+      expect(document.getElementById('mom-tour-badge').textContent).toBe(
+        'Install for Offline Use • 2 of 3'
+      );
+      const extra = document.getElementById('mom-tour-extra');
+      expect(extra.classList.contains('hidden')).toBe(false);
+      expect(document.getElementById('mom-tour-spotlight').classList.contains('hidden')).toBe(true);
+
+      // Switch to iPhone / iPad tab
+      const iosTab = extra.querySelector('[data-install-platform="ios"]');
+      expect(iosTab).toBeTruthy();
+      iosTab.click();
+      expect(extra.textContent).toContain('Safari');
+      expect(extra.textContent).toContain('Add to Home Screen');
+
+      // Pressing Enter while focused inside #mom-tour-extra does NOT prematurely skip to Step 3
+      const focusedIosTab = extra.querySelector('[data-install-platform="ios"]');
+      focusedIosTab.focus();
+      window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+      expect(tutorials.getState().stepIndex).toBe(1);
+
+      // Switch to Android tab
+      extra.querySelector('[data-install-platform="android"]').click();
+      expect(extra.textContent).toContain('Chrome');
+      expect(extra.textContent).toContain('Install app');
+
+      // Switch to Desktop tab
+      extra.querySelector('[data-install-platform="desktop"]').click();
+      expect(extra.textContent).toContain('Chrome / Edge');
+      expect(extra.textContent).toContain('Add to Dock');
+
+      // Step 3: Staying Up to Date Offline opens Left Sidebar to highlight Check for Updates
+      tutorials.nextStep();
+      expect(document.getElementById('mom-tour-badge').textContent).toBe(
+        'Install for Offline Use • 3 of 3'
+      );
+      expect(document.getElementById('mom-tour-title').textContent).toBe('Staying Up to Date Offline');
+      expect(extra.classList.contains('hidden')).toBe(true);
+      expect(left.classList.contains('collapsed')).toBe(false);
+      expect(document.getElementById('mom-tour-next-btn').textContent).toBe('Done');
+
+      // Complete tour -> restores sidebar and updates Help modal badge
+      document.getElementById('mom-tour-next-btn').click();
+      expect(document.getElementById('mom-tour-root')).toBeNull();
+      expect(left.classList.contains('collapsed')).toBe(true);
+      expect(tutorials.isTourCompleted('install_offline')).toBe(true);
+      expect(card.querySelector('.tour-launcher-status').textContent).toBe('✓ Done');
+    });
+
+    it('shows Already Installed badge when running installed while still allowing platform tab browsing', () => {
+      localStorage.setItem(app.PWA_INSTALLED_STORAGE_KEY, '1');
+
+      tutorials.startTour('install_offline', { switchTabIfNeeded: false });
+      tutorials.nextStep(); // Step 2
+
+      const statusEl = document.getElementById('mom-tour-install-status');
+      expect(statusEl).toBeTruthy();
+      expect(statusEl.textContent).toContain('Already installed');
+      expect(document.getElementById('mom-tour-install-btn')).toBeNull();
+
+      // Still allows browsing instructions to help someone else install
+      const extra = document.getElementById('mom-tour-extra');
+      extra.querySelector('[data-install-platform="ios"]').click();
+      expect(extra.textContent).toContain('Add to Home Screen');
+    });
+
+    it('renders 1-tap Install App Now button when beforeinstallprompt is captured and persists installed state on accept', async () => {
+      const promptSpy = vi.fn().mockResolvedValue(undefined);
+      app.setDeferredPwaInstallPrompt({
+        prompt: promptSpy,
+        userChoice: Promise.resolve({ outcome: 'accepted' }),
+      });
+      expect(app.hasDeferredPwaInstallPrompt()).toBe(true);
+
+      tutorials.startTour('install_offline', { switchTabIfNeeded: false });
+      tutorials.nextStep(); // Step 2
+
+      // Ensure Desktop tab is active (supports native install prompt)
+      const extra = document.getElementById('mom-tour-extra');
+      extra.querySelector('[data-install-platform="desktop"]').click();
+
+      const installBtn = document.getElementById('mom-tour-install-btn');
+      expect(installBtn).toBeTruthy();
+      expect(installBtn.textContent).toContain('Install App Now');
+
+      installBtn.click();
+      await vi.waitFor(() => {
+        expect(promptSpy).toHaveBeenCalledTimes(1);
+        expect(localStorage.getItem(app.PWA_INSTALLED_STORAGE_KEY)).toBe('1');
+        expect(document.getElementById('mom-tour-install-btn')).toBeNull();
+        expect(document.getElementById('mom-tour-install-status')?.textContent).toContain(
+          'Installed!'
+        );
+      });
+    });
+  });
 });
+
