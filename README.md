@@ -2,9 +2,7 @@
 
 _**TL;DR: A multi-language web and Android app to help bring Orthodox Christians towards a liturgical life of unceasing prayer; try it out at [mountofmercy.app](https://mountofmercy.app/).**_
 
-[![Watch The Mount of Mercy — 1-Minute App Overview](public/media/mount_of_mercy_overview_readme_thumb.jpg)](https://mountofmercy.app/media/mount_of_mercy_overview.mp4)
-
-<sub>▶ <a href="https://mountofmercy.app/media/mount_of_mercy_overview.mp4"><strong>Watch the 1-Minute App Overview (1:14)</strong></a> — accompanied by Psalm 116 (117) chanted in Ge'ez</sub>
+https://github.com/user-attachments/assets/ff373865-49ad-4100-8d1a-2036a58a9d45
 
 > “Pray without ceasing” ፨ “ወጸልዩ ወትረ”
 >
