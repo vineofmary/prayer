@@ -272,10 +272,10 @@ export const Modals: React.FC = () => {
                     poster="/media/mount_of_mercy_overview_poster.jpg"
                     aria-label="The Mount of Mercy 1-minute app overview video"
                   >
-                    <source src="/media/mount_of_mercy_overview.mp4" type="video/mp4" />
-                    <source src="https://mountofmercy.app/media/mount_of_mercy_overview.mp4" type="video/mp4" />
+                    <source src="/media/mount_of_mercy_overview.mp4?v=2" type="video/mp4" />
+                    <source src="https://mountofmercy.app/media/mount_of_mercy_overview.mp4?v=2" type="video/mp4" />
                     Your browser does not support embedded video.{' '}
-                    <a href="https://mountofmercy.app/media/mount_of_mercy_overview.mp4" target="_blank" rel="noopener noreferrer">
+                    <a href="https://mountofmercy.app/media/mount_of_mercy_overview.mp4?v=2" target="_blank" rel="noopener noreferrer">
                       Watch the overview video
                     </a>.
                   </video>

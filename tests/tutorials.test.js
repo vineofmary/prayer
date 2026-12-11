@@ -511,21 +511,21 @@ describe('Interactive Spotlight Coachmark Tutorials (window.momTutorials)', () =
       expect(androidHtml).toContain('id="help-overview-video-section"');
       expect(androidHtml).toContain('id="help-overview-video"');
       expect(androidHtml).toContain('preload="none"');
-      expect(androidHtml).toContain('mount_of_mercy_overview.mp4');
+      expect(androidHtml).toContain('mount_of_mercy_overview.mp4?v=2');
       expect(androidHtml).toContain('mount_of_mercy_overview_poster.jpg');
       expect(androidHtml).not.toContain('help-overview-video-caption');
 
       expect(modalsTsx).toContain('id="help-overview-video-section"');
       expect(modalsTsx).toContain('id="help-overview-video"');
       expect(modalsTsx).toContain('preload="none"');
-      expect(modalsTsx).toContain('mount_of_mercy_overview.mp4');
+      expect(modalsTsx).toContain('mount_of_mercy_overview.mp4?v=2');
       expect(modalsTsx).toContain('mount_of_mercy_overview_poster.jpg');
       expect(modalsTsx).not.toContain('help-overview-video-caption');
 
       // Cloud Run Docker build + Nginx + Service Worker streaming safeguards
       expect(dockerfile).toContain('COPY public/media ./public/media');
       expect(nginxConf).toContain('location ^~ /media/');
-      expect(nginxConf).toContain('Accept-Ranges bytes');
+      expect(nginxConf).not.toContain('add_header Accept-Ranges');
       expect(swPublic).toContain("event.request.headers.has('range')");
       expect(swPublic).toContain("url.pathname.startsWith('/media/')");
 
