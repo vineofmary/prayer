@@ -131,8 +131,8 @@
                     presetId: 'daily_scriptures',
                     defaultTitle: 'Daily Bible',
                     defaultSubtitle: 'Morning / Sunset',
-                    iconSrc: 'img/lectionary-1938/p139.webp',
-                    iconAlt: '1938 Ethiopian Prayer Book Lectionary folio',
+                    iconSrc: 'img/christ-reading-scripture-temple-icon.jpg',
+                    iconAlt: 'Illuminated manuscript of the Child Jesus reading Scripture in the Temple',
                     iconFit: 'cover',
                     iconStyle: 'framed'
                 },

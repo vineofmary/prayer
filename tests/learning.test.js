@@ -672,6 +672,13 @@ describe('Learning & Games Module, Interlinear Ge\'ez, and Header/Sidebar Reorga
       const andMapImg = fs.readFileSync(path.resolve(process.cwd(), 'app/src/main/assets/img/christ-teaching-disciples-icon.jpg'));
       expect(pubMapImg.equals(andMapImg)).toBe(true);
 
+      // Verify Daily Bible tile uses Christ Reading Scripture in the Temple icon identically across public/ & Android
+      const dailyBibleImg = learningView.querySelector('[data-hub-tile="daily_scriptures"] img');
+      expect(dailyBibleImg.getAttribute('src')).toBe('img/christ-reading-scripture-temple-icon.jpg');
+      const pubDailyBibleImg = fs.readFileSync(path.resolve(process.cwd(), 'public/img/christ-reading-scripture-temple-icon.jpg'));
+      const andDailyBibleImg = fs.readFileSync(path.resolve(process.cwd(), 'app/src/main/assets/img/christ-reading-scripture-temple-icon.jpg'));
+      expect(pubDailyBibleImg.equals(andDailyBibleImg)).toBe(true);
+
       // Verify borderless icon-first tile CSS styling
       const cssContent = fs.readFileSync(path.resolve(process.cwd(), 'public/css/style.css'), 'utf8');
       expect(cssContent).toContain('.home-hub-tile {\n');
