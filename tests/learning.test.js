@@ -651,6 +651,13 @@ describe('Learning & Games Module, Interlinear Ge\'ez, and Header/Sidebar Reorga
       expect(pubGamesPng.equals(andGamesPng)).toBe(true);
       expect(pubGamesPng[25]).toBe(6); // PNG IHDR colorType 6 = RGBA with alpha channel
 
+      // Verify Customize tile uses Good Shepherd icon identically across public/ & Android
+      const customizeImg = learningView.querySelector('[data-hub-tile="customize"] img');
+      expect(customizeImg.getAttribute('src')).toBe('img/good-shepherd-icon.jpg');
+      const pubCustomizeImg = fs.readFileSync(path.resolve(process.cwd(), 'public/img/good-shepherd-icon.jpg'));
+      const andCustomizeImg = fs.readFileSync(path.resolve(process.cwd(), 'app/src/main/assets/img/good-shepherd-icon.jpg'));
+      expect(pubCustomizeImg.equals(andCustomizeImg)).toBe(true);
+
       // Verify borderless icon-first tile CSS styling
       const cssContent = fs.readFileSync(path.resolve(process.cwd(), 'public/css/style.css'), 'utf8');
       expect(cssContent).toContain('.home-hub-tile {\n');

@@ -102,10 +102,10 @@
                     presetId: 'customize',
                     defaultTitle: 'Customize',
                     defaultSubtitle: 'Prayers & Languages',
-                    iconSrc: 'img/hareg-header-ornament1.svg',
-                    iconAlt: 'Traditional Ethiopian Hareg manuscript ornament',
-                    iconFit: 'contain',
-                    iconStyle: 'clean'
+                    iconSrc: 'img/good-shepherd-icon.jpg',
+                    iconAlt: 'Icon of Christ the Good Shepherd',
+                    iconFit: 'cover',
+                    iconStyle: 'framed'
                 }
             ]
         },
