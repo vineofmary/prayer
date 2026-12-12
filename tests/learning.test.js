@@ -665,6 +665,13 @@ describe('Learning & Games Module, Interlinear Ge\'ez, and Header/Sidebar Reorga
       const andBasicsImg = fs.readFileSync(path.resolve(process.cwd(), 'app/src/main/assets/img/christ-teaching-multitude-icon.jpg'));
       expect(pubBasicsImg.equals(andBasicsImg)).toBe(true);
 
+      // Verify Map tile uses Christ Teaching Disciples icon identically across public/ & Android
+      const mapImg = learningView.querySelector('[data-hub-tile="map"] img');
+      expect(mapImg.getAttribute('src')).toBe('img/christ-teaching-disciples-icon.jpg');
+      const pubMapImg = fs.readFileSync(path.resolve(process.cwd(), 'public/img/christ-teaching-disciples-icon.jpg'));
+      const andMapImg = fs.readFileSync(path.resolve(process.cwd(), 'app/src/main/assets/img/christ-teaching-disciples-icon.jpg'));
+      expect(pubMapImg.equals(andMapImg)).toBe(true);
+
       // Verify borderless icon-first tile CSS styling
       const cssContent = fs.readFileSync(path.resolve(process.cwd(), 'public/css/style.css'), 'utf8');
       expect(cssContent).toContain('.home-hub-tile {\n');

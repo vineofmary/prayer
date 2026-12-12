@@ -183,10 +183,10 @@
                     modalTab: 'map',
                     defaultTitle: 'Map',
                     defaultSubtitle: '11-Station Liturgy',
-                    iconSrc: 'img/Covenant-of-Mercy.svg',
-                    iconAlt: 'Icon of the Covenant of Mercy',
-                    iconFit: 'contain',
-                    iconStyle: 'clean'
+                    iconSrc: 'img/christ-teaching-disciples-icon.jpg',
+                    iconAlt: 'Illuminated manuscript of Our Lord teaching His disciples',
+                    iconFit: 'cover',
+                    iconStyle: 'framed'
                 },
                 {
                     id: 'notations',
