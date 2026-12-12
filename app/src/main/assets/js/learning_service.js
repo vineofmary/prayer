@@ -91,8 +91,8 @@
                     presetId: 'prayer_night',
                     defaultTitle: 'Prayer Night',
                     defaultSubtitle: 'Saturday • Oakland DMKM',
-                    iconSrc: 'img/18th-19th-century-Mary-blesses-Ephrem-Thursday1-original-unedited.jpg',
-                    iconAlt: 'Illuminated manuscript of Our Lady Mary and St. Ephrem',
+                    iconSrc: 'img/prayer-night-orans-icon.jpg',
+                    iconAlt: 'Illuminated manuscript of two faithful worshippers lifting their hands in prayer',
                     iconFit: 'cover',
                     iconStyle: 'framed'
                 },

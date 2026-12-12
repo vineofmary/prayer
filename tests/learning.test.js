@@ -679,6 +679,13 @@ describe('Learning & Games Module, Interlinear Ge\'ez, and Header/Sidebar Reorga
       const andDailyBibleImg = fs.readFileSync(path.resolve(process.cwd(), 'app/src/main/assets/img/christ-reading-scripture-temple-icon.jpg'));
       expect(pubDailyBibleImg.equals(andDailyBibleImg)).toBe(true);
 
+      // Verify Prayer Night tile uses communal orans prayer icon identically across public/ & Android
+      const prayerNightImg = learningView.querySelector('[data-hub-tile="prayer_night"] img');
+      expect(prayerNightImg.getAttribute('src')).toBe('img/prayer-night-orans-icon.jpg');
+      const pubPrayerNightImg = fs.readFileSync(path.resolve(process.cwd(), 'public/img/prayer-night-orans-icon.jpg'));
+      const andPrayerNightImg = fs.readFileSync(path.resolve(process.cwd(), 'app/src/main/assets/img/prayer-night-orans-icon.jpg'));
+      expect(pubPrayerNightImg.equals(andPrayerNightImg)).toBe(true);
+
       // Verify borderless icon-first tile CSS styling
       const cssContent = fs.readFileSync(path.resolve(process.cwd(), 'public/css/style.css'), 'utf8');
       expect(cssContent).toContain('.home-hub-tile {\n');
