@@ -1221,7 +1221,6 @@
             const tilesHtml = section.tiles.map(tile => {
                 const live = (tile.presetId && dynamicMeta && dynamicMeta[tile.presetId]) ? dynamicMeta[tile.presetId] : null;
                 const titleText = (live && live.title) || tile.defaultTitle;
-                const subtitleText = (live && live.subtitle) || tile.defaultSubtitle || '';
                 const fitClass = tile.iconFit === 'contain' ? 'home-hub-tile-img--contain' : 'home-hub-tile-img--cover';
                 const styleClass = tile.iconStyle === 'clean' ? 'home-hub-tile-img--clean' : 'home-hub-tile-img--framed';
 
@@ -1232,7 +1231,6 @@
                         </span>
                         <span class="home-hub-tile-copy">
                             <span class="home-hub-tile-title">${escapeHtml(titleText)}</span>
-                            ${subtitleText ? `<span class="home-hub-tile-subtitle">${escapeHtml(subtitleText)}</span>` : ''}
                         </span>
                     </button>
                 `;

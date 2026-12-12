@@ -11552,7 +11552,7 @@ body[class*="-dark"] .mom-tour-install-status {
 .home-hub-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0.95rem 0.65rem;
+    gap: 0.8rem 0.65rem;
 }
 
 .home-hub-tile {
@@ -11561,8 +11561,8 @@ body[class*="-dark"] .mom-tour-install-status {
     align-items: center;
     justify-content: flex-start;
     text-align: center;
-    gap: 0.42rem;
-    padding: 0.3rem 0.25rem 0.45rem;
+    gap: 0.45rem;
+    padding: 0.25rem 0.2rem 0.35rem;
     border-radius: 14px;
     border: none;
     background: transparent;

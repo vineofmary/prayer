@@ -603,10 +603,8 @@ describe('Learning & Games Module, Interlinear Ge\'ez, and Header/Sidebar Reorga
         'Prayer Night',
         'Customize'
       ]);
-      // Daily subtitle must be phonetic ("Zezewetir Tselot"), not Ge'ez script
-      expect(prayTiles[0].querySelector('.home-hub-tile-subtitle').textContent).toBe('Zezewetir Tselot');
-      // Prayer Night subtitle indicates Saturday • Oakland DMKM
-      expect(prayTiles[4].querySelector('.home-hub-tile-subtitle').textContent).toBe('Saturday • Oakland DMKM');
+      // All Home Hub tiles render cleanly without subtitles (details appear after clicking)
+      expect(learningView.querySelectorAll('.home-hub-tile-subtitle')).toHaveLength(0);
 
       const readingsTiles = Array.from(readingsSection.querySelectorAll('[data-hub-tile]'));
       expect(readingsTiles.map(el => el.getAttribute('data-hub-tile'))).toEqual([
