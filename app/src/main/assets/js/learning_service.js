@@ -43,51 +43,109 @@
                     id: 'daily_prayer',
                     actionType: 'preset',
                     presetId: 'daily_prayer',
-                    defaultTitle: 'Pray Daily Prayer',
-                    defaultSubtitle: 'ዘዘወትር ጸሎት',
+                    defaultTitle: 'Daily',
+                    defaultSubtitle: 'Zezewetir Tselot',
                     iconSrc: 'img/holy-trinity-icon-original-unedited.jpg',
                     iconAlt: 'Icon of the Holy Trinity',
-                    iconFit: 'cover'
-                },
-                {
-                    id: 'sunday_liturgy',
-                    actionType: 'preset',
-                    presetId: 'sunday_liturgy',
-                    defaultTitle: "Pray This Sunday's Liturgy",
-                    defaultSubtitle: 'Divine Liturgy • ቅዳሴ',
-                    iconSrc: 'img/17th-century-kidane-mihret1-original-unedited.jpg',
-                    iconAlt: 'Icon of the Covenant of Mercy (Kidane Mihret)',
-                    iconFit: 'cover'
+                    iconFit: 'cover',
+                    iconStyle: 'framed'
                 },
                 {
                     id: 'praise_of_mary',
                     actionType: 'preset',
                     presetId: 'praise_of_mary',
-                    defaultTitle: 'Pray the Praise of Mary',
-                    defaultSubtitle: 'Widasé Maryam • ውዳሴ ማርያም',
+                    defaultTitle: 'Theotokia',
+                    defaultSubtitle: 'Widasé Maryam',
                     iconSrc: 'img/With-her-beloved-Son.png',
                     iconAlt: 'Icon of the Virgin Mary with her beloved Son',
-                    iconFit: 'cover'
+                    iconFit: 'contain',
+                    iconStyle: 'clean'
                 },
                 {
                     id: 'yaredawi_psalter',
-                    actionType: 'preset',
+                    actionType: 'psalm_picker',
+                    pickerMode: 'psalms',
                     presetId: 'yaredawi_psalter',
-                    defaultTitle: "Pray Today's Psalms",
-                    defaultSubtitle: 'Yaredawi Psalter • መዝሙረ ዳዊት',
+                    defaultTitle: 'Psalms',
+                    defaultSubtitle: 'Yaredawi Psalter',
                     iconSrc: 'img/14th-century-intro-to-psalms-folio5r-Ethiopic-Manuscripts-No.6-St-Catherine-Mt-Sinai.jpg',
                     iconAlt: '14th-century Ethiopic Psalter manuscript folio',
-                    iconFit: 'cover'
+                    iconFit: 'cover',
+                    iconStyle: 'framed'
+                },
+                {
+                    id: 'current_liturgy',
+                    actionType: 'preset',
+                    presetId: 'current_liturgy',
+                    defaultTitle: 'Liturgy',
+                    defaultSubtitle: 'Divine Liturgy',
+                    iconSrc: 'img/17th-century-kidane-mihret1-original-unedited.jpg',
+                    iconAlt: 'Icon of the Covenant of Mercy (Kidane Mihret)',
+                    iconFit: 'cover',
+                    iconStyle: 'framed'
+                },
+                {
+                    id: 'prayer_night',
+                    actionType: 'psalm_picker',
+                    pickerMode: 'prayer_night',
+                    presetId: 'prayer_night',
+                    defaultTitle: 'Prayer Night',
+                    defaultSubtitle: 'Saturday • Oakland DMKM',
+                    iconSrc: 'img/18th-19th-century-Mary-blesses-Ephrem-Thursday1-original-unedited.jpg',
+                    iconAlt: 'Illuminated manuscript of Our Lady Mary and St. Ephrem',
+                    iconFit: 'cover',
+                    iconStyle: 'framed'
+                },
+                {
+                    id: 'customize',
+                    actionType: 'customize_modal',
+                    presetId: 'customize',
+                    defaultTitle: 'Customize',
+                    defaultSubtitle: 'Prayers & Languages',
+                    iconSrc: 'img/hareg-header-ornament1.svg',
+                    iconAlt: 'Traditional Ethiopian Hareg manuscript ornament',
+                    iconFit: 'contain',
+                    iconStyle: 'clean'
+                }
+            ]
+        },
+        {
+            id: 'readings',
+            title: 'Readings',
+            ethiopic: 'ምንባባት',
+            tiles: [
+                {
+                    id: 'liturgy_readings',
+                    actionType: 'preset',
+                    presetId: 'liturgy_readings',
+                    defaultTitle: 'Liturgy',
+                    defaultSubtitle: 'Official Lectionary',
+                    iconSrc: 'img/Gwinda-Gwinde-15th-century-Eusebian-Canon.png',
+                    iconAlt: '15th-century Gunda Gunde Eusebian Canon manuscript',
+                    iconFit: 'cover',
+                    iconStyle: 'framed'
                 },
                 {
                     id: 'daily_scriptures',
                     actionType: 'preset',
                     presetId: 'daily_scriptures',
-                    defaultTitle: "Read Today's Scriptures",
-                    defaultSubtitle: 'Daily Lectionary • ምንባባት',
+                    defaultTitle: 'Daily Bible',
+                    defaultSubtitle: 'Morning / Sunset',
+                    iconSrc: 'img/lectionary-1938/p139.webp',
+                    iconAlt: '1938 Ethiopian Prayer Book Lectionary folio',
+                    iconFit: 'cover',
+                    iconStyle: 'framed'
+                },
+                {
+                    id: 'night_hours',
+                    actionType: 'preset',
+                    presetId: 'night_hours',
+                    defaultTitle: 'Night Hours',
+                    defaultSubtitle: "Se'atat Readings",
                     iconSrc: 'img/18th-19th-century-Mary-blesses-Ephrem-Thursday2-original-unedited.jpg',
-                    iconAlt: 'Ethiopian manuscript illumination',
-                    iconFit: 'cover'
+                    iconAlt: 'Ethiopian liturgical manuscript illumination',
+                    iconFit: 'cover',
+                    iconStyle: 'framed'
                 }
             ]
         },
@@ -104,27 +162,67 @@
                     defaultSubtitle: 'Jeopardy, Trivia & Matchy',
                     iconSrc: 'img/oakland_dmkm-eotc.png',
                     iconAlt: 'Sunday School Games emblem',
-                    iconFit: 'contain'
+                    iconFit: 'contain',
+                    iconStyle: 'clean'
                 },
                 {
-                    id: 'geez',
+                    id: 'grammar',
                     actionType: 'subview',
                     viewMode: 'geez',
-                    defaultTitle: "Ge'ez",
-                    defaultSubtitle: 'Liturgical Interlinear Explorer',
+                    defaultTitle: 'Grammar',
+                    defaultSubtitle: "Ge'ez Interlinear",
                     iconSrc: 'img/Mary-Blesses-Ephraim.svg',
                     iconAlt: 'St. Ephrem blessed by Our Lady Mary',
-                    iconFit: 'contain'
+                    iconFit: 'contain',
+                    iconStyle: 'clean'
                 },
                 {
-                    id: 'liturgy_guide',
+                    id: 'map',
                     actionType: 'modal',
                     modal: 'liturgy_guide',
-                    defaultTitle: 'Liturgy Guide & Glossary',
-                    defaultSubtitle: 'Heavenly Liturgy Map, 100 Words & Zaima',
+                    modalTab: 'map',
+                    defaultTitle: 'Map',
+                    defaultSubtitle: '11-Station Liturgy',
+                    iconSrc: 'img/Covenant-of-Mercy.svg',
+                    iconAlt: 'Icon of the Covenant of Mercy',
+                    iconFit: 'contain',
+                    iconStyle: 'clean'
+                },
+                {
+                    id: 'notations',
+                    actionType: 'modal',
+                    modal: 'liturgy_guide',
+                    modalTab: 'zaima',
+                    defaultTitle: 'Notations',
+                    defaultSubtitle: 'St. Yared Zaima',
                     iconSrc: 'img/hareg-header-frame1.svg',
                     iconAlt: '15th-century Gunda Gunde Hareg manuscript frame',
-                    iconFit: 'contain'
+                    iconFit: 'contain',
+                    iconStyle: 'clean'
+                },
+                {
+                    id: 'basics',
+                    actionType: 'modal',
+                    modal: 'liturgy_guide',
+                    modalTab: 'lexicon',
+                    defaultTitle: 'Basics',
+                    defaultSubtitle: '100 Essential Words',
+                    iconSrc: 'img/hareg-footer-ornament1.svg',
+                    iconAlt: 'Ethiopian manuscript ornament for 100 Essential Words',
+                    iconFit: 'contain',
+                    iconStyle: 'clean'
+                },
+                {
+                    id: 'etiquette',
+                    actionType: 'modal',
+                    modal: 'liturgy_guide',
+                    modalTab: 'sanctuary',
+                    defaultTitle: 'Etiquette',
+                    defaultSubtitle: 'Sanctuary & Posture',
+                    iconSrc: 'img/18th-19th-century-Mary-blesses-Ephrem-original-unedited.jpg',
+                    iconAlt: 'Ethiopian Orthodox manuscript icon',
+                    iconFit: 'cover',
+                    iconStyle: 'framed'
                 }
             ]
         }
@@ -1125,11 +1223,12 @@
                 const titleText = (live && live.title) || tile.defaultTitle;
                 const subtitleText = (live && live.subtitle) || tile.defaultSubtitle || '';
                 const fitClass = tile.iconFit === 'contain' ? 'home-hub-tile-img--contain' : 'home-hub-tile-img--cover';
+                const styleClass = tile.iconStyle === 'clean' ? 'home-hub-tile-img--clean' : 'home-hub-tile-img--framed';
 
                 return `
                     <button type="button" class="home-hub-tile" data-hub-tile="${escapeHtml(tile.id)}" data-hub-action="${escapeHtml(tile.actionType)}">
                         <span class="home-hub-tile-art">
-                            <img src="${escapeHtml(tile.iconSrc)}" alt="${escapeHtml(tile.iconAlt || titleText)}" class="home-hub-tile-img ${fitClass}" decoding="async" />
+                            <img src="${escapeHtml(tile.iconSrc)}" alt="${escapeHtml(tile.iconAlt || titleText)}" class="home-hub-tile-img ${fitClass} ${styleClass}" decoding="async" />
                         </span>
                         <span class="home-hub-tile-copy">
                             <span class="home-hub-tile-title">${escapeHtml(titleText)}</span>
@@ -1167,11 +1266,31 @@
                 const tileId = btn.getAttribute('data-hub-tile');
                 const tile = allTiles.find(t => t.id === tileId);
                 if (!tile) return;
+                const appBridge = (typeof window !== 'undefined' && window.__mountOfMercy) ? window.__mountOfMercy : null;
 
                 if (tile.actionType === 'preset' && tile.presetId) {
-                    const appBridge = (typeof window !== 'undefined' && window.__mountOfMercy) ? window.__mountOfMercy : null;
                     if (appBridge && typeof appBridge.applyHomePreset === 'function') {
                         appBridge.applyHomePreset(tile.presetId);
+                    }
+                    return;
+                }
+
+                if (tile.actionType === 'psalm_picker') {
+                    if (appBridge && typeof appBridge.openHomePsalmPickerModal === 'function') {
+                        appBridge.openHomePsalmPickerModal({ mode: tile.pickerMode || 'psalms' });
+                    }
+                    if (window.momAnalytics) {
+                        window.momAnalytics.trackEvent('home_hub_action', { tile_id: tile.id });
+                    }
+                    return;
+                }
+
+                if (tile.actionType === 'customize_modal') {
+                    if (appBridge && typeof appBridge.openHomeCustomizeModal === 'function') {
+                        appBridge.openHomeCustomizeModal();
+                    }
+                    if (window.momAnalytics) {
+                        window.momAnalytics.trackEvent('home_hub_action', { tile_id: 'customize' });
                     }
                     return;
                 }
@@ -1182,13 +1301,14 @@
                 }
 
                 if (tile.actionType === 'modal' && tile.modal === 'liturgy_guide') {
+                    const targetTab = tile.modalTab || 'map';
                     if (typeof window !== 'undefined' && typeof window.openLiturgyGuideModal === 'function') {
-                        window.openLiturgyGuideModal('map');
+                        window.openLiturgyGuideModal(targetTab);
                     } else if (typeof window !== 'undefined' && window.LITURGY_GUIDE_DATA && typeof window.LITURGY_GUIDE_DATA.openLiturgyGuideModal === 'function') {
-                        window.LITURGY_GUIDE_DATA.openLiturgyGuideModal('map');
+                        window.LITURGY_GUIDE_DATA.openLiturgyGuideModal(targetTab);
                     }
                     if (window.momAnalytics) {
-                        window.momAnalytics.trackEvent('home_hub_action', { tile_id: 'liturgy_guide' });
+                        window.momAnalytics.trackEvent('home_hub_action', { tile_id: tile.id, modal_tab: targetTab });
                     }
                 }
             });
@@ -1224,7 +1344,7 @@
                         <button type="button" id="learning-back-home-btn" class="learning-back-home-btn" aria-label="Back to Home">
                             ← Home
                         </button>
-                        <h2 class="learning-subview-title">Ge'ez <span class="ethiopic-label">ግእዝ</span></h2>
+                        <h2 class="learning-subview-title">Grammar <span class="ethiopic-label">ግእዝ</span></h2>
                     </div>
                 </div>
                 <div class="learning-stage-body" id="learning-stage-body">
@@ -2817,6 +2937,12 @@
         }
     }
 
+    function renderHomeHubIfActive() {
+        if (state.isActive && state.viewMode === 'home') {
+            renderLearningView();
+        }
+    }
+
     const LearningServiceAPI = {
         HOME_HUB_SECTIONS,
         get isLearningMode() { return state.isActive; },
@@ -2824,6 +2950,7 @@
         toggleLearningMode,
         openHomeHub,
         openLearnSubView,
+        renderHomeHubIfActive,
         isHomeUrlRoute,
         isLearnUrlRoute,
         openLearnFromUrlRoute,

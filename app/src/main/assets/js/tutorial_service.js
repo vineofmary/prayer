@@ -94,26 +94,26 @@
         learn: {
             id: 'learn',
             label: 'Home & Learning',
-            duration: '15s',
-            summary: 'Quick prayer presets, Games & Ge\'ez',
+            duration: '20s',
+            summary: 'Quick prayers, Readings, Games & Study',
             requiredTab: 'learn',
             steps: [
                 {
                     selector: '#home-hub-pray-section, #home-hub-container',
-                    title: 'One-Tap Prayer Presets',
-                    body: 'Jump straight into Daily Prayer, Sunday Liturgy, Praise of Mary, or today\'s Psalms.',
+                    title: 'One-Tap Prayers',
+                    body: 'Open Daily, Theotokia, Psalms, Liturgy, Prayer Night, or Customize your own prayer setup.',
+                    sidebar: 'close'
+                },
+                {
+                    selector: '#home-hub-readings-section',
+                    title: 'Daily & Liturgy Readings',
+                    body: 'Read official Divine Liturgy passages, the Daily Bible plan, or Night Hours (Se\'atat) Scriptures.',
                     sidebar: 'close'
                 },
                 {
                     selector: '[data-hub-tile="games"], #home-hub-learn-section',
-                    title: 'Sunday School Games',
-                    body: 'Open Jeopardy, Trivia, and Matchy tailored to each Sunday School age group.',
-                    sidebar: 'close'
-                },
-                {
-                    selector: '[data-hub-tile="geez"], [data-hub-tile="liturgy_guide"]',
-                    title: 'Ge\'ez & Liturgy Study',
-                    body: 'Explore prayers word by word in Ge\'ez, or open the Heavenly Liturgy Map & Glossary.',
+                    title: 'Games & Liturgy Study',
+                    body: 'Play Sunday School games or study Ge\'ez Grammar, the 11-Station Map, Zaima Notations, Basics, and Etiquette.',
                     sidebar: 'close'
                 }
             ]

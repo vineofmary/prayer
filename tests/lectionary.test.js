@@ -377,30 +377,45 @@ describe('Canonical 1938 AD EOTC Annual Lectionary (All 13 Months / 366 Days)', 
       const morningTitles = morningCalls.map(c => c.title);
       expect(morningTitles).toContain('→ <i>Matins</i> (Psalm 65:11) | ምስባክ ዘነግህ');
       expect(morningTitles).toContain('→ <i>Matins</i> (Luke 4:16-23) | ወንጌል ዘነግህ');
-      expect(morningCalls[1].options?.feastBadgeLabel).toBe('FEAST');
-      expect(morningCalls[2].options?.feastBadgeLabel).toBe('FEAST');
+      expect(morningCalls[1].options?.leadingBadgeLabel).toBe('FEAST');
+      expect(morningCalls[1].options?.leadingBadgeVariant).toBe('feast');
+      expect(morningCalls[2].options?.leadingBadgeLabel).toBe('FEAST');
+      expect(morningCalls[2].options?.leadingBadgeVariant).toBe('feast');
       expect(morningTitles.some(t => t.includes('ዘሠርክ'))).toBe(false);
 
-      // Verify actual rendered DOM on a day with BOTH continuous Morning Readings and Festal Matins (Tikimt 29)
+      // Verify actual rendered DOM on a feast day with BOTH continuous Morning Readings and Festal Matins (Tikimt 29)
       const tikimt29Morning = ethToGregDate(2019, 2, 29, { forWazemaEvening: false, hours: 8, minutes: 0 });
       app.setCustomDateTimeOverride(tikimt29Morning, { render: false });
       await app.renderPrayers();
       const renderedSubsections = Array.from(document.querySelectorAll('#prayer-display .section-title.sub-section-title'));
       const matinsHeaders = renderedSubsections.filter(el => el.innerHTML.includes('<i>Matins</i>'));
+      const dailyPlanHeaders = renderedSubsections.filter(el => el.innerHTML.includes('ዘነግህ') && !el.innerHTML.includes('<i>Matins</i>'));
       expect(matinsHeaders.length).toBeGreaterThanOrEqual(2);
+      expect(dailyPlanHeaders.length).toBeGreaterThanOrEqual(1);
       for (const mh of matinsHeaders) {
-        const badge = mh.querySelector('.festal-reading-badge');
+        const subContent = mh.querySelector('.sub-title-content');
+        const badge = subContent?.firstElementChild;
         expect(badge).toBeTruthy();
+        expect(badge.classList.contains('festal-reading-badge')).toBe(true);
+        expect(badge.classList.contains('reading-leading-badge')).toBe(true);
         expect(badge.textContent).toBe('FEAST');
       }
+      for (const dh of dailyPlanHeaders) {
+        const subContent = dh.querySelector('.sub-title-content');
+        const badge = subContent?.firstElementChild;
+        expect(badge).toBeTruthy();
+        expect(badge.classList.contains('daily-reading-badge')).toBe(true);
+        expect(badge.classList.contains('reading-leading-badge')).toBe(true);
+        expect(badge.textContent).toBe('DAILY');
+      }
 
-      // 2. At/after 5:00 PM (5:15 PM local on Hidar 2, 2019 ዓ.ም.) -> auto-selects Sunset Readings under Daily Scripture Readings
+      // 2. At/after 5:00 PM (5:15 PM local on Hidar 2, 2019 ዓ.ም. — non-feast day) -> Sunset Readings with NO DAILY/FEAST pills
       const hidar2At515Pm = ethToGregDate(2019, 3, 2, { forWazemaEvening: false, hours: 17, minutes: 15 });
       app.setCustomDateTimeOverride(hidar2At515Pm);
       expect(app.getEffectiveDailyLectionaryPeriod()).toBe('sunset');
 
       const sunsetCalls = [];
-      app.renderDailyLectionarySection((title, isCollapsible, meta) => sunsetCalls.push({ title, isCollapsible, meta }));
+      app.renderDailyLectionarySection((title, isCollapsible, meta, options) => sunsetCalls.push({ title, isCollapsible, meta, options }));
       expect(sunsetCalls[0].title).toBe('Daily Scripture Readings');
       expect(sunsetCalls[0].meta.date).toBe('Hidar 2, 2019 ዓ.ም. | ኅዳር ፪፣ ፳፻፲፱ ዓ.ም.');
       const sunsetTitles = sunsetCalls.map(c => c.title);
@@ -408,15 +423,17 @@ describe('Canonical 1938 AD EOTC Annual Lectionary (All 13 Months / 366 Days)', 
       expect(sunsetTitles).toContain('→ Pauline Epistle (1 Thessalonians 4:13-18) | መልእክተ ጳውሎስ ዘሠርክ');
       expect(sunsetTitles).toContain('→ Gospel (Matthew 12:9-21) | ወንጌል ዘሠርክ');
       expect(sunsetTitles.some(t => t.includes('ዘነግህ'))).toBe(false);
+      expect(sunsetCalls.slice(1).every(c => !c.options?.leadingBadgeLabel)).toBe(true);
       expect(app.formatDailyReadingSubsectionTitle('Isaiah 40', 'sunset')).toBe('Prophecy (Isaiah 40) | ትንቢት ዘሠርክ');
 
-      // 3. Manual Morning/Sunset pill override & Day offset stepping
+      // 3. Manual Morning/Sunset pill override on a non-feast day (Hidar 2 Morning) -> NO DAILY/FEAST pills
       app.setDailyLectionaryPeriod('morning', { render: false });
       expect(app.getEffectiveDailyLectionaryPeriod()).toBe('morning');
       const hidar2MorningCalls = [];
-      app.renderDailyLectionarySection((title) => hidar2MorningCalls.push(title));
-      expect(hidar2MorningCalls[0]).toBe('Daily Scripture Readings');
-      expect(hidar2MorningCalls).toContain('→ Torah (Deuteronomy 18:1-12) | ኦሪት ዘነግህ');
+      app.renderDailyLectionarySection((title, _c, _m, options) => hidar2MorningCalls.push({ title, options }));
+      expect(hidar2MorningCalls[0].title).toBe('Daily Scripture Readings');
+      expect(hidar2MorningCalls.map(c => c.title)).toContain('→ Torah (Deuteronomy 18:1-12) | ኦሪት ዘነግህ');
+      expect(hidar2MorningCalls.slice(1).every(c => !c.options?.leadingBadgeLabel)).toBe(true);
 
       app.stepDailyLectionaryDayOffset(1, { render: false });
       const hidar3Calls = [];

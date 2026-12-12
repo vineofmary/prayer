@@ -12,6 +12,10 @@ describe('Learning & Games Module, Interlinear Ge\'ez, and Header/Sidebar Reorga
     if (typeof localStorage !== 'undefined') {
       localStorage.clear();
     }
+    if (typeof globalThis.prayers === 'undefined') {
+      globalThis.prayers = [];
+      window.prayers = globalThis.prayers;
+    }
     app = loadApp();
 
     const lexiconPath = path.resolve(process.cwd(), 'app/src/main/assets/js/geez_lexicon.js');
@@ -566,8 +570,8 @@ describe('Learning & Games Module, Interlinear Ge\'ez, and Header/Sidebar Reorga
     });
   });
 
-  describe('Home Hub Launchpad, Prayer Presets & Sub-View Navigation', () => {
-    it('opens to the Home Hub by default with Pray (5 tiles) and Learn (3 tiles) sections backed by real manuscript artwork', () => {
+  describe('Home Hub Launchpad, Prayer Presets, Readings & Heavenly Liturgy Guide', () => {
+    it('opens to the borderless 3-section Home Hub (Pray 6, Readings 3, Learn 6) with transparent Games icon and verified assets', () => {
       learning.openHomeHub();
       const learningView = document.getElementById('learning-view');
       expect(learning.isLearningMode).toBe(true);
@@ -576,24 +580,62 @@ describe('Learning & Games Module, Interlinear Ge\'ez, and Header/Sidebar Reorga
       expect(learningView.getAttribute('data-game-theme')).toBe('default');
 
       const praySection = learningView.querySelector('#home-hub-pray-section');
+      const readingsSection = learningView.querySelector('#home-hub-readings-section');
       const learnSection = learningView.querySelector('#home-hub-learn-section');
       expect(praySection).not.toBeNull();
+      expect(readingsSection).not.toBeNull();
       expect(learnSection).not.toBeNull();
 
       const prayTiles = Array.from(praySection.querySelectorAll('[data-hub-tile]'));
       expect(prayTiles.map(el => el.getAttribute('data-hub-tile'))).toEqual([
         'daily_prayer',
-        'sunday_liturgy',
         'praise_of_mary',
         'yaredawi_psalter',
-        'daily_scriptures'
+        'current_liturgy',
+        'prayer_night',
+        'customize'
+      ]);
+      expect(prayTiles.map(el => el.querySelector('.home-hub-tile-title').textContent)).toEqual([
+        'Daily',
+        'Theotokia',
+        'Psalms',
+        'Liturgy',
+        'Prayer Night',
+        'Customize'
+      ]);
+      // Daily subtitle must be phonetic ("Zezewetir Tselot"), not Ge'ez script
+      expect(prayTiles[0].querySelector('.home-hub-tile-subtitle').textContent).toBe('Zezewetir Tselot');
+      // Prayer Night subtitle indicates Saturday • Oakland DMKM
+      expect(prayTiles[4].querySelector('.home-hub-tile-subtitle').textContent).toBe('Saturday • Oakland DMKM');
+
+      const readingsTiles = Array.from(readingsSection.querySelectorAll('[data-hub-tile]'));
+      expect(readingsTiles.map(el => el.getAttribute('data-hub-tile'))).toEqual([
+        'liturgy_readings',
+        'daily_scriptures',
+        'night_hours'
+      ]);
+      expect(readingsTiles.map(el => el.querySelector('.home-hub-tile-title').textContent)).toEqual([
+        'Liturgy',
+        'Daily Bible',
+        'Night Hours'
       ]);
 
       const learnTiles = Array.from(learnSection.querySelectorAll('[data-hub-tile]'));
       expect(learnTiles.map(el => el.getAttribute('data-hub-tile'))).toEqual([
         'games',
-        'geez',
-        'liturgy_guide'
+        'grammar',
+        'map',
+        'notations',
+        'basics',
+        'etiquette'
+      ]);
+      expect(learnTiles.map(el => el.querySelector('.home-hub-tile-title').textContent)).toEqual([
+        'Games',
+        'Grammar',
+        'Map',
+        'Notations',
+        'Basics',
+        'Etiquette'
       ]);
 
       // Every tile icon path in HOME_HUB_SECTIONS must exist on disk in public/ and app/src/main/assets/
@@ -605,6 +647,17 @@ describe('Learning & Games Module, Interlinear Ge\'ez, and Header/Sidebar Reorga
         }
       }
 
+      // Verify Games icon (oakland_dmkm-eotc.png) is identical across public/ & Android and RGBA PNG (colorType 6)
+      const pubGamesPng = fs.readFileSync(path.resolve(process.cwd(), 'public/img/oakland_dmkm-eotc.png'));
+      const andGamesPng = fs.readFileSync(path.resolve(process.cwd(), 'app/src/main/assets/img/oakland_dmkm-eotc.png'));
+      expect(pubGamesPng.equals(andGamesPng)).toBe(true);
+      expect(pubGamesPng[25]).toBe(6); // PNG IHDR colorType 6 = RGBA with alpha channel
+
+      // Verify borderless icon-first tile CSS styling
+      const cssContent = fs.readFileSync(path.resolve(process.cwd(), 'public/css/style.css'), 'utf8');
+      expect(cssContent).toContain('.home-hub-tile {\n');
+      expect(cssContent).toContain('border: none;\n    background: transparent;');
+
       // /home URL routing detection & URL state lt='home'
       expect(learning.isHomeUrlRoute({ pathname: '/home', hash: '', search: '' })).toBe(true);
       expect(learning.isHomeUrlRoute({ pathname: '/', hash: '#home', search: '' })).toBe(true);
@@ -613,26 +666,20 @@ describe('Learning & Games Module, Interlinear Ge\'ez, and Header/Sidebar Reorga
       expect(app.buildUrlStateObject().lt).toBe('home');
     });
 
-    it('computes Today\'s vs This Sunday\'s Liturgy dynamically and maps all 7 days of the Yaredawi Psalter', () => {
-      // Friday Dec 11, 2026 -> upcoming Sunday is Dec 13, 2026
+    it('uses active effective date for Liturgy & Readings metadata without changing the header date and maps all 7 Yaredawi days', () => {
+      // Friday Dec 11, 2026 -> Liturgy shows Fri, Dec 11 (NOT jumping ahead to Sunday)
       const friday = new Date(2026, 11, 11, 10, 30, 0);
-      const friSun = app.getUpcomingSundayDate(friday);
-      expect(friSun.isToday).toBe(false);
-      expect(friSun.date.getDay()).toBe(0);
-      expect(friSun.date.getDate()).toBe(13);
-
       const friMeta = app.getHomePresetMetadata(friday);
-      expect(friMeta.sunday_liturgy.title).toBe("Pray This Sunday's Liturgy");
-      expect(friMeta.sunday_liturgy.subtitle).toContain('Sun, Dec 13');
+      expect(friMeta.current_liturgy.title).toBe('Liturgy');
+      expect(friMeta.current_liturgy.subtitle).toContain('Fri, Dec 11');
+      expect(friMeta.liturgy_readings.title).toBe('Liturgy');
+      expect(friMeta.liturgy_readings.subtitle).toContain('Official Lectionary');
+      expect(friMeta.daily_scriptures.title).toBe('Daily Bible');
+      expect(friMeta.daily_scriptures.subtitle).toContain('Morning');
+      expect(friMeta.night_hours.title).toBe('Night Hours');
+      expect(friMeta.night_hours.subtitle).toContain("Se'atat");
       expect(friMeta.yaredawi_psalter.subtitle).toContain('Friday');
       expect(friMeta.yaredawi_psalter.subtitle).toContain('Psalms 111–130');
-
-      // Sunday Dec 13, 2026 -> Today's Liturgy
-      const sunday = new Date(2026, 11, 13, 8, 30, 0);
-      const sunInfo = app.getUpcomingSundayDate(sunday);
-      expect(sunInfo.isToday).toBe(true);
-      const sunMeta = app.getHomePresetMetadata(sunday);
-      expect(sunMeta.sunday_liturgy.title).toBe("Pray Today's Liturgy");
 
       // Verify all 7 days of Yaredawi Psalter schedule
       const expectedByDow = [
@@ -645,7 +692,6 @@ describe('Learning & Games Module, Interlinear Ge\'ez, and Header/Sidebar Reorga
         { day: 'Saturday', psLen: 20, propLen: 1, first: 131, last: 150 }
       ];
       for (let dow = 0; dow < 7; dow++) {
-        // Dec 13, 2026 is Sunday (dow 0)
         const d = new Date(2026, 11, 13 + dow, 9, 0, 0);
         const sched = app.getYaredawiPsalterScheduleForDate(d);
         expect(sched.dayName).toBe(expectedByDow[dow].day);
@@ -658,65 +704,133 @@ describe('Learning & Games Module, Interlinear Ge\'ez, and Header/Sidebar Reorga
       }
     });
 
-    it('launches each of the 5 Pray presets cleanly with target prayers pre-selected and expanded', () => {
+    it('launches Pray, Readings, Psalm Picker, Prayer Night, Liturgy Readings Only, and Customize flows cleanly', async () => {
       const mondayDate = new Date(2026, 11, 14, 9, 0, 0); // Monday, Dec 14, 2026
+      app.setCustomDateTimeOverride(mondayDate, { render: false });
 
-      // 1. Pray Daily Prayer
+      // 1. Daily
       learning.openHomeHub();
-      expect(app.applyHomePreset('daily_prayer', { baseDate: mondayDate })).toBe(true);
+      expect(app.applyHomePreset('daily_prayer')).toBe(true);
       let snap = app.getActiveLectionaryReadingsSnapshot();
       expect(learning.isLearningMode).toBe(false);
       expect(snap.activePrimaryTab).toBe('pray');
       expect(snap.showDailyPrayer).toBe(true);
       expect(snap.selectedWidaseMaryamDay).toBe('None');
-      expect(snap.selectedPsalms).toEqual([]);
-      expect(snap.showDailyLectionary).toBe(false);
       expect(snap.collapsedSections['Daily Prayer | ዘዘወትር ጸሎት']).toBe(false);
 
-      // 2. Pray This Sunday's Liturgy (from Monday -> targets Sunday Dec 20)
+      // 2. Liturgy (preserves current effective date — does NOT jump to Sunday!)
       learning.openHomeHub();
-      expect(app.applyHomePreset('sunday_liturgy', { baseDate: mondayDate })).toBe(true);
+      expect(app.applyHomePreset('current_liturgy')).toBe(true);
       snap = app.getActiveLectionaryReadingsSnapshot();
       expect(snap.activePrimaryTab).toBe('liturgy');
       expect(snap.isKidaseModeActive).toBe(true);
-      expect(snap.customDateTimeOverride).toBeTruthy();
-      expect(new Date(snap.customDateTimeOverride).getDay()).toBe(0);
+      expect(snap.showLiturgyReadingsOnly).toBe(false);
+      expect(new Date(snap.customDateTimeOverride).getDay()).toBe(1); // Still Monday!
       expect(snap.collapsedSections['Before Liturgy | ዘቅድመ ቅዳሴ']).toBe(true);
       expect(snap.collapsedSections['<i>Ḳidasé</i> — Liturgy | ቅዳሴ']).toBe(false);
 
-      // 3. Pray the Praise of Mary (Monday -> clears date override & selects Monday Wudase)
+      // 3. Theotokia
       learning.openHomeHub();
-      expect(app.applyHomePreset('praise_of_mary', { baseDate: mondayDate })).toBe(true);
+      expect(app.applyHomePreset('praise_of_mary')).toBe(true);
       snap = app.getActiveLectionaryReadingsSnapshot();
       expect(snap.activePrimaryTab).toBe('pray');
-      expect(snap.customDateTimeOverride).toBeNull();
       expect(snap.showDailyPrayer).toBe(false);
       expect(snap.selectedWidaseMaryamDay).toBe('Monday');
       expect(snap.showYewediswaMelaekt).toBe(true);
       expect(snap.collapsedSections['<i>Theotokia</i> — The Praises of the Mother of God']).toBe(false);
 
-      // 4. Pray Today's Psalms (Monday Yaredawi Psalter -> Psalms 1–30)
+      // 4. Psalms tile -> opens Psalm Picker modal -> custom Psalms launch
       learning.openHomeHub();
-      expect(app.applyHomePreset('yaredawi_psalter', { baseDate: mondayDate })).toBe(true);
+      const learningView = document.getElementById('learning-view');
+      learningView.querySelector('[data-hub-tile="yaredawi_psalter"]').click();
+      let pickerModal = document.getElementById('home-psalm-picker-modal');
+      expect(pickerModal).not.toBeNull();
+      expect(pickerModal.style.display).toBe('flex');
+      pickerModal.querySelector('#home-psalm-custom-input').value = '50, 90, 112';
+      pickerModal.querySelector('#home-psalm-start-btn').click();
+      expect(pickerModal.style.display).toBe('none');
       snap = app.getActiveLectionaryReadingsSnapshot();
       expect(snap.activePrimaryTab).toBe('pray');
       expect(snap.showDailyPrayer).toBe(false);
-      expect(snap.selectedPsalms).toHaveLength(30);
-      expect(snap.selectedPsalms[0]).toBe(1);
-      expect(snap.selectedPsalms[29]).toBe(30);
-      expect(snap.collapsedSections['Psalms & Songs of the Prophets']).toBe(false);
+      expect(snap.selectedPsalms).toEqual([50, 90, 112]);
 
-      // 5. Read Today's Scriptures
+      // 5. Prayer Night tile -> opens Psalm Picker with Oakland DMKM banner -> launches Daily + Sat Theotokia + Angels + chosen Psalms
       learning.openHomeHub();
-      expect(app.applyHomePreset('daily_scriptures', { baseDate: mondayDate })).toBe(true);
+      learningView.querySelector('[data-hub-tile="prayer_night"]').click();
+      pickerModal = document.getElementById('home-psalm-picker-modal');
+      expect(pickerModal.style.display).toBe('flex');
+      expect(pickerModal.textContent).toContain('Oakland DMKM Prayer Night');
+      pickerModal.querySelector('#home-psalm-custom-input').value = '118, 135';
+      pickerModal.querySelector('#home-psalm-start-btn').click();
       snap = app.getActiveLectionaryReadingsSnapshot();
       expect(snap.activePrimaryTab).toBe('pray');
-      expect(snap.showDailyPrayer).toBe(false);
+      expect(snap.showDailyPrayer).toBe(true);
+      expect(snap.selectedWidaseMaryamDay).toBe('Saturday');
+      expect(snap.showYewediswaMelaekt).toBe(true);
+      expect(snap.selectedPsalms).toEqual([118, 135]);
+
+      // 6. Customize tile -> opens Customize Prayer & Languages modal -> updates languages + selected prayers
+      learning.openHomeHub();
+      learningView.querySelector('[data-hub-tile="customize"]').click();
+      const customModal = document.getElementById('home-customize-modal');
+      expect(customModal).not.toBeNull();
+      expect(customModal.style.display).toBe('flex');
+      customModal.querySelector('#hc-daily-bible').checked = true;
+      customModal.querySelector('#hc-night-hours').checked = true;
+      customModal.querySelector('#home-customize-start-btn').click();
+      expect(customModal.style.display).toBe('none');
+      snap = app.getActiveLectionaryReadingsSnapshot();
+      expect(snap.activePrimaryTab).toBe('pray');
+      expect(snap.showDailyPrayer).toBe(true);
+      expect(snap.showDailyLectionary).toBe(true);
+      expect(snap.showSeatatReadings).toBe(true);
+
+      // 7. Readings -> Liturgy (Liturgy Readings Only mode)
+      learning.openHomeHub();
+      expect(app.applyHomePreset('liturgy_readings')).toBe(true);
+      app._renderPrayersSync();
+      snap = app.getActiveLectionaryReadingsSnapshot();
+      expect(snap.activePrimaryTab).toBe('liturgy');
+      expect(snap.showLiturgyReadingsOnly).toBe(true);
+      const readingsBanner = document.getElementById('liturgy-readings-only-banner');
+      expect(readingsBanner).not.toBeNull();
+      expect(readingsBanner.textContent).toContain('Divine Liturgy Readings');
+      const renderedHeadings = Array.from(document.querySelectorAll('#prayer-display .section-title')).map(el => el.textContent);
+      expect(renderedHeadings.some(h => h.includes('Pauline Epistle'))).toBe(true);
+      expect(renderedHeadings.some(h => h.includes('Universal Epistle'))).toBe(true);
+      expect(renderedHeadings.some(h => h.includes('Acts of the Apostles'))).toBe(true);
+      expect(renderedHeadings.some(h => h.includes('Liturgy Psalm (Misbak)'))).toBe(true);
+      expect(renderedHeadings.some(h => h.includes('Holy Gospel'))).toBe(true);
+      expect(renderedHeadings.some(h => h.includes('Order of the Liturgy'))).toBe(false);
+
+      // Switching back to Liturgy tab exits Readings-Only mode automatically
+      app.switchPrimaryTab('liturgy');
+      app._renderPrayersSync();
+      snap = app.getActiveLectionaryReadingsSnapshot();
+      expect(snap.showLiturgyReadingsOnly).toBe(false);
+      expect(document.getElementById('liturgy-readings-only-banner')).toBeNull();
+
+      // 8. Readings -> Daily Bible
+      learning.openHomeHub();
+      expect(app.applyHomePreset('daily_scriptures')).toBe(true);
+      snap = app.getActiveLectionaryReadingsSnapshot();
+      expect(snap.activePrimaryTab).toBe('pray');
       expect(snap.showDailyLectionary).toBe(true);
       expect(snap.collapsedSections['Daily Scripture Readings']).toBe(false);
+
+      // 9. Readings -> Night Hours (Se'atat)
+      learning.openHomeHub();
+      expect(app.applyHomePreset('night_hours')).toBe(true);
+      snap = app.getActiveLectionaryReadingsSnapshot();
+      expect(snap.activePrimaryTab).toBe('pray');
+      expect(snap.showSeatatReadings).toBe(true);
+      expect(snap.selectedSeatatLectionaryDay).toBe('Monday');
+      expect(snap.collapsedSections["<i>Se'atat</i> Readings | ምንባባተ ሰዓታት"]).toBe(false);
+
+      app.clearCustomDateTimeOverride({ render: false });
     });
 
-    it('opens Games, Ge\'ez (even for Under-7 class), and Liturgy Guide from Home tiles and returns via Back to Home or Home tab re-click', () => {
+    it('opens Games, Grammar (even for Under-7), and all 4 Heavenly Liturgy Guide tabs directly from Learn tiles', () => {
       const learningView = document.getElementById('learning-view');
 
       // Click Games tile from Home Hub
@@ -734,9 +848,10 @@ describe('Learning & Games Module, Interlinear Ge\'ez, and Header/Sidebar Reorga
       expect(learning.getState().viewMode).toBe('home');
       expect(learningView.querySelector('#home-hub-container')).not.toBeNull();
 
-      // Click Ge'ez tile — opens Ge'ez Interlinear directly even when st_kirkos was previously selected
-      learningView.querySelector('[data-hub-tile="geez"]').click();
+      // Click Grammar tile — opens Ge'ez Interlinear directly even when st_kirkos was previously selected
+      learningView.querySelector('[data-hub-tile="grammar"]').click();
       expect(learning.getState().viewMode).toBe('geez');
+      expect(learningView.querySelector('.learning-subview-title').textContent).toContain('Grammar');
       expect(learningView.querySelector('.interlinear-workspace')).not.toBeNull();
 
       // Re-clicking the Home tab via switchPrimaryTab('learn') returns cleanly to Home Hub
@@ -744,18 +859,81 @@ describe('Learning & Games Module, Interlinear Ge\'ez, and Header/Sidebar Reorga
       expect(learning.isLearningMode).toBe(true);
       expect(learning.getState().viewMode).toBe('home');
 
-      // Click Liturgy Guide & Glossary tile -> calls window.openLiturgyGuideModal('map')
-      let guideTabOpened = null;
+      // Click Map, Notations, Basics, Etiquette tiles -> open exact respective tabs in Liturgy Guide modal
+      const openedTabs = [];
       const origOpenGuide = window.openLiturgyGuideModal;
-      window.openLiturgyGuideModal = (tab) => { guideTabOpened = tab; };
-      learningView.querySelector('[data-hub-tile="liturgy_guide"]').click();
-      expect(guideTabOpened).toBe('map');
+      window.openLiturgyGuideModal = (tab) => { openedTabs.push(tab); };
+      learningView.querySelector('[data-hub-tile="map"]').click();
+      learningView.querySelector('[data-hub-tile="notations"]').click();
+      learningView.querySelector('[data-hub-tile="basics"]').click();
+      learningView.querySelector('[data-hub-tile="etiquette"]').click();
+      expect(openedTabs).toEqual(['map', 'zaima', 'lexicon', 'sanctuary']);
       window.openLiturgyGuideModal = origOpenGuide;
 
       // Restore default class & exit cleanly
       learning.getState().selectedClassId = 'st_michael';
       learning.toggleLearningMode(false);
     });
+
+    it('preserves word-for-word priest-approved Heavenly Liturgy Map & Sanctuary Etiquette text in parity across web and Android', () => {
+      const pubPath = path.resolve(process.cwd(), 'public/js/liturgy_guide_data.js');
+      const andPath = path.resolve(process.cwd(), 'app/src/main/assets/js/liturgy_guide_data.js');
+      const pubSrc = fs.readFileSync(pubPath, 'utf8');
+      const andSrc = fs.readFileSync(andPath, 'utf8');
+      expect(pubSrc).toBe(andSrc);
+
+      const loadGuideFn = new Function('window', 'document', pubSrc);
+      loadGuideFn(window, document);
+      const guideData = window.LITURGY_GUIDE_DATA;
+      expect(guideData).toBeTruthy();
+      expect(guideData.LITURGY_MAP_STATIONS).toHaveLength(11);
+      expect(guideData.LITURGY_MAP_STATIONS[0].summary).toBe(
+        'Before the sun rises, we chant ancient hymns, read passages from the Holy Bible, and pray to prepare for communion with GOD. Then, Liturgy begins with the cry of a ringing bell.'
+      );
+      expect(guideData.LITURGY_MAP_STATIONS[1].summary).toBe(
+        'Priest invokes the TRINITY, followed by the congregation’s chants that end with a praise to MARY: “You are the pot of pure gold in which is hidden the manna, the bread which came down from heaven and gives life to all the world” (Jn. 6:30-33).'
+      );
+      expect(guideData.LITURGY_MAP_STATIONS[2].summary).toBe(
+        'We chant the LORD’s Prayer: “OUR FATHER...” (Matt. 6:9-13). Then we chant the prayer of OUR LADY, VIRGIN MARY: “With the salutation of Saint Gabriel the Angel...”'
+      );
+      expect(guideData.LITURGY_MAP_STATIONS[3].summary).toBe(
+        'The clergy and congregation exchange chants where we praise the HOLY TRINITY, chant Psalm 117, and are called to “arise” attentively. Then we beg “LORD have mercy on us” and give verbal salutations of peace.'
+      );
+      expect(guideData.LITURGY_MAP_STATIONS[4].summary).toBe(
+        'We pray the: Prayer of Thanksgiving; Prayer of Oblation for all things offered to GOD; Prayers of Absolution for our release from guilt; Litanies (petitions) for the sake of the whole world.'
+      );
+      expect(guideData.LITURGY_MAP_STATIONS[5].summary).toBe(
+        'Clergy read passages from the Holy Bible (Pauline Epistle, Universal Epistle, and Acts). Congregation responds to each reading with hymns of praise and intercession to GOD.'
+      );
+      expect(guideData.LITURGY_MAP_STATIONS[6].summary).toBe(
+        'The congregation prays to JESUS CHRIST: “Holy GOD, Holy Mighty, Holy Living, Immortal Who was born from the Holy VIRGIN MARY, have mercy upon us, LORD...”'
+      );
+      expect(guideData.LITURGY_MAP_STATIONS[7].summary).toBe(
+        'Clergy chant the Psalm and read the Gospel. All venerate the Gospel book with a kiss then pray the Creed: “We believe in one GOD...”. Congregants greet one another with a holy kiss (Rom. 16:16).'
+      );
+      expect(guideData.LITURGY_MAP_STATIONS[8].summary).toBe(
+        'After we lift up our hearts to the LORD OUR GOD, we exchange chants focused on CHRIST’s institution of the LORD’s Supper (Matt. 26:26-30). Then we invoke the HOLY SPIRIT to descend upon us.'
+      );
+      expect(guideData.LITURGY_MAP_STATIONS[9].summary).toBe(
+        'After prayers of repentance by the priest, the clergy and congregation solemnly chant 41 times: “O LORD CHRIST, have compassion upon us.”'
+      );
+      expect(guideData.LITURGY_MAP_STATIONS[10].summary).toBe(
+        'The climax of Liturgy: Orthodox Christians partake of the BODY AND BLOOD OF CHRIST in order to unite with Him (John 6:56).'
+      );
+
+      // Verify Page 1 Sanctuary & Posture word-for-word items + Eucharist banner & approval footer
+      const allEtiquetteDescs = guideData.SANCTUARY_AND_POSTURE.flatMap(sec => sec.items.map(i => i.desc));
+      expect(allEtiquetteDescs).toContain('We take off our shoes before stepping into the Holy Church (Ex. 3:5)');
+      expect(allEtiquetteDescs).toContain('We wear white garments as a sign of light and eternal life (Mt. 5:14; Rev. 3:4-5, 4:4)');
+      expect(allEtiquetteDescs).toContain('MARY is the golden censer and incense; JESUS is the coal of fire and incense (Rev. 8:3-5)');
+      expect(allEtiquetteDescs).toContain('All baptized and received Christians of the Oriental Orthodox Church who have examined themselves through prayer, repentance and fasting are invited to partake of the Holy Communion (1 Cor. 11:27-32; 2 Cor. 13:5).');
+
+      guideData.openLiturgyGuideModal('sanctuary');
+      const modalPanel = document.getElementById('lg-tab-panel');
+      expect(modalPanel.textContent).toContain('IN THE NAME OF THE FATHER AND OF THE SON AND OF THE HOLY SPIRIT, ONE GOD. AMEN!');
+      expect(modalPanel.textContent).toContain('Approved by Liqe Syuman Kesis Nebiyou Elias of Oakland Debre Meheret Kidus Michael Ethiopian Orthodox Tewahedo Church.');
+      expect(modalPanel.textContent).toContain('1st edition published February 7th, 2025.');
+      guideData.closeLiturgyGuideModal();
+    });
   });
 });
-

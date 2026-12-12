@@ -21,7 +21,7 @@
             title: 'Pre-Liturgy Services',
             geez: 'ማሕሌት ወጸሎተ ኪዳን',
             phonetic: 'Maḥlét we-Tselote Kīdan',
-            summary: 'Before the sun rises, clergy and chanters sing ancient St. Yared hymns (Mahlet & Seatat), read Psalms and Scripture, and pray the Prayer of the Covenant (Tselote Kidan) to prepare for communion with God. Then, the Divine Liturgy begins with the cry of a ringing bell.',
+            summary: 'Before the sun rises, we chant ancient hymns, read passages from the Holy Bible, and pray to prepare for communion with GOD. Then, Liturgy begins with the cry of a ringing bell.',
             scripture: 'Psalm 119:62, 147–148',
             cardCandidates: ['Kidan-Intro', '2-1', '3-1'],
             geezMatch: 'ጸሎተ ኪዳን'
@@ -31,7 +31,7 @@
             title: 'Pot of Pure Gold',
             geez: 'አንቲ ውእቱ መሶበ ወርቅ ንጹሕ',
             phonetic: "Antī w'itu Mesobe Werḳ Nitsuḥ",
-            summary: 'The priest invokes the Holy Trinity ("How awesome is this day..."), followed by the congregation’s chants culminating in praise to the Virgin Mary: "You are the pot of pure gold in which is hidden the manna, the bread which came down from heaven and gives life to all the world."',
+            summary: 'Priest invokes the TRINITY, followed by the congregation’s chants that end with a praise to MARY: “You are the pot of pure gold in which is hidden the manna, the bread which came down from heaven and gives life to all the world” (Jn. 6:30-33).',
             scripture: 'John 6:30–33; Exodus 16:33; Hebrews 9:4',
             cardCandidates: ['3-8', '3-1'],
             geezMatch: 'መሶበ ወርቅ ንጹሕ'
@@ -41,7 +41,7 @@
             title: "LORD's Prayer",
             geez: 'አቡነ ዘበሰማያት',
             phonetic: 'Abune Zebe-Semayat',
-            summary: 'Clergy and faithful chant the Lord’s Prayer ("Our Father in heaven...") together, followed by the salutation of Our Lady, Virgin Mary ("With the salutation of Saint Gabriel the Angel...").',
+            summary: 'We chant the LORD’s Prayer: “OUR FATHER...” (Matt. 6:9-13). Then we chant the prayer of OUR LADY, VIRGIN MARY: “With the salutation of Saint Gabriel the Angel...”',
             scripture: 'Matthew 6:9–13; Luke 1:28–42',
             cardCandidates: ['Apostles-60', '3-24', '3-25'],
             geezMatch: 'አቡነ ዘበሰማያት'
@@ -51,7 +51,7 @@
             title: 'Praises of the TRINITY',
             geez: 'አሐዱ',
             phonetic: 'Aḥadu Ab Ḳidus',
-            summary: 'Clergy and congregation exchange solemn Debre Abay Zema chants praising the Holy Trinity ("One is the Holy Father, one is the Holy Son, one is the Holy Spirit"), chant Psalm 117 ("Sebḥwo"), are called to "Arise for prayer" (ተንሥኡ ለጸሎት), beg "Lord have mercy on us", and exchange salutations of peace.',
+            summary: 'The clergy and congregation exchange chants where we praise the HOLY TRINITY, chant Psalm 117, and are called to “arise” attentively. Then we beg “LORD have mercy on us” and give verbal salutations of peace.',
             scripture: 'Psalm 117:1–2; 2 Timothy 4:22',
             cardCandidates: ['3-26', '3-27'],
             geezMatch: 'አሐዱ አብ ቅዱስ',
@@ -62,7 +62,7 @@
             title: 'Prayers & Petitions',
             geez: 'ጸሎታት ወመስተብቍዕ',
             phonetic: "Tselotat we-Mestebḳw'i",
-            summary: 'We pray St. Basil’s Prayer of Thanksgiving, the Prayer of Oblation for all offerings brought to God, Prayers of Absolution for release from sin, and the Diaconal Litanies (Mestebḳw’i petitions) for peace, the Church, clergy, rulers, travelers, the sick, and the whole world.',
+            summary: 'We pray the: Prayer of Thanksgiving; Prayer of Oblation for all things offered to GOD; Prayers of Absolution for our release from guilt; Litanies (petitions) for the sake of the whole world.',
             scripture: '1 Timothy 2:1–4',
             cardCandidates: ['3-31', '3-82'],
             geezMatch: 'ጸሎተ አኰቴት ዘቅዱስ ባስልዮስ'
@@ -72,7 +72,7 @@
             title: 'Epistles & Acts',
             geez: 'መልእክታት ወግብረ ሐዋርያት',
             phonetic: "Mel'iktat we-Gibre Ḥawaryat",
-            summary: 'Deacons and assistant priests read appointed passages from the Holy Bible in Ge’ez and the vernacular: the Pauline Epistle, the Universal (Catholic) Epistle, and the Acts of the Apostles. The congregation responds to each reading with hymns of praise and intercession, including the Golden Censer hymn (Antī w’itu Ma’iṭent ze-Werḳ).',
+            summary: 'Clergy read passages from the Holy Bible (Pauline Epistle, Universal Epistle, and Acts). Congregation responds to each reading with hymns of praise and intercession to GOD.',
             scripture: '1 Timothy 4:13; Revelation 8:3–5',
             cardCandidates: ['3-119', '3-125', '3-140'],
             readingType: 'pauline',
@@ -84,7 +84,7 @@
             title: 'Thrice Holy (Trisagion)',
             geez: 'ቅዱስ',
             phonetic: "Ḳidus Igzī'abḥér",
-            summary: 'The congregation chants the angelic hymn to Jesus Christ: "Holy God, Holy Mighty, Holy Living, Immortal — Who was born from the Holy Virgin Mary, baptized in the Jordan, crucified on the Cross, and rose on the third day — have mercy upon us, Lord."',
+            summary: 'The congregation prays to JESUS CHRIST: “Holy GOD, Holy Mighty, Holy Living, Immortal Who was born from the Holy VIRGIN MARY, have mercy upon us, LORD...”',
             scripture: 'Isaiah 6:3; Revelation 4:8',
             cardCandidates: ['Chrysostom-64', '3-180'],
             geezMatch: 'ቅዱስ እግዚአብሔር ቅዱስ ኃያል'
@@ -94,7 +94,7 @@
             title: 'Psalm, Gospel, Creed',
             geez: 'ምስባክ ወወንጌል ወጸሎተ ሃይማኖት',
             phonetic: 'Misbak, Wengél we-Tselote Haymanot',
-            summary: 'Clergy chant the responsorial Misbak Psalm and process with candles and umbrellas to proclaim the Holy Gospel. After the dismissal of catechumens, all confess the Nicene-Constantinopolitan Creed ("We believe in one God..."), wash hands in purity, and exchange the apostolic Greeting of Peace.',
+            summary: 'Clergy chant the Psalm and read the Gospel. All venerate the Gospel book with a kiss then pray the Creed: “We believe in one GOD...”. Congregants greet one another with a holy kiss (Rom. 16:16).',
             scripture: 'Romans 16:16; Acts 15:6–21',
             cardCandidates: ['The300-1', '4-1', '4-33'],
             readingType: 'psalm',
@@ -105,7 +105,7 @@
             title: 'Institution & Invocation (Anaphora)',
             geez: 'ጸሎተ ሥርዓት ወምሕልላ (አኰቴተ ቍርባን)',
             phonetic: 'Akwetéte Ḳwrban',
-            summary: 'Entering the Eucharistic Prayer (one of the 14 EOTC Anaphoras, such as the Apostles, St. Mary, or St. Jacob of Serug), we lift up our hearts to the Lord ("Sursum Corda"), chant the Sanctus, commemorate Christ’s Institution of the Eucharist ("Take, eat; this is My body..."), and invoke the Holy Spirit (Epiclesis) to descend upon the bread and cup.',
+            summary: 'After we lift up our hearts to the LORD OUR GOD, we exchange chants focused on CHRIST’s institution of the LORD’s Supper (Matt. 26:26-30). Then we invoke the HOLY SPIRIT to descend upon us.',
             scripture: 'Matthew 26:26–30; 1 Corinthians 11:23–26',
             cardCandidates: ['Apostles-1', 'St.Mary-1', 'St.Jacob-1', 'Apostles-26'],
             geezMatch: 'አኰቴተ ቍርባን'
@@ -115,7 +115,7 @@
             title: 'Prayers of Penitence',
             geez: 'ጸሎተ ንስሐ',
             phonetic: 'Tselote Nisiḥa',
-            summary: 'Following the Fraction and prayers of repentance (Pilot / Nisiḥa) by the celebrant priest, clergy and congregation solemnly chant 41 times in supplication: "O Lord Christ, have compassion upon us" (እግዚኦ መሐረነ ክርስቶስ).',
+            summary: 'After prayers of repentance by the priest, the clergy and congregation solemnly chant 41 times: “O LORD CHRIST, have compassion upon us.”',
             scripture: 'Matthew 9:36; Luke 18:13',
             cardCandidates: ['Apostles-93', 'Apostles-82', 'St.Mary-118', 'St.Jacob-80'],
             geezMatch: 'እግዚኦ መሐረነ ክርስቶስ'
@@ -125,7 +125,7 @@
             title: 'Holy Communion & Thanksgiving',
             geez: 'ቅዱስ ቁርባን',
             phonetic: 'Ḳidus Ḳwrban',
-            summary: 'The climax of the Divine Liturgy: baptized and prepared faithful partake of the true Body and Blood of Christ to abide in Him ("Holy things for the holy"), followed by Post-Communion Thanksgiving hymns, the laying-on of hands (Buraké), and dismissal in peace.',
+            summary: 'The climax of Liturgy: Orthodox Christians partake of the BODY AND BLOOD OF CHRIST in order to unite with Him (John 6:56).',
             scripture: 'John 6:53–56; Psalm 116:13',
             cardCandidates: ['Apostles-125', 'Apostles-119', 'Apostles-140'],
             geezMatch: 'ጽዋዐ ሕይወት'
@@ -326,26 +326,34 @@
         {
             category: 'Entering & Sacred Attire',
             items: [
-                { title: 'Where You Stand is Holy Ground', geez: 'ምድር ቅድስት', ref: 'Exodus 3:5', desc: 'Following Moses before the Burning Bush, faithful remove their shoes before stepping into the sanctuary carpet of the Holy Church.' },
-                { title: 'Clothed in White Garments (Netela)', geez: 'ነጠላ (ልብሰ ብርሃን)', ref: 'Matthew 5:14; Revelation 3:4–5, 4:4', desc: 'White cotton Netela garments are worn draped in the sign of the Cross (ጥበብ crossed over the shoulders during Kidase) as a sign of light, purity, and eternal life.' },
-                { title: 'Under the Shadow (Ceremonial Umbrellas)', geez: 'ድባብ / ጃንጥላ', ref: 'Numbers 9:15–23', desc: 'Ornate liturgical umbrellas shelter the Gospel, Cross, and Tabot processions, recalling the pillar of cloud of God’s protective presence over Israel.' }
+                { title: 'Where you stand is holy ground', geez: 'ምድር ቅድስት', ref: 'Ex. 3:5', desc: 'We take off our shoes before stepping into the Holy Church (Ex. 3:5)' },
+                { title: 'Clothed in white garments', geez: 'ነጠላ (ልብሰ ብርሃን)', ref: 'Mt. 5:14; Rev. 3:4-5, 4:4', desc: 'We wear white garments as a sign of light and eternal life (Mt. 5:14; Rev. 3:4-5, 4:4)' },
+                { title: 'Under the shadow', geez: 'ድባብ / ጃንጥላ', ref: 'Num. 9:15-23', desc: 'Umbrellas remind us of GOD’s protective presence, like a cloud sheltering us (Num. 9:15-23)' }
             ]
         },
         {
             category: 'Postures of Liturgical Prayer',
             items: [
-                { title: 'Arise for Prayer ("Tens’u le-Tselot")', geez: 'ተንሥኡ ለጸሎት', ref: 'Nehemiah 9:2–5', desc: 'When the Deacon proclaims "Stand up for prayer," the congregation stands attentively with stillness and reverence (as each is physically able) in living sacrifice to God.' },
-                { title: 'Raise Up Your Hands', geez: 'አንሥኡ እደዊክሙ', ref: 'Psalm 141:2; 1 Timothy 2:8', desc: 'Open palms lifted modestly heavenward offer personal supplication as an evening and morning sacrifice before the Lord.' },
-                { title: 'Worship the Lord with Fear (Bow & Prostrate)', geez: 'ስግዱ ለእግዚአብሔር በፍርሃት', ref: 'Genesis 17:3, 18:2, 24:26', desc: 'During "Nisgid" (Let us worship), Penitence, and the Epiclesis, faithful bow deeply or prostrate (ስግደት) in humility; on Sundays and the Holy 50 Days of Pascha, full kneeling prostrations give way to reverent bows honoring the Resurrection.' }
+                { title: 'Arise for prayer', geez: 'ተንሥኡ ለጸሎት', ref: 'Neh. 9:2-5', desc: 'We stand with attentiveness (as we are able) in sacrifice and respect to GOD (Neh. 9:2-5)' },
+                { title: 'Raise up your hands', geez: 'አንሥኡ እደዊክሙ', ref: 'Ps. 141:2', desc: 'We let the lifting up of our hands to heaven be as a sacrifice to the LORD (Ps. 141:2)' },
+                { title: 'Worship the LORD with fear', geez: 'ስግዱ ለእግዚአብሔር በፍርሃት', ref: 'Gen. 17:3, 18:2, 24:26,52', desc: 'We bow and prostrate in humility and submission to GOD (Gen. 17:3, 18:2, 24:26,52)' }
             ]
         },
         {
-            category: 'Sanctuary, Tabot & Sacred Vessels',
+            category: 'Altar, Ark & Sanctuary',
             items: [
-                { title: 'Holy of Holies, Altar & Ark (Tabot)', geez: 'ቅዱሰ ቅዱሳን ፨ መንበር ፨ ታቦት', ref: 'Exodus 20:24; 2 Samuel 6:1–5; 1 Kings 8:1–9; Hebrews 13:10', desc: 'The church is arranged in three concentric courts (Qəne Mahlet, Qəddəst, and Mäqdäs / Holy of Holies), enshrining the consecrated Tabot (Ark tablet of the Covenant) upon the altar (Mänbär).' },
-                { title: 'Pot of Pure Gold & Chalice (Mesobe Werq & Ts’iwa)', geez: 'መሶበ ወርቅ ወጽዋዕ', ref: 'John 6:53–56; Psalm 116:13', desc: 'The Eucharistic bread (Ḥibist, stamped with 13 cross squares) is carried in the Mesobe Werq ("Golden Basket", type of the Theotokos) and consecrated with the wine in the Chalice (Ts’iwa) using the Eucharistic spoon (Ǝrfä Mäsqäl).' },
-                { title: 'Sweet Incense, Holy Water & Bells', geez: 'ማዕጠንት ዘወርቅ ፨ ማየ ጸሎት ፨ ቃጭል', ref: 'Revelation 8:3–5; Ezekiel 36:25; John 1:23, 19:25', desc: 'In Orthodox typology, St. Mary is the Golden Censer (Ma’iṭent) and Jesus Christ is the live Coal of Fire (Fəḥmä Ǝsat) united with humanity; bells (Qaçil) signify St. John’s prophetic voice and lamentation at the Cross.' },
-                { title: 'Partaking of Holy Communion', geez: 'ቅዱስ ቁርባን', ref: '1 Corinthians 11:27–32; 2 Corinthians 13:5', desc: 'All baptized and received Christians of the Oriental Orthodox Communion who have examined themselves through confession, repentance, prayer, and complete fasting (no food or water before Communion) are invited to partake. Note: No food, beverages, or active bleeding are permitted inside the Church.' }
+                { title: 'We have an altar', geez: 'መንበር', ref: 'Ex. 20:24; Heb. 13:10', desc: 'Like Moses, we use an altar to sacrifice our offerings to GOD (Ex. 20:24; Heb. 13:10)' },
+                { title: 'Ark of GOD', geez: 'ታቦት', ref: '2 Sam. 6:1-5', desc: 'Like King David, we have processions of the tablets of the Ark of the Covenant (2 Sam. 6:1-5)' },
+                { title: 'Holy of holies', geez: 'ቅዱሰ ቅዱሳን', ref: '1 Kin. 8:1-9', desc: 'Like King Solomon, we place the Ark in the inner sanctuary of the temple (1 Kin. 8:1-9)' }
+            ]
+        },
+        {
+            category: 'Incense, Holy Water, Bells & Communion',
+            items: [
+                { title: 'Sweet incense', geez: 'ማዕጠንት ዘወርቅ', ref: 'Rev. 8:3-5', desc: 'MARY is the golden censer and incense; JESUS is the coal of fire and incense (Rev. 8:3-5)' },
+                { title: 'Holy water', geez: 'ማየ ጸሎት', ref: 'Ez. 36:25', desc: 'During Liturgy the HOLY SPIRIT descends enabling water to sanctify and bless us (Ez. 36:25)' },
+                { title: 'The voice of one crying', geez: 'ቃጭል', ref: 'Jn. 1:23, 19:25', desc: 'Bells symbolize both prophetic preaching and lamentation at the cross (Jn. 1:23, 19:25)' },
+                { title: 'Holy Communion', geez: 'ቅዱስ ቁርባን', ref: '1 Cor. 11:27-32; 2 Cor. 13:5', desc: 'All baptized and received Christians of the Oriental Orthodox Church who have examined themselves through prayer, repentance and fasting are invited to partake of the Holy Communion (1 Cor. 11:27-32; 2 Cor. 13:5).' }
             ]
         }
     ];
@@ -368,6 +376,11 @@
 
         // Close modal first so viewport scroll/slide transition is visible
         closeLiturgyGuideModal();
+
+        // If launched from the Home Hub or Learning overlay, exit overlay first so prayer display is visible
+        if (typeof window !== 'undefined' && window.learningService && window.learningService.isLearningMode && typeof window.learningService.exitLearningMode === 'function') {
+            window.learningService.exitLearningMode();
+        }
 
         const attemptJump = () => {
             let targetCard = null;
@@ -420,16 +433,20 @@
                 }
             }
 
-            // Scroll Mode: uncollapse parent section if needed and smooth-scroll to card
-            let prev = targetCard.previousElementSibling;
-            while (prev) {
-                if (prev.classList && prev.classList.contains('section-header-collapsible')) {
-                    if (prev.classList.contains('collapsed')) {
-                        prev.click();
+            // Scroll Mode: uncollapse all ancestor sections cleanly and smooth-scroll to card
+            if (typeof window !== 'undefined' && window.__mountOfMercy && typeof window.__mountOfMercy.expandSectionAncestorsForElement === 'function') {
+                window.__mountOfMercy.expandSectionAncestorsForElement(targetCard);
+            } else {
+                let prev = targetCard.previousElementSibling;
+                while (prev) {
+                    if (prev.classList && (prev.classList.contains('section-title') && prev.classList.contains('collapsible'))) {
+                        if (prev.classList.contains('collapsed')) {
+                            prev.click();
+                        }
+                        break;
                     }
-                    break;
+                    prev = prev.previousElementSibling;
                 }
-                prev = prev.previousElementSibling;
             }
             targetCard.style.display = '';
             targetCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -438,11 +455,14 @@
             return true;
         };
 
-        if (attemptJump()) return true;
+        const bridgeSnap = (typeof window !== 'undefined' && window.__mountOfMercy && typeof window.__mountOfMercy.getActiveLectionaryReadingsSnapshot === 'function')
+            ? window.__mountOfMercy.getActiveLectionaryReadingsSnapshot()
+            : null;
+        if (!(bridgeSnap && bridgeSnap.showLiturgyReadingsOnly) && attemptJump()) return true;
 
-        // If Kidase cards weren't rendered yet, switch to the Liturgy tab and retry!
+        // If Kidase cards weren't rendered yet (or in Readings-Only mode), switch to the Liturgy tab and retry!
         const liturgyTabBtn = document.getElementById('liturgy-tab-header') || document.getElementById('bottom-nav-liturgy');
-        if (liturgyTabBtn && !liturgyTabBtn.classList.contains('active')) {
+        if (liturgyTabBtn && (!liturgyTabBtn.classList.contains('active') || (bridgeSnap && bridgeSnap.showLiturgyReadingsOnly))) {
             liturgyTabBtn.click();
             setTimeout(() => { attemptJump(); }, 280);
             return true;
@@ -481,15 +501,19 @@
             <div class="lg-intro-banner">
                 <div class="lg-intro-quote">
                     “Enter into the Church and wash away your sins. For here is a hospital for sinners and not a court of law.”
-                    <span class="lg-quote-author">— St. John Chrysostom</span>
+                    <span class="lg-quote-author">— Saint John Chrysostom</span>
                 </div>
                 <div class="lg-things-to-know">
-                    <span>⏰ Most Sunday Kidase services begin by <strong>6:00 AM</strong></span>
-                    <span>🗣️ Chanted in ancient <strong>Ge’ez</strong> + vernacular</span>
-                    <span>🙏 Select any station below to jump directly to its place</span>
+                    <span>⏰ Most Sunday liturgical services <strong>start by 6AM</strong></span>
+                    <span>🗣️ We chant in the ancient <strong>Ge’ez language</strong></span>
+                    <span>🙏 <strong>NO</strong> food, beverages, or bleeding inside the Church</span>
                 </div>
             </div>
             <div class="lg-stations-grid">${cardsHtml}</div>
+            <div class="lg-attribution-footer">
+                Have questions about the Divine Liturgy? Ask an Orthodox Priest at your local Church or at
+                <a href="https://www.babsorthodox.com/questions" target="_blank" rel="noopener noreferrer">www.babsorthodox.com/questions</a>
+            </div>
         `;
     }
 
@@ -609,7 +633,15 @@
     }
 
     function renderSanctuaryTabHtml() {
-        return SANCTUARY_AND_POSTURE.map(sec => `
+        return `
+            <div class="lg-intro-banner lg-eucharist-banner">
+                <div class="lg-invocation-line">IN THE NAME OF THE FATHER AND OF THE SON AND OF THE HOLY SPIRIT, ONE GOD. AMEN!</div>
+                <div class="lg-intro-quote">
+                    JESUS took bread, blessed and broke it, and gave it to the disciples and said, “Take, eat; this is My body.” Then He took the cup, and gave thanks, and gave it to them, saying, “Drink from it, all of you. For this is My blood of the new covenant, which is shed for many for the remission of sins.”
+                    <span class="lg-quote-author">(MATTHEW 26:26-28)</span>
+                </div>
+            </div>
+        ` + SANCTUARY_AND_POSTURE.map(sec => `
             <h4 class="lg-section-heading">${escapeHtml(sec.category)}</h4>
             <div class="lg-concepts-grid">
                 ${sec.items.map(item => `
@@ -624,10 +656,17 @@
                 `).join('')}
             </div>
         `).join('') + `
+            <div class="lg-intro-banner" style="margin-top: 1rem;">
+                <div class="lg-intro-quote">
+                    “Enter into the Church and wash away your sins. For here is a hospital for sinners and not a court of law.”
+                    <span class="lg-quote-author">— Saint John Chrysostom</span>
+                </div>
+            </div>
             <div class="lg-attribution-footer">
-                Compiled from <em>Heavenly Liturgy</em> &amp; <em>Treasure of the Divine Liturgy (መዝገበ ቅዳሴ)</em> —
-                Bay Area Bible Society &amp; Oakland Debre Meheret Kidus Michael EOTC (Debre Abay Monastery chant certification),
-                with musicological notes from St. Yared’s <em>Dəggwa</em>, W3C Ethiopic Zaima Layout, and Shelemay, Jeffery &amp; Monson (1993).
+                Prepared by Bay Area Bible Society, an Orthodox Outreach Organization.
+                Approved by Liqe Syuman Kesis Nebiyou Elias of Oakland Debre Meheret Kidus Michael Ethiopian Orthodox Tewahedo Church.
+                1st edition published February 7th, 2025. Bible verses according to the NKJV.
+                <a href="https://www.babsorthodox.com/liturgy" target="_blank" rel="noopener noreferrer">www.babsorthodox.com/liturgy</a>
             </div>
         `;
     }
@@ -656,10 +695,10 @@
                 </div>
 
                 <div class="lg-tabs-bar" role="tablist" aria-label="Liturgy Guide Sections">
-                    <button type="button" class="lg-tab-btn active" role="tab" aria-selected="true" data-lg-tab="map">🗺️ 11-Station Map</button>
-                    <button type="button" class="lg-tab-btn" role="tab" aria-selected="false" data-lg-tab="zaima">🎼 St. Yared Zaima (ምልክት)</button>
-                    <button type="button" class="lg-tab-btn" role="tab" aria-selected="false" data-lg-tab="lexicon">📜 100 Essential Words</button>
-                    <button type="button" class="lg-tab-btn" role="tab" aria-selected="false" data-lg-tab="sanctuary">⛪ Sanctuary &amp; Posture</button>
+                    <button type="button" class="lg-tab-btn active" role="tab" aria-selected="true" data-lg-tab="map">🗺️ Map (11 Stations)</button>
+                    <button type="button" class="lg-tab-btn" role="tab" aria-selected="false" data-lg-tab="zaima">🎼 Notations (Zaima)</button>
+                    <button type="button" class="lg-tab-btn" role="tab" aria-selected="false" data-lg-tab="lexicon">📜 Basics (100 Words)</button>
+                    <button type="button" class="lg-tab-btn" role="tab" aria-selected="false" data-lg-tab="sanctuary">⛪ Etiquette</button>
                 </div>
 
                 <div class="lg-tab-panel" id="lg-tab-panel"></div>
