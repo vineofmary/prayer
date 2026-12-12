@@ -207,10 +207,10 @@
                     modalTab: 'lexicon',
                     defaultTitle: 'Basics',
                     defaultSubtitle: '100 Essential Words',
-                    iconSrc: 'img/hareg-footer-ornament1.svg',
-                    iconAlt: 'Ethiopian manuscript ornament for 100 Essential Words',
-                    iconFit: 'contain',
-                    iconStyle: 'clean'
+                    iconSrc: 'img/christ-teaching-multitude-icon.jpg',
+                    iconAlt: 'Icon of Christ teaching the multitude',
+                    iconFit: 'cover',
+                    iconStyle: 'framed'
                 },
                 {
                     id: 'etiquette',

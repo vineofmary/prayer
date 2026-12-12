@@ -658,6 +658,13 @@ describe('Learning & Games Module, Interlinear Ge\'ez, and Header/Sidebar Reorga
       const andCustomizeImg = fs.readFileSync(path.resolve(process.cwd(), 'app/src/main/assets/img/good-shepherd-icon.jpg'));
       expect(pubCustomizeImg.equals(andCustomizeImg)).toBe(true);
 
+      // Verify Basics tile uses Christ Teaching icon identically across public/ & Android
+      const basicsImg = learningView.querySelector('[data-hub-tile="basics"] img');
+      expect(basicsImg.getAttribute('src')).toBe('img/christ-teaching-multitude-icon.jpg');
+      const pubBasicsImg = fs.readFileSync(path.resolve(process.cwd(), 'public/img/christ-teaching-multitude-icon.jpg'));
+      const andBasicsImg = fs.readFileSync(path.resolve(process.cwd(), 'app/src/main/assets/img/christ-teaching-multitude-icon.jpg'));
+      expect(pubBasicsImg.equals(andBasicsImg)).toBe(true);
+
       // Verify borderless icon-first tile CSS styling
       const cssContent = fs.readFileSync(path.resolve(process.cwd(), 'public/css/style.css'), 'utf8');
       expect(cssContent).toContain('.home-hub-tile {\n');
