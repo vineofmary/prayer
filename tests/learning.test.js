@@ -659,12 +659,13 @@ describe('Learning & Games Module, Interlinear Ge\'ez, and Header/Sidebar Reorga
       expect(pubGamesPng.equals(andGamesPng)).toBe(true);
       expect(pubGamesPng[25]).toBe(6); // PNG IHDR colorType 6 = RGBA with alpha channel
 
-      // Verify Pray section Five Mysteries + Good Shepherd icons & red rounded border framing across public/ & Android
+      // Verify Pray section Five Mysteries + Good Shepherd & Readings/Learn framed icons across public/ & Android
       const expectedFramedIcons = [
         ['yaredawi_psalter', 'img/king-david-icon.jpg'],
         ['current_liturgy', 'img/mystery-of-communion-icon.jpg'],
         ['prayer_night', 'img/baptism-john-chrysostom-icon.jpg'],
         ['customize', 'img/good-shepherd-icon.jpg?v=2'],
+        ['liturgy_readings', 'img/jesus-the-teacher-icon.jpg'],
         ['daily_scriptures', 'img/christ-reading-scripture-temple-icon.jpg?v=2'],
         ['night_hours', 'img/night-hours-icon.jpg'],
         ['map', 'img/christ-teaching-disciples-icon.jpg'],

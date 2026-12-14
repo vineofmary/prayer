@@ -120,10 +120,10 @@
                     presetId: 'liturgy_readings',
                     defaultTitle: 'Liturgy',
                     defaultSubtitle: 'Official Lectionary',
-                    iconSrc: 'img/Gwinda-Gwinde-15th-century-Eusebian-Canon.png',
-                    iconAlt: '15th-century Gunda Gunde Eusebian Canon manuscript',
-                    iconFit: 'cover',
-                    iconStyle: 'framed'
+                    iconSrc: 'img/jesus-the-teacher-icon.jpg',
+                    iconAlt: 'Icon of Jesus Christ the Teacher holding the Gospel',
+                    iconFit: 'contain',
+                    iconStyle: 'icon-framed'
                 },
                 {
                     id: 'daily_scriptures',
