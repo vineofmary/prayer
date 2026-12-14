@@ -45,10 +45,10 @@
                     presetId: 'daily_prayer',
                     defaultTitle: 'Daily',
                     defaultSubtitle: 'Zezewetir Tselot',
-                    iconSrc: 'img/holy-trinity-icon-original-unedited.jpg',
-                    iconAlt: 'Icon of the Holy Trinity',
-                    iconFit: 'cover',
-                    iconStyle: 'framed'
+                    iconSrc: 'img/Silus-Kidus.svg',
+                    iconAlt: 'Icon of the Holy Trinity (Silus Kidus)',
+                    iconFit: 'contain',
+                    iconStyle: 'clean'
                 },
                 {
                     id: 'praise_of_mary',
@@ -68,10 +68,10 @@
                     presetId: 'yaredawi_psalter',
                     defaultTitle: 'Psalms',
                     defaultSubtitle: 'Yaredawi Psalter',
-                    iconSrc: 'img/14th-century-intro-to-psalms-folio5r-Ethiopic-Manuscripts-No.6-St-Catherine-Mt-Sinai.jpg',
-                    iconAlt: '14th-century Ethiopic Psalter manuscript folio',
-                    iconFit: 'cover',
-                    iconStyle: 'framed'
+                    iconSrc: 'img/king-david-icon.jpg',
+                    iconAlt: 'Icon of King David playing the begena harp',
+                    iconFit: 'contain',
+                    iconStyle: 'icon-framed'
                 },
                 {
                     id: 'current_liturgy',
@@ -79,10 +79,10 @@
                     presetId: 'current_liturgy',
                     defaultTitle: 'Liturgy',
                     defaultSubtitle: 'Divine Liturgy',
-                    iconSrc: 'img/17th-century-kidane-mihret1-original-unedited.jpg',
-                    iconAlt: 'Icon of the Covenant of Mercy (Kidane Mihret)',
-                    iconFit: 'cover',
-                    iconStyle: 'framed'
+                    iconSrc: 'img/mystery-of-communion-icon.jpg',
+                    iconAlt: 'Icon of the Mystery of Holy Communion',
+                    iconFit: 'contain',
+                    iconStyle: 'icon-framed'
                 },
                 {
                     id: 'prayer_night',
@@ -91,10 +91,10 @@
                     presetId: 'prayer_night',
                     defaultTitle: 'Prayer Night',
                     defaultSubtitle: 'Saturday • Oakland DMKM',
-                    iconSrc: 'img/prayer-night-orans-icon.jpg',
-                    iconAlt: 'Illuminated manuscript of two faithful worshippers lifting their hands in prayer',
-                    iconFit: 'cover',
-                    iconStyle: 'framed'
+                    iconSrc: 'img/baptism-john-chrysostom-icon.jpg',
+                    iconAlt: 'Icon of St. John Chrysostom baptizing the faithful',
+                    iconFit: 'contain',
+                    iconStyle: 'icon-framed'
                 },
                 {
                     id: 'customize',
@@ -104,8 +104,8 @@
                     defaultSubtitle: 'Prayers & Languages',
                     iconSrc: 'img/good-shepherd-icon.jpg',
                     iconAlt: 'Icon of Christ the Good Shepherd',
-                    iconFit: 'cover',
-                    iconStyle: 'framed'
+                    iconFit: 'contain',
+                    iconStyle: 'icon-framed'
                 }
             ]
         },
@@ -133,8 +133,8 @@
                     defaultSubtitle: 'Morning / Sunset',
                     iconSrc: 'img/christ-reading-scripture-temple-icon.jpg',
                     iconAlt: 'Illuminated manuscript of the Child Jesus reading Scripture in the Temple',
-                    iconFit: 'cover',
-                    iconStyle: 'framed'
+                    iconFit: 'contain',
+                    iconStyle: 'icon-framed'
                 },
                 {
                     id: 'night_hours',
@@ -142,10 +142,10 @@
                     presetId: 'night_hours',
                     defaultTitle: 'Night Hours',
                     defaultSubtitle: "Se'atat Readings",
-                    iconSrc: 'img/18th-19th-century-Mary-blesses-Ephrem-Thursday2-original-unedited.jpg',
-                    iconAlt: 'Ethiopian liturgical manuscript illumination',
-                    iconFit: 'cover',
-                    iconStyle: 'framed'
+                    iconSrc: 'img/night-hours-icon.jpg',
+                    iconAlt: 'Icon of Our Lady Mary blessing St. Ephrem',
+                    iconFit: 'contain',
+                    iconStyle: 'icon-framed'
                 }
             ]
         },
@@ -185,8 +185,8 @@
                     defaultSubtitle: '11-Station Liturgy',
                     iconSrc: 'img/christ-teaching-disciples-icon.jpg',
                     iconAlt: 'Illuminated manuscript of Our Lord teaching His disciples',
-                    iconFit: 'cover',
-                    iconStyle: 'framed'
+                    iconFit: 'contain',
+                    iconStyle: 'icon-framed'
                 },
                 {
                     id: 'notations',
@@ -209,8 +209,8 @@
                     defaultSubtitle: '100 Essential Words',
                     iconSrc: 'img/christ-teaching-multitude-icon.jpg',
                     iconAlt: 'Icon of Christ teaching the multitude',
-                    iconFit: 'cover',
-                    iconStyle: 'framed'
+                    iconFit: 'contain',
+                    iconStyle: 'icon-framed'
                 },
                 {
                     id: 'etiquette',
@@ -1222,7 +1222,9 @@
                 const live = (tile.presetId && dynamicMeta && dynamicMeta[tile.presetId]) ? dynamicMeta[tile.presetId] : null;
                 const titleText = (live && live.title) || tile.defaultTitle;
                 const fitClass = tile.iconFit === 'contain' ? 'home-hub-tile-img--contain' : 'home-hub-tile-img--cover';
-                const styleClass = tile.iconStyle === 'clean' ? 'home-hub-tile-img--clean' : 'home-hub-tile-img--framed';
+                const styleClass = tile.iconStyle === 'clean'
+                    ? 'home-hub-tile-img--clean'
+                    : (tile.iconStyle === 'icon-framed' ? 'home-hub-tile-img--icon-framed' : 'home-hub-tile-img--framed');
 
                 return `
                     <button type="button" class="home-hub-tile" data-hub-tile="${escapeHtml(tile.id)}" data-hub-action="${escapeHtml(tile.actionType)}">

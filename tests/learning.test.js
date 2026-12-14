@@ -651,45 +651,34 @@ describe('Learning & Games Module, Interlinear Ge\'ez, and Header/Sidebar Reorga
       expect(pubGamesPng.equals(andGamesPng)).toBe(true);
       expect(pubGamesPng[25]).toBe(6); // PNG IHDR colorType 6 = RGBA with alpha channel
 
-      // Verify Customize tile uses Good Shepherd icon identically across public/ & Android
-      const customizeImg = learningView.querySelector('[data-hub-tile="customize"] img');
-      expect(customizeImg.getAttribute('src')).toBe('img/good-shepherd-icon.jpg');
-      const pubCustomizeImg = fs.readFileSync(path.resolve(process.cwd(), 'public/img/good-shepherd-icon.jpg'));
-      const andCustomizeImg = fs.readFileSync(path.resolve(process.cwd(), 'app/src/main/assets/img/good-shepherd-icon.jpg'));
-      expect(pubCustomizeImg.equals(andCustomizeImg)).toBe(true);
+      // Verify Pray section Five Mysteries + Good Shepherd icons & red rounded border framing across public/ & Android
+      const expectedFramedIcons = [
+        ['yaredawi_psalter', 'img/king-david-icon.jpg'],
+        ['current_liturgy', 'img/mystery-of-communion-icon.jpg'],
+        ['prayer_night', 'img/baptism-john-chrysostom-icon.jpg'],
+        ['customize', 'img/good-shepherd-icon.jpg'],
+        ['daily_scriptures', 'img/christ-reading-scripture-temple-icon.jpg'],
+        ['night_hours', 'img/night-hours-icon.jpg'],
+        ['map', 'img/christ-teaching-disciples-icon.jpg'],
+        ['basics', 'img/christ-teaching-multitude-icon.jpg']
+      ];
+      expect(learningView.querySelector('[data-hub-tile="daily_prayer"] img').getAttribute('src')).toBe('img/Silus-Kidus.svg');
+      expect(learningView.querySelector('[data-hub-tile="praise_of_mary"] img').getAttribute('src')).toBe('img/With-her-beloved-Son.png');
+      for (const [tileId, expectedSrc] of expectedFramedIcons) {
+        const imgEl = learningView.querySelector(`[data-hub-tile="${tileId}"] img`);
+        expect(imgEl.getAttribute('src')).toBe(expectedSrc);
+        expect(imgEl.classList.contains('home-hub-tile-img--icon-framed')).toBe(true);
+        const pubBuf = fs.readFileSync(path.resolve(process.cwd(), 'public', expectedSrc));
+        const andBuf = fs.readFileSync(path.resolve(process.cwd(), 'app/src/main/assets', expectedSrc));
+        expect(pubBuf.equals(andBuf)).toBe(true);
+      }
 
-      // Verify Basics tile uses Christ Teaching icon identically across public/ & Android
-      const basicsImg = learningView.querySelector('[data-hub-tile="basics"] img');
-      expect(basicsImg.getAttribute('src')).toBe('img/christ-teaching-multitude-icon.jpg');
-      const pubBasicsImg = fs.readFileSync(path.resolve(process.cwd(), 'public/img/christ-teaching-multitude-icon.jpg'));
-      const andBasicsImg = fs.readFileSync(path.resolve(process.cwd(), 'app/src/main/assets/img/christ-teaching-multitude-icon.jpg'));
-      expect(pubBasicsImg.equals(andBasicsImg)).toBe(true);
-
-      // Verify Map tile uses Christ Teaching Disciples icon identically across public/ & Android
-      const mapImg = learningView.querySelector('[data-hub-tile="map"] img');
-      expect(mapImg.getAttribute('src')).toBe('img/christ-teaching-disciples-icon.jpg');
-      const pubMapImg = fs.readFileSync(path.resolve(process.cwd(), 'public/img/christ-teaching-disciples-icon.jpg'));
-      const andMapImg = fs.readFileSync(path.resolve(process.cwd(), 'app/src/main/assets/img/christ-teaching-disciples-icon.jpg'));
-      expect(pubMapImg.equals(andMapImg)).toBe(true);
-
-      // Verify Daily Bible tile uses Christ Reading Scripture in the Temple icon identically across public/ & Android
-      const dailyBibleImg = learningView.querySelector('[data-hub-tile="daily_scriptures"] img');
-      expect(dailyBibleImg.getAttribute('src')).toBe('img/christ-reading-scripture-temple-icon.jpg');
-      const pubDailyBibleImg = fs.readFileSync(path.resolve(process.cwd(), 'public/img/christ-reading-scripture-temple-icon.jpg'));
-      const andDailyBibleImg = fs.readFileSync(path.resolve(process.cwd(), 'app/src/main/assets/img/christ-reading-scripture-temple-icon.jpg'));
-      expect(pubDailyBibleImg.equals(andDailyBibleImg)).toBe(true);
-
-      // Verify Prayer Night tile uses communal orans prayer icon identically across public/ & Android
-      const prayerNightImg = learningView.querySelector('[data-hub-tile="prayer_night"] img');
-      expect(prayerNightImg.getAttribute('src')).toBe('img/prayer-night-orans-icon.jpg');
-      const pubPrayerNightImg = fs.readFileSync(path.resolve(process.cwd(), 'public/img/prayer-night-orans-icon.jpg'));
-      const andPrayerNightImg = fs.readFileSync(path.resolve(process.cwd(), 'app/src/main/assets/img/prayer-night-orans-icon.jpg'));
-      expect(pubPrayerNightImg.equals(andPrayerNightImg)).toBe(true);
-
-      // Verify borderless icon-first tile CSS styling
+      // Verify borderless icon-first tile CSS styling and red rounded icon border
       const cssContent = fs.readFileSync(path.resolve(process.cwd(), 'public/css/style.css'), 'utf8');
       expect(cssContent).toContain('.home-hub-tile {\n');
       expect(cssContent).toContain('border: none;\n    background: transparent;');
+      expect(cssContent).toContain('.home-hub-tile-img--icon-framed {\n');
+      expect(cssContent).toContain('border: 3.5px solid #b22713;');
 
       // /home URL routing detection & URL state lt='home'
       expect(learning.isHomeUrlRoute({ pathname: '/home', hash: '', search: '' })).toBe(true);

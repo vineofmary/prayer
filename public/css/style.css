@@ -11593,7 +11593,8 @@ body[class*="-dark"] .mom-tour-install-status {
 }
 
 .home-hub-tile-art {
-    width: clamp(102px, 18vw, 134px);
+    width: 100%;
+    max-width: clamp(114px, 23vw, 174px);
     height: clamp(102px, 18vw, 134px);
     border-radius: 0;
     overflow: visible;
@@ -11614,6 +11615,10 @@ body[class*="-dark"] .mom-tour-install-status {
 }
 
 .home-hub-tile-img--cover {
+    width: auto;
+    height: 100%;
+    aspect-ratio: 1 / 1;
+    max-width: 100%;
     object-fit: cover;
     object-position: center 20%;
 }
@@ -11627,6 +11632,18 @@ body[class*="-dark"] .mom-tour-install-status {
 .home-hub-tile-img--framed {
     border-radius: 14px;
     box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+}
+
+.home-hub-tile-img--icon-framed {
+    width: auto;
+    height: auto;
+    max-width: calc(100% - 7px);
+    max-height: calc(100% - 7px);
+    box-sizing: content-box;
+    border: 3.5px solid #b22713;
+    border-radius: 10px;
+    background-color: #b22713;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
 }
 
 .home-hub-tile-img--clean {
@@ -12163,8 +12180,16 @@ body[class*="-dark"] .mom-tour-install-status {
     }
 
     .home-hub-tile-art {
-        width: clamp(82px, 24vw, 102px);
-        height: clamp(82px, 24vw, 102px);
+        width: 100%;
+        max-width: clamp(92px, 29vw, 114px);
+        height: clamp(84px, 24vw, 102px);
+    }
+
+    .home-hub-tile-img--icon-framed {
+        border-width: 2.8px;
+        border-radius: 8px;
+        max-width: calc(100% - 6px);
+        max-height: calc(100% - 6px);
     }
 
     .home-hub-tile-title {
