@@ -91,8 +91,8 @@
                     presetId: 'prayer_night',
                     defaultTitle: 'Prayer Night',
                     defaultSubtitle: 'Saturday • Oakland DMKM',
-                    iconSrc: 'img/baptism-john-chrysostom-icon.jpg',
-                    iconAlt: 'Icon of St. John Chrysostom baptizing the faithful',
+                    iconSrc: 'img/st-michael-icon.jpg',
+                    iconAlt: 'Icon of Archangel St. Michael watching over the faithful',
                     iconFit: 'contain',
                     iconStyle: 'icon-framed'
                 },

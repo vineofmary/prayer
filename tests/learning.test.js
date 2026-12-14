@@ -663,7 +663,7 @@ describe('Learning & Games Module, Interlinear Ge\'ez, and Header/Sidebar Reorga
       const expectedFramedIcons = [
         ['yaredawi_psalter', 'img/king-david-icon.jpg'],
         ['current_liturgy', 'img/mystery-of-communion-icon.jpg'],
-        ['prayer_night', 'img/baptism-john-chrysostom-icon.jpg'],
+        ['prayer_night', 'img/st-michael-icon.jpg'],
         ['customize', 'img/good-shepherd-icon.jpg?v=2'],
         ['liturgy_readings', 'img/jesus-the-teacher-icon.jpg'],
         ['daily_scriptures', 'img/christ-reading-scripture-temple-icon.jpg?v=2'],
