@@ -79,19 +79,19 @@ describe('Learning & Games Module, Interlinear Ge\'ez, and Header/Sidebar Reorga
       expect(classes[1].name).toBe("St. Arsema's Kids");
       expect(classes[1].ageRange).toContain('7–9');
       expect(classes[1].boardSize).toBe(4);
-      expect(classes[1].allowedTabs).toEqual(['blitz', 'jeopardy', 'matcher']);
+      expect(classes[1].allowedTabs).toEqual(['blitz', 'jeopardy', 'prophecies', 'matcher']);
 
       expect(classes[2].id).toBe('st_john');
       expect(classes[2].name).toBe("St. John's Kids");
       expect(classes[2].ageRange).toContain('10–12');
       expect(classes[2].boardSize).toBe(5);
-      expect(classes[2].allowedTabs).toEqual(['blitz', 'jeopardy', 'matcher']);
+      expect(classes[2].allowedTabs).toEqual(['blitz', 'jeopardy', 'prophecies', 'matcher']);
 
       expect(classes[3].id).toBe('st_michael');
       expect(classes[3].name).toBe("St. Michael's Kids");
       expect(classes[3].ageRange).toContain('13+');
       expect(classes[3].boardSize).toBe(5);
-      expect(classes[3].allowedTabs).toEqual(['blitz', 'jeopardy', 'matcher', 'interlinear']);
+      expect(classes[3].allowedTabs).toEqual(['blitz', 'jeopardy', 'prophecies', 'matcher', 'interlinear']);
     });
 
     it('excludes any unwanted labels, Morphology in pack title, or speaker/audio buttons', () => {
@@ -286,10 +286,10 @@ describe('Learning & Games Module, Interlinear Ge\'ez, and Header/Sidebar Reorga
       expect(state.selectedClassId).toBe('st_michael');
       expect(state.activeTab).toBe('jeopardy');
 
-      // Games sub-view shows Jeopardy, Trivia, Matchy (Ge'ez is now its own dedicated Home tile)
+      // Games sub-view shows Jeopardy, Trivia, Prophecies, Matchy (Ge'ez is now its own dedicated Home tile)
       const tabBtns = Array.from(learningView.querySelectorAll('.learning-tab-btn'));
       const labels = tabBtns.map(btn => btn.querySelector('.tab-label').textContent);
-      expect(labels).toEqual(['Jeopardy', 'Trivia', 'Matchy']);
+      expect(labels).toEqual(['Jeopardy', 'Trivia', 'Prophecies', 'Matchy']);
 
       // Switch to Trivia tab to verify button copy updates: "Reveal Clue" and "Next →"
       const blitzTabBtn = learningView.querySelector('.learning-tab-btn[data-tab="blitz"]');
@@ -313,29 +313,29 @@ describe('Learning & Games Module, Interlinear Ge\'ez, and Header/Sidebar Reorga
       let tabIds = tabBtns.map(btn => btn.getAttribute('data-tab'));
       expect(tabIds).toEqual(['blitz', 'matcher']);
 
-      // Select St. Arsema's Kids (7–9): Jeopardy, Trivia, Matchy
+      // Select St. Arsema's Kids (7–9): Jeopardy, Trivia, Prophecies, Matchy
       classSelect = learningView.querySelector('#learning-class-select');
       classSelect.value = 'st_arsema';
       classSelect.dispatchEvent(new Event('change'));
       tabBtns = Array.from(learningView.querySelectorAll('.learning-tab-btn'));
       tabIds = tabBtns.map(btn => btn.getAttribute('data-tab'));
-      expect(tabIds).toEqual(['jeopardy', 'blitz', 'matcher']);
+      expect(tabIds).toEqual(['jeopardy', 'blitz', 'prophecies', 'matcher']);
 
-      // Select St. John's Kids (10–12): Jeopardy, Trivia, Matchy
+      // Select St. John's Kids (10–12): Jeopardy, Trivia, Prophecies, Matchy
       classSelect = learningView.querySelector('#learning-class-select');
       classSelect.value = 'st_john';
       classSelect.dispatchEvent(new Event('change'));
       tabBtns = Array.from(learningView.querySelectorAll('.learning-tab-btn'));
       tabIds = tabBtns.map(btn => btn.getAttribute('data-tab'));
-      expect(tabIds).toEqual(['jeopardy', 'blitz', 'matcher']);
+      expect(tabIds).toEqual(['jeopardy', 'blitz', 'prophecies', 'matcher']);
 
-      // Return to St. Michael's Kids (13+): Jeopardy, Trivia, Matchy
+      // Return to St. Michael's Kids (13+): Jeopardy, Trivia, Prophecies, Matchy
       classSelect = learningView.querySelector('#learning-class-select');
       classSelect.value = 'st_michael';
       classSelect.dispatchEvent(new Event('change'));
       tabBtns = Array.from(learningView.querySelectorAll('.learning-tab-btn'));
       tabIds = tabBtns.map(btn => btn.getAttribute('data-tab'));
-      expect(tabIds).toEqual(['jeopardy', 'blitz', 'matcher']);
+      expect(tabIds).toEqual(['jeopardy', 'blitz', 'prophecies', 'matcher']);
     });
 
     it('renders team scoreboard below stage body with default 2 teams and "Your Turn" badge', () => {
@@ -966,6 +966,136 @@ describe('Learning & Games Module, Interlinear Ge\'ez, and Header/Sidebar Reorga
       expect(modalPanel.textContent).toContain('Approved by Liqe Syuman Kesis Nebiyou Elias of Oakland Debre Meheret Kidus Michael Ethiopian Orthodox Tewahedo Church.');
       expect(modalPanel.textContent).toContain('1st edition published February 7th, 2025.');
       guideData.closeLiturgyGuideModal();
+    });
+  });
+
+  describe('Messianic Prophecies Game ("Who Prophesied This?") & Liturgical Season Auto-Detection', () => {
+    it('exports a rich, non-repeating bank of 48 Messianic prophecies with Church Father commentary and valid distractors', () => {
+      expect(Array.isArray(lexicon.PROPHECY_SEASONS)).toBe(true);
+      expect(lexicon.PROPHECY_SEASONS.map(s => s.id)).toEqual([
+        'incarnation_nativity',
+        'passion_cross',
+        'resurrection_ascension',
+        'pentecost_church',
+        'all'
+      ]);
+
+      const bank = lexicon.MESSIANIC_PROPHECIES;
+      expect(Array.isArray(bank)).toBe(true);
+      expect(bank.length).toBeGreaterThanOrEqual(48);
+
+      const validSeasonIds = new Set(lexicon.PROPHECY_SEASONS.map(s => s.id).filter(id => id !== 'all'));
+      const seenIds = new Set();
+
+      bank.forEach(entry => {
+        expect(seenIds.has(entry.id)).toBe(false);
+        seenIds.add(entry.id);
+        expect(validSeasonIds.has(entry.season)).toBe(true);
+        expect(entry.quote.length).toBeGreaterThan(20);
+        expect(entry.prophet.length).toBeGreaterThan(3);
+        expect(entry.reference.length).toBeGreaterThan(3);
+        expect(entry.ntFulfillment.length).toBeGreaterThan(15);
+        expect(entry.fatherName.length).toBeGreaterThan(3);
+        expect(entry.patristicNote.length).toBeGreaterThan(20);
+        expect(Array.isArray(entry.distractors)).toBe(true);
+        expect(entry.distractors).toHaveLength(3);
+        expect(entry.distractors).not.toContain(entry.prophet);
+        expect(new Set(entry.distractors).size).toBe(3);
+      });
+
+      const nativityCount = bank.filter(p => p.season === 'incarnation_nativity').length;
+      expect(nativityCount).toBeGreaterThanOrEqual(20);
+      expect(bank.some(p => /Irenaeus/i.test(p.fatherName) && /Apostolic Preaching/i.test(p.fatherWork || ''))).toBe(true);
+    });
+
+    it('auto-detects the active EOTC liturgical season for Prophecies filtering', () => {
+      // Dec 14, 2026 (Tahsas 5) -> Fast of the Prophets (Tsome Nebiyat) -> incarnation_nativity
+      const decFast = learning.detectActiveProphecySeason(new Date(2026, 11, 14, 12, 0, 0));
+      expect(decFast.seasonId).toBe('incarnation_nativity');
+      expect(decFast.liturgicalLabel).toContain('Fast of the Prophets');
+
+      // Jan 7, 2026 (Tahsas 29, Feast of Nativity) -> incarnation_nativity
+      const nativityFeast = learning.detectActiveProphecySeason(new Date(2026, 0, 7, 12, 0, 0));
+      expect(nativityFeast.seasonId).toBe('incarnation_nativity');
+
+      // March 15, 2026 (Great Lent / Abiy Tsom) -> passion_cross
+      const greatLent = learning.detectActiveProphecySeason(new Date(2026, 2, 15, 12, 0, 0));
+      expect(greatLent.seasonId).toBe('passion_cross');
+
+      // April 19, 2026 (Season of the Resurrection / Zemene Tinsae) -> resurrection_ascension
+      const paschaSeason = learning.detectActiveProphecySeason(new Date(2026, 3, 19, 12, 0, 0));
+      expect(paschaSeason.seasonId).toBe('resurrection_ascension');
+    });
+
+    it('renders Prophecies game UI, reveals hints & Patristic commentary, awards team points, and filters by season', () => {
+      // Pin calendar date to Fast of the Prophets (Dec 14, 2026)
+      app.setCustomDateTimeOverride('2026-12-14T14:00', { render: false });
+      const st = learning.getState();
+      st.selectedClassId = 'st_michael';
+      st.prophecyUserSelectedSeason = false;
+      st.prophecyQueue = [];
+      st.teams[0].score = 0;
+      st.activeTeamIndex = 0;
+
+      learning.openLearnSubView('games', 'prophecies');
+      const learningView = document.getElementById('learning-view');
+
+      // Tab is active and Team Scoreboard is rendered
+      expect(learningView.querySelector('[data-tab="prophecies"].active')).not.toBeNull();
+      expect(learningView.querySelector('.learning-scoreboard-bar')).not.toBeNull();
+
+      // Auto-selected season is Incarnation & Nativity with "Now" badge
+      const activeSeasonBtn = learningView.querySelector('.prophecy-season-pill.active');
+      expect(activeSeasonBtn).not.toBeNull();
+      expect(activeSeasonBtn.getAttribute('data-prophecy-season')).toBe('incarnation_nativity');
+      expect(activeSeasonBtn.querySelector('.prophecy-now-badge')).not.toBeNull();
+
+      // Quote and 4 multiple choice options are displayed
+      const firstCard = learning.getState().prophecyQueue[0];
+      expect(learningView.querySelector('.prophecy-quote-block').textContent).toContain(firstCard.quote.slice(1, 20));
+      const optionBtns = Array.from(learningView.querySelectorAll('[data-prophecy-opt]'));
+      expect(optionBtns).toHaveLength(4);
+      expect(learningView.querySelector('.prophecy-reveal-panel')).toBeNull();
+
+      // Click Show Hint
+      const hintBtn = learningView.querySelector('#prophecy-hint-btn');
+      expect(hintBtn).not.toBeNull();
+      hintBtn.click();
+      expect(learningView.querySelector('.prophecy-hint-box').textContent).toContain(firstCard.hint);
+
+      // Pick the correct prophet -> +100 pts, green highlight, OT citation, NT fulfillment & Church Father witness revealed
+      const correctBtn = Array.from(learningView.querySelectorAll('[data-prophecy-opt]'))
+        .find(btn => btn.getAttribute('data-prophecy-opt') === firstCard.prophet);
+      expect(correctBtn).not.toBeNull();
+      correctBtn.click();
+
+      expect(learning.getState().teams[0].score).toBe(100);
+      expect(learning.getState().prophecyStreak).toBeGreaterThanOrEqual(1);
+      const revealPanel = learningView.querySelector('.prophecy-reveal-panel');
+      expect(revealPanel).not.toBeNull();
+      expect(revealPanel.textContent).toContain(firstCard.reference);
+      expect(revealPanel.textContent).toContain(firstCard.ntFulfillment);
+      expect(revealPanel.textContent).toContain(firstCard.fatherName);
+      expect(revealPanel.textContent).toContain(firstCard.patristicNote);
+
+      // Advance via inline Next Prophecy button -> moves to distinct next card and rotates team turn
+      learningView.querySelector('#prophecy-next-inline-btn').click();
+      expect(learning.getState().prophecyCurrentIndex).toBe(1);
+      expect(learning.getState().prophecyAnsweredCurrent).toBe(false);
+      expect(learning.getState().prophecyQueue[1].id).not.toBe(firstCard.id);
+
+      // Switch season filter to All Mysteries -> loads full 48+ card deck
+      const allSeasonBtn = learningView.querySelector('[data-prophecy-season="all"]');
+      expect(allSeasonBtn).not.toBeNull();
+      allSeasonBtn.click();
+      expect(learning.getState().prophecySeasonFilter).toBe('all');
+      expect(learning.getState().prophecyQueue.length).toBeGreaterThanOrEqual(48);
+
+      // Direct URL route helper recognizes ?tab=prophecies
+      expect(learning.isLearnUrlRoute({ pathname: '/', search: '?tab=prophecies', hash: '' })).toBe(true);
+
+      app.clearCustomDateTimeOverride({ render: false });
+      learning.toggleLearningMode(false);
     });
   });
 });

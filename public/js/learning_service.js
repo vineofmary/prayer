@@ -290,7 +290,18 @@
         blitzStreak: 0,
         blitzTotalSolved: 0,
         blitzAnsweredCurrent: false,
-        blitzSelectedAnswer: null
+        blitzSelectedAnswer: null,
+
+        // Messianic Prophecies ("Who Prophesied This?") game state
+        prophecySeasonFilter: null, // null = auto-detect from active Ethiopian liturgical calendar
+        prophecyUserSelectedSeason: false,
+        prophecyQueue: [],
+        prophecyCurrentIndex: 0,
+        prophecyShowHint: false,
+        prophecyAnsweredCurrent: false,
+        prophecySelectedAnswer: null,
+        prophecyStreak: 0,
+        prophecyTotalSolved: 0
     };
 
     function getLexicon() {
@@ -1125,6 +1136,119 @@
     }
 
     // ========================================================================
+    // MESSIANIC PROPHECIES SEASON DETECTION & DECK INITIALIZATION
+    // ========================================================================
+    function detectActiveProphecySeason(dateOverride) {
+        try {
+            const bridge = (typeof window !== 'undefined' && window.__mountOfMercy) ? window.__mountOfMercy : null;
+            let effDate = dateOverride instanceof Date ? dateOverride : new Date();
+            if (!dateOverride && bridge && typeof bridge.getActiveLectionaryReadingsSnapshot === 'function') {
+                const snap = bridge.getActiveLectionaryReadingsSnapshot();
+                if (snap && snap.customDateTimeOverride) {
+                    const parsed = new Date(snap.customDateTimeOverride);
+                    if (!isNaN(parsed.getTime())) effDate = parsed;
+                }
+            }
+
+            const fastStatus = (bridge && typeof bridge.getActiveFastingStatusForDate === 'function')
+                ? bridge.getActiveFastingStatusForDate(effDate)
+                : null;
+            const eth = (bridge && typeof bridge.computeEthiopianDate === 'function')
+                ? bridge.computeEthiopianDate(effDate)
+                : null;
+
+            const fastIds = new Set();
+            if (fastStatus) {
+                if (fastStatus.specialFastId) fastIds.add(fastStatus.specialFastId);
+                if (fastStatus.primaryFast && fastStatus.primaryFast.id) fastIds.add(fastStatus.primaryFast.id);
+                if (Array.isArray(fastStatus.fastFeastIds)) {
+                    fastStatus.fastFeastIds.forEach(id => fastIds.add(id));
+                }
+                if (Array.isArray(fastStatus.activeFasts)) {
+                    fastStatus.activeFasts.forEach(f => { if (f && f.id) fastIds.add(f.id); });
+                }
+            }
+
+            // 1. Fast of the Prophets (Hidar 15 – Tahsas 28), Nativity (Tahsas 29), and Epiphany/Astereyo (through Tir 12)
+            const isNativityWindow = fastIds.has('tsome_nebiyat') ||
+                fastIds.has('tsome_gahad') ||
+                (fastStatus && fastStatus.fastFreeReason && /Nativity|Theophany|ልደት|ጥምቀት/i.test(fastStatus.fastFreeReason)) ||
+                (eth && ((eth.ethMonth === 3 && eth.ethDay >= 15) || eth.ethMonth === 4 || (eth.ethMonth === 5 && eth.ethDay <= 12)));
+            if (isNativityWindow) {
+                const seasonLabel = fastIds.has('tsome_nebiyat')
+                    ? 'Fast of the Prophets (Tsome Nebiyat)'
+                    : 'Season of the Nativity & Theophany';
+                return { seasonId: 'incarnation_nativity', liturgicalLabel: seasonLabel };
+            }
+
+            // 2. Great Lent (Abiy Tsom), Holy Week (Himamat), and Fast of Nineveh
+            if (fastIds.has('semone_himamat') || fastIds.has('abiy_tsom') || fastIds.has('tsome_nenewe')) {
+                const seasonLabel = fastIds.has('semone_himamat')
+                    ? 'Holy Week (Semone Himamat)'
+                    : (fastIds.has('abiy_tsom') ? 'Great Lent (Abiy Tsom)' : 'Fast of Nineveh');
+                return { seasonId: 'passion_cross', liturgicalLabel: seasonLabel };
+            }
+
+            // 3. Season of the Resurrection (50 Days of Pascha through Ascension & Pentecost)
+            if (fastStatus && fastStatus.isFastFreeSeason && fastStatus.fastFreeReason && /Resurrection|ትንሣኤ|ኀምሳ/i.test(fastStatus.fastFreeReason)) {
+                return { seasonId: 'resurrection_ascension', liturgicalLabel: 'Season of the Resurrection (Zemene Tinsae)' };
+            }
+
+            // 4. Fast of the Apostles / Assumption
+            if (fastIds.has('tsome_hawariyat') || fastIds.has('tsome_filseta')) {
+                const seasonLabel = fastIds.has('tsome_hawariyat')
+                    ? 'Fast of the Apostles (Tsome Hawariyat)'
+                    : 'Fast of the Assumption (Filseta)';
+                return { seasonId: 'pentecost_church', liturgicalLabel: seasonLabel };
+            }
+
+            // Gregorian fallback if calendar bridge wasn't loaded (Nov 24 – Jan 20 -> Advent/Nativity)
+            if (!eth) {
+                const m = effDate.getMonth() + 1;
+                const d = effDate.getDate();
+                if ((m === 11 && d >= 24) || m === 12 || (m === 1 && d <= 20)) {
+                    return { seasonId: 'incarnation_nativity', liturgicalLabel: 'Fast of the Prophets (Tsome Nebiyat)' };
+                }
+            }
+        } catch (e) {}
+
+        return { seasonId: 'all', liturgicalLabel: 'Full Liturgical Year' };
+    }
+
+    function initProphecyQueue(seasonId) {
+        const lex = getLexicon();
+        if (!lex || !Array.isArray(lex.MESSIANIC_PROPHECIES)) return;
+
+        const targetSeason = seasonId || state.prophecySeasonFilter || detectActiveProphecySeason().seasonId || 'all';
+        state.prophecySeasonFilter = targetSeason;
+
+        const pool = targetSeason === 'all'
+            ? lex.MESSIANIC_PROPHECIES
+            : lex.MESSIANIC_PROPHECIES.filter(p => p.season === targetSeason);
+
+        const activePool = pool.length > 0 ? pool : lex.MESSIANIC_PROPHECIES;
+        const shuffled = shuffleArray(activePool);
+
+        state.prophecyQueue = shuffled.map(item => {
+            const distractors = Array.isArray(item.distractors) ? item.distractors.slice(0, 3) : [];
+            return {
+                ...item,
+                options: shuffleArray([item.prophet, ...distractors])
+            };
+        });
+        state.prophecyCurrentIndex = 0;
+        state.prophecyShowHint = false;
+        state.prophecyAnsweredCurrent = false;
+        state.prophecySelectedAnswer = null;
+    }
+
+    function setProphecySeason(seasonId) {
+        state.prophecyUserSelectedSeason = true;
+        initProphecyQueue(seasonId);
+        renderLearningView();
+    }
+
+    // ========================================================================
     // DOM CREATION & RENDERING
     // ========================================================================
     function ensureLearningDOM() {
@@ -1193,7 +1317,7 @@
                     ], { duration: 950, easing: 'cubic-bezier(0.16, 1, 0.3, 1)', fill: 'forwards' });
                 }
             }
-            const stageEl = container.querySelector('.blitz-stage-card, .jeopardy-clue-modal-card, .matcher-board-columns');
+            const stageEl = container.querySelector('.blitz-stage-card, .prophecy-stage-card, .jeopardy-clue-modal-card, .matcher-board-columns');
             if (stageEl) {
                 stageEl.classList.remove('fx-correct-pop', 'fx-wrong-shake');
                 void stageEl.offsetWidth;
@@ -1203,7 +1327,7 @@
                 if (fxLayer && fxLayer.parentNode) fxLayer.innerHTML = '';
             }, 1200);
         } else if (type === 'wrong') {
-            const stageEl = container.querySelector('.blitz-stage-card, .jeopardy-clue-modal-card, .matcher-board-columns');
+            const stageEl = container.querySelector('.blitz-stage-card, .prophecy-stage-card, .jeopardy-clue-modal-card, .matcher-board-columns');
             if (stageEl) {
                 stageEl.classList.remove('fx-correct-pop', 'fx-wrong-shake');
                 void stageEl.offsetWidth;
@@ -1364,7 +1488,7 @@
 
         const classAllowedTabs = (classMeta && Array.isArray(classMeta.allowedTabs))
             ? classMeta.allowedTabs
-            : ['jeopardy', 'blitz', 'matcher'];
+            : ['jeopardy', 'blitz', 'prophecies', 'matcher'];
         const allowedGameTabs = classAllowedTabs.filter(t => t !== 'interlinear');
         if (!allowedGameTabs.includes(state.activeTab)) {
             state.activeTab = allowedGameTabs.includes('jeopardy') ? 'jeopardy' : (allowedGameTabs[0] || 'blitz');
@@ -1389,6 +1513,7 @@
         const gameTabs = [
             { id: 'jeopardy', label: 'Jeopardy' },
             { id: 'blitz', label: 'Trivia' },
+            { id: 'prophecies', label: 'Prophecies' },
             { id: 'matcher', label: 'Matchy' }
         ];
 
@@ -1401,7 +1526,7 @@
                 '</button>';
             }).join('');
 
-        const scoreboardBarHtml = (state.activeTab === 'jeopardy' || state.activeTab === 'blitz' || state.tvProjectionMode)
+        const scoreboardBarHtml = (state.activeTab === 'jeopardy' || state.activeTab === 'blitz' || state.activeTab === 'prophecies' || state.tvProjectionMode)
             ? renderTeamScoreboardHTML()
             : '';
 
@@ -1508,6 +1633,8 @@
                 return renderJeopardyTab(classMeta);
             case 'blitz':
                 return renderBlitzTab(classMeta);
+            case 'prophecies':
+                return renderPropheciesTab(classMeta);
             default:
                 return renderInterlinearTab();
         }
@@ -2061,6 +2188,152 @@
                     </div>
 
                     ${noteHtml}
+                </div>
+            </div>
+        `;
+    }
+
+    // ========================================================================
+    // TAB 6: MESSIANIC PROPHECIES ("WHO PROPHESIED THIS?") — SEASONAL PATRISTIC GAME
+    // ========================================================================
+    function renderPropheciesTab(classMeta) {
+        const lex = getLexicon();
+        const seasons = (lex && Array.isArray(lex.PROPHECY_SEASONS)) ? lex.PROPHECY_SEASONS : [];
+        const allProphecies = (lex && Array.isArray(lex.MESSIANIC_PROPHECIES)) ? lex.MESSIANIC_PROPHECIES : [];
+        const detected = detectActiveProphecySeason();
+
+        if (!state.prophecyQueue || state.prophecyQueue.length === 0) {
+            initProphecyQueue(state.prophecyUserSelectedSeason ? state.prophecySeasonFilter : detected.seasonId);
+        } else if (!state.prophecyUserSelectedSeason && state.prophecySeasonFilter !== detected.seasonId) {
+            initProphecyQueue(detected.seasonId);
+        }
+
+        const totalCards = state.prophecyQueue.length;
+        if (totalCards === 0) {
+            return '<div class="prophecy-workspace"><p>No prophecies loaded.</p></div>';
+        }
+
+        const cardIdx = state.prophecyCurrentIndex % totalCards;
+        const item = state.prophecyQueue[cardIdx];
+        const activeSeasonMeta = seasons.find(s => s.id === state.prophecySeasonFilter) || seasons[seasons.length - 1] || null;
+
+        const seasonPillsHtml = seasons.map(season => {
+            const count = season.id === 'all'
+                ? allProphecies.length
+                : allProphecies.filter(p => p.season === season.id).length;
+            const isActive = state.prophecySeasonFilter === season.id;
+            const isCurrentLiturgical = season.id !== 'all' && season.id === detected.seasonId;
+            const nowBadgeHtml = isCurrentLiturgical
+                ? '<span class="prophecy-now-badge" title="Matches current EOTC liturgical season">Now</span>'
+                : '';
+            return '<button type="button" class="prophecy-season-pill ' + (isActive ? 'active' : '') + '" ' +
+                'data-prophecy-season="' + escapeHtml(season.id) + '" ' +
+                'aria-pressed="' + (isActive ? 'true' : 'false') + '">' +
+                '<span class="prophecy-season-label">' + escapeHtml(season.label) + '</span>' +
+                '<span class="prophecy-season-count">' + count + '</span>' +
+                nowBadgeHtml +
+            '</button>';
+        }).join('');
+
+        const activeLiturgicalBannerText = (state.prophecySeasonFilter === detected.seasonId && detected.seasonId !== 'all')
+            ? detected.liturgicalLabel
+            : (activeSeasonMeta ? activeSeasonMeta.liturgicalNote : 'Old Testament Messianic Prophecies');
+
+        const isCorrectPick = state.prophecyAnsweredCurrent && state.prophecySelectedAnswer === item.prophet;
+        const verdictBadgeHtml = state.prophecyAnsweredCurrent
+            ? (isCorrectPick
+                ? '<span class="prophecy-verdict-badge correct">✓ Correct! +100</span>'
+                : '<span class="prophecy-verdict-badge revealed">Prophet Revealed</span>')
+            : '';
+
+        let hintSectionHtml = '';
+        if (!state.prophecyAnsweredCurrent && item.hint) {
+            hintSectionHtml = state.prophecyShowHint
+                ? '<div class="prophecy-hint-box"><strong>Hint:</strong> ' + escapeHtml(item.hint) + '</div>'
+                : '<button type="button" id="prophecy-hint-btn" class="learning-action-btn prophecy-hint-btn">Show Hint</button>';
+        }
+
+        const optionsHtml = item.options.map(opt => {
+            const isCorrect = opt === item.prophet;
+            const isSelected = state.prophecySelectedAnswer === opt;
+            let btnClass = 'blitz-option-btn prophecy-option-btn';
+            let statusIcon = '';
+            if (state.prophecyAnsweredCurrent) {
+                if (isCorrect) {
+                    btnClass += ' correct';
+                    statusIcon = '<span class="prophecy-opt-mark" aria-hidden="true">✓</span>';
+                } else if (isSelected) {
+                    btnClass += ' wrong';
+                    statusIcon = '<span class="prophecy-opt-mark" aria-hidden="true">✗</span>';
+                }
+            }
+            return '<button type="button" class="' + btnClass + '" data-prophecy-opt="' + escapeHtml(opt) + '" ' +
+                (state.prophecyAnsweredCurrent ? 'disabled' : '') + '>' +
+                '<span class="prophecy-opt-label">' + escapeHtml(opt) + '</span>' +
+                statusIcon +
+            '</button>';
+        }).join('');
+
+        const revealPanelHtml = state.prophecyAnsweredCurrent
+            ? `
+                <div class="prophecy-reveal-panel">
+                    <div class="prophecy-citation-banner">
+                        <span class="prophecy-ref-pill">${escapeHtml(item.reference)}</span>
+                        <span class="prophecy-mystery-title">${escapeHtml(item.mysteryLabel)}</span>
+                    </div>
+                    <div class="prophecy-fulfillment-box">
+                        <div class="prophecy-box-label">New Testament Fulfillment</div>
+                        <p class="prophecy-box-text">${escapeHtml(item.ntFulfillment)}</p>
+                    </div>
+                    <div class="prophecy-patristic-box">
+                        <div class="prophecy-box-label">
+                            Witness of the Church Fathers — <strong>${escapeHtml(item.fatherName)}</strong>${item.fatherWork ? ' <span class="prophecy-father-work">(' + escapeHtml(item.fatherWork) + ')</span>' : ''}
+                        </div>
+                        <p class="prophecy-box-text">${escapeHtml(item.patristicNote)}</p>
+                    </div>
+                    <div class="prophecy-next-row">
+                        <button type="button" id="prophecy-next-inline-btn" class="learning-primary-btn">Next Prophecy →</button>
+                    </div>
+                </div>
+            `
+            : '';
+
+        return `
+            <div class="prophecy-workspace">
+                <div class="prophecy-season-bar" role="group" aria-label="Filter Prophecies by Liturgical Season">
+                    ${seasonPillsHtml}
+                </div>
+
+                <div class="game-top-controls prophecy-top-controls">
+                    <div class="prophecy-liturgical-banner" title="Liturgical season context">
+                        <span class="prophecy-liturgical-star" aria-hidden="true">✦</span>
+                        <span>${escapeHtml(activeLiturgicalBannerText)}</span>
+                    </div>
+                    <div class="game-stats-pills">
+                        <span class="stat-pill">Card <strong>${cardIdx + 1} / ${totalCards}</strong></span>
+                        <span class="stat-pill">Streak: <strong>🔥 ${state.prophecyStreak}</strong></span>
+                        <button type="button" id="prophecy-shuffle-btn" class="learning-action-btn" title="Shuffle prophecies in this season">Shuffle</button>
+                        <button type="button" id="prophecy-next-btn" class="learning-primary-btn">Next →</button>
+                    </div>
+                </div>
+
+                <div class="prophecy-stage-card">
+                    <div class="prophecy-eyebrow-row">
+                        <span class="prophecy-eyebrow">Who prophesied this?</span>
+                        ${verdictBadgeHtml}
+                    </div>
+
+                    <blockquote class="prophecy-quote-block">
+                        ${escapeHtml(item.quote)}
+                    </blockquote>
+
+                    ${hintSectionHtml}
+
+                    <div class="prophecy-options-grid">
+                        ${optionsHtml}
+                    </div>
+
+                    ${revealPanelHtml}
                 </div>
             </div>
         `;
@@ -2629,6 +2902,92 @@
                 renderLearningView();
             });
         }
+
+        // Messianic Prophecies event bindings
+        container.querySelectorAll('[data-prophecy-season]').forEach(seasonBtn => {
+            seasonBtn.addEventListener('click', () => {
+                const seasonId = seasonBtn.getAttribute('data-prophecy-season');
+                if (!seasonId) return;
+                setProphecySeason(seasonId);
+                if (window.momAnalytics) {
+                    window.momAnalytics.trackEvent('learn_activity_used', {
+                        class_tier: state.selectedClassId,
+                        activity_tab: 'prophecies',
+                        action: 'select_season_' + seasonId
+                    });
+                }
+            });
+        });
+
+        const prophecyHintBtn = container.querySelector('#prophecy-hint-btn');
+        if (prophecyHintBtn) {
+            prophecyHintBtn.addEventListener('click', () => {
+                state.prophecyShowHint = true;
+                renderLearningView();
+            });
+        }
+
+        container.querySelectorAll('[data-prophecy-opt]').forEach(optBtn => {
+            optBtn.addEventListener('click', () => {
+                if (!state.prophecyQueue || state.prophecyQueue.length === 0 || state.prophecyAnsweredCurrent) return;
+                const picked = optBtn.getAttribute('data-prophecy-opt');
+                const currentItem = state.prophecyQueue[state.prophecyCurrentIndex % state.prophecyQueue.length];
+                state.prophecySelectedAnswer = picked;
+                state.prophecyAnsweredCurrent = true;
+                if (currentItem && picked === currentItem.prophet) {
+                    state.prophecyStreak += 1;
+                    state.prophecyTotalSolved += 1;
+                    const activeTeam = state.teams[state.activeTeamIndex];
+                    if (activeTeam) activeTeam.score += 100;
+                    state.pendingFx = 'correct';
+                } else {
+                    state.prophecyStreak = 0;
+                    state.pendingFx = 'wrong';
+                }
+                saveLearningSettings();
+                renderLearningView();
+            });
+        });
+
+        const advanceProphecyCard = () => {
+            if (!state.prophecyQueue || state.prophecyQueue.length === 0) {
+                initProphecyQueue(state.prophecySeasonFilter);
+            } else if (state.prophecyCurrentIndex + 1 >= state.prophecyQueue.length) {
+                // Completed full non-repeating deck -> re-shuffle for a fresh round
+                const lastId = state.prophecyQueue[state.prophecyCurrentIndex] ? state.prophecyQueue[state.prophecyCurrentIndex].id : null;
+                initProphecyQueue(state.prophecySeasonFilter);
+                // Avoid showing the exact same prophecy back-to-back across deck boundary
+                if (lastId && state.prophecyQueue.length > 1 && state.prophecyQueue[0].id === lastId) {
+                    const swap = state.prophecyQueue[0];
+                    state.prophecyQueue[0] = state.prophecyQueue[1];
+                    state.prophecyQueue[1] = swap;
+                }
+            } else {
+                state.prophecyCurrentIndex += 1;
+                state.prophecyShowHint = false;
+                state.prophecyAnsweredCurrent = false;
+                state.prophecySelectedAnswer = null;
+            }
+            state.activeTeamIndex = (state.activeTeamIndex + 1) % state.teamCount;
+            renderLearningView();
+        };
+
+        const prophecyNextBtn = container.querySelector('#prophecy-next-btn');
+        if (prophecyNextBtn) {
+            prophecyNextBtn.addEventListener('click', advanceProphecyCard);
+        }
+        const prophecyNextInlineBtn = container.querySelector('#prophecy-next-inline-btn');
+        if (prophecyNextInlineBtn) {
+            prophecyNextInlineBtn.addEventListener('click', advanceProphecyCard);
+        }
+
+        const prophecyShuffleBtn = container.querySelector('#prophecy-shuffle-btn');
+        if (prophecyShuffleBtn) {
+            prophecyShuffleBtn.addEventListener('click', () => {
+                initProphecyQueue(state.prophecySeasonFilter);
+                renderLearningView();
+            });
+        }
     }
 
     function evaluateMatcherSelection() {
@@ -2686,10 +3045,26 @@
             if (search) {
                 const params = new URLSearchParams(search);
                 const tabParam = (params.get('tab') || params.get('mode') || '').toLowerCase();
-                if (tabParam === 'learn' || tabParam === 'jeopardy') return true;
+                if (tabParam === 'learn' || tabParam === 'jeopardy' || tabParam === 'prophecies') return true;
             }
         } catch (e) {}
         return false;
+    }
+
+    function getLearnTabFromUrl(loc) {
+        try {
+            const targetLoc = loc || (typeof window !== 'undefined' ? window.location : null);
+            if (!targetLoc) return undefined;
+            const search = String(targetLoc.search || '');
+            if (search) {
+                const params = new URLSearchParams(search);
+                const tabParam = (params.get('tab') || params.get('mode') || '').toLowerCase();
+                if (['jeopardy', 'blitz', 'prophecies', 'matcher', 'interlinear', 'geez'].includes(tabParam)) {
+                    return tabParam;
+                }
+            }
+        } catch (e) {}
+        return undefined;
     }
 
     function syncLearnUrlState(isEntering) {
@@ -2755,9 +3130,12 @@
         if (targetMode === 'geez') {
             state.activeTab = 'interlinear';
         } else {
-            const validGameTabs = ['jeopardy', 'blitz', 'matcher'];
+            const validGameTabs = ['jeopardy', 'blitz', 'prophecies', 'matcher'];
             if (preferredTab && validGameTabs.includes(preferredTab)) {
                 state.activeTab = preferredTab;
+                if ((preferredTab === 'jeopardy' || preferredTab === 'prophecies') && state.selectedClassId === 'st_kirkos') {
+                    state.selectedClassId = 'st_michael';
+                }
             } else if (!validGameTabs.includes(state.activeTab)) {
                 state.activeTab = 'jeopardy';
             }
@@ -2775,6 +3153,9 @@
             }
             if (!state.blitzQueue || state.blitzQueue.length === 0) {
                 initBlitzQueue();
+            }
+            if (!state.prophecyQueue || state.prophecyQueue.length === 0) {
+                initProphecyQueue();
             }
             syncLearnUrlState(true);
             renderLearningView();
@@ -2796,21 +3177,22 @@
 
     function openLearnFromUrlRoute(preferredSubTab) {
         dismissSplashForDirectRoute();
+        const effectiveSubTab = preferredSubTab || getLearnTabFromUrl();
 
-        if (preferredSubTab === 'home') {
+        if (effectiveSubTab === 'home') {
             openHomeHub();
             return;
         }
-        if (preferredSubTab === 'interlinear' || preferredSubTab === 'geez') {
+        if (effectiveSubTab === 'interlinear' || effectiveSubTab === 'geez') {
             openLearnSubView('geez');
             return;
         }
 
         loadLearningSettings();
-        const validGameTabs = ['jeopardy', 'blitz', 'matcher'];
+        const validGameTabs = ['jeopardy', 'blitz', 'prophecies', 'matcher'];
         state.viewMode = 'games';
-        state.activeTab = (preferredSubTab && validGameTabs.includes(preferredSubTab)) ? preferredSubTab : 'jeopardy';
-        if (state.activeTab === 'jeopardy' && state.selectedClassId === 'st_kirkos') {
+        state.activeTab = (effectiveSubTab && validGameTabs.includes(effectiveSubTab)) ? effectiveSubTab : 'jeopardy';
+        if ((state.activeTab === 'jeopardy' || state.activeTab === 'prophecies') && state.selectedClassId === 'st_kirkos') {
             state.selectedClassId = 'st_michael';
         }
         saveLearningSettings();
@@ -2891,6 +3273,9 @@
             if (!state.blitzQueue || state.blitzQueue.length === 0) {
                 initBlitzQueue();
             }
+            if (!state.prophecyQueue || state.prophecyQueue.length === 0) {
+                initProphecyQueue();
+            }
             renderLearningView();
             const mascotImg = container.querySelector('.learning-plushy-icon');
             if (mascotImg) {
@@ -2926,7 +3311,7 @@
                 if (isHomeUrlRoute()) {
                     openHomeHub();
                 } else if (isLearnUrlRoute()) {
-                    openLearnFromUrlRoute();
+                    openLearnFromUrlRoute(getLearnTabFromUrl());
                 }
             };
             window.addEventListener('popstate', handleRouteChange);
@@ -2935,7 +3320,7 @@
         if (isHomeUrlRoute()) {
             openHomeHub();
         } else if (isLearnUrlRoute()) {
-            openLearnFromUrlRoute();
+            openLearnFromUrlRoute(getLearnTabFromUrl());
         }
     }
 
@@ -2962,6 +3347,9 @@
         generateSelectedReadingsClues,
         initMatcherRound,
         initScrambleRound,
+        detectActiveProphecySeason,
+        initProphecyQueue,
+        setProphecySeason,
         getState: () => state
     };
 
