@@ -102,7 +102,7 @@
                     presetId: 'customize',
                     defaultTitle: 'Customize',
                     defaultSubtitle: 'Prayers & Languages',
-                    iconSrc: 'img/good-shepherd-icon.jpg',
+                    iconSrc: 'img/good-shepherd-icon.jpg?v=2',
                     iconAlt: 'Icon of Christ the Good Shepherd',
                     iconFit: 'contain',
                     iconStyle: 'icon-framed'
@@ -131,7 +131,7 @@
                     presetId: 'daily_scriptures',
                     defaultTitle: 'Daily Bible',
                     defaultSubtitle: 'Morning / Sunset',
-                    iconSrc: 'img/christ-reading-scripture-temple-icon.jpg',
+                    iconSrc: 'img/christ-reading-scripture-temple-icon.jpg?v=2',
                     iconAlt: 'Illuminated manuscript of the Child Jesus reading Scripture in the Temple',
                     iconFit: 'contain',
                     iconStyle: 'icon-framed'
@@ -153,6 +153,7 @@
             id: 'learn',
             title: 'Learn',
             ethiopic: 'ትምህርት',
+            badge: 'Beta',
             tiles: [
                 {
                     id: 'games',
@@ -1243,6 +1244,7 @@
                     <div class="home-hub-section-header">
                         <h2 id="home-hub-heading-${escapeHtml(section.id)}" class="home-hub-section-title">${escapeHtml(section.title)}</h2>
                         <span class="home-hub-section-ethiopic ethiopic-label">${escapeHtml(section.ethiopic)}</span>
+                        ${section.badge ? `<span class="home-hub-section-beta-pill" title="This section is actively being refined">${escapeHtml(section.badge)}</span>` : ''}
                     </div>
                     <div class="home-hub-grid">
                         ${tilesHtml}

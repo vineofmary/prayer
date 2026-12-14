@@ -640,10 +640,18 @@ describe('Learning & Games Module, Interlinear Ge\'ez, and Header/Sidebar Reorga
       for (const sec of learning.HOME_HUB_SECTIONS) {
         for (const tile of sec.tiles) {
           expect(tile.iconSrc).toBeTruthy();
-          expect(fs.existsSync(path.resolve(process.cwd(), 'public', tile.iconSrc))).toBe(true);
-          expect(fs.existsSync(path.resolve(process.cwd(), 'app/src/main/assets', tile.iconSrc))).toBe(true);
+          const cleanIconPath = tile.iconSrc.split('?')[0];
+          expect(fs.existsSync(path.resolve(process.cwd(), 'public', cleanIconPath))).toBe(true);
+          expect(fs.existsSync(path.resolve(process.cwd(), 'app/src/main/assets', cleanIconPath))).toBe(true);
         }
       }
+
+      // Learn section carries a Beta pill right of "Learn ትምህርት" (Pray & Readings do not)
+      expect(praySection.querySelector('.home-hub-section-beta-pill')).toBeNull();
+      expect(readingsSection.querySelector('.home-hub-section-beta-pill')).toBeNull();
+      const learnBetaPill = learnSection.querySelector('.home-hub-section-beta-pill');
+      expect(learnBetaPill).toBeTruthy();
+      expect(learnBetaPill.textContent.trim()).toBe('Beta');
 
       // Verify Games icon (oakland_dmkm-eotc.png) is identical across public/ & Android and RGBA PNG (colorType 6)
       const pubGamesPng = fs.readFileSync(path.resolve(process.cwd(), 'public/img/oakland_dmkm-eotc.png'));
@@ -656,8 +664,8 @@ describe('Learning & Games Module, Interlinear Ge\'ez, and Header/Sidebar Reorga
         ['yaredawi_psalter', 'img/king-david-icon.jpg'],
         ['current_liturgy', 'img/mystery-of-communion-icon.jpg'],
         ['prayer_night', 'img/baptism-john-chrysostom-icon.jpg'],
-        ['customize', 'img/good-shepherd-icon.jpg'],
-        ['daily_scriptures', 'img/christ-reading-scripture-temple-icon.jpg'],
+        ['customize', 'img/good-shepherd-icon.jpg?v=2'],
+        ['daily_scriptures', 'img/christ-reading-scripture-temple-icon.jpg?v=2'],
         ['night_hours', 'img/night-hours-icon.jpg'],
         ['map', 'img/christ-teaching-disciples-icon.jpg'],
         ['basics', 'img/christ-teaching-multitude-icon.jpg']
@@ -668,8 +676,9 @@ describe('Learning & Games Module, Interlinear Ge\'ez, and Header/Sidebar Reorga
         const imgEl = learningView.querySelector(`[data-hub-tile="${tileId}"] img`);
         expect(imgEl.getAttribute('src')).toBe(expectedSrc);
         expect(imgEl.classList.contains('home-hub-tile-img--icon-framed')).toBe(true);
-        const pubBuf = fs.readFileSync(path.resolve(process.cwd(), 'public', expectedSrc));
-        const andBuf = fs.readFileSync(path.resolve(process.cwd(), 'app/src/main/assets', expectedSrc));
+        const cleanPath = expectedSrc.split('?')[0];
+        const pubBuf = fs.readFileSync(path.resolve(process.cwd(), 'public', cleanPath));
+        const andBuf = fs.readFileSync(path.resolve(process.cwd(), 'app/src/main/assets', cleanPath));
         expect(pubBuf.equals(andBuf)).toBe(true);
       }
 
