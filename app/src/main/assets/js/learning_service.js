@@ -33,6 +33,172 @@
         { name: 'Team #4', score: 0 }
     ];
 
+    const LEARN_SCHOOL_SUBSECTIONS = [
+        {
+            id: 'school_books',
+            title: 'Books',
+            ethiopic: 'መጽሐፍ ቤት',
+            tiles: [
+                {
+                    id: 'jeopardy',
+                    actionType: 'subview',
+                    viewMode: 'games',
+                    gameTab: 'jeopardy',
+                    defaultTitle: 'Jeopardy',
+                    defaultSubtitle: '5 Church Schools',
+                    tooltip: 'Classroom Jeopardy spanning all five traditional Ethiopian Orthodox Church schools.',
+                    iconSrc: 'img/oakland_dmkm-eotc.png',
+                    iconAlt: 'Classroom Jeopardy emblem',
+                    iconFit: 'contain',
+                    iconStyle: 'clean'
+                },
+                {
+                    id: 'prophecy',
+                    actionType: 'subview',
+                    viewMode: 'games',
+                    gameTab: 'prophecies',
+                    defaultTitle: 'Prophecy',
+                    defaultSubtitle: 'Messianic Prophecies',
+                    tooltip: 'Guess which prophet foretold each Messianic prophecy with Church Fathers\' commentary.',
+                    iconSrc: 'img/oakland_dmkm-eotc.png',
+                    iconAlt: 'Messianic Prophecies game emblem',
+                    iconFit: 'contain',
+                    iconStyle: 'clean'
+                }
+            ]
+        },
+        {
+            id: 'school_poetry',
+            title: 'Poetry',
+            ethiopic: 'ቅኔ ቤት',
+            tiles: [
+                {
+                    id: 'grammar',
+                    actionType: 'subview',
+                    viewMode: 'geez',
+                    defaultTitle: 'Grammar',
+                    defaultSubtitle: "Ge'ez Interlinear",
+                    tooltip: 'Word-by-word Ge\'ez interlinear breakdown with roots, prefixes, and liturgy concordance.',
+                    iconSrc: 'img/Mary-Blesses-Ephraim.svg?v=2',
+                    iconAlt: 'St. Ephrem blessed by Our Lady Mary',
+                    iconFit: 'contain',
+                    iconStyle: 'clean'
+                }
+            ]
+        },
+        {
+            id: 'school_chant',
+            title: 'Chant',
+            ethiopic: 'ዜማ ቤት',
+            tiles: [
+                {
+                    id: 'notations',
+                    actionType: 'modal',
+                    modal: 'liturgy_guide',
+                    modalTab: 'zaima',
+                    defaultTitle: 'Notations',
+                    defaultSubtitle: 'St. Yared Zaima',
+                    tooltip: 'Reference guide to St. Yared’s Zaima musical notation marks.',
+                    iconSrc: 'img/hareg-header-frame1.svg',
+                    iconAlt: '15th-century Gunda Gunde Hareg manuscript frame',
+                    iconFit: 'contain',
+                    iconStyle: 'clean'
+                }
+            ]
+        },
+        {
+            id: 'school_liturgy',
+            title: 'Liturgy',
+            ethiopic: 'ቅዳሴ ቤት',
+            tiles: [
+                {
+                    id: 'basics',
+                    actionType: 'modal',
+                    modal: 'liturgy_guide',
+                    modalTab: 'lexicon',
+                    defaultTitle: 'Basics',
+                    defaultSubtitle: '100 Essential Words',
+                    tooltip: '100 essential Ge\'ez liturgical words and phrases with English meanings.',
+                    iconSrc: 'img/christ-teaching-multitude-icon.jpg',
+                    iconAlt: 'Icon of Christ teaching the multitude',
+                    iconFit: 'contain',
+                    iconStyle: 'icon-framed'
+                },
+                {
+                    id: 'map',
+                    actionType: 'modal',
+                    modal: 'liturgy_guide',
+                    modalTab: 'map',
+                    defaultTitle: 'Map',
+                    defaultSubtitle: '11-Station Liturgy',
+                    tooltip: 'Visual 11-station walkthrough of the Ethiopian Orthodox Divine Liturgy.',
+                    iconSrc: 'img/christ-teaching-disciples-icon.jpg',
+                    iconAlt: 'Illuminated manuscript of Our Lord teaching His disciples',
+                    iconFit: 'contain',
+                    iconStyle: 'icon-framed'
+                },
+                {
+                    id: 'etiquette',
+                    actionType: 'modal',
+                    modal: 'liturgy_guide',
+                    modalTab: 'sanctuary',
+                    defaultTitle: 'Etiquette',
+                    defaultSubtitle: 'Sanctuary & Posture',
+                    tooltip: 'Sanctuary posture, liturgical customs, and Holy Communion preparation guide.',
+                    iconSrc: 'img/18th-19th-century-Mary-blesses-Ephrem-original-unedited.jpg',
+                    iconAlt: 'Ethiopian Orthodox manuscript icon',
+                    iconFit: 'contain',
+                    iconStyle: 'icon-framed'
+                },
+                {
+                    id: 'matchy',
+                    actionType: 'subview',
+                    viewMode: 'games',
+                    gameTab: 'matcher',
+                    defaultTitle: 'Matchy',
+                    defaultSubtitle: 'Liturgical Matcher',
+                    tooltip: 'Match Ge\'ez liturgical phrases and responses with their English meanings.',
+                    iconSrc: 'img/oakland_dmkm-eotc.png',
+                    iconAlt: 'Matchy liturgical vocabulary game emblem',
+                    iconFit: 'contain',
+                    iconStyle: 'clean'
+                }
+            ]
+        },
+        {
+            id: 'school_reading',
+            title: 'Reading',
+            ethiopic: 'ንባብ ቤት',
+            tiles: [
+                {
+                    id: 'alphabet',
+                    actionType: 'subview',
+                    viewMode: 'alphabet',
+                    defaultTitle: 'Alphabet',
+                    defaultSubtitle: 'Fidel & First Prayers',
+                    tooltip: 'Classroom Ge\'ez Fidel poster, Abugida, Ethiopic numbers, and first prayers for kids.',
+                    iconSrc: 'img/fidel-alphabet-icon.svg',
+                    iconAlt: 'Illuminated Ge\'ez Fidel alphabet tablet (ሀ ሁ ሂ ሃ ሄ ህ ሆ)',
+                    iconFit: 'contain',
+                    iconStyle: 'clean'
+                },
+                {
+                    id: 'trivia',
+                    actionType: 'subview',
+                    viewMode: 'games',
+                    gameTab: 'blitz',
+                    defaultTitle: 'Trivia',
+                    defaultSubtitle: "Ge'ez Words Trivia",
+                    tooltip: 'Quick multiple-choice Ge\'ez liturgical vocabulary trivia for classes and groups.',
+                    iconSrc: 'img/oakland_dmkm-eotc.png',
+                    iconAlt: 'Ge\'ez Trivia game emblem',
+                    iconFit: 'contain',
+                    iconStyle: 'clean'
+                }
+            ]
+        }
+    ];
+
     const HOME_HUB_SECTIONS = [
         {
             id: 'pray',
@@ -117,8 +283,8 @@
         },
         {
             id: 'readings',
-            title: 'Readings',
-            ethiopic: 'ምንባባት',
+            title: 'Read',
+            ethiopic: 'ንባብ',
             tiles: [
                 {
                     id: 'liturgy_readings',
@@ -126,9 +292,21 @@
                     presetId: 'liturgy_readings',
                     defaultTitle: 'Liturgy',
                     defaultSubtitle: 'Official Lectionary',
-                    tooltip: 'Today’s official EOTC lectionary Bible readings for Divine Liturgy only.',
+                    tooltip: 'Today’s Matins and Divine Liturgy Bible readings from the official EOTC lectionary.',
                     iconSrc: 'img/jesus-the-teacher-icon.jpg',
                     iconAlt: 'Icon of Jesus Christ the Teacher holding the Gospel',
+                    iconFit: 'contain',
+                    iconStyle: 'icon-framed'
+                },
+                {
+                    id: 'vespers_readings',
+                    actionType: 'preset',
+                    presetId: 'vespers_readings',
+                    defaultTitle: 'Vespers',
+                    defaultSubtitle: 'Evening Lectionary',
+                    tooltip: 'Evening Vespers Psalm (Misbak) and Gospel readings from the official EOTC lectionary.',
+                    iconSrc: 'img/vespers-readings-icon.jpg',
+                    iconAlt: 'Illuminated manuscript of evening prayer with uplifted hands',
                     iconFit: 'contain',
                     iconStyle: 'icon-framed'
                 },
@@ -155,6 +333,18 @@
                     iconAlt: 'Icon of Our Lady Mary blessing St. Ephrem',
                     iconFit: 'contain',
                     iconStyle: 'icon-framed'
+                },
+                {
+                    id: 'miracles_of_mary',
+                    actionType: 'preset',
+                    presetId: 'miracles_of_mary',
+                    defaultTitle: 'Miracles of Mary',
+                    defaultSubtitle: "Te'amire Maryam",
+                    tooltip: 'Read stories from the Miracles of Mary (Te\'amire Maryam) with English translations.',
+                    iconSrc: 'img/miracles-of-mary-icon.jpg',
+                    iconAlt: '17th-century Ethiopian icon of Our Lady Mary and Christ under the Covenant of Mercy',
+                    iconFit: 'contain',
+                    iconStyle: 'icon-framed'
                 }
             ]
         },
@@ -163,91 +353,24 @@
             title: 'Learn',
             ethiopic: 'ትምህርት',
             badge: 'Beta',
-            tiles: [
-                {
-                    id: 'games',
-                    actionType: 'subview',
-                    viewMode: 'games',
-                    defaultTitle: 'Games',
-                    defaultSubtitle: 'Jeopardy, Trivia & Matchy',
-                    tooltip: 'Interactive Sunday School games: Jeopardy, Ge\'ez Trivia, Messianic Prophecies, and Matchy.',
-                    iconSrc: 'img/oakland_dmkm-eotc.png',
-                    iconAlt: 'Sunday School Games emblem',
-                    iconFit: 'contain',
-                    iconStyle: 'clean'
-                },
-                {
-                    id: 'grammar',
-                    actionType: 'subview',
-                    viewMode: 'geez',
-                    defaultTitle: 'Grammar',
-                    defaultSubtitle: "Ge'ez Interlinear",
-                    tooltip: 'Word-by-word Ge\'ez interlinear breakdown with roots, prefixes, and liturgy concordance.',
-                    iconSrc: 'img/Mary-Blesses-Ephraim.svg?v=2',
-                    iconAlt: 'St. Ephrem blessed by Our Lady Mary',
-                    iconFit: 'contain',
-                    iconStyle: 'clean'
-                },
-                {
-                    id: 'map',
-                    actionType: 'modal',
-                    modal: 'liturgy_guide',
-                    modalTab: 'map',
-                    defaultTitle: 'Map',
-                    defaultSubtitle: '11-Station Liturgy',
-                    tooltip: 'Visual 11-station walkthrough of the Ethiopian Orthodox Divine Liturgy.',
-                    iconSrc: 'img/christ-teaching-disciples-icon.jpg',
-                    iconAlt: 'Illuminated manuscript of Our Lord teaching His disciples',
-                    iconFit: 'contain',
-                    iconStyle: 'icon-framed'
-                },
-                {
-                    id: 'notations',
-                    actionType: 'modal',
-                    modal: 'liturgy_guide',
-                    modalTab: 'zaima',
-                    defaultTitle: 'Notations',
-                    defaultSubtitle: 'St. Yared Zaima',
-                    tooltip: 'Reference guide to St. Yared’s Zaima musical notation marks.',
-                    iconSrc: 'img/hareg-header-frame1.svg',
-                    iconAlt: '15th-century Gunda Gunde Hareg manuscript frame',
-                    iconFit: 'contain',
-                    iconStyle: 'clean'
-                },
-                {
-                    id: 'basics',
-                    actionType: 'modal',
-                    modal: 'liturgy_guide',
-                    modalTab: 'lexicon',
-                    defaultTitle: 'Basics',
-                    defaultSubtitle: '100 Essential Words',
-                    tooltip: '100 essential Ge\'ez liturgical words and phrases with English meanings.',
-                    iconSrc: 'img/christ-teaching-multitude-icon.jpg',
-                    iconAlt: 'Icon of Christ teaching the multitude',
-                    iconFit: 'contain',
-                    iconStyle: 'icon-framed'
-                },
-                {
-                    id: 'etiquette',
-                    actionType: 'modal',
-                    modal: 'liturgy_guide',
-                    modalTab: 'sanctuary',
-                    defaultTitle: 'Etiquette',
-                    defaultSubtitle: 'Sanctuary & Posture',
-                    tooltip: 'Sanctuary posture, liturgical customs, and Holy Communion preparation guide.',
-                    iconSrc: 'img/18th-19th-century-Mary-blesses-Ephrem-original-unedited.jpg',
-                    iconAlt: 'Ethiopian Orthodox manuscript icon',
-                    iconFit: 'contain',
-                    iconStyle: 'icon-framed'
-                }
-            ]
+            hasInfoModal: true,
+            subsections: LEARN_SCHOOL_SUBSECTIONS,
+            tiles: LEARN_SCHOOL_SUBSECTIONS.flatMap(sub => sub.tiles)
         }
+    ];
+
+    const DEFAULT_FIVE_SCHOOL_CATEGORIES = [
+        'school_reading',
+        'school_liturgy',
+        'school_chant',
+        'school_poetry',
+        'school_books'
     ];
 
     const state = {
         isActive: false,
-        viewMode: 'home', // 'home' | 'games' | 'geez'
-        activeTab: 'jeopardy', // 'jeopardy' | 'blitz' | 'matcher' | 'interlinear'
+        viewMode: 'home', // 'home' | 'games' | 'geez' | 'alphabet'
+        activeTab: 'jeopardy', // 'jeopardy' | 'blitz' | 'prophecies' | 'matcher' | 'interlinear'
         selectedClassId: 'st_michael', // 'st_kirkos' | 'st_arsema' | 'st_john' | 'st_michael'
         tvProjectionMode: false,
         hdmiConnected: false,
@@ -263,6 +386,19 @@
         showInterlinearPhonetics: true,
         showInterlinearGrammar: true,
         inspectedWordObj: null,
+
+        // Alphabet (Nebab Bet / Fidel) classroom state
+        alphabetMode: 'hahu', // 'hahu' | 'abugida' | 'numbers' | 'prayers'
+        alphabetIncludeAmharic: false,
+        alphabetRowFocus: false,
+        alphabetRowIdx: 0,
+        alphabetColIdx: 0,
+        alphabetAbugidaShuffled: false,
+        alphabetShuffledList: [],
+        alphabetShuffledIdx: 0,
+        alphabetSelectedNumeralIdx: 0,
+        alphabetPrayerSubMode: 'words', // 'words' | 'our_father' | 'gabriel'
+        alphabetPrayerIdx: 0,
 
         // Phrase Matcher state
         selectedMatcherPackId: 'st_john_daily_prayer',
@@ -286,8 +422,8 @@
         teams: JSON.parse(JSON.stringify(DEFAULT_TEAMS)),
         activeTeamIndex: 0,
 
-        // Jeopardy state
-        selectedCategoryIds: ['active_lectionary', 'geez_vocab', 'qidase_responses', 'liturgy_order', 'loanwords'],
+        // Jeopardy state (5 Traditional EOTC Church Schools by default)
+        selectedCategoryIds: [...DEFAULT_FIVE_SCHOOL_CATEGORIES],
         userCustomizedCategories: false,
         prioritizeSelectedReadings: true,
         jeopardyBoard: [], // Array of { categoryId, title, ethiopic, clues: [...] }
@@ -363,11 +499,13 @@
                 }
                 state.celebrationEffects = true;
                 if (Array.isArray(parsed.teams) && parsed.teams.length >= 4) state.teams = parsed.teams;
-                if (Array.isArray(parsed.selectedCategoryIds) && parsed.selectedCategoryIds.length >= 1) {
-                    state.selectedCategoryIds = parsed.selectedCategoryIds;
-                }
                 if (typeof parsed.userCustomizedCategories === 'boolean') {
                     state.userCustomizedCategories = parsed.userCustomizedCategories;
+                }
+                if (state.userCustomizedCategories && Array.isArray(parsed.selectedCategoryIds) && parsed.selectedCategoryIds.length >= 1) {
+                    state.selectedCategoryIds = parsed.selectedCategoryIds;
+                } else {
+                    state.selectedCategoryIds = [...DEFAULT_FIVE_SCHOOL_CATEGORIES];
                 }
             }
             const rawHistory = localStorage.getItem(STORAGE_KEY_JEOPARDY_HISTORY);
@@ -906,6 +1044,80 @@
             }
         }
 
+        if (catId === 'school_reading') {
+            if (lex && lex.CURATED_JEOPARDY_CLUES) {
+                if (Array.isArray(lex.CURATED_JEOPARDY_CLUES.daily_prayers)) {
+                    extra.push(...lex.CURATED_JEOPARDY_CLUES.daily_prayers);
+                }
+                if (Array.isArray(lex.CURATED_JEOPARDY_CLUES.psalms_athanasius)) {
+                    extra.push(...lex.CURATED_JEOPARDY_CLUES.psalms_athanasius);
+                }
+            }
+            extra.push(...buildProceduralCategoryClues('psalms_athanasius', lex));
+        }
+
+        if (catId === 'school_liturgy') {
+            if (lex && lex.CURATED_JEOPARDY_CLUES) {
+                if (Array.isArray(lex.CURATED_JEOPARDY_CLUES.qidase_responses)) {
+                    extra.push(...lex.CURATED_JEOPARDY_CLUES.qidase_responses);
+                }
+                if (Array.isArray(lex.CURATED_JEOPARDY_CLUES.liturgy_order)) {
+                    extra.push(...lex.CURATED_JEOPARDY_CLUES.liturgy_order);
+                }
+            }
+        }
+
+        if (catId === 'school_chant') {
+            const guideData = (typeof window !== 'undefined' && window.LITURGY_GUIDE_DATA) ? window.LITURGY_GUIDE_DATA : null;
+            if (guideData && Array.isArray(guideData.ZAIMA_QIRTS_TABLE)) {
+                const qirts = guideData.ZAIMA_QIRTS_TABLE.filter(q => q && q.name && q.role);
+                qirts.forEach((q, idx) => {
+                    const wrongNames = shuffleArray(qirts.filter(o => o.name !== q.name).map(o => `${o.name} (${o.geez})`)).slice(0, 3);
+                    if (wrongNames.length < 3) return;
+                    const ans = `${q.name} (${q.geez})`;
+                    const pts = [200, 300, 400, 500][idx % 4];
+                    extra.push({
+                        id: 'proc_zaima_' + q.name.toLowerCase().replace(/[^a-z0-9]+/g, '_'),
+                        points: pts,
+                        minTier: 'st_john',
+                        prompt: 'In St. Yared\'s Zaima vocal notation, which sign (' + q.glyph + ') indicates: "' + q.role + '"?',
+                        answer: ans,
+                        options: shuffleArray([ans, ...wrongNames]),
+                        insight: `${q.name} (${q.geez} • ${q.glyph}) directs the chanter: ${q.role}`
+                    });
+                });
+            }
+        }
+
+        if (catId === 'school_poetry') {
+            if (lex && lex.CURATED_JEOPARDY_CLUES) {
+                if (Array.isArray(lex.CURATED_JEOPARDY_CLUES.geez_vocab)) {
+                    extra.push(...lex.CURATED_JEOPARDY_CLUES.geez_vocab);
+                }
+                if (Array.isArray(lex.CURATED_JEOPARDY_CLUES.loanwords)) {
+                    extra.push(...lex.CURATED_JEOPARDY_CLUES.loanwords);
+                }
+            }
+            extra.push(...buildProceduralCategoryClues('loanwords', lex));
+        }
+
+        if (catId === 'school_books') {
+            if (lex && Array.isArray(lex.MESSIANIC_PROPHECIES)) {
+                lex.MESSIANIC_PROPHECIES.slice(0, 24).forEach((prop, idx) => {
+                    const pts = [100, 200, 300, 400, 500][idx % 5];
+                    extra.push({
+                        id: 'proc_book_prop_' + prop.id,
+                        points: pts,
+                        minTier: pts <= 200 ? 'st_arsema' : 'st_john',
+                        prompt: 'Which Old Testament prophet foretold: ' + prop.quote,
+                        answer: prop.prophet,
+                        options: shuffleArray([prop.prophet, ...(prop.distractors || []).slice(0, 3)]),
+                        insight: `${prop.reference} — ${prop.ntFulfillment}`
+                    });
+                });
+            }
+        }
+
         return extra;
     }
 
@@ -939,13 +1151,16 @@
         const allMetaIds = lex.JEOPARDY_CATEGORIES_META.map(m => m.id);
         let chosenCatIds = [];
 
-        if (rotateCategories) {
+        if (!state.userCustomizedCategories) {
+            // Default board always reflects the 5 Traditional EOTC Church Schools
+            // (Reading, Liturgy, Chant, Poetry, Books — scaled to 3 or 4 columns for younger classes)
+            chosenCatIds = DEFAULT_FIVE_SCHOOL_CATEGORIES.slice(0, gridCount);
+            state.selectedCategoryIds = [...DEFAULT_FIVE_SCHOOL_CATEGORIES];
+        } else if (rotateCategories) {
             const nonLectionaryAll = allMetaIds.filter(id => id !== 'active_lectionary');
-            const candidatePool = state.userCustomizedCategories
-                ? state.selectedCategoryIds.filter(id => id !== 'active_lectionary' && allMetaIds.includes(id))
-                : nonLectionaryAll;
+            const candidatePool = state.selectedCategoryIds.filter(id => id !== 'active_lectionary' && allMetaIds.includes(id));
 
-            if (state.prioritizeSelectedReadings) {
+            if (state.prioritizeSelectedReadings && state.selectedCategoryIds.includes('active_lectionary')) {
                 chosenCatIds.push('active_lectionary');
             }
 
@@ -954,8 +1169,7 @@
             const seenNext = shuffleArray(candidatePool.filter(id => prevCatIds.includes(id)));
             let rotated = [...unseenFirst, ...seenNext];
 
-            // If user locked a small subset and same exact order came back, rotate order so board visibly updates
-            if (rotated.length > 1 && rotated.slice(0, slotsRemaining).every((id, i) => id === prevCatIds[i + (state.prioritizeSelectedReadings ? 1 : 0)])) {
+            if (rotated.length > 1 && rotated.slice(0, slotsRemaining).every((id, i) => id === prevCatIds[i + (chosenCatIds.length > 0 ? 1 : 0)])) {
                 rotated = [...rotated.slice(1), rotated[0]];
             }
 
@@ -970,12 +1184,9 @@
                 }
             }
             chosenCatIds = chosenCatIds.slice(0, gridCount);
-            if (!state.userCustomizedCategories) {
-                state.selectedCategoryIds = [...chosenCatIds];
-            }
         } else {
             chosenCatIds = [...state.selectedCategoryIds];
-            if (state.prioritizeSelectedReadings && !chosenCatIds.includes('active_lectionary')) {
+            if (state.prioritizeSelectedReadings && !chosenCatIds.includes('active_lectionary') && !chosenCatIds.includes('school_books')) {
                 chosenCatIds.unshift('active_lectionary');
             }
             if (chosenCatIds.length < gridCount) {
@@ -1009,10 +1220,20 @@
             const proceduralPool = catId === 'active_lectionary'
                 ? []
                 : buildProceduralCategoryClues(catId, lex);
-            const sourcePool = [...curatedPool, ...proceduralPool];
+            const liveLectionarySupplement = (catId === 'school_books' && state.prioritizeSelectedReadings)
+                ? dynamicLectionaryClues
+                : [];
+            const sourcePool = [...curatedPool, ...liveLectionarySupplement, ...proceduralPool];
 
             const cluesForCategory = pointTiers.map((pts, rowIdx) => {
-                let candidates = sourcePool.filter(c => c.points === pts && !usedClueIdsOnNewBoard.has(c.id));
+                // On the Books column when Today's Selected Readings is enabled, weave in 1 fresh live reading clue (at 200 or 300 pts)
+                const shouldFavorLiveReading = (catId === 'school_books' && state.prioritizeSelectedReadings && pts === 200);
+                let candidates = shouldFavorLiveReading
+                    ? liveLectionarySupplement.filter(c => c.points === pts && !usedClueIdsOnNewBoard.has(c.id))
+                    : [];
+                if (candidates.length === 0) {
+                    candidates = sourcePool.filter(c => c.points === pts && !usedClueIdsOnNewBoard.has(c.id));
+                }
                 if (candidates.length === 0) {
                     candidates = sourcePool.filter(c => !usedClueIdsOnNewBoard.has(c.id));
                 }
@@ -1351,6 +1572,113 @@
         }
     }
 
+    function ensureChurchSchoolsInfoModal() {
+        if (typeof document === 'undefined') return null;
+        let modal = document.getElementById('eotc-schools-info-modal');
+        if (modal) return modal;
+
+        const lex = getLexicon();
+        const schools = (lex && Array.isArray(lex.EOTC_CHURCH_SCHOOLS)) ? lex.EOTC_CHURCH_SCHOOLS : [];
+        const cardsHtml = schools.map(s => `
+            <div class="eotc-school-info-card">
+                <div class="eotc-school-info-head">
+                    <span class="eotc-school-stage-num">${s.stageNumber}</span>
+                    <div class="eotc-school-info-titles">
+                        <strong>${escapeHtml(s.title)}</strong>
+                        <span class="eotc-school-info-full">(${escapeHtml(s.fullEnglish)})</span>
+                    </div>
+                    <span class="eotc-school-info-geez ethiopic-label">${escapeHtml(s.geez)}</span>
+                </div>
+                <p class="eotc-school-info-summary">${escapeHtml(s.summary)}</p>
+            </div>
+        `).join('');
+
+        modal = document.createElement('div');
+        modal.id = 'eotc-schools-info-modal';
+        modal.className = 'home-hub-overlay-modal eotc-schools-info-modal';
+        modal.setAttribute('role', 'dialog');
+        modal.setAttribute('aria-modal', 'true');
+        modal.setAttribute('aria-labelledby', 'eotc-schools-modal-title');
+        modal.innerHTML = `
+            <div class="home-hub-modal-card home-hub-modal-card--wide">
+                <div class="home-hub-modal-header">
+                    <h3 id="eotc-schools-modal-title" class="home-hub-modal-title">
+                        The Five Traditional Church Schools
+                        <span class="ethiopic-label">አምስቱ ጉባኤያት ዘቤተ ክርስቲያን</span>
+                    </h3>
+                    <button type="button" id="close-eotc-schools-modal" class="home-hub-modal-close" aria-label="Close Traditional Church Schools Guide">&times;</button>
+                </div>
+                <div class="home-hub-modal-body">
+                    <p class="eotc-schools-intro">
+                        For over 1,500 years, the Ethiopian Orthodox Tewahedo Church preserved sacred literacy, liturgy, music, poetry, and biblical scholarship through five traditional houses of learning. Below they appear in classical order from primary reading (<em>Nebab Bet</em>) to advanced commentary (<em>Metsehaf Bet</em>); on the Home tab they are arranged from advanced study down to foundational reading.
+                    </p>
+                    <div class="eotc-schools-list">
+                        ${cardsHtml}
+                    </div>
+                    <p class="eotc-schools-citation">
+                        <strong>Reference:</strong> Haile Gebriel Dagne, “The Ethiopian Orthodox Church School System,” in <em>The Church of Ethiopia: A Panorama of History and Spiritual Life</em> (ed. Prof. Sergew Hable Sellassie &amp; Prof. Tadesse Tamerat, Addis Ababa, Dec. 1970).
+                    </p>
+                </div>
+                <div class="home-hub-modal-footer">
+                    <button type="button" id="done-eotc-schools-modal" class="home-hub-modal-cta-btn">Close</button>
+                </div>
+            </div>
+        `;
+        document.body.appendChild(modal);
+
+        const closeFn = () => closeChurchSchoolsInfoModal();
+        modal.querySelector('#close-eotc-schools-modal')?.addEventListener('click', closeFn);
+        modal.querySelector('#done-eotc-schools-modal')?.addEventListener('click', closeFn);
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeFn();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && modal && modal.style.display === 'flex') {
+                closeFn();
+            }
+        });
+        return modal;
+    }
+
+    function openChurchSchoolsInfoModal() {
+        const modal = ensureChurchSchoolsInfoModal();
+        if (modal) modal.style.display = 'flex';
+    }
+
+    function closeChurchSchoolsInfoModal() {
+        if (typeof document === 'undefined') return;
+        const modal = document.getElementById('eotc-schools-info-modal');
+        if (modal) modal.style.display = 'none';
+    }
+
+    function renderHomeHubTileButton(tile, dynamicMeta) {
+        const live = (tile.presetId && dynamicMeta && dynamicMeta[tile.presetId]) ? dynamicMeta[tile.presetId] : null;
+        const titleText = (live && live.title) || tile.defaultTitle;
+        const tooltipText = tile.tooltip || '';
+        const fitClass = tile.iconFit === 'contain' ? 'home-hub-tile-img--contain' : 'home-hub-tile-img--cover';
+        const styleClass = tile.iconStyle === 'clean'
+            ? 'home-hub-tile-img--clean'
+            : (tile.iconStyle === 'icon-framed' ? 'home-hub-tile-img--icon-framed' : 'home-hub-tile-img--framed');
+        const tooltipAttr = tooltipText
+            ? ` data-tooltip="${escapeHtml(tooltipText)}" aria-description="${escapeHtml(tooltipText)}"`
+            : '';
+        const tooltipEl = tooltipText
+            ? `<span class="home-hub-tile-tooltip" role="tooltip">${escapeHtml(tooltipText)}</span>`
+            : '';
+
+        return `
+            <button type="button" class="home-hub-tile" data-hub-tile="${escapeHtml(tile.id)}" data-hub-action="${escapeHtml(tile.actionType)}"${tooltipAttr}>
+                ${tooltipEl}
+                <span class="home-hub-tile-art">
+                    <img src="${escapeHtml(tile.iconSrc)}" alt="${escapeHtml(tile.iconAlt || titleText)}" class="home-hub-tile-img ${fitClass} ${styleClass}" decoding="async" />
+                </span>
+                <span class="home-hub-tile-copy">
+                    <span class="home-hub-tile-title">${escapeHtml(titleText)}</span>
+                </span>
+            </button>
+        `;
+    }
+
     function renderHomeHubHTML() {
         const appBridge = (typeof window !== 'undefined' && window.__mountOfMercy) ? window.__mountOfMercy : null;
         const dynamicMeta = (appBridge && typeof appBridge.getHomePresetMetadata === 'function')
@@ -1358,33 +1686,30 @@
             : {};
 
         const sectionsHtml = HOME_HUB_SECTIONS.map(section => {
-            const tilesHtml = section.tiles.map(tile => {
-                const live = (tile.presetId && dynamicMeta && dynamicMeta[tile.presetId]) ? dynamicMeta[tile.presetId] : null;
-                const titleText = (live && live.title) || tile.defaultTitle;
-                const tooltipText = tile.tooltip || '';
-                const fitClass = tile.iconFit === 'contain' ? 'home-hub-tile-img--contain' : 'home-hub-tile-img--cover';
-                const styleClass = tile.iconStyle === 'clean'
-                    ? 'home-hub-tile-img--clean'
-                    : (tile.iconStyle === 'icon-framed' ? 'home-hub-tile-img--icon-framed' : 'home-hub-tile-img--framed');
-                const tooltipAttr = tooltipText
-                    ? ` data-tooltip="${escapeHtml(tooltipText)}" aria-description="${escapeHtml(tooltipText)}"`
-                    : '';
-                const tooltipEl = tooltipText
-                    ? `<span class="home-hub-tile-tooltip" role="tooltip">${escapeHtml(tooltipText)}</span>`
-                    : '';
+            const infoBtnHtml = section.hasInfoModal
+                ? `<button type="button" id="learn-schools-info-btn" class="home-hub-section-info-btn" title="About the Five Traditional EOTC Church Schools" aria-label="About the Five Traditional EOTC Church Schools">i</button>`
+                : '';
 
-                return `
-                    <button type="button" class="home-hub-tile" data-hub-tile="${escapeHtml(tile.id)}" data-hub-action="${escapeHtml(tile.actionType)}"${tooltipAttr}>
-                        ${tooltipEl}
-                        <span class="home-hub-tile-art">
-                            <img src="${escapeHtml(tile.iconSrc)}" alt="${escapeHtml(tile.iconAlt || titleText)}" class="home-hub-tile-img ${fitClass} ${styleClass}" decoding="async" />
-                        </span>
-                        <span class="home-hub-tile-copy">
-                            <span class="home-hub-tile-title">${escapeHtml(titleText)}</span>
-                        </span>
-                    </button>
-                `;
-            }).join('');
+            let bodyHtml = '';
+            if (Array.isArray(section.subsections) && section.subsections.length > 0) {
+                bodyHtml = section.subsections.map(sub => {
+                    const subTilesHtml = sub.tiles.map(t => renderHomeHubTileButton(t, dynamicMeta)).join('');
+                    return `
+                        <div class="home-hub-subsection" id="home-hub-sub-${escapeHtml(sub.id)}" data-school-subsection="${escapeHtml(sub.id)}">
+                            <div class="home-hub-subsection-header">
+                                <h3 class="home-hub-subsection-title">${escapeHtml(sub.title)}</h3>
+                                <span class="home-hub-subsection-ethiopic ethiopic-label">${escapeHtml(sub.ethiopic)}</span>
+                            </div>
+                            <div class="home-hub-grid">
+                                ${subTilesHtml}
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            } else {
+                const tilesHtml = section.tiles.map(t => renderHomeHubTileButton(t, dynamicMeta)).join('');
+                bodyHtml = `<div class="home-hub-grid">${tilesHtml}</div>`;
+            }
 
             return `
                 <section id="home-hub-${escapeHtml(section.id)}-section" class="home-hub-section" aria-labelledby="home-hub-heading-${escapeHtml(section.id)}">
@@ -1392,10 +1717,9 @@
                         <h2 id="home-hub-heading-${escapeHtml(section.id)}" class="home-hub-section-title">${escapeHtml(section.title)}</h2>
                         <span class="home-hub-section-ethiopic ethiopic-label">${escapeHtml(section.ethiopic)}</span>
                         ${section.badge ? `<span class="home-hub-section-beta-pill" title="This section is actively being refined">${escapeHtml(section.badge)}</span>` : ''}
+                        ${infoBtnHtml}
                     </div>
-                    <div class="home-hub-grid">
-                        ${tilesHtml}
-                    </div>
+                    ${bodyHtml}
                 </section>
             `;
         }).join('');
@@ -1409,6 +1733,15 @@
 
     function bindHomeHubEvents(container) {
         if (!container) return;
+        const infoBtn = container.querySelector('#learn-schools-info-btn');
+        if (infoBtn) {
+            infoBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                openChurchSchoolsInfoModal();
+            });
+        }
+
         const allTiles = HOME_HUB_SECTIONS.flatMap(sec => sec.tiles);
         container.querySelectorAll('[data-hub-tile]').forEach(btn => {
             btn.addEventListener('click', () => {
@@ -1445,16 +1778,16 @@
                 }
 
                 if (tile.actionType === 'subview') {
-                    openLearnSubView(tile.viewMode || 'games');
+                    openLearnSubView(tile.viewMode || 'games', tile.gameTab);
                     return;
                 }
 
                 if (tile.actionType === 'modal' && tile.modal === 'liturgy_guide') {
                     const targetTab = tile.modalTab || 'map';
                     if (typeof window !== 'undefined' && typeof window.openLiturgyGuideModal === 'function') {
-                        window.openLiturgyGuideModal(targetTab);
+                        window.openLiturgyGuideModal(targetTab, { standalone: true });
                     } else if (typeof window !== 'undefined' && window.LITURGY_GUIDE_DATA && typeof window.LITURGY_GUIDE_DATA.openLiturgyGuideModal === 'function') {
-                        window.LITURGY_GUIDE_DATA.openLiturgyGuideModal(targetTab);
+                        window.LITURGY_GUIDE_DATA.openLiturgyGuideModal(targetTab, { standalone: true });
                     }
                     if (window.momAnalytics) {
                         window.momAnalytics.trackEvent('home_hub_action', { tile_id: tile.id, modal_tab: targetTab });
@@ -1462,6 +1795,362 @@
                 }
             });
         });
+    }
+
+    // ========================================================================
+    // CLASSROOM ALPHABET (ንባብ ቤት — FIDEL, ABUGIDA, NUMBERS & FIRST PRAYERS)
+    // ========================================================================
+    function getActiveFidelRows(lex) {
+        const allRows = (lex && Array.isArray(lex.FIDEL_REGULAR_ROWS)) ? lex.FIDEL_REGULAR_ROWS : [];
+        if (state.alphabetIncludeAmharic) return allRows;
+        return allRows.filter(r => !r.isAmharicExt);
+    }
+
+    function buildAbugidaShuffledDeck(lex) {
+        const rows = getActiveFidelRows(lex);
+        const orders = (lex && Array.isArray(lex.FIDEL_VOWEL_ORDERS)) ? lex.FIDEL_VOWEL_ORDERS : [];
+        const flat = [];
+        rows.forEach(row => {
+            row.chars.forEach((ch, cIdx) => {
+                flat.push({
+                    char: ch,
+                    sound: row.sounds[cIdx] || '',
+                    family: row.family,
+                    orderNum: cIdx + 1,
+                    orderMeta: orders[cIdx] || { geez: '', name: '' }
+                });
+            });
+        });
+        state.alphabetShuffledList = shuffleArray(flat);
+        state.alphabetShuffledIdx = 0;
+    }
+
+    function renderAlphabetTab() {
+        const lex = getLexicon();
+        if (!lex) return '';
+
+        const orders = Array.isArray(lex.FIDEL_VOWEL_ORDERS) ? lex.FIDEL_VOWEL_ORDERS : [];
+        const mode = state.alphabetMode || 'hahu';
+
+        const modeTabsHtml = [
+            { id: 'hahu', label: 'ሀ ሁ ሂ Ha-Hu' },
+            { id: 'abugida', label: 'አ ቡ ጊ ዳ Abugida' },
+            { id: 'numbers', label: '፩ ፪ ፫ Numbers' },
+            { id: 'prayers', label: '🙏 First Prayers' }
+        ].map(m => `
+            <button type="button" class="fidel-mode-btn ${mode === m.id ? 'active' : ''}" data-fidel-mode="${m.id}" aria-pressed="${mode === m.id ? 'true' : 'false'}">
+                ${escapeHtml(m.label)}
+            </button>
+        `).join('');
+
+        let stageHtml = '';
+
+        if (mode === 'hahu') {
+            const rows = getActiveFidelRows(lex);
+            const safeRowIdx = Math.max(0, Math.min(rows.length - 1, state.alphabetRowIdx || 0));
+            const safeColIdx = Math.max(0, Math.min(6, state.alphabetColIdx || 0));
+            state.alphabetRowIdx = safeRowIdx;
+            state.alphabetColIdx = safeColIdx;
+
+            const activeRow = rows[safeRowIdx] || rows[0];
+            const activeChar = activeRow ? activeRow.chars[safeColIdx] : 'ሀ';
+            const activeSound = activeRow ? activeRow.sounds[safeColIdx] : 'ha';
+            const activeOrder = orders[safeColIdx] || { order: 1, geez: 'ግእዝ', name: 'Ge\'ez' };
+
+            const headerColsHtml = orders.map((o, idx) => `
+                <div class="fidel-col-header ${idx === safeColIdx ? 'active-col' : ''}">
+                    <span class="fidel-col-order-geez ethiopic-label">${escapeHtml(o.geez)}</span>
+                    <span class="fidel-col-order-num">${o.order}</span>
+                </div>
+            `).join('');
+
+            const rowsToRender = state.alphabetRowFocus && activeRow
+                ? [{ row: activeRow, rIdx: safeRowIdx }]
+                : rows.map((row, rIdx) => ({ row, rIdx }));
+
+            const posterRowsHtml = rowsToRender.map(({ row, rIdx }) => {
+                const isRowActive = rIdx === safeRowIdx;
+                const cellsHtml = row.chars.map((ch, cIdx) => {
+                    const isPointed = isRowActive && cIdx === safeColIdx;
+                    return `
+                        <button type="button" class="fidel-cell-btn ${isPointed ? 'pointed' : ''} ${state.alphabetRowFocus ? 'fidel-cell-btn--giant' : ''}" data-fidel-row="${rIdx}" data-fidel-col="${cIdx}" aria-pressed="${isPointed ? 'true' : 'false'}">
+                            <span class="fidel-cell-char ethiopic-label">${escapeHtml(ch)}</span>
+                            <span class="fidel-cell-sound">${escapeHtml(row.sounds[cIdx] || '')}</span>
+                        </button>
+                    `;
+                }).join('');
+                return `
+                    <div class="fidel-poster-row ${isRowActive ? 'active-row' : ''} ${state.alphabetRowFocus ? 'fidel-poster-row--focus' : ''}" data-fidel-row-wrap="${rIdx}">
+                        ${cellsHtml}
+                    </div>
+                `;
+            }).join('');
+
+            stageHtml = `
+                <div class="fidel-spotlight-bar">
+                    <div class="fidel-spotlight-glyph ethiopic-label" id="fidel-spotlight-glyph">${escapeHtml(activeChar)}</div>
+                    <div class="fidel-spotlight-info">
+                        <div class="fidel-spotlight-sound" id="fidel-spotlight-sound">${escapeHtml(activeSound)}</div>
+                        <div class="fidel-spotlight-meta">
+                            <span>${escapeHtml(activeRow ? activeRow.family : '')} Family</span>
+                            <span>•</span>
+                            <span>Order ${activeOrder.order}: ${escapeHtml(activeOrder.name)} (<span class="ethiopic-label">${escapeHtml(activeOrder.geez)}</span>)</span>
+                            <span>•</span>
+                            <span>Row ${safeRowIdx + 1} of ${rows.length}</span>
+                        </div>
+                        <div class="fidel-pointer-controls">
+                            <button type="button" id="fidel-prev-btn" class="learning-action-btn">◀ Prev</button>
+                            <button type="button" id="fidel-next-btn" class="learning-primary-btn">Next ▶</button>
+                            <button type="button" id="fidel-row-focus-btn" class="learning-action-btn ${state.alphabetRowFocus ? 'active' : ''}">
+                                ${state.alphabetRowFocus ? 'Show Full Poster' : 'Zoom Row (TV)'}
+                            </button>
+                            <label class="learning-checkbox-label fidel-ext-toggle">
+                                <input type="checkbox" id="fidel-amharic-ext-toggle" ${state.alphabetIncludeAmharic ? 'checked' : ''} />
+                                <span>Include 7 Amharic Letters (ሸ–ጨ)</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="fidel-poster-card ${state.alphabetRowFocus ? 'fidel-poster-card--focus' : ''}">
+                    <div class="fidel-poster-header-row">${headerColsHtml}</div>
+                    <div class="fidel-poster-grid">${posterRowsHtml}</div>
+                </div>
+            `;
+        } else if (mode === 'abugida') {
+            const abugidaData = lex.FIDEL_ABUGIDA_ROWS || { steppedGroups: [], consonantRows: [] };
+            if (state.alphabetAbugidaShuffled) {
+                if (!Array.isArray(state.alphabetShuffledList) || state.alphabetShuffledList.length === 0) {
+                    buildAbugidaShuffledDeck(lex);
+                }
+                const deck = state.alphabetShuffledList;
+                const sIdx = Math.max(0, Math.min(deck.length - 1, state.alphabetShuffledIdx || 0));
+                state.alphabetShuffledIdx = sIdx;
+                const currentItem = deck[sIdx] || { char: 'አ', sound: 'a', family: 'Alf', orderNum: 1, orderMeta: { geez: 'ግእዝ', name: 'Ge\'ez' } };
+                const visibleBatch = deck.slice(Math.floor(sIdx / 21) * 21, Math.floor(sIdx / 21) * 21 + 21);
+                const batchOffset = Math.floor(sIdx / 21) * 21;
+
+                stageHtml = `
+                    <div class="fidel-spotlight-bar">
+                        <div class="fidel-spotlight-glyph ethiopic-label">${escapeHtml(currentItem.char)}</div>
+                        <div class="fidel-spotlight-info">
+                            <div class="fidel-spotlight-sound">${escapeHtml(currentItem.sound)}</div>
+                            <div class="fidel-spotlight-meta">
+                                <span>Qutir (ቍጥር) Jumbled Recognition Drill</span>
+                                <span>•</span>
+                                <span>Order ${currentItem.orderNum} (<span class="ethiopic-label">${escapeHtml(currentItem.orderMeta.geez)}</span>)</span>
+                                <span>•</span>
+                                <span>Card ${sIdx + 1} / ${deck.length}</span>
+                            </div>
+                            <div class="fidel-pointer-controls">
+                                <button type="button" id="fidel-abugida-prev-btn" class="learning-action-btn">◀ Prev</button>
+                                <button type="button" id="fidel-abugida-next-btn" class="learning-primary-btn">Next ▶</button>
+                                <button type="button" id="fidel-abugida-reshuffle-btn" class="learning-action-btn">Shuffle New Order</button>
+                                <button type="button" id="fidel-abugida-table-toggle-btn" class="learning-action-btn">Classic Abugida Chart</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="fidel-poster-card">
+                        <div class="fidel-abugida-shuffle-grid">
+                            ${visibleBatch.map((item, i) => {
+                                const globalIdx = batchOffset + i;
+                                const isPointed = globalIdx === sIdx;
+                                return `
+                                    <button type="button" class="fidel-cell-btn ${isPointed ? 'pointed' : ''}" data-fidel-shuffle-idx="${globalIdx}">
+                                        <span class="fidel-cell-char ethiopic-label">${escapeHtml(item.char)}</span>
+                                        <span class="fidel-cell-sound">${escapeHtml(item.sound)}</span>
+                                    </button>
+                                `;
+                            }).join('')}
+                        </div>
+                    </div>
+                `;
+            } else {
+                const stepped = abugidaData.steppedGroups || [];
+                const abugidaRows = abugidaData.consonantRows || [];
+                const safeRowIdx = Math.max(0, Math.min(abugidaRows.length - 1, state.alphabetRowIdx || 0));
+                const safeColIdx = Math.max(0, Math.min(6, state.alphabetColIdx || 0));
+                state.alphabetRowIdx = safeRowIdx;
+                state.alphabetColIdx = safeColIdx;
+                const activeRow = abugidaRows[safeRowIdx] || abugidaRows[0];
+                const activeChar = activeRow ? activeRow.chars[safeColIdx] : 'አ';
+                const activeSound = activeRow ? activeRow.sounds[safeColIdx] : 'a';
+                const activeOrder = orders[safeColIdx] || { order: 1, geez: 'ግእዝ', name: 'Ge\'ez' };
+
+                const steppedBannerHtml = stepped.map((grp, gIdx) => `
+                    <div class="fidel-abugida-stepped-row">
+                        <span class="fidel-stepped-badge">${gIdx + 1}</span>
+                        <div class="fidel-stepped-chars">
+                            ${grp.chars.map((ch, cIdx) => `
+                                <span class="fidel-stepped-chip">
+                                    <span class="fidel-stepped-glyph ethiopic-label">${escapeHtml(ch)}</span>
+                                    <span class="fidel-stepped-sound">${escapeHtml(grp.sounds[cIdx] || '')}</span>
+                                </span>
+                            `).join('')}
+                        </div>
+                    </div>
+                `).join('');
+
+                const rowsHtml = abugidaRows.map((row, rIdx) => `
+                    <div class="fidel-poster-row ${rIdx === safeRowIdx ? 'active-row' : ''}">
+                        ${row.chars.map((ch, cIdx) => {
+                            const isPointed = rIdx === safeRowIdx && cIdx === safeColIdx;
+                            return `
+                                <button type="button" class="fidel-cell-btn ${isPointed ? 'pointed' : ''}" data-fidel-row="${rIdx}" data-fidel-col="${cIdx}">
+                                    <span class="fidel-cell-char ethiopic-label">${escapeHtml(ch)}</span>
+                                    <span class="fidel-cell-sound">${escapeHtml(row.sounds[cIdx] || '')}</span>
+                                </button>
+                            `;
+                        }).join('')}
+                    </div>
+                `).join('');
+
+                stageHtml = `
+                    <div class="fidel-spotlight-bar">
+                        <div class="fidel-spotlight-glyph ethiopic-label">${escapeHtml(activeChar)}</div>
+                        <div class="fidel-spotlight-info">
+                            <div class="fidel-spotlight-sound">${escapeHtml(activeSound)}</div>
+                            <div class="fidel-spotlight-meta">
+                                <span>Traditional Abugida (አ ቡ ጊ ዳ) Sequence</span>
+                                <span>•</span>
+                                <span>Order ${activeOrder.order}: ${escapeHtml(activeOrder.name)} (<span class="ethiopic-label">${escapeHtml(activeOrder.geez)}</span>)</span>
+                            </div>
+                            <div class="fidel-pointer-controls">
+                                <button type="button" id="fidel-prev-btn" class="learning-action-btn">◀ Prev</button>
+                                <button type="button" id="fidel-next-btn" class="learning-primary-btn">Next ▶</button>
+                                <button type="button" id="fidel-abugida-shuffle-btn" class="learning-action-btn">Shuffle Letters (ቍጥር Drill)</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="fidel-abugida-intro-card">
+                        <div class="fidel-abugida-intro-title">Classic Stepped Abugida Verification (<span class="ethiopic-label">አ ቡ ጊ ዳ ሄ ው ዞ</span>)</div>
+                        <div class="fidel-abugida-stepped-list">${steppedBannerHtml}</div>
+                    </div>
+
+                    <div class="fidel-poster-card">
+                        <div class="fidel-poster-grid">${rowsHtml}</div>
+                    </div>
+                `;
+            }
+        } else if (mode === 'numbers') {
+            const nums = Array.isArray(lex.FIDEL_NUMERALS) ? lex.FIDEL_NUMERALS : [];
+            const nIdx = Math.max(0, Math.min(nums.length - 1, state.alphabetSelectedNumeralIdx || 0));
+            state.alphabetSelectedNumeralIdx = nIdx;
+            const activeNum = nums[nIdx] || nums[0];
+
+            stageHtml = `
+                <div class="fidel-spotlight-bar">
+                    <div class="fidel-spotlight-glyph ethiopic-label">${escapeHtml(activeNum ? activeNum.geez : '፩')}</div>
+                    <div class="fidel-spotlight-info">
+                        <div class="fidel-spotlight-sound">${activeNum ? activeNum.value : 1} — ${escapeHtml(activeNum ? activeNum.english : 'One')}</div>
+                        <div class="fidel-spotlight-meta">
+                            <span class="ethiopic-label">${escapeHtml(activeNum ? activeNum.nameGeez : 'አሐዱ')}</span>
+                            <span>•</span>
+                            <span>${escapeHtml(activeNum ? activeNum.phonetic : 'Aḥadu')}</span>
+                        </div>
+                        <div class="fidel-pointer-controls">
+                            <button type="button" id="fidel-num-prev-btn" class="learning-action-btn">◀ Prev</button>
+                            <button type="button" id="fidel-num-next-btn" class="learning-primary-btn">Next ▶</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="fidel-poster-card">
+                    <div class="fidel-numerals-grid">
+                        ${nums.map((num, idx) => `
+                            <button type="button" class="fidel-numeral-btn ${idx === nIdx ? 'pointed' : ''}" data-fidel-num-idx="${idx}">
+                                <span class="fidel-num-geez ethiopic-label">${escapeHtml(num.geez)}</span>
+                                <span class="fidel-num-val">${num.value}</span>
+                            </button>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        } else {
+            const fp = lex.FIDEL_FIRST_PRAYERS || { sacredWords: [], ourFather: [], salutationGabriel: [] };
+            const sub = state.alphabetPrayerSubMode || 'words';
+            const subPillsHtml = [
+                { id: 'words', label: 'Simple Sacred Words' },
+                { id: 'our_father', label: 'Our Father (አቡነ ዘበሰማያት)' },
+                { id: 'gabriel', label: 'Salutation of St. Gabriel' }
+            ].map(sp => `
+                <button type="button" class="fidel-sub-pill ${sub === sp.id ? 'active' : ''}" data-fidel-prayer-sub="${sp.id}">
+                    ${escapeHtml(sp.label)}
+                </button>
+            `).join('');
+
+            if (sub === 'words') {
+                const words = fp.sacredWords || [];
+                const wIdx = Math.max(0, Math.min(words.length - 1, state.alphabetPrayerIdx || 0));
+                state.alphabetPrayerIdx = wIdx;
+                const activeWord = words[wIdx] || words[0];
+
+                stageHtml = `
+                    <div class="fidel-prayer-subbar">${subPillsHtml}</div>
+                    <div class="fidel-word-stage-card">
+                        <div class="fidel-word-tiles-row">
+                            ${(activeWord ? activeWord.syllables : []).map(ch =>
+                                ch === ' '
+                                    ? '<span class="fidel-word-space"></span>'
+                                    : `<span class="fidel-word-letter-tile ethiopic-label">${escapeHtml(ch)}</span>`
+                            ).join('')}
+                        </div>
+                        <div class="fidel-word-phonetic">${escapeHtml(activeWord ? activeWord.phonetic : '')}</div>
+                        <div class="fidel-word-english">${escapeHtml(activeWord ? activeWord.english : '')}</div>
+                        <div class="fidel-pointer-controls" style="justify-content:center;">
+                            <button type="button" id="fidel-prayer-prev-btn" class="learning-action-btn">◀ Prev Word</button>
+                            <button type="button" id="fidel-prayer-next-btn" class="learning-primary-btn">Next Word ▶</button>
+                        </div>
+                    </div>
+                    <div class="fidel-words-chips-grid">
+                        ${words.map((w, idx) => `
+                            <button type="button" class="fidel-word-chip ${idx === wIdx ? 'pointed' : ''}" data-fidel-prayer-idx="${idx}">
+                                <span class="ethiopic-label">${escapeHtml(w.word)}</span>
+                                <span class="fidel-word-chip-eng">${escapeHtml(w.english)}</span>
+                            </button>
+                        `).join('')}
+                    </div>
+                `;
+            } else {
+                const lines = sub === 'gabriel' ? (fp.salutationGabriel || []) : (fp.ourFather || []);
+                const lIdx = Math.max(0, Math.min(lines.length - 1, state.alphabetPrayerIdx || 0));
+                state.alphabetPrayerIdx = lIdx;
+                const activeLine = lines[lIdx] || lines[0];
+
+                stageHtml = `
+                    <div class="fidel-prayer-subbar">${subPillsHtml}</div>
+                    <div class="fidel-word-stage-card">
+                        <div class="fidel-prayer-line-counter">Line ${lIdx + 1} of ${lines.length}</div>
+                        <div class="fidel-prayer-line-geez ethiopic-label">${escapeHtml(activeLine ? activeLine.geez : '')}</div>
+                        <div class="fidel-prayer-line-phonetic">${escapeHtml(activeLine ? activeLine.phonetic : '')}</div>
+                        <div class="fidel-prayer-line-english">${escapeHtml(activeLine ? activeLine.english : '')}</div>
+                        <div class="fidel-pointer-controls" style="justify-content:center;">
+                            <button type="button" id="fidel-prayer-prev-btn" class="learning-action-btn">◀ Prev Line</button>
+                            <button type="button" id="fidel-prayer-next-btn" class="learning-primary-btn">Next Line ▶</button>
+                        </div>
+                    </div>
+                    <div class="fidel-prayer-lines-list">
+                        ${lines.map((ln, idx) => `
+                            <button type="button" class="fidel-prayer-list-row ${idx === lIdx ? 'pointed' : ''}" data-fidel-prayer-idx="${idx}">
+                                <span class="fidel-prayer-list-num">${idx + 1}</span>
+                                <span class="fidel-prayer-list-geez ethiopic-label">${escapeHtml(ln.geez)}</span>
+                            </button>
+                        `).join('')}
+                    </div>
+                `;
+            }
+        }
+
+        return `
+            <div class="fidel-classroom-workspace">
+                <div class="fidel-mode-bar" role="group" aria-label="Nebab Bet Classroom Modes">
+                    ${modeTabsHtml}
+                </div>
+                ${stageHtml}
+            </div>
+        `;
     }
 
     function renderLearningView() {
@@ -1493,7 +2182,7 @@
                         <button type="button" id="learning-back-home-btn" class="learning-back-home-btn" aria-label="Back to Home">
                             ← Home
                         </button>
-                        <h2 class="learning-subview-title">Grammar <span class="ethiopic-label">ግእዝ</span></h2>
+                        <h2 class="learning-subview-title">Grammar <span class="ethiopic-label">ቅኔ ቤት</span></h2>
                     </div>
                 </div>
                 <div class="learning-stage-body" id="learning-stage-body">
@@ -1504,18 +2193,44 @@
             return;
         }
 
-        // 3. SUNDAY SCHOOL GAMES SUB-VIEW (Jeopardy, Trivia, Matchy)
+        // 3. DEDICATED ALPHABET (ንባብ ቤት — FIDEL CLASSROOM) SUB-VIEW
+        if (currentViewMode === 'alphabet') {
+            container.classList.remove('tv-projection-active');
+            container.setAttribute('data-game-theme', 'default');
+            container.innerHTML = `
+                <div class="learning-header-bar learning-subview-header">
+                    <div class="learning-header-top">
+                        <button type="button" id="learning-back-home-btn" class="learning-back-home-btn" aria-label="Back to Home">
+                            ← Home
+                        </button>
+                        <h2 class="learning-subview-title">Alphabet <span class="ethiopic-label">ንባብ ቤት</span></h2>
+                    </div>
+                </div>
+                <div class="learning-stage-body" id="learning-stage-body">
+                    ${renderAlphabetTab()}
+                </div>
+            `;
+            bindLearningEvents(container);
+            return;
+        }
+
+        // 4. STANDALONE ACTIVITY SUB-VIEW (Jeopardy, Prophecy, Matchy, or Trivia — no cross-tab bar!)
         const classMeta = getCurrentClassMeta();
         container.classList.toggle('tv-projection-active', state.tvProjectionMode);
         container.setAttribute('data-game-theme', state.gameTheme || 'default');
 
-        const classAllowedTabs = (classMeta && Array.isArray(classMeta.allowedTabs))
-            ? classMeta.allowedTabs
-            : ['jeopardy', 'blitz', 'prophecies', 'matcher'];
-        const allowedGameTabs = classAllowedTabs.filter(t => t !== 'interlinear');
-        if (!allowedGameTabs.includes(state.activeTab)) {
-            state.activeTab = allowedGameTabs.includes('jeopardy') ? 'jeopardy' : (allowedGameTabs[0] || 'blitz');
+        const validGameTabs = ['jeopardy', 'blitz', 'prophecies', 'matcher'];
+        if (!validGameTabs.includes(state.activeTab)) {
+            state.activeTab = 'jeopardy';
         }
+
+        const standaloneTitles = {
+            jeopardy: { title: 'Jeopardy', geez: 'መጽሐፍ ቤት' },
+            prophecies: { title: 'Prophecy', geez: 'መጽሐፍ ቤት' },
+            matcher: { title: 'Matchy', geez: 'ቅዳሴ ቤት' },
+            blitz: { title: 'Trivia', geez: 'ንባብ ቤት' }
+        };
+        const activeActivityMeta = standaloneTitles[state.activeTab] || standaloneTitles.jeopardy;
 
         const classOptionsHtml = lex.SUNDAY_SCHOOL_CLASSES.map(cls => {
             const selAttr = state.selectedClassId === cls.id ? 'selected' : '';
@@ -1533,22 +2248,6 @@
             return '<option value="' + escapeHtml(th.id) + '" ' + selAttr + '>' + escapeHtml(th.label) + '</option>';
         }).join('');
 
-        const gameTabs = [
-            { id: 'jeopardy', label: 'Jeopardy' },
-            { id: 'blitz', label: 'Trivia' },
-            { id: 'prophecies', label: 'Prophecies' },
-            { id: 'matcher', label: 'Matchy' }
-        ];
-
-        const tabsNavHtml = gameTabs
-            .filter(t => allowedGameTabs.includes(t.id))
-            .map(t => {
-                const activeCls = state.activeTab === t.id ? 'active' : '';
-                return '<button type="button" role="tab" class="learning-tab-btn ' + activeCls + '" data-tab="' + t.id + '">' +
-                    '<span class="tab-label">' + escapeHtml(t.label) + '</span>' +
-                '</button>';
-            }).join('');
-
         const scoreboardBarHtml = (state.activeTab === 'jeopardy' || state.activeTab === 'blitz' || state.activeTab === 'prophecies' || state.tvProjectionMode)
             ? renderTeamScoreboardHTML()
             : '';
@@ -1561,18 +2260,23 @@
                </button>`
             : '';
 
+        const classDropdownHtml = state.activeTab !== 'prophecies'
+            ? `<div class="learning-class-selector" role="group" aria-label="Select Age Range">
+                    <select id="learning-class-select" class="learning-select learning-class-select" aria-label="Select Age Range">
+                        ${classOptionsHtml}
+                    </select>
+                </div>`
+            : '';
+
         container.innerHTML = `
-            <div class="learning-header-bar">
+            <div class="learning-header-bar learning-subview-header" data-standalone-activity="${escapeHtml(state.activeTab)}">
                 <div class="learning-header-top">
                     <div class="learning-header-left-group">
                         <button type="button" id="learning-back-home-btn" class="learning-back-home-btn" aria-label="Back to Home">
                             ← Home
                         </button>
-                        <div class="learning-class-selector" role="group" aria-label="Select Age Range">
-                            <select id="learning-class-select" class="learning-select learning-class-select" aria-label="Select Age Range">
-                                ${classOptionsHtml}
-                            </select>
-                        </div>
+                        <h2 class="learning-subview-title">${escapeHtml(activeActivityMeta.title)} <span class="ethiopic-label">${escapeHtml(activeActivityMeta.geez)}</span></h2>
+                        ${classDropdownHtml}
                     </div>
 
                     <div class="learning-header-actions">
@@ -1581,10 +2285,6 @@
                         </select>
                         ${tvBtnHtml}
                     </div>
-                </div>
-
-                <div class="learning-tabs-nav" role="tablist">
-                    ${tabsNavHtml}
                 </div>
             </div>
 
@@ -2731,10 +3431,12 @@
         if (tailorToggle) {
             tailorToggle.addEventListener('change', () => {
                 state.prioritizeSelectedReadings = tailorToggle.checked;
-                if (state.prioritizeSelectedReadings && !state.selectedCategoryIds.includes('active_lectionary')) {
-                    state.selectedCategoryIds = ['active_lectionary', ...state.selectedCategoryIds];
-                } else if (!state.prioritizeSelectedReadings) {
-                    state.selectedCategoryIds = state.selectedCategoryIds.filter(id => id !== 'active_lectionary');
+                if (state.userCustomizedCategories) {
+                    if (state.prioritizeSelectedReadings && !state.selectedCategoryIds.includes('active_lectionary')) {
+                        state.selectedCategoryIds = ['active_lectionary', ...state.selectedCategoryIds];
+                    } else if (!state.prioritizeSelectedReadings) {
+                        state.selectedCategoryIds = state.selectedCategoryIds.filter(id => id !== 'active_lectionary');
+                    }
                 }
                 buildProceduralJeopardyBoard();
                 saveLearningSettings();
@@ -2756,9 +3458,13 @@
                 const checkedBoxes = Array.from(container.querySelectorAll('.jeopardy-cat-checkbox:checked'));
                 const chosen = checkedBoxes.map(cb => cb.value);
                 if (chosen.length >= 1) {
-                    state.selectedCategoryIds = chosen;
-                    state.prioritizeSelectedReadings = chosen.includes('active_lectionary');
-                    state.userCustomizedCategories = chosen.length < lex.JEOPARDY_CATEGORIES_META.length;
+                    const isExactFiveSchools = chosen.length === DEFAULT_FIVE_SCHOOL_CATEGORIES.length &&
+                        DEFAULT_FIVE_SCHOOL_CATEGORIES.every(id => chosen.includes(id));
+                    state.selectedCategoryIds = isExactFiveSchools ? [...DEFAULT_FIVE_SCHOOL_CATEGORIES] : chosen;
+                    state.userCustomizedCategories = !isExactFiveSchools;
+                    if (!isExactFiveSchools) {
+                        state.prioritizeSelectedReadings = chosen.includes('active_lectionary');
+                    }
                 }
                 state.showCategoryPickerModal = false;
                 buildProceduralJeopardyBoard();
@@ -3012,6 +3718,182 @@
                 renderLearningView();
             });
         }
+
+        // Classroom Alphabet (Nebab Bet / Fidel) interactive bindings
+        container.querySelectorAll('[data-fidel-mode]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const nextMode = btn.getAttribute('data-fidel-mode');
+                if (!nextMode) return;
+                state.alphabetMode = nextMode;
+                state.alphabetRowIdx = 0;
+                state.alphabetColIdx = 0;
+                if (nextMode === 'abugida' && state.alphabetAbugidaShuffled && state.alphabetShuffledList.length === 0) {
+                    buildAbugidaShuffledDeck(lex);
+                }
+                renderLearningView();
+            });
+        });
+
+        const getAlphabetRowsCount = () => {
+            if (state.alphabetMode === 'abugida') {
+                return (lex && lex.FIDEL_ABUGIDA_ROWS && Array.isArray(lex.FIDEL_ABUGIDA_ROWS.consonantRows))
+                    ? lex.FIDEL_ABUGIDA_ROWS.consonantRows.length
+                    : 26;
+            }
+            return getActiveFidelRows(lex).length || 26;
+        };
+
+        const stepFidelCell = (delta) => {
+            const totalRows = getAlphabetRowsCount();
+            const totalCells = totalRows * 7;
+            const flatIdx = ((state.alphabetRowIdx || 0) * 7 + (state.alphabetColIdx || 0) + delta + totalCells) % totalCells;
+            state.alphabetRowIdx = Math.floor(flatIdx / 7);
+            state.alphabetColIdx = flatIdx % 7;
+            renderLearningView();
+        };
+
+        container.querySelectorAll('[data-fidel-row][data-fidel-col]').forEach(cellBtn => {
+            cellBtn.addEventListener('click', () => {
+                state.alphabetRowIdx = parseInt(cellBtn.getAttribute('data-fidel-row'), 10) || 0;
+                state.alphabetColIdx = parseInt(cellBtn.getAttribute('data-fidel-col'), 10) || 0;
+                renderLearningView();
+            });
+        });
+
+        const fidelPrevBtn = container.querySelector('#fidel-prev-btn');
+        if (fidelPrevBtn) {
+            fidelPrevBtn.addEventListener('click', () => stepFidelCell(-1));
+        }
+        const fidelNextBtn = container.querySelector('#fidel-next-btn');
+        if (fidelNextBtn) {
+            fidelNextBtn.addEventListener('click', () => stepFidelCell(1));
+        }
+
+        const fidelRowFocusBtn = container.querySelector('#fidel-row-focus-btn');
+        if (fidelRowFocusBtn) {
+            fidelRowFocusBtn.addEventListener('click', () => {
+                state.alphabetRowFocus = !state.alphabetRowFocus;
+                renderLearningView();
+            });
+        }
+
+        const fidelAmhExtToggle = container.querySelector('#fidel-amharic-ext-toggle');
+        if (fidelAmhExtToggle) {
+            fidelAmhExtToggle.addEventListener('change', () => {
+                state.alphabetIncludeAmharic = fidelAmhExtToggle.checked;
+                state.alphabetRowIdx = 0;
+                state.alphabetColIdx = 0;
+                state.alphabetShuffledList = [];
+                renderLearningView();
+            });
+        }
+
+        const abugidaShuffleBtn = container.querySelector('#fidel-abugida-shuffle-btn');
+        if (abugidaShuffleBtn) {
+            abugidaShuffleBtn.addEventListener('click', () => {
+                state.alphabetAbugidaShuffled = true;
+                buildAbugidaShuffledDeck(lex);
+                renderLearningView();
+            });
+        }
+        const abugidaReshuffleBtn = container.querySelector('#fidel-abugida-reshuffle-btn');
+        if (abugidaReshuffleBtn) {
+            abugidaReshuffleBtn.addEventListener('click', () => {
+                buildAbugidaShuffledDeck(lex);
+                renderLearningView();
+            });
+        }
+        const abugidaTableBtn = container.querySelector('#fidel-abugida-table-toggle-btn');
+        if (abugidaTableBtn) {
+            abugidaTableBtn.addEventListener('click', () => {
+                state.alphabetAbugidaShuffled = false;
+                state.alphabetRowIdx = 0;
+                state.alphabetColIdx = 0;
+                renderLearningView();
+            });
+        }
+        const abugidaPrevBtn = container.querySelector('#fidel-abugida-prev-btn');
+        if (abugidaPrevBtn) {
+            abugidaPrevBtn.addEventListener('click', () => {
+                const len = state.alphabetShuffledList.length || 1;
+                state.alphabetShuffledIdx = (state.alphabetShuffledIdx - 1 + len) % len;
+                renderLearningView();
+            });
+        }
+        const abugidaNextBtn = container.querySelector('#fidel-abugida-next-btn');
+        if (abugidaNextBtn) {
+            abugidaNextBtn.addEventListener('click', () => {
+                const len = state.alphabetShuffledList.length || 1;
+                state.alphabetShuffledIdx = (state.alphabetShuffledIdx + 1) % len;
+                renderLearningView();
+            });
+        }
+        container.querySelectorAll('[data-fidel-shuffle-idx]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                state.alphabetShuffledIdx = parseInt(btn.getAttribute('data-fidel-shuffle-idx'), 10) || 0;
+                renderLearningView();
+            });
+        });
+
+        // Ethiopic Numerals bindings
+        const numsLen = (lex && Array.isArray(lex.FIDEL_NUMERALS)) ? lex.FIDEL_NUMERALS.length : 1;
+        const numPrevBtn = container.querySelector('#fidel-num-prev-btn');
+        if (numPrevBtn) {
+            numPrevBtn.addEventListener('click', () => {
+                state.alphabetSelectedNumeralIdx = (state.alphabetSelectedNumeralIdx - 1 + numsLen) % numsLen;
+                renderLearningView();
+            });
+        }
+        const numNextBtn = container.querySelector('#fidel-num-next-btn');
+        if (numNextBtn) {
+            numNextBtn.addEventListener('click', () => {
+                state.alphabetSelectedNumeralIdx = (state.alphabetSelectedNumeralIdx + 1) % numsLen;
+                renderLearningView();
+            });
+        }
+        container.querySelectorAll('[data-fidel-num-idx]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                state.alphabetSelectedNumeralIdx = parseInt(btn.getAttribute('data-fidel-num-idx'), 10) || 0;
+                renderLearningView();
+            });
+        });
+
+        // First Prayers & Sacred Words bindings
+        container.querySelectorAll('[data-fidel-prayer-sub]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                state.alphabetPrayerSubMode = btn.getAttribute('data-fidel-prayer-sub') || 'words';
+                state.alphabetPrayerIdx = 0;
+                renderLearningView();
+            });
+        });
+        const getPrayerItemsCount = () => {
+            const fp = (lex && lex.FIDEL_FIRST_PRAYERS) || {};
+            if (state.alphabetPrayerSubMode === 'our_father') return (fp.ourFather || []).length || 1;
+            if (state.alphabetPrayerSubMode === 'gabriel') return (fp.salutationGabriel || []).length || 1;
+            return (fp.sacredWords || []).length || 1;
+        };
+        const prayerPrevBtn = container.querySelector('#fidel-prayer-prev-btn');
+        if (prayerPrevBtn) {
+            prayerPrevBtn.addEventListener('click', () => {
+                const len = getPrayerItemsCount();
+                state.alphabetPrayerIdx = (state.alphabetPrayerIdx - 1 + len) % len;
+                renderLearningView();
+            });
+        }
+        const prayerNextBtn = container.querySelector('#fidel-prayer-next-btn');
+        if (prayerNextBtn) {
+            prayerNextBtn.addEventListener('click', () => {
+                const len = getPrayerItemsCount();
+                state.alphabetPrayerIdx = (state.alphabetPrayerIdx + 1) % len;
+                renderLearningView();
+            });
+        }
+        container.querySelectorAll('[data-fidel-prayer-idx]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                state.alphabetPrayerIdx = parseInt(btn.getAttribute('data-fidel-prayer-idx'), 10) || 0;
+                renderLearningView();
+            });
+        });
     }
 
     function evaluateMatcherSelection() {
@@ -3065,6 +3947,7 @@
         if (s === 'blitz' || s === 'trivia') return 'blitz';
         if (s === 'matcher' || s === 'matchy') return 'matcher';
         if (s === 'interlinear' || s === 'geez' || s === 'grammar') return 'interlinear';
+        if (s === 'alphabet' || s === 'fidel' || s === 'hahu') return 'alphabet';
         return undefined;
     }
 
@@ -3116,6 +3999,7 @@
     function getCanonicalLearnPath() {
         if (state.viewMode === 'home') return '/home';
         if (state.viewMode === 'geez') return '/learn/geez';
+        if (state.viewMode === 'alphabet') return '/learn/alphabet';
         if (state.activeTab === 'prophecies') return '/learn/prophecies';
         if (state.activeTab === 'blitz') return '/learn/trivia';
         if (state.activeTab === 'matcher') return '/learn/matchy';
@@ -3184,11 +4068,13 @@
     }
 
     function openLearnSubView(mode, preferredTab) {
-        const targetMode = mode === 'geez' ? 'geez' : 'games';
+        const targetMode = mode === 'geez' ? 'geez' : (mode === 'alphabet' ? 'alphabet' : 'games');
         loadLearningSettings();
         state.viewMode = targetMode;
         if (targetMode === 'geez') {
             state.activeTab = 'interlinear';
+        } else if (targetMode === 'alphabet') {
+            state.activeTab = 'alphabet';
         } else {
             const validGameTabs = ['jeopardy', 'blitz', 'prophecies', 'matcher'];
             if (preferredTab && validGameTabs.includes(preferredTab)) {
@@ -3225,7 +4111,7 @@
             if (window.momAnalytics) {
                 window.momAnalytics.trackEvent('learn_activity_used', {
                     class_tier: state.selectedClassId,
-                    activity_tab: targetMode === 'geez' ? 'interlinear' : (state.activeTab || 'jeopardy'),
+                    activity_tab: targetMode === 'geez' ? 'interlinear' : (targetMode === 'alphabet' ? 'alphabet' : (state.activeTab || 'jeopardy')),
                     action: 'open_subview'
                 });
             }
@@ -3245,6 +4131,10 @@
         }
         if (effectiveSubTab === 'interlinear' || effectiveSubTab === 'geez') {
             openLearnSubView('geez');
+            return;
+        }
+        if (effectiveSubTab === 'alphabet' || effectiveSubTab === 'fidel') {
+            openLearnSubView('alphabet');
             return;
         }
 
@@ -3344,7 +4234,7 @@
             if (window.momAnalytics) {
                 window.momAnalytics.trackEvent('learn_activity_used', {
                     class_tier: state.selectedClassId,
-                    activity_tab: state.viewMode === 'home' ? 'home' : (state.viewMode === 'geez' ? 'interlinear' : (state.activeTab || 'jeopardy')),
+                    activity_tab: state.viewMode === 'home' ? 'home' : (state.viewMode === 'geez' ? 'interlinear' : (state.viewMode === 'alphabet' ? 'alphabet' : (state.activeTab || 'jeopardy'))),
                     action: 'open'
                 });
             }
@@ -3377,6 +4267,45 @@
             window.addEventListener('popstate', handleRouteChange);
             window.addEventListener('hashchange', handleRouteChange);
         }
+        // Classroom keyboard arrow-stick pointer navigation when Alphabet view is open
+        if (typeof document !== 'undefined' && !document._momFidelKeyBound) {
+            document._momFidelKeyBound = true;
+            document.addEventListener('keydown', (e) => {
+                if (!state.isActive || state.viewMode !== 'alphabet') return;
+                const tag = (e.target && e.target.tagName) ? e.target.tagName.toUpperCase() : '';
+                if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+                const lex = getLexicon();
+                if (!lex) return;
+                if (state.alphabetMode === 'hahu' || (state.alphabetMode === 'abugida' && !state.alphabetAbugidaShuffled)) {
+                    const totalRows = state.alphabetMode === 'abugida'
+                        ? ((lex.FIDEL_ABUGIDA_ROWS && lex.FIDEL_ABUGIDA_ROWS.consonantRows) ? lex.FIDEL_ABUGIDA_ROWS.consonantRows.length : 26)
+                        : (getActiveFidelRows(lex).length || 26);
+                    if (e.key === 'ArrowRight') {
+                        e.preventDefault();
+                        const total = totalRows * 7;
+                        const flat = ((state.alphabetRowIdx * 7 + state.alphabetColIdx) + 1) % total;
+                        state.alphabetRowIdx = Math.floor(flat / 7);
+                        state.alphabetColIdx = flat % 7;
+                        renderLearningView();
+                    } else if (e.key === 'ArrowLeft') {
+                        e.preventDefault();
+                        const total = totalRows * 7;
+                        const flat = ((state.alphabetRowIdx * 7 + state.alphabetColIdx) - 1 + total) % total;
+                        state.alphabetRowIdx = Math.floor(flat / 7);
+                        state.alphabetColIdx = flat % 7;
+                        renderLearningView();
+                    } else if (e.key === 'ArrowDown') {
+                        e.preventDefault();
+                        state.alphabetRowIdx = (state.alphabetRowIdx + 1) % totalRows;
+                        renderLearningView();
+                    } else if (e.key === 'ArrowUp') {
+                        e.preventDefault();
+                        state.alphabetRowIdx = (state.alphabetRowIdx - 1 + totalRows) % totalRows;
+                        renderLearningView();
+                    }
+                }
+            });
+        }
         if (isHomeUrlRoute()) {
             openHomeHub();
         } else if (isLearnUrlRoute()) {
@@ -3392,11 +4321,15 @@
 
     const LearningServiceAPI = {
         HOME_HUB_SECTIONS,
+        LEARN_SCHOOL_SUBSECTIONS,
+        DEFAULT_FIVE_SCHOOL_CATEGORIES,
         get isLearningMode() { return state.isActive; },
         exitLearningMode: () => toggleLearningMode(false),
         toggleLearningMode,
         openHomeHub,
         openLearnSubView,
+        openChurchSchoolsInfoModal,
+        closeChurchSchoolsInfoModal,
         renderHomeHubIfActive,
         isHomeUrlRoute,
         isLearnUrlRoute,

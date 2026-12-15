@@ -12191,20 +12191,35 @@ body.dark-theme .home-hub-tile-tooltip::after {
     margin-bottom: 0.4rem;
 }
 
-/* Liturgy Readings Only Banner */
+/* Liturgy / Vespers / Miracles Readings Only Banner */
 .liturgy-readings-only-banner {
     display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.75rem;
-    flex-wrap: wrap;
-    padding: 0.75rem 1rem;
+    flex-direction: column;
+    gap: 0.65rem;
+    padding: 0.85rem 1.05rem;
     margin: 2.65rem auto 1rem;
     max-width: 1100px;
     border-radius: 12px;
     background-color: var(--card-background);
     border: 1px solid var(--border-color);
     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.liturgy-readings-only-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.liturgy-readings-only-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem 0.85rem;
+    flex-wrap: wrap;
+    padding-top: 0.55rem;
+    border-top: 1px solid var(--border-color);
 }
 
 .liturgy-readings-only-title {
@@ -12654,3 +12669,715 @@ body.dark-theme .home-hub-tile-tooltip::after {
         gap: 0.45rem;
     }
 }
+
+/* ============================================================================
+   HOME HUB — 5 TRADITIONAL EOTC CHURCH SCHOOL SUBSECTIONS & INFO MODAL
+   ============================================================================ */
+.home-hub-section-info-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    align-self: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 999px;
+    border: 1.4px solid var(--border-color);
+    background-color: var(--card-background);
+    color: var(--text-color);
+    font-family: Georgia, 'Times New Roman', serif;
+    font-style: italic;
+    font-size: 0.78rem;
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0;
+    opacity: 0.8;
+    transition: border-color 0.15s ease, color 0.15s ease, opacity 0.15s ease, transform 0.15s ease;
+}
+
+.home-hub-section-info-btn:hover,
+.home-hub-section-info-btn:focus-visible {
+    border-color: var(--accent-color);
+    color: var(--accent-color);
+    opacity: 1;
+    transform: scale(1.06);
+}
+
+.home-hub-subsection {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 1.05rem;
+}
+
+.home-hub-subsection:last-child {
+    margin-bottom: 0;
+}
+
+.home-hub-subsection-header {
+    display: flex;
+    align-items: baseline;
+    gap: 0.45rem;
+    margin-bottom: 0.55rem;
+    padding: 0.1rem 0 0.25rem;
+    border-bottom: 1px dashed var(--border-color);
+}
+
+.home-hub-subsection-title {
+    margin: 0;
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.015em;
+    color: var(--text-color);
+    opacity: 0.9;
+}
+
+.home-hub-subsection-ethiopic {
+    font-size: 0.84rem;
+    color: var(--text-color);
+    opacity: 0.58;
+}
+
+.eotc-schools-intro {
+    margin: 0 0 0.9rem;
+    font-size: 0.88rem;
+    line-height: 1.5;
+    color: var(--text-color);
+    opacity: 0.9;
+}
+
+.eotc-schools-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+}
+
+.eotc-school-info-card {
+    padding: 0.7rem 0.85rem;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+    background-color: var(--hover-color);
+}
+
+.eotc-school-info-head {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.32rem;
+}
+
+.eotc-school-stage-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 999px;
+    background-color: var(--accent-color);
+    color: var(--accent-text-color, #fff);
+    font-size: 0.78rem;
+    font-weight: 800;
+    flex-shrink: 0;
+}
+
+.eotc-school-info-titles {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.35rem;
+    font-size: 0.92rem;
+    color: var(--text-color);
+}
+
+.eotc-school-info-full {
+    font-size: 0.78rem;
+    opacity: 0.72;
+}
+
+.eotc-school-info-geez {
+    margin-left: auto;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--accent-color);
+}
+
+.eotc-school-info-summary {
+    margin: 0;
+    font-size: 0.83rem;
+    line-height: 1.48;
+    color: var(--text-color);
+    opacity: 0.88;
+}
+
+.eotc-schools-citation {
+    margin: 0.95rem 0 0;
+    padding-top: 0.65rem;
+    border-top: 1px solid var(--border-color);
+    font-size: 0.76rem;
+    line-height: 1.45;
+    opacity: 0.78;
+}
+
+/* ============================================================================
+   NEBAB BET (ንባብ ቤት) — CLASSROOM ALPHABET (FIDEL) WORKSPACE (AGES 4–6)
+   ============================================================================ */
+.fidel-classroom-workspace {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    max-width: 980px;
+    margin: 0 auto;
+    padding-bottom: 2.5rem;
+}
+
+.fidel-mode-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    justify-content: center;
+}
+
+.fidel-mode-btn {
+    padding: 0.5rem 0.95rem;
+    border-radius: 999px;
+    border: 1.5px solid var(--border-color);
+    background-color: var(--card-background);
+    color: var(--text-color);
+    font-size: 0.86rem;
+    font-weight: 700;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.fidel-mode-btn:hover {
+    border-color: var(--accent-color);
+}
+
+.fidel-mode-btn.active {
+    background-color: var(--accent-color);
+    border-color: var(--accent-color);
+    color: var(--accent-text-color, #fff);
+}
+
+.fidel-spotlight-bar {
+    display: flex;
+    align-items: center;
+    gap: 1.15rem;
+    padding: 1rem 1.2rem;
+    border-radius: 16px;
+    background-color: var(--card-background);
+    border: 2px solid var(--accent-color);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.07);
+}
+
+.fidel-spotlight-glyph {
+    min-width: 96px;
+    height: 96px;
+    padding: 0 0.75rem;
+    border-radius: 16px;
+    background-color: rgba(178, 39, 19, 0.1);
+    border: 2.5px solid #b22713;
+    color: #b22713;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3.7rem;
+    font-weight: 700;
+    line-height: 1;
+    flex-shrink: 0;
+}
+
+body.dark-theme .fidel-spotlight-glyph {
+    background-color: rgba(245, 184, 65, 0.14);
+    border-color: var(--accent-color);
+    color: var(--accent-color);
+}
+
+.fidel-spotlight-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    min-width: 0;
+    flex: 1 1 auto;
+}
+
+.fidel-spotlight-sound {
+    font-size: 1.65rem;
+    font-weight: 800;
+    color: var(--text-color);
+    line-height: 1.15;
+}
+
+.fidel-spotlight-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    font-size: 0.82rem;
+    color: var(--text-color);
+    opacity: 0.78;
+}
+
+.fidel-pointer-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.25rem;
+}
+
+.fidel-ext-toggle {
+    font-size: 0.8rem;
+}
+
+.fidel-poster-card {
+    padding: 0.85rem;
+    border-radius: 16px;
+    background-color: var(--card-background);
+    border: 1px solid var(--border-color);
+    box-shadow: 0 3px 14px rgba(0, 0, 0, 0.05);
+}
+
+.fidel-poster-header-row {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 0.38rem;
+    margin-bottom: 0.5rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.fidel-col-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0.22rem 0.1rem;
+    border-radius: 8px;
+    font-size: 0.76rem;
+    opacity: 0.75;
+}
+
+.fidel-col-header.active-col {
+    background-color: rgba(212, 175, 55, 0.22);
+    color: var(--accent-color);
+    opacity: 1;
+    font-weight: 700;
+}
+
+.fidel-col-order-num {
+    font-size: 0.65rem;
+    opacity: 0.72;
+}
+
+.fidel-poster-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 0.38rem;
+}
+
+.fidel-poster-row {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 0.38rem;
+    padding: 0.2rem;
+    border-radius: 12px;
+    transition: background-color 0.15s ease;
+}
+
+.fidel-poster-row.active-row {
+    background-color: rgba(212, 175, 55, 0.12);
+}
+
+.fidel-cell-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.12rem;
+    padding: 0.5rem 0.2rem;
+    border-radius: 10px;
+    border: 1.5px solid var(--border-color);
+    background-color: var(--card-background);
+    color: var(--text-color);
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: transform 0.12s ease, border-color 0.12s ease, background-color 0.12s ease, box-shadow 0.12s ease;
+}
+
+.fidel-cell-btn:hover {
+    border-color: var(--accent-color);
+    transform: translateY(-1px);
+}
+
+.fidel-cell-btn.pointed {
+    border-color: #b22713;
+    background-color: rgba(178, 39, 19, 0.12);
+    box-shadow: 0 0 0 2.5px rgba(178, 39, 19, 0.24);
+    transform: scale(1.04);
+}
+
+body.dark-theme .fidel-cell-btn.pointed {
+    border-color: var(--accent-color);
+    background-color: rgba(245, 184, 65, 0.2);
+    box-shadow: 0 0 0 2.5px rgba(245, 184, 65, 0.28);
+}
+
+.fidel-cell-char {
+    font-size: clamp(1.35rem, 3.2vw, 2.05rem);
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+.fidel-cell-sound {
+    font-size: 0.72rem;
+    font-weight: 600;
+    opacity: 0.72;
+}
+
+.fidel-cell-btn--giant {
+    padding: 1.25rem 0.35rem;
+}
+
+.fidel-cell-btn--giant .fidel-cell-char {
+    font-size: clamp(2.1rem, 6vw, 3.8rem);
+}
+
+.fidel-cell-btn--giant .fidel-cell-sound {
+    font-size: 0.98rem;
+}
+
+.fidel-abugida-intro-card {
+    padding: 0.8rem 0.95rem;
+    border-radius: 14px;
+    background-color: var(--card-background);
+    border: 1px solid var(--border-color);
+}
+
+.fidel-abugida-intro-title {
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: var(--accent-color);
+    margin-bottom: 0.55rem;
+}
+
+.fidel-abugida-stepped-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.fidel-abugida-stepped-row {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+}
+
+.fidel-stepped-badge {
+    width: 22px;
+    height: 22px;
+    border-radius: 999px;
+    background-color: var(--hover-color);
+    border: 1px solid var(--border-color);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.72rem;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.fidel-stepped-chars {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+}
+
+.fidel-stepped-chip {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 44px;
+    padding: 0.25rem 0.4rem;
+    border-radius: 8px;
+    background-color: var(--hover-color);
+    border: 1px solid var(--border-color);
+}
+
+.fidel-stepped-glyph {
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+.fidel-stepped-sound {
+    font-size: 0.66rem;
+    opacity: 0.75;
+}
+
+.fidel-abugida-shuffle-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 0.45rem;
+}
+
+.fidel-numerals-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(78px, 1fr));
+    gap: 0.5rem;
+}
+
+.fidel-numeral-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0.6rem 0.35rem;
+    border-radius: 12px;
+    border: 1.5px solid var(--border-color);
+    background-color: var(--card-background);
+    color: var(--text-color);
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+.fidel-numeral-btn.pointed {
+    border-color: #b22713;
+    background-color: rgba(178, 39, 19, 0.12);
+    box-shadow: 0 0 0 2px rgba(178, 39, 19, 0.22);
+}
+
+body.dark-theme .fidel-numeral-btn.pointed {
+    border-color: var(--accent-color);
+    background-color: rgba(245, 184, 65, 0.18);
+    box-shadow: 0 0 0 2px rgba(245, 184, 65, 0.25);
+}
+
+.fidel-num-geez {
+    font-size: 1.55rem;
+    font-weight: 700;
+    line-height: 1.15;
+}
+
+.fidel-num-val {
+    font-size: 0.78rem;
+    font-weight: 700;
+    opacity: 0.72;
+}
+
+.fidel-prayer-subbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    justify-content: center;
+}
+
+.fidel-sub-pill {
+    padding: 0.4rem 0.85rem;
+    border-radius: 999px;
+    border: 1px solid var(--border-color);
+    background-color: var(--card-background);
+    color: var(--text-color);
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.fidel-sub-pill.active {
+    border-color: var(--accent-color);
+    background-color: rgba(212, 175, 55, 0.2);
+    color: var(--accent-color);
+}
+
+.fidel-word-stage-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 0.65rem;
+    padding: 1.5rem 1.2rem;
+    border-radius: 16px;
+    background-color: var(--card-background);
+    border: 2px solid var(--accent-color);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+}
+
+.fidel-word-tiles-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.fidel-word-letter-tile {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 64px;
+    height: 70px;
+    padding: 0 0.5rem;
+    border-radius: 14px;
+    border: 2px solid #b22713;
+    background-color: rgba(178, 39, 19, 0.08);
+    color: #b22713;
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 700;
+}
+
+body.dark-theme .fidel-word-letter-tile {
+    border-color: var(--accent-color);
+    background-color: rgba(245, 184, 65, 0.14);
+    color: var(--accent-color);
+}
+
+.fidel-word-space {
+    width: 18px;
+}
+
+.fidel-word-phonetic {
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: var(--text-color);
+}
+
+.fidel-word-english {
+    font-size: 1.05rem;
+    color: var(--text-color);
+    opacity: 0.82;
+}
+
+.fidel-words-chips-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+    gap: 0.5rem;
+}
+
+.fidel-word-chip {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.15rem;
+    padding: 0.6rem 0.5rem;
+    border-radius: 12px;
+    border: 1.5px solid var(--border-color);
+    background-color: var(--card-background);
+    color: var(--text-color);
+    font-size: 1.05rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.fidel-word-chip.pointed {
+    border-color: #b22713;
+    background-color: rgba(178, 39, 19, 0.1);
+}
+
+.fidel-word-chip-eng {
+    font-size: 0.72rem;
+    font-weight: 600;
+    opacity: 0.75;
+}
+
+.fidel-prayer-line-counter {
+    font-size: 0.76rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--accent-color);
+}
+
+.fidel-prayer-line-geez {
+    font-size: clamp(1.55rem, 4.2vw, 2.55rem);
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--text-color);
+}
+
+.fidel-prayer-line-phonetic {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--accent-color);
+}
+
+.fidel-prayer-line-english {
+    font-size: 1rem;
+    line-height: 1.45;
+    opacity: 0.88;
+}
+
+.fidel-prayer-lines-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.fidel-prayer-list-row {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    text-align: left;
+    padding: 0.6rem 0.85rem;
+    border-radius: 10px;
+    border: 1.5px solid var(--border-color);
+    background-color: var(--card-background);
+    color: var(--text-color);
+    cursor: pointer;
+}
+
+.fidel-prayer-list-row.pointed {
+    border-color: var(--accent-color);
+    background-color: rgba(212, 175, 55, 0.14);
+}
+
+.fidel-prayer-list-num {
+    width: 24px;
+    height: 24px;
+    border-radius: 999px;
+    background-color: var(--hover-color);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.fidel-prayer-list-geez {
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+@media (max-width: 640px) {
+    .fidel-spotlight-bar {
+        flex-direction: column;
+        text-align: center;
+        padding: 0.85rem;
+    }
+
+    .fidel-spotlight-meta,
+    .fidel-pointer-controls {
+        justify-content: center;
+    }
+
+    .fidel-poster-card {
+        padding: 0.5rem 0.35rem;
+    }
+
+    .fidel-poster-row,
+    .fidel-poster-header-row {
+        gap: 0.2rem;
+    }
+
+    .fidel-cell-btn {
+        padding: 0.35rem 0.08rem;
+    }
+
+    .fidel-cell-sound {
+        font-size: 0.62rem;
+    }
+
+    .fidel-abugida-shuffle-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+

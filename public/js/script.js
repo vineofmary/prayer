@@ -1058,6 +1058,8 @@ let miraclePosition = 'anaphora';
 let selectedMiracleTranslationIndex = 0;
 let showSeatatReadings = false;
 let showLiturgyReadingsOnly = false;
+let showVespersReadingsOnly = false;
+let showMiraclesReadingOnly = false;
 let _psalmComboSelectionCallback = null;
 let _athanasiusSelectionCallback = null;
 let showDailyLectionary = true;
@@ -4723,6 +4725,11 @@ function getHomePresetMetadata(baseDate = null) {
             subtitle: `Official Lectionary • ${effEth.monthName} ${effEth.ethDay}`,
             targetDate: eff
         },
+        vespers_readings: {
+            title: 'Vespers',
+            subtitle: `Evening Lectionary • ${effEth.monthName} ${effEth.ethDay}`,
+            targetDate: eff
+        },
         daily_scriptures: {
             title: 'Daily Bible',
             subtitle: `${periodWord} • ${effEth.monthName} ${effEth.ethDay}`
@@ -4731,6 +4738,10 @@ function getHomePresetMetadata(baseDate = null) {
             title: 'Night Hours',
             subtitle: `Se'atat • ${litDay}`,
             litDay
+        },
+        miracles_of_mary: {
+            title: 'Miracles of Mary',
+            subtitle: "Te'amire Maryam"
         }
     };
 }
@@ -5282,8 +5293,10 @@ function applyHomePreset(presetId, options = {}) {
         'yaredawi_psalter',
         'prayer_night',
         'liturgy_readings',
+        'vespers_readings',
         'daily_scriptures',
         'night_hours',
+        'miracles_of_mary',
         'custom_build'
     ];
     if (!validIds.includes(presetId)) return false;
@@ -5313,6 +5326,8 @@ function applyHomePreset(presetId, options = {}) {
     }
 
     showLiturgyReadingsOnly = false;
+    showVespersReadingsOnly = false;
+    showMiraclesReadingOnly = false;
     let targetTab = 'pray';
     let profile = null;
     let toastMessage = '';
@@ -5362,9 +5377,57 @@ function applyHomePreset(presetId, options = {}) {
         targetTab = 'liturgy';
         showLiturgyReadingsOnly = true;
         const litDefault = getLiturgyTabDefaultProfile();
+        litDefault.showMatins = true;
         litDefault.areAllSectionsCollapsed = false;
+        litDefault.collapsedSections = {};
         profile = litDefault;
         toastMessage = `Liturgy Readings (${meta.liturgy_readings.subtitle})`;
+    } else if (normalizedPresetId === 'vespers_readings') {
+        targetTab = 'liturgy';
+        showVespersReadingsOnly = true;
+        const litDefault = getLiturgyTabDefaultProfile();
+        litDefault.showVespers = true;
+        litDefault.areAllSectionsCollapsed = false;
+        litDefault.collapsedSections = {};
+        profile = litDefault;
+        toastMessage = `Vespers Readings (${meta.vespers_readings.subtitle})`;
+    } else if (normalizedPresetId === 'miracles_of_mary') {
+        const computed = getDefaultKidaseRefsAndAnaphoraForDate(effDate, selectedKidaseReadingSetIndex || 0);
+        targetTab = 'pray';
+        showMiraclesReadingOnly = true;
+        const miraclesList = typeof getMiraclesDataset === 'function' ? getMiraclesDataset() : (typeof MIRACLES_OF_MARY !== 'undefined' ? MIRACLES_OF_MARY : []);
+        let chosenMiracleId = selectedMiracleId;
+        const hasValidCurrent = chosenMiracleId && chosenMiracleId !== 'none' && Array.isArray(miraclesList) && miraclesList.some(m => String(m.id) === String(chosenMiracleId));
+        if (!hasValidCurrent && Array.isArray(miraclesList) && miraclesList.length > 0) {
+            const preferred = miraclesList.find(m => m && m.most_read) || miraclesList[0];
+            chosenMiracleId = preferred ? preferred.id : 'none';
+        }
+        profile = {
+            showDailyPrayer: false,
+            selectedWidaseMaryamDay: 'None',
+            showGateOfLight: false,
+            showYewediswaMelaekt: false,
+            selectedPsalms: [],
+            selectedPsalmVerseRanges: {},
+            selectedProphetSongs: [],
+            showDailyLectionary: false,
+            showSeatatReadings: false,
+            selectedSeatatLectionaryDay: litDay,
+            showVespers: false,
+            showPrepPsalms: false,
+            showMatins: false,
+            isKidaseModeActive: false,
+            showAnaphora: false,
+            selectedAnaphora: computed.anaphoraKey || 'apostles',
+            selectedMiracleId: chosenMiracleId || 'none',
+            showSupplications: false,
+            showGeezPhoneticChants: false,
+            areAllSectionsCollapsed: false,
+            collapsedSections: {
+                "→ Miracle of Mary | ተአምረ ማርያም": false
+            }
+        };
+        toastMessage = 'Miracles of Mary | ተአምረ ማርያም';
     } else if (normalizedPresetId === 'praise_of_mary') {
         const computed = getDefaultKidaseRefsAndAnaphoraForDate(effDate, selectedKidaseReadingSetIndex || 0);
         targetTab = 'pray';
@@ -5592,11 +5655,12 @@ function applyHomePreset(presetId, options = {}) {
                 "Psalms & Songs of the Prophets": false,
                 "Daily Scripture Readings": false,
                 "<i>Se'atat</i> Readings | ምንባባተ ሰዓታት": false,
+                "<i>Vespers</i> — Sunset Prayer | ጸሎተ ሠርክ": false,
                 "<i>Ḳidasé</i> — Liturgy | ቅዳሴ": false,
                 "→ Order of the Liturgy | ሥርዓተ ቅዳሴ": false
             }
         };
-        toastMessage = 'Custom Prayer Setup Applied';
+        toastMessage = options.presetLabel || 'Custom Prayer Setup Applied';
     }
 
     showTeklil = nextShowTeklil;
@@ -5604,10 +5668,11 @@ function applyHomePreset(presetId, options = {}) {
     activePrimaryTab = targetTab;
     localStorage.setItem('activePrimaryTab', activePrimaryTab);
 
-    if (targetTab === 'pray') {
+    const isAnyReadingsOnly = Boolean(showLiturgyReadingsOnly || showVespersReadingsOnly || showMiraclesReadingOnly);
+    if (targetTab === 'pray' && !isAnyReadingsOnly) {
         prayTabProfile = profile;
         localStorage.setItem('prayTabProfile', JSON.stringify(prayTabProfile));
-    } else if (!showLiturgyReadingsOnly) {
+    } else if (targetTab === 'liturgy' && !isAnyReadingsOnly) {
         liturgyTabProfile = profile;
         localStorage.setItem('liturgyTabProfile', JSON.stringify(liturgyTabProfile));
     }
@@ -5795,9 +5860,11 @@ function switchPrimaryTab(tabName) {
         }
     }
 
-    const wasInLiturgyReadingsOnly = Boolean(showLiturgyReadingsOnly);
+    const wasInLiturgyReadingsOnly = Boolean(showLiturgyReadingsOnly || showVespersReadingsOnly || showMiraclesReadingOnly);
     if (tabName === 'pray' || tabName === 'liturgy') {
         showLiturgyReadingsOnly = false;
+        showVespersReadingsOnly = false;
+        showMiraclesReadingOnly = false;
     }
 
     const isOverlayOpen = Boolean(
@@ -9309,6 +9376,9 @@ function formatPrayerText(text, langKey, query, isFirstLanguage, chapter = null,
 }
 
 function getPrayerLabel(prayer, isKidase = false) {
+    if (prayer && (prayer.chapter === 'LiturgyReadings' || prayer.chapter === 'VespersReadings')) {
+        return prayer.reference || '';
+    }
     // Detect Kidase prayers (Liturgy)
     const kidaseChapters = ['Kidan', 'order', 'Apostles', 'St.Mary', 'St.Jacob', 'Chrysostom', 'The300', 'mary', 'jacob', 'apostles'];
     const chapter = prayer.chapter || '';
@@ -11917,8 +11987,9 @@ function syncSectionTreeVisibility(container) {
     });
 }
 
-function renderLiturgyReadingsOnlySection(addSectionTitleCallback) {
+function renderReadingsOnlyModeSection(addSectionTitleCallback, mode = 'liturgy') {
     if (!prayerDisplay) return;
+    const isVespers = mode === 'vespers';
     const effDate = getEffectiveDate();
     const eth = computeEthiopianDate(effDate);
     const activeKidaseComputed = getDefaultKidaseRefsAndAnaphoraForDate(effDate, selectedKidaseReadingSetIndex || 0);
@@ -11928,37 +11999,83 @@ function renderLiturgyReadingsOnlySection(addSectionTitleCallback) {
 
     const banner = document.createElement('div');
     banner.className = 'liturgy-readings-only-banner';
-    banner.id = 'liturgy-readings-only-banner';
+    banner.id = isVespers ? 'vespers-readings-only-banner' : 'liturgy-readings-only-banner';
+
+    const bannerTop = document.createElement('div');
+    bannerTop.className = 'liturgy-readings-only-top';
 
     const bannerCopy = document.createElement('div');
     bannerCopy.className = 'liturgy-readings-only-copy';
-    bannerCopy.innerHTML = `
-        <div class="liturgy-readings-only-title">Divine Liturgy Readings <span class="ethiopic-label">| ምንባባተ ቅዳሴ</span></div>
-        <div class="liturgy-readings-only-sub">${eth.monthName} ${eth.ethDay}, ${eth.ethYear} ዓ.ም.${feastInfo ? ` • ${feastInfo.english}` : ''}</div>
-    `;
+    bannerCopy.innerHTML = isVespers
+        ? `
+            <div class="liturgy-readings-only-title">Vespers Readings <span class="ethiopic-label">| ምንባባተ ሠርክ</span></div>
+            <div class="liturgy-readings-only-sub">${eth.monthName} ${eth.ethDay}, ${eth.ethYear} ዓ.ም.${feastInfo ? ` • ${feastInfo.english}` : ''}</div>
+        `
+        : `
+            <div class="liturgy-readings-only-title">Divine Liturgy Readings <span class="ethiopic-label">| ምንባባተ ቅዳሴ</span></div>
+            <div class="liturgy-readings-only-sub">${eth.monthName} ${eth.ethDay}, ${eth.ethYear} ዓ.ም.${feastInfo ? ` • ${feastInfo.english}` : ''}</div>
+        `;
 
-    const fullLiturgyBtn = document.createElement('button');
-    fullLiturgyBtn.type = 'button';
-    fullLiturgyBtn.id = 'open-full-liturgy-from-readings-btn';
-    fullLiturgyBtn.className = 'liturgy-readings-only-action-btn';
-    fullLiturgyBtn.textContent = 'Full Liturgy →';
-    fullLiturgyBtn.title = 'Open the full Divine Liturgy with these readings';
-    fullLiturgyBtn.addEventListener('click', () => {
-        applyHomePreset('current_liturgy');
+    const actionBtn = document.createElement('button');
+    actionBtn.type = 'button';
+    actionBtn.id = isVespers ? 'open-full-vespers-from-readings-btn' : 'open-full-liturgy-from-readings-btn';
+    actionBtn.className = 'liturgy-readings-only-action-btn';
+    if (isVespers) {
+        actionBtn.textContent = 'Full Vespers →';
+        actionBtn.title = 'Open the full Vespers (Sunset Prayer) service with these readings';
+        actionBtn.addEventListener('click', () => {
+            applyHomePreset('custom_build', {
+                customSelection: { showVespers: true },
+                presetLabel: 'Vespers — Sunset Prayer'
+            });
+        });
+    } else {
+        actionBtn.textContent = 'Full Liturgy →';
+        actionBtn.title = 'Open the full Divine Liturgy with these readings';
+        actionBtn.addEventListener('click', () => {
+            applyHomePreset('current_liturgy');
+        });
+    }
+
+    bannerTop.appendChild(bannerCopy);
+    bannerTop.appendChild(actionBtn);
+    banner.appendChild(bannerTop);
+
+    // Inline banner controls: Date picker + alternative Lectionary Reading Set switcher
+    const bannerControls = document.createElement('div');
+    bannerControls.className = 'liturgy-readings-only-controls';
+    const bannerDatePill = createInlineLiturgicalDatePillElement({
+        readingType: isVespers ? 'eveningPsalm' : 'pauline'
     });
+    if (bannerDatePill) {
+        bannerControls.appendChild(bannerDatePill);
+    }
+    const bannerSetPill = createKidaseReadingSetPillElement(isVespers ? 'eveningPsalm' : null);
+    if (bannerSetPill) {
+        bannerControls.appendChild(bannerSetPill);
+    }
+    if (bannerControls.childElementCount > 0) {
+        banner.appendChild(bannerControls);
+    }
 
-    banner.appendChild(bannerCopy);
-    banner.appendChild(fullLiturgyBtn);
     prayerDisplay.appendChild(banner);
 
-    const slotMeta = [
-        { id: 'pauline', title: 'Pauline Epistle | መልእክተ ጳውሎስ', bookOpts: ['Romans', '1 Corinthians', '2 Corinthians', 'Galatians', 'Ephesians', 'Philippians', 'Colossians', '1 Thessalonians', '2 Thessalonians', '1 Timothy', '2 Timothy', 'Titus', 'Philemon', 'Hebrews'] },
-        { id: 'universal', title: 'Universal Epistle | መልእክተ ካቶሊካ', bookOpts: ['James', '1 Peter', '2 Peter', '1 John', '2 John', '3 John', 'Jude', 'Revelation'] },
-        { id: 'acts', title: 'Acts of the Apostles | ግብረ ሐዋርያት', bookOpts: ['Acts'] },
-        { id: 'psalm', title: 'Liturgy Psalm (Misbak) | ምስባክ', bookOpts: ['Psalms'] },
-        { id: 'gospel', title: 'Holy Gospel | ወንጌል ቅዱስ', bookOpts: ['Matthew', 'Mark', 'Luke', 'John'] }
-    ];
+    const slotMeta = isVespers
+        ? [
+            { id: 'eveningPsalm', title: 'Vespers Psalm (Misbak) | ምስባክ ዘሠርክ', cleanLabel: 'Vespers Psalm (Misbak)', bookOpts: ['Psalms'] },
+            { id: 'eveningGospel', title: 'Vespers Gospel | ወንጌል ዘሠርክ', cleanLabel: 'Vespers Gospel', bookOpts: ['Matthew', 'Mark', 'Luke', 'John'] }
+        ]
+        : [
+            { id: 'morningPsalm', title: 'Matins Psalm (Misbak) | ምስባክ ዘነግህ', cleanLabel: 'Matins Psalm (Misbak)', bookOpts: ['Psalms'] },
+            { id: 'morningGospel', title: 'Matins Gospel | ወንጌል ዘነግህ', cleanLabel: 'Matins Gospel', bookOpts: ['Matthew', 'Mark', 'Luke', 'John'] },
+            { id: 'pauline', title: 'Pauline Epistle | መልእክተ ጳውሎስ', cleanLabel: 'Pauline Epistle', bookOpts: ['Romans', '1 Corinthians', '2 Corinthians', 'Galatians', 'Ephesians', 'Philippians', 'Colossians', '1 Thessalonians', '2 Thessalonians', '1 Timothy', '2 Timothy', 'Titus', 'Philemon', 'Hebrews'] },
+            { id: 'universal', title: 'Universal Epistle | መልእክተ ካቶሊካ', cleanLabel: 'Universal Epistle', bookOpts: ['James', '1 Peter', '2 Peter', '1 John', '2 John', '3 John', 'Jude', 'Revelation'] },
+            { id: 'acts', title: 'Acts of the Apostles | ግብረ ሐዋርያት', cleanLabel: 'Acts of the Apostles', bookOpts: ['Acts'] },
+            { id: 'psalm', title: 'Liturgy Psalm (Misbak) | ምስባክ', cleanLabel: 'Liturgy Psalm (Misbak)', bookOpts: ['Psalms'] },
+            { id: 'gospel', title: 'Holy Gospel | ወንጌል ቅዱስ', cleanLabel: 'Holy Gospel', bookOpts: ['Matthew', 'Mark', 'Luke', 'John'] }
+        ];
 
+    const cardChapterKey = isVespers ? 'VespersReadings' : 'LiturgyReadings';
     const visibleLangs = languageOrder.filter(id => displayedLanguages[id]);
 
     slotMeta.forEach(slot => {
@@ -11966,7 +12083,7 @@ function renderLiturgyReadingsOnlySection(addSectionTitleCallback) {
         if (!activeCfg) return;
         const refStr = activeCfg.ref();
         const sectionHeading = refStr ? `${slot.title} — ${refStr}` : slot.title;
-        addSectionTitleCallback(sectionHeading, true, null, { resetParentGroup: true, defaultCollapsed: false });
+        addSectionTitleCallback(sectionHeading, true, null, { resetParentGroup: true, defaultCollapsed: true });
 
         const bibleResults = getBibleVersesFromRef(refStr, activeCfg.id);
         const engCitation = getReadingTranslationOverride(activeCfg.id, 'english') === 'kjv' ? 'KJV' : 'NKJV';
@@ -11974,11 +12091,13 @@ function renderLiturgyReadingsOnlySection(addSectionTitleCallback) {
         const geezCitation = getGeezEditionCitation(getReadingTranslationOverride(activeCfg.id, 'geez'));
         const verseCounts = bibleResults ? Object.values(bibleResults).map(arr => Array.isArray(arr) ? arr.length : 0) : [];
         const maxVerses = Math.max(0, ...verseCounts);
+        const isPsalmSlot = slot.id === 'psalm' || slot.id === 'morningPsalm' || slot.id === 'eveningPsalm';
 
         if (!bibleResults || maxVerses === 0) {
             const fallbackCard = createPrayerCardElement({
-                chapter: 'LiturgyReadings',
+                chapter: cardChapterKey,
                 stanza: slot.id,
+                reference: slot.cleanLabel,
                 english: `<span class="speaker-label">${slot.title}</span><br>${refStr || 'Select a reading below.'}`
             }, -1, true);
             fallbackCard.dataset.readingType = activeCfg.id;
@@ -11986,7 +12105,7 @@ function renderLiturgyReadingsOnlySection(addSectionTitleCallback) {
             const pickerFooter = document.createElement('div');
             pickerFooter.classList.add('card-inline-lectionary-picker');
             const setPill = createKidaseReadingSetPillElement(activeCfg.id);
-            const safeTypical = (slot.id === 'psalm' && typeof TYPICAL_PSALMS !== 'undefined') ? TYPICAL_PSALMS : null;
+            const safeTypical = (isPsalmSlot && typeof TYPICAL_PSALMS !== 'undefined') ? TYPICAL_PSALMS : null;
             createLectionaryPicker(pickerFooter, activeCfg.id, slot.bookOpts, safeTypical);
             attachInlineReadingFooterControls(pickerFooter, activeCfg.id, setPill);
             const pFooter = fallbackCard.querySelector('.prayer-footer');
@@ -12005,7 +12124,7 @@ function renderLiturgyReadingsOnlySection(addSectionTitleCallback) {
         const end = match ? (match[4] && match[4].toLowerCase() === 'end' ? 999 : (match[4] ? parseInt(match[4], 10) : start)) : 999;
 
         if (bookName === 'Psalms' || bookName === 'Psalm') {
-            const versePrayer = { chapter: 'LiturgyReadings', stanza: slot.id };
+            const versePrayer = { chapter: cardChapterKey, stanza: slot.id, reference: slot.cleanLabel };
             let typical = findTypicalPsalm(bookName, chapter, start, end, activeCfg.id);
             if (!typical && activeKidaseComputed && activeKidaseComputed.chosenProfile) {
                 const prof = activeKidaseComputed.chosenProfile;
@@ -12114,7 +12233,7 @@ function renderLiturgyReadingsOnlySection(addSectionTitleCallback) {
             prayerDisplay.appendChild(card);
         } else {
             for (let i = 0; i < maxVerses; i++) {
-                const versePrayer = { chapter: 'LiturgyReadings', stanza: `${slot.id}-${i + 1}` };
+                const versePrayer = { chapter: cardChapterKey, stanza: `${slot.id}-${i + 1}`, reference: slot.cleanLabel };
                 visibleLangs.forEach(langKey => {
                     if (bibleResults[langKey] && bibleResults[langKey][i]) {
                         const v = bibleResults[langKey][i];
@@ -12177,6 +12296,79 @@ function renderLiturgyReadingsOnlySection(addSectionTitleCallback) {
             }
         }
     });
+}
+
+function renderLiturgyReadingsOnlySection(addSectionTitleCallback) {
+    renderReadingsOnlyModeSection(addSectionTitleCallback, 'liturgy');
+}
+
+function renderVespersReadingsOnlySection(addSectionTitleCallback) {
+    renderReadingsOnlyModeSection(addSectionTitleCallback, 'vespers');
+}
+
+function renderMiraclesReadingOnlySection(addSectionTitleCallback) {
+    if (!prayerDisplay) return;
+    const miraclesList = typeof getMiraclesDataset === 'function'
+        ? getMiraclesDataset()
+        : (typeof MIRACLES_OF_MARY !== 'undefined' ? MIRACLES_OF_MARY : []);
+    const activeMiracle = (selectedMiracleId && selectedMiracleId !== 'none' && Array.isArray(miraclesList))
+        ? miraclesList.find(m => String(m.id) === String(selectedMiracleId))
+        : null;
+
+    const banner = document.createElement('div');
+    banner.className = 'liturgy-readings-only-banner';
+    banner.id = 'miracles-readings-only-banner';
+
+    const bannerTop = document.createElement('div');
+    bannerTop.className = 'liturgy-readings-only-top';
+
+    const bannerCopy = document.createElement('div');
+    bannerCopy.className = 'liturgy-readings-only-copy';
+    const subText = activeMiracle
+        ? `Story #${activeMiracle.id} — ${activeMiracle.title || 'Miracle of Mary'}`
+        : `${Array.isArray(miraclesList) ? miraclesList.length : 0} stories available (Princeton PEMM Project)`;
+    bannerCopy.innerHTML = `
+        <div class="liturgy-readings-only-title">Miracles of Mary <span class="ethiopic-label">| ተአምረ ማርያም</span></div>
+        <div class="liturgy-readings-only-sub">${subText}</div>
+    `;
+
+    const openPickerBtn = document.createElement('button');
+    openPickerBtn.type = 'button';
+    openPickerBtn.id = 'open-miracles-picker-from-readings-btn';
+    openPickerBtn.className = 'liturgy-readings-only-action-btn';
+    openPickerBtn.textContent = 'Choose Story ▾';
+    openPickerBtn.title = 'Browse and search all Miracles of Mary stories';
+    openPickerBtn.addEventListener('click', () => {
+        if (typeof bindMiracleModalEvents === 'function') bindMiracleModalEvents();
+        const modalEl = document.getElementById('miracle-modal') || miracleModal;
+        if (modalEl) {
+            modalEl.style.display = 'block';
+            if (typeof renderMiracleModalList === 'function') renderMiracleModalList();
+        }
+    });
+
+    bannerTop.appendChild(bannerCopy);
+    bannerTop.appendChild(openPickerBtn);
+    banner.appendChild(bannerTop);
+    prayerDisplay.appendChild(banner);
+
+    if (!activeMiracle) {
+        const emptyCard = document.createElement('div');
+        emptyCard.className = 'empty-state-message';
+        emptyCard.innerHTML = '<p>No Miracle of Mary story selected. Tap <strong>Choose Story ▾</strong> above to browse the collection.</p>';
+        prayerDisplay.appendChild(emptyCard);
+        return;
+    }
+
+    renderSelectedMiracle(
+        (title) => addSectionTitleCallback(title, true, null, { resetParentGroup: true, defaultCollapsed: false }),
+        (cards) => {
+            (cards || []).forEach(c => {
+                const cardEl = createPrayerCardElement(c, -1, false);
+                prayerDisplay.appendChild(cardEl);
+            });
+        }
+    );
 }
 
 function _renderPrayersSync() {
@@ -12499,9 +12691,15 @@ function _renderPrayersSync() {
     // Reset rendering context at start of renderPrayers
     window.isRenderingCollapsed = false;
 
-    // Liturgy Readings Only Mode (launched from Home -> Readings -> Liturgy)
-    if (showLiturgyReadingsOnly) {
-        renderLiturgyReadingsOnlySection(addSectionTitle);
+    // Readings-Only Modes (launched from Home -> Read -> Liturgy / Vespers / Miracles of Mary)
+    if (showLiturgyReadingsOnly || showVespersReadingsOnly || showMiraclesReadingOnly) {
+        if (showLiturgyReadingsOnly) {
+            renderLiturgyReadingsOnlySection(addSectionTitle);
+        } else if (showVespersReadingsOnly) {
+            renderVespersReadingsOnlySection(addSectionTitle);
+        } else if (showMiraclesReadingOnly) {
+            renderMiraclesReadingOnlySection(addSectionTitle);
+        }
         if (displayOptions.presentationMode === 'slides') {
             setupSlides();
             adjustSlideFontSize();
@@ -20453,6 +20651,9 @@ const appCoreExports = {
     getActiveLectionaryReadingsSnapshot: () => ({
         activePrimaryTab,
         showLiturgyReadingsOnly,
+        showVespersReadingsOnly,
+        showMiraclesReadingOnly,
+        selectedMiracleId,
         customDateTimeOverride,
         selectedKidaseReadingSetIndex,
         dailyLectionaryPeriodOverride,

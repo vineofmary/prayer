@@ -975,6 +975,11 @@
     // GAME 3: PROCEDURAL JEOPARDY CATEGORIES & CLUE GENERATORS
     // ========================================================================
     const JEOPARDY_CATEGORIES_META = [
+        { id: 'school_reading', title: 'Reading', ethiopic: 'ንባብ ቤት', isSchool: true, description: 'House of Reading (Nebab Bet): Ge\'ez Fidel, Abugida, Ethiopic numerals, Psalms & Daily Prayers.' },
+        { id: 'school_liturgy', title: 'Liturgy', ethiopic: 'ቅዳሴ ቤት', isSchool: true, description: 'House of Liturgy (Qedasse Bet): Order of Qidase, Deacon & People responses, Sacraments & Sanctuary.' },
+        { id: 'school_chant', title: 'Chant', ethiopic: 'ዜማ ቤት', isSchool: true, description: 'House of Chant (Zema Bet): St. Yared, Ge\'ez/Ezel/Araray modes, Zaima notations & liturgical hymns.' },
+        { id: 'school_poetry', title: 'Poetry', ethiopic: 'ቅኔ ቤት', isSchool: true, description: 'House of Poetry (Qene Bet): Sem-enna Worq (Wax & Gold), Qene meters, Ge\'ez grammar & roots.' },
+        { id: 'school_books', title: 'Books', ethiopic: 'መጽሐፍ ቤት', isSchool: true, description: 'House of Books (Metsehaf Bet): 81-Book Canon, Messianic Prophecies, Church Fathers & today\'s readings.' },
         { id: 'geez_vocab', title: 'Ge\'ez Roots & Words', ethiopic: 'ቃላተ ግእዝ', description: 'Sacred Ge\'ez words, prefixes, suffixes, and meanings.' },
         { id: 'qidase_responses', title: 'Deacon & People', ethiopic: 'ተዋሥኦ ቅዳሴ', description: 'Call-and-response chants between the Priest, Deacon, and Congregation.' },
         { id: 'daily_prayers', title: 'Daily Prayers', ethiopic: 'ዘዘወትር ጸሎት', description: 'Lines and meanings from Daily Prayer, Our Father, and the Creed.' },
@@ -987,6 +992,646 @@
 
     // Static + Template Clue Bank (supplemented dynamically at runtime by live app datasets)
     const CURATED_JEOPARDY_CLUES = {
+        school_reading: [
+            {
+                id: 'sr_100_1', points: 100, minTier: 'hitsanat',
+                prompt: 'In the traditional House of Reading (ንባብ ቤት), how many vowel orders does each Ge\'ez Fidel consonant have (such as ሀ ሁ ሂ ሃ ሄ ህ ሆ)?',
+                answer: '7 vowel orders',
+                options: ['7 vowel orders', '5 vowel orders', '10 vowel orders', '12 vowel orders'],
+                insight: 'Every Ge\'ez Fidel row has 7 vowel orders: Ge\'ez, Ka\'ib, Salis, Rabi\', Hamis, Sadis, and Sabi\'.'
+            },
+            {
+                id: 'sr_100_2', points: 100, minTier: 'hitsanat',
+                prompt: 'What is the traditional name of the jumbled Ge\'ez letter chart (beginning አ ቡ ጊ ዳ) used after Ha-Hu to verify students truly recognize each letter?',
+                answer: 'Abugida (አቡጊዳ)',
+                options: ['Abugida (አቡጊዳ)', 'Zaima (ዜማ)', 'Qene (ቅኔ)', 'Bahre Hasab (ባሕረ ሐሳብ)'],
+                insight: 'Abugida takes its name from its opening stepped letters አ ቡ ጊ ዳ (a-bu-gi-da), verifying true character mastery.'
+            },
+            {
+                id: 'sr_100_3', points: 100, minTier: 'hitsanat',
+                prompt: 'Which foundational prayer do children in the House of Reading memorize first during Ye-Qal Timhirt (oral prayers)?',
+                answer: 'The Lord\'s Prayer (አቡነ ዘበሰማያት)',
+                options: ['The Lord\'s Prayer (አቡነ ዘበሰማያት)', 'The Anaphora of St. Basil', 'The Book of Enoch', 'The Fetha Negest'],
+                insight: 'Students learn daily oral prayers — beginning with Our Father and the Salutation of St. Gabriel — alongside the Fidel.'
+            },
+            {
+                id: 'sr_200_1', points: 200, minTier: 'hitsanat',
+                prompt: 'After mastering the Fidel and Abugida, which New Testament epistle is traditionally the very first scripture book practiced in Nebab Bet?',
+                answer: 'The First Epistle of St. John (መልእክተ ዮሐንስ)',
+                options: ['The First Epistle of St. John (መልእክተ ዮሐንስ)', 'The Epistle to the Hebrews', 'The Book of Revelation', 'The Epistle of St. Jude'],
+                insight: 'Fidel Hawarya — reading 1 John ("Ze-hallo imqedimu...") — bridges students from isolated letters to reading whole words.'
+            },
+            {
+                id: 'sr_200_2', points: 200, minTier: 'st_arsema',
+                prompt: 'In the traditional EOTC House of Reading, what is the culminating textbook whose mastery marks graduation from Nebab Bet?',
+                answer: 'The Psalter of David (መዝሙረ ዳዊት / Dawit)',
+                options: ['The Psalter of David (መዝሙረ ዳዊት / Dawit)', 'The Book of Deggua', 'The Synaxarium', 'The Commentary on Genesis'],
+                insight: 'Completing the 150 Psalms of David (Dawit) with Wudase Maryam and Songs of the Prophets was celebrated with a feast for the teacher.'
+            },
+            {
+                id: 'sr_200_3', points: 200, minTier: 'st_arsema',
+                prompt: 'What does the Ethiopic numeral "፯" represent, matching the 7 vowel orders of Ge\'ez and the 7 canonical hours of prayer?',
+                answer: '7',
+                options: ['7', '3', '12', '40'],
+                insight: 'In Ge\'ez numerals: ፩=1, ፪=2, ፫=3, ፬=4, ፭=5, ፮=6, ፯=7, ፰=8, ፱=9, ፲=10.'
+            },
+            {
+                id: 'sr_300_1', points: 300, minTier: 'st_arsema',
+                prompt: 'In traditional Nebab Bet instruction, what is "Qutir" (ቍጥር — counting/spelling) in the four stages of reading?',
+                answer: 'Pointing to and naming each individual Fidel letter one by one with a straw or stick',
+                options: [
+                    'Pointing to and naming each individual Fidel letter one by one with a straw or stick',
+                    'Composing improvised Ge\'ez poetry on a feast day',
+                    'Playing the kebero drum during Mahlet',
+                    'Translating Old Testament commentaries into Amharic'
+                ],
+                insight: 'The four classical Nebab Bet stages progress from Qutir (letter-by-letter), to Ge\'ez (syllabic chant), to Wurdnebab (word pauses), to Qum Nebab (fluent reading).'
+            },
+            {
+                id: 'sr_300_2', points: 300, minTier: 'st_arsema',
+                prompt: 'How many traditional classic Ge\'ez base consonants (from ሀ to ፐ, before Amharic palatalized extensions) form the core Ethiopic syllabary?',
+                answer: '26 base consonants',
+                options: ['26 base consonants', '18 base consonants', '40 base consonants', '12 base consonants'],
+                insight: 'Classical Ge\'ez uses 26 base consonants × 7 vowel orders (182 core Fidel), plus 7 Amharic extensions (ሸ ቸ ኘ ኸ ዠ ጀ ጨ) for 33 rows.'
+            },
+            {
+                id: 'sr_300_3', points: 300, minTier: 'st_arsema',
+                prompt: 'In the Yaredawi weekly reading schedule of the Psalter (Dawit), which day of the week is traditionally dedicated to the 15 Songs of the Prophets (መኃልየ ነቢያት)?',
+                answer: 'Sunday (እሑድ)',
+                options: ['Sunday (እሑድ)', 'Monday (ሰኑይ)', 'Wednesday (ረቡዕ)', 'Friday (ዓርብ)'],
+                insight: 'Mon–Sat cover Psalms 1–150 in 20–30 Psalm portions, while Sunday crowns the week with the Songs of the Prophets and Song of Songs.'
+            },
+            {
+                id: 'sr_400_1', points: 400, minTier: 'st_john',
+                prompt: 'In the four reading stages of Nebab Bet, what is "Wurdnebab" (ውርድ ንባብ) that comes right before fluent Qum Nebab?',
+                answer: 'Reading words aloud with deliberate pauses, accents, and clear word-boundary cadence',
+                options: [
+                    'Reading words aloud with deliberate pauses, accents, and clear word-boundary cadence',
+                    'Memorizing only the Arabic numerals',
+                    'Singing the Anaphora in Ezel mode',
+                    'Copying parchment manuscripts with red ink'
+                ],
+                insight: 'Wurdnebab trains the student to recognize Ge\'ez word boundaries, proper phrasing, and punctuation before moving to swift Qum Nebab.'
+            },
+            {
+                id: 'sr_400_2', points: 400, minTier: 'st_john',
+                prompt: 'Which Ethiopic numeral represents the 150 Psalms of David (before the extra Psalm 151)?',
+                answer: '፻፶',
+                options: ['፻፶', '፻፲', '፹፩', '፵'],
+                insight: '፻ = 100 and ፶ = 50, so ፻፶ = 150 (and ፻፶፩ = 151).'
+            },
+            {
+                id: 'sr_400_3', points: 400, minTier: 'st_john',
+                prompt: 'In Nebab Bet, what is the final fluent stage of reading called — where a student reads Ge\'ez scripture aloud accurately without hesitating?',
+                answer: 'Qum Nebab (ቁም ንባብ)',
+                options: ['Qum Nebab (ቁም ንባብ)', 'Qutir (ቍጥር)', 'Abugida (አቡጊዳ)', 'Mewas\'it (መዋሥእት)'],
+                insight: 'Qum Nebab ("standing/upright reading") is the mastery stage of Nebab Bet, preparing the student to read lessons cleanly in church.'
+            },
+            {
+                id: 'sr_500_1', points: 500, minTier: 'st_john',
+                prompt: 'In the 7 vowel orders of Ge\'ez Fidel, what is the traditional Ge\'ez name of the 6th order (such as ህ, ል, ም, ን — vowelless or short schwa)?',
+                answer: 'Sadis (ሳድስ)',
+                options: ['Sadis (ሳድስ)', 'Ka\'ib (ካዕብ)', 'Rabi\' (ራብዕ)', 'Sabi\' (ሳብዕ)'],
+                insight: 'The 7 orders are named from Ge\'ez ordinals: 1st Ge\'ez (ግእዝ), 2nd Ka\'ib (ካዕብ), 3rd Salis (ሣልስ), 4th Rabi\' (ራብዕ), 5th Hamis (ኃምስ), 6th Sadis (ሳድስ), 7th Sabi\' (ሳብዕ).'
+            },
+            {
+                id: 'sr_500_2', points: 500, minTier: 'st_john',
+                prompt: 'Before entering Zema Bet or Qedasse Bet, what Marian praise text appended to the Psalter (Dawit) do Nebab Bet students learn to read for each day of the week?',
+                answer: 'Wudase Maryam (ውዳሴ ማርያም — Praise of Mary)',
+                options: ['Wudase Maryam (ውዳሴ ማርያም — Praise of Mary)', 'Haymanote Abew', 'Fetha Negest', 'Kibre Negest'],
+                insight: 'Traditional Ge\'ez Psalters bind the 151 Psalms, the 15 Songs of the Prophets, Song of Songs, Wudase Maryam, and Anqetse Birhan together.'
+            },
+            {
+                id: 'sr_500_3', points: 500, minTier: 'st_john',
+                prompt: 'What does the 5th Ge\'ez vowel order "Hamis" (ኃምስ — e.g. ሄ, ሌ, ሜ, ቤ) sound like?',
+                answer: 'Long "é" (as in "hey" or "may")',
+                options: ['Long "é" (as in "hey" or "may")', 'Long "u" (as in "moon")', 'Long "o" (as in "go")', 'Long "ī" (as in "see")'],
+                insight: 'Hamis (5th order, often marked with a small lower loop like ቤ or ሌ) carries the long "é" vowel, as in ቤተ (béte = house of).'
+            }
+        ],
+
+        school_liturgy: [
+            {
+                id: 'sl_100_1', points: 100, minTier: 'hitsanat',
+                prompt: 'In the House of Liturgy (ቅዳሴ ቤት / Qedasse Bet), how many official Anaphoras (Eucharistic Prayers) are preserved in the Ethiopian Orthodox Tewahedo Church?',
+                answer: '14 Anaphoras',
+                options: ['14 Anaphoras', '4 Anaphoras', '7 Anaphoras', '24 Anaphoras'],
+                insight: 'The EOTC uniquely preserves 14 official Anaphoras — beginning with the Anaphora of the Apostles, Our Lord, and Our Lady Mary.'
+            },
+            {
+                id: 'sl_100_2', points: 100, minTier: 'hitsanat',
+                prompt: 'When the Priest blesses the congregation saying "ሰላም ለኵልክሙ" (Peace be unto you all), what does the congregation reply?',
+                answer: 'ምስለ መንፈስከ (And with your spirit)',
+                options: ['ምስለ መንፈስከ (And with your spirit)', 'ተንሥኡ ለጸሎት (Stand up for prayer)', 'ሃሌ ሉያ (Hallelujah)', 'ስግዱ ለእግዚአብሔር (Bow down)'],
+                insight: 'Drawn from 2 Timothy 4:22, "Misle menfeske" affirms the grace of the Holy Spirit resting upon the priest\'s ministry.'
+            },
+            {
+                id: 'sl_100_3', points: 100, minTier: 'hitsanat',
+                prompt: 'What is the name of the consecrated altar tablet inside the Holy of Holies (Meqdes) that makes an Ethiopian Orthodox church a sanctuary for Qidase?',
+                answer: 'Tabot (ታቦት)',
+                options: ['Tabot (ታቦት)', 'Sistrum (ጸናጽል)', 'Meqwamiya (መቋሚያ)', 'Kidan (ኪዳን)'],
+                insight: 'The Tabot (Ark/tablet of the covenant) sits on the Menbere Tabot inside the Holy of Holies and is essential for celebrating the Eucharist.'
+            },
+            {
+                id: 'sl_200_1', points: 200, minTier: 'st_arsema',
+                prompt: 'In the Order of the Liturgy, which four New Testament readings are proclaimed in sequence during the Liturgy of the Word?',
+                answer: 'Pauline Epistle, Universal Epistle, Acts of the Apostles, and the Holy Gospel',
+                options: [
+                    'Pauline Epistle, Universal Epistle, Acts of the Apostles, and the Holy Gospel',
+                    'Genesis, Exodus, Psalms, and Revelation',
+                    'Matthew, Mark, Luke, and John',
+                    'Proverbs, Isaiah, Daniel, and Acts'
+                ],
+                insight: 'Each Liturgy moves from St. Paul, to the Catholic/Universal Epistles, to Acts, then the chanted Misbak Psalm, culminating in the Holy Gospel.'
+            },
+            {
+                id: 'sl_200_2', points: 200, minTier: 'st_arsema',
+                prompt: 'What is the Ge\'ez name for the three-verse appointed Psalm chanted antiphonally right before the Holy Gospel?',
+                answer: 'Misbak (ምስባክ)',
+                options: ['Misbak (ምስባክ)', 'Mezgebe Qidase', 'Wazema (ዋዜማ)', 'Kidan (ኪዳን)'],
+                insight: 'Misbak (from ሰበከ, to proclaim) summarizes the spiritual theme of the day\'s feast or Sunday right before the Gospel procession.'
+            },
+            {
+                id: 'sl_200_3', points: 200, minTier: 'st_arsema',
+                prompt: 'During the Preparatory Service of Qidase, who is praised in the hymn "አንቲ ውእቱ መሶበ ወርቅ ንጹሕ" (You are the Pot of Pure Gold)?',
+                answer: 'The Holy Virgin Mary (Theotokos)',
+                options: ['The Holy Virgin Mary (Theotokos)', 'St. John the Baptist', 'Archangel St. Michael', 'King David'],
+                insight: 'Just as the golden pot in Exodus 16 held heavenly manna, the Virgin Mary bore Christ, the Living Bread from heaven (John 6).'
+            },
+            {
+                id: 'sl_300_1', points: 300, minTier: 'st_arsema',
+                prompt: 'In the traditional church school system, which two liturgical roles specifically study in Qedasse Bet to conduct the Eucharistic service?',
+                answer: 'Deacons and Priests (learning both the Deacon\'s responses and the Priest\'s Anaphoras)',
+                options: [
+                    'Deacons and Priests (learning both the Deacon\'s responses and the Priest\'s Anaphoras)',
+                    'Only monastic scribes copying manuscripts',
+                    'Only secular village elders',
+                    'Only Qene poets improvising at banquets'
+                ],
+                insight: 'Qedasse Bet trains future deacons and priests in the Order of the Liturgy (Ser\'ate Qidase), the 14 Anaphoras, and the Sa\'atat (Book of Hours).'
+            },
+            {
+                id: 'sl_300_2', points: 300, minTier: 'st_arsema',
+                prompt: 'How many times do the clergy and congregation solemnly chant "እግዚኦ መሐረነ ክርስቶስ" (O Lord Christ, have compassion upon us) during the Prayer of Penitence?',
+                answer: '41 times (12 + 12 + 12 + 5)',
+                options: ['41 times (12 + 12 + 12 + 5)', '7 times', '3 times', '100 times'],
+                insight: 'The 41 chants recall the scourging and passion our Savior endured for our salvation before we approach Holy Communion.'
+            },
+            {
+                id: 'sl_300_3', points: 300, minTier: 'st_arsema',
+                prompt: 'Why does the Deacon cry out "አርኅዉ ኆኃተ መኳንንት" / "ተአምኁ በበይናቲክሙ በአምኃ ቅድሳት" right after the Creed?',
+                answer: 'To call the faithful to greet one another with a holy kiss of peace and reconciliation before the Anaphora',
+                options: [
+                    'To call the faithful to greet one another with a holy kiss of peace and reconciliation before the Anaphora',
+                    'To signal the end of Communion and dismissal',
+                    'To introduce the Pauline Epistle',
+                    'To begin Matins at midnight'
+                ],
+                insight: 'Following Matthew 5:23–24 and Romans 16:16, we reconcile with one another in peace before lifting up our hearts to the Altar.'
+            },
+            {
+                id: 'sl_400_1', points: 400, minTier: 'st_john',
+                prompt: 'What is the Ge\'ez name of the golden censer carried by the Priest during the Liturgy, symbolizing the Virgin Mary bearing Christ the Coal of Fire?',
+                answer: 'Ma\'itent (ማዕጠንት)',
+                options: ['Ma\'itent (ማዕጠንት)', 'Mesobe Werq (መሶበ ወርቅ)', 'Erf Mesqel (ዕርፈ መስቀል)', 'Tselote Kidan'],
+                insight: 'In Revelation 8:3–5 and the hymn "Antī w\'itu Ma\'itent ze-werq", the censer represents St. Mary and the glowing coal represents Christ.'
+            },
+            {
+                id: 'sl_400_2', points: 400, minTier: 'st_john',
+                prompt: 'Which liturgical prayer service — prayed at Midnight, Morning, and Afternoon — precedes the Order of the Liturgy in the morning?',
+                answer: 'Kidan (ጸሎተ ኪዳን — Prayer of the Covenant)',
+                options: ['Kidan (ጸሎተ ኪዳን — Prayer of the Covenant)', 'Teklil (ተክሊል — Crowning)', 'Fet\'hat (ፍትሐት — Absolution of the Departed)', 'Mewas\'it'],
+                insight: 'Tselote Kidan ("Prayer of the Covenant") is drawn from the Testament of Our Lord (Mets\'hafe Kidan) and frames the sanctuary before Qidase.'
+            },
+            {
+                id: 'sl_400_3', points: 400, minTier: 'st_john',
+                prompt: 'Which Anaphora is traditionally celebrated on the Feasts of the Virgin Mary (such as the 21st of every Ethiopian month)?',
+                answer: 'The Anaphora of Our Lady Mary (ቅዳሴ ማርያም — by Abba Heryaqos of Behnesa)',
+                options: [
+                    'The Anaphora of Our Lady Mary (ቅዳሴ ማርያም — by Abba Heryaqos of Behnesa)',
+                    'The Anaphora of St. John Chrysostom',
+                    'The Anaphora of St. Dioscorus',
+                    'The Anaphora of St. Epiphanius'
+                ],
+                insight: 'Composed by Abba Heryaqos, Bishop of Behnesa, the Anaphora of Mary is cherished throughout Ethiopia on Marian feasts.'
+            },
+            {
+                id: 'sl_500_1', points: 500, minTier: 'st_john',
+                prompt: 'What are the three concentric sections of a traditional round Ethiopian Orthodox church (from outermost to innermost)?',
+                answer: 'Qene Mahlet (Choir), Qeddist (Nave/Communion Hall), and Meqdes (Holy of Holies)',
+                options: [
+                    'Qene Mahlet (Choir), Qeddist (Nave/Communion Hall), and Meqdes (Holy of Holies)',
+                    'Nebab Bet, Zema Bet, and Qene Bet',
+                    'Matins, Vespers, and Sa\'atat',
+                    'Atrium, Baptistery, and Bell Tower'
+                ],
+                insight: 'Modeled on Solomon\'s Temple, the Debteras chant in the outer Qene Mahlet, the faithful receive Communion in the Qeddist, and the Tabot rests in the Meqdes.'
+            },
+            {
+                id: 'sl_500_2', points: 500, minTier: 'st_john',
+                prompt: 'What does the liturgical term "Epiclesis" (invocation of the Holy Spirit during the Anaphora) accomplish?',
+                answer: 'The Priest invokes the Holy Spirit to descend and change the bread and wine into the true Body and Blood of Christ',
+                options: [
+                    'The Priest invokes the Holy Spirit to descend and change the bread and wine into the true Body and Blood of Christ',
+                    'The Deacon dismisses the catechumens before the Creed',
+                    'The Priest washes his hands before the Gospel',
+                    'The choir begins the Midnight Se\'atat'
+                ],
+                insight: 'During the Epiclesis, the whole assembly bows in awe as the Holy Spirit consecrates the Holy Mysteries.'
+            },
+            {
+                id: 'sl_500_3', points: 500, minTier: 'st_john',
+                prompt: 'What is the Ge\'ez name for the sacred Eucharistic spoon used to administer the Precious Blood of Christ during Holy Communion?',
+                answer: 'Irfe Mesqel (ዕርፈ መስቀል)',
+                options: ['Irfe Mesqel (ዕርፈ መስቀል)', 'Ts\'wa (ጽዋ)', 'Awd (ዓውድ)', 'Ma\'itent (ማዕጠንት)'],
+                insight: 'Irfe Mesqel ("spoon of the cross") symbolizes the tongs with which the Seraph took the live coal from the altar to touch Isaiah\'s lips (Isa. 6:6).'
+            }
+        ],
+
+        school_chant: [
+            {
+                id: 'sc_100_1', points: 100, minTier: 'hitsanat',
+                prompt: 'Which 6th-century Aksumite saint composed the sacred chant system (Zema) and musical notation of the Ethiopian Orthodox Church?',
+                answer: 'St. Yared (ቅዱስ ያሬድ)',
+                options: ['St. Yared (ቅዱስ ያሬድ)', 'St. Frumentius (Abba Salama)', 'Abba Giyorgis of Gascha', 'St. Tekle Haymanot'],
+                insight: 'Born in Aksum around 505 AD, St. Yared received heavenly inspiration of the three liturgical chant modes and authored the Deggua.'
+            },
+            {
+                id: 'sc_100_2', points: 100, minTier: 'hitsanat',
+                prompt: 'What are the three sacred chanting modes (Zema) established by St. Yared in honor of the Holy Trinity?',
+                answer: 'Ge\'ez (ግእዝ), Ezel (ዕዝል), and Araray (አራራይ)',
+                options: [
+                    'Ge\'ez (ግእዝ), Ezel (ዕዝል), and Araray (አራራይ)',
+                    'Matins, Vespers, and Compline',
+                    'Beluy, Haddis, and Liqawent',
+                    'Qutir, Wurdnebab, and Qum Nebab'
+                ],
+                insight: 'Ge\'ez is the plain/strong mode (ordinary days), Ezel is deep and solemn (fasts & vigils), and Araray is tender and joyful (great feasts).'
+            },
+            {
+                id: 'sc_100_3', points: 100, minTier: 'hitsanat',
+                prompt: 'Which three liturgical instruments accompany the Debteras during Aquaquam (sacred liturgical movement and praise)?',
+                answer: 'Kebero (drum), Tsenatsil (sistrum), and Meqwamiya (prayer staff)',
+                options: [
+                    'Kebero (drum), Tsenatsil (sistrum), and Meqwamiya (prayer staff)',
+                    'Organ, Trumpet, and Cymbals',
+                    'Krar, Masinko, and Washint',
+                    'Harp, Flute, and Bell'
+                ],
+                insight: 'In Aquaquam, the prayer staff (Meqwamiya), rattling sistrum (Tsenatsil), and double-headed drum (Kebero) embody Psalm 150.'
+            },
+            {
+                id: 'sc_200_1', points: 200, minTier: 'st_arsema',
+                prompt: 'Which monumental hymnbook of St. Yared contains the chants for the entire Ethiopian liturgical year?',
+                answer: 'The Deggua (ድጓ)',
+                options: ['The Deggua (ድጓ)', 'The Fetha Negest', 'The Synaxarium (ስንክሳር)', 'The Book of Enoch'],
+                insight: 'The Deggua spans the whole liturgical year (Yohannes, Astemhiro, and Fasilidas/Easter) and takes years of study in Zema Bet.'
+            },
+            {
+                id: 'sc_200_2', points: 200, minTier: 'st_arsema',
+                prompt: 'Which of St. Yared\'s three chant modes is traditionally associated with solemn seasons, Great Lent, and vigils?',
+                answer: 'Ezel (ዕዝል)',
+                options: ['Ezel (ዕዝል)', 'Araray (አራራይ)', 'Ge\'ez (ግእዝ)', 'Qene (ቅኔ)'],
+                insight: 'Ezel (often rubricated in red in Debre Abay chant books) has a stately, slow, and deeply contemplative melody suited to fasts.'
+            },
+            {
+                id: 'sc_200_3', points: 200, minTier: 'st_arsema',
+                prompt: 'What is the name of the branch of Zema Bet that teaches rhythmic liturgical choreography, swaying with the Meqwamiya, Tsenatsil, and Kebero?',
+                answer: 'Aquaquam (አቋቋም)',
+                options: ['Aquaquam (አቋቋም)', 'Nebab Bet (ንባብ ቤት)', 'Bahre Hasab (ባሕረ ሐሳብ)', 'Abugida (አቡጊዳ)'],
+                insight: 'Aquaquam literally means "standing/posture" — uniting St. Yared\'s chants with sacred rhythm and symbolic gestures of Christ\'s Passion.'
+            },
+            {
+                id: 'sc_300_1', points: 300, minTier: 'st_arsema',
+                prompt: 'Which special section of St. Yared\'s hymnody is chanted exclusively during the 55 days of Great Lent (Abiy Tsom)?',
+                answer: 'Tsome Deggua (ጾመ ድጓ)',
+                options: ['Tsome Deggua (ጾመ ድጓ)', 'Zimare (ዝማሬ)', 'Mewas\'it (መዋሥእት)', 'Anqetse Birhan'],
+                insight: 'Tsome Deggua provides the distinctive Lenten hymns for every Sunday of Great Lent, from Zewerede through Hosanna.'
+            },
+            {
+                id: 'sc_300_2', points: 300, minTier: 'st_arsema',
+                prompt: 'In Ethiopian Orthodox Zaima musical notation, what are the 10 vocal inflection signs (like ᎐ Yizet, ᎑ Deret, ᎓ Difat, ᎙ Qurt) collectively called?',
+                answer: 'Ye-Fidel Qirts (የፊደል ቅርጽ)',
+                options: ['Ye-Fidel Qirts (የፊደል ቅርጽ)', 'Sem-enna Worq (ሰምና ወርቅ)', 'Fidel Hawarya', 'Ser\'ate Qidase'],
+                insight: 'Ye-Fidel Qirts ("shapes/curves") mark vocal rises, dips, holds, vibrato, and crisp stops above Ge\'ez syllables, alongside Milikit letter cues.'
+            },
+            {
+                id: 'sc_300_3', points: 300, minTier: 'st_arsema',
+                prompt: 'In the life of St. Yared, what humble creature taught the discouraged young student perseverance when he watched it climb a tree seven times?',
+                answer: 'A caterpillar (worm) climbing a tree trunk',
+                options: ['A caterpillar (worm) climbing a tree trunk', 'An eagle soaring over Aksum', 'A lion guarding a cave', 'A dove carrying an olive branch'],
+                insight: 'Watching the little caterpillar fall six times and finally reach the fruit on its seventh attempt inspired Yared to return to his teacher and master all scripture and chant.'
+            },
+            {
+                id: 'sc_400_1', points: 400, minTier: 'st_john',
+                prompt: 'Which of St. Yared\'s five major books of Zema is specifically chanted after the Eucharistic Qidase (post-Communion thanksgiving)?',
+                answer: 'Zimare (ዝማሬ)',
+                options: ['Zimare (ዝማሬ)', 'Mewas\'it (መዋሥእት)', 'Me\'eraf (ምዕራፍ)', 'Tsome Deggua'],
+                insight: 'Zimare celebrates the Eucharist right after Qidase; Mewas\'it is chanted for funerals and commemorations of the departed.'
+            },
+            {
+                id: 'sc_400_2', points: 400, minTier: 'st_john',
+                prompt: 'In Zaima notation, what is the role of "Milikit" (ምልክት — small Ge\'ez letter abbreviations placed above the text)?',
+                answer: 'They point to a memorized reference melody (phrase cue) from the Deggua to apply to that word',
+                options: [
+                    'They point to a memorized reference melody (phrase cue) from the Deggua to apply to that word',
+                    'They indicate which priest should read the Gospel',
+                    'They mark chapter numbers in the Bible',
+                    'They translate Ge\'ez words into Amharic'
+                ],
+                insight: 'St. Yared\'s notation pairs Milikit (abbreviated melodic reference cues from known hymns) with Qirts (pitch/articulation curves).'
+            },
+            {
+                id: 'sc_400_3', points: 400, minTier: 'st_john',
+                prompt: 'Which book of Zema Bet compiles the common antiphons, Wudase Maryam chants, and structure for weekly and festal night offices (Mahlet)?',
+                answer: 'Me\'eraf (ምዕራፍ)',
+                options: ['Me\'eraf (ምዕራፍ)', 'Fetha Negest', 'Kibre Negest', 'Wuddase Amlak'],
+                insight: 'Me\'eraf ("chapter/resting place") is typically the foundational chant book students study in Zema Bet alongside the Deggua.'
+            },
+            {
+                id: 'sc_500_1', points: 500, minTier: 'st_john',
+                prompt: 'In Ye-Fidel Qirts notation, what does the sign "Qurt" (ቍርጥ — ᎙) direct the chanter\'s voice to do?',
+                answer: 'End the note with a crisp, decisive cut/stop',
+                options: [
+                    'End the note with a crisp, decisive cut/stop',
+                    'Hold a long trembling vibrato across four syllables',
+                    'Glide slowly upward by an octave',
+                    'Whisper the phrase inaudibly'
+                ],
+                insight: 'Qurt ("cut/decisive") signals an abrupt, clear ending, contrasting with Hidet (ሂደት — sustained forward glide) and Rikrik (ርክርክ — rapid vibrato).'
+            },
+            {
+                id: 'sc_500_2', points: 500, minTier: 'st_john',
+                prompt: 'In Ethiopian Orthodox Zema history, which 16th-century masters under Emperor Gelawdewos systematically codified the written Milikit notation across the Deggua?',
+                answer: 'Azaj Gera and Azaj Raguel',
+                options: ['Azaj Gera and Azaj Raguel', 'St. Frumentius and St. Athanasius', 'Abba Tekle Haymanot and Abba Ewostatewos', 'King Lalibela and King Ezana'],
+                insight: 'Azaj Gera and Azaj Raguel preserved St. Yared\'s oral melodies by systematically inscribing Milikit cues across manuscripts after the 16th-century devastations.'
+            },
+            {
+                id: 'sc_500_3', points: 500, minTier: 'st_john',
+                prompt: 'Which two historic Gondar and Gojjam centers are especially famed as great rival/complementary traditions of Aquaquam and Deggua chant?',
+                answer: 'Betlehem (Gayint) and Gondar (e.g., Ba\'ata / Qusquam)',
+                options: [
+                    'Betlehem (Gayint) and Gondar (e.g., Ba\'ata / Qusquam)',
+                    'Alexandria and Antioch',
+                    'Jerusalem and Mount Sinai',
+                    'Harar and Dire Dawa'
+                ],
+                insight: 'Betlehem in South Gondar preserves the celebrated "Betlehem Deggua" standard, while Gondar\'s royal churches perfected classical Aquaquam.'
+            }
+        ],
+
+        school_poetry: [
+            {
+                id: 'sp_100_1', points: 100, minTier: 'hitsanat',
+                prompt: 'In the House of Poetry (ቅኔ ቤት / Qene Bet), what is the famous Ethiopian literary principle of double meaning — an outer surface meaning hiding a deeper spiritual truth?',
+                answer: 'Sem-enna Worq (ሰምና ወርቅ — Wax and Gold)',
+                options: ['Sem-enna Worq (ሰምና ወርቅ — Wax and Gold)', 'Ha-Hu (ሀ ሁ)', 'Kidan (ኪዳን)', 'Tabot (ታቦት)'],
+                insight: 'Just as a goldsmith melts away the outer wax mold to reveal the precious gold inside, Qene hides a rich theological "gold" beneath its surface "wax".'
+            },
+            {
+                id: 'sp_100_2', points: 100, minTier: 'hitsanat',
+                prompt: 'In which sacred language are traditional Ethiopian Orthodox Qene poems composed and chanted in church?',
+                answer: 'Ge\'ez (ግእዝ)',
+                options: ['Ge\'ez (ግእዝ)', 'Greek', 'Coptic', 'Latin'],
+                insight: 'Qene Bet is where students truly master Ge\'ez grammar (Sewasiw), syntax, and poetic composition so they can compose fresh hymns spontaneously.'
+            },
+            {
+                id: 'sp_100_3', points: 100, minTier: 'hitsanat',
+                prompt: 'In Sem-enna Worq (Wax & Gold) poetry, what does the "Gold" (ወርቅ / Worq) symbolize?',
+                answer: 'The hidden, deeper spiritual or theological meaning of the poem',
+                options: [
+                    'The hidden, deeper spiritual or theological meaning of the poem',
+                    'The literal surface story',
+                    'The ink color used on parchment',
+                    'The length of the poem in pages'
+                ],
+                insight: 'The Wax (ሰም) is the apparent, literal meaning; the Gold (ወርቅ) is the deeper mystery of Christ, the saints, or wisdom hidden within.'
+            },
+            {
+                id: 'sp_200_1', points: 200, minTier: 'st_arsema',
+                prompt: 'According to Haile Gebriel Dagne\'s study of Qene Bet, what is the shortest, 2-line Qene form that every beginner composes first?',
+                answer: 'Gubae Qana (ጉባኤ ቃና — "Assembly of Cana")',
+                options: ['Gubae Qana (ጉባኤ ቃና — "Assembly of Cana")', 'Mewadis (መወድስ)', 'Etane Moger (ዕጣነ ሞገር)', 'Sellase (ሥላሴ)'],
+                insight: 'Gubae Qana is a crisp two-line epigram; once a student masters Gubae Qana, they progress to Ze\'amlakiye, Mibezhu, Wazema, Sellase, and Mewadis.'
+            },
+            {
+                id: 'sp_200_2', points: 200, minTier: 'st_arsema',
+                prompt: 'In Qene Bet, what is the traditional Ge\'ez term for grammar and verb-conjugation study (literally "ladders")?',
+                answer: 'Sewasiw (ሰዋስው)',
+                options: ['Sewasiw (ሰዋስው)', 'Deggua (ድጓ)', 'Misbak (ምስባክ)', 'Nebab (ንባብ)'],
+                insight: 'Sewasiw ("ladders") teaches Ge\'ez verb roots (ግስ / Gis), prefixes, suffixes, and syntax — the climbing rungs toward composing Qene.'
+            },
+            {
+                id: 'sp_200_3', points: 200, minTier: 'st_arsema',
+                prompt: 'How do students in a traditional Qene Bet compose their daily poems?',
+                answer: 'Orally in quiet meditation outdoors (often at dusk), without writing them down, before reciting them to the master',
+                options: [
+                    'Orally in quiet meditation outdoors (often at dusk), without writing them down, before reciting them to the master',
+                    'By typing them on printed worksheets',
+                    'By copying poems word-for-word from the previous year',
+                    'Only during a written annual exam'
+                ],
+                insight: 'Each student goes apart to meditate and craft an original oral Ge\'ez Qene in memory, then presents it to the Merigeta for critique.'
+            },
+            {
+                id: 'sp_300_1', points: 300, minTier: 'st_arsema',
+                prompt: 'In Ge\'ez grammar (Sewasiw), what is the term "Gis" (ግስ) that Qene students conjugate extensively?',
+                answer: 'A Ge\'ez verb root and its conjugation patterns',
+                options: [
+                    'A Ge\'ez verb root and its conjugation patterns',
+                    'A brass sanctuary bell',
+                    'A type of fasting calendar',
+                    'A woven Hareg border'
+                ],
+                insight: 'Gis (like ቀደሰ "to sanctify" or ሰብሐ "to praise") forms the backbone of Ge\'ez morphology and enables double-meaning wordplay in Qene.'
+            },
+            {
+                id: 'sp_300_2', points: 300, minTier: 'st_arsema',
+                prompt: 'Which celebrated Qene form consists of 5 lines and is chanted especially during the eve (vigil) of a feast?',
+                answer: 'Wazema (ዋዜማ)',
+                options: ['Wazema (ዋዜማ)', 'Gubae Qana (ጉባኤ ቃና)', 'Kibrye\'iti (ክብር ይእቲ)', 'Mewadis (መወድስ)'],
+                insight: 'Wazema (5 lines) is chanted at evening vigils before major feasts, bridging the poetic art of Qene Bet directly into Zema worship.'
+            },
+            {
+                id: 'sp_300_3', points: 300, minTier: 'st_arsema',
+                prompt: 'Which famous 6-line Qene form is named in honor of the Holy Trinity?',
+                answer: 'Sellase (ሥላሴ)',
+                options: ['Sellase (ሥላሴ)', 'Ze\'amlakiye (ዘአምላኪየ)', 'Gubae Qana (ጉባኤ ቃና)', 'Zeyize (ዘይእዜ)'],
+                insight: 'Sellase (6 lines) follows Wazema in the classical Qene Bet curriculum and is sung in praise of the Holy Trinity.'
+            },
+            {
+                id: 'sp_400_1', points: 400, minTier: 'st_john',
+                prompt: 'Which major 8-line Qene form is prized as the grand climax of poetic composition in Qene Bet?',
+                answer: 'Mewadis (መወድስ)',
+                options: ['Mewadis (መወድስ)', 'Gubae Qana (ጉባኤ ቃና)', 'Ze\'amlakiye (ዘአምላኪየ)', 'Mibezhu (ሚበዝኁ)'],
+                insight: 'Mewadis ("praise/encomium", 8 lines) requires intricate rhyme, cadence, biblical typology, and layered Wax-and-Gold theology.'
+            },
+            {
+                id: 'sp_400_2', points: 400, minTier: 'st_john',
+                prompt: 'Which 3-line Qene form takes its name from Psalm 3 ("Lord, how they have increased..." — ሚበዝኁ)?',
+                answer: 'Mibezhu (ሚበዝኁ)',
+                options: ['Mibezhu (ሚበዝኁ)', 'Sellase (ሥላሴ)', 'Wazema (ዋዜማ)', 'Mewadis (መወድስ)'],
+                insight: 'Both Ze\'amlakiye (3 lines) and Mibezhu (3 lines) train students to expand beyond 2-line Gubae Qana into richer theological parallels.'
+            },
+            {
+                id: 'sp_400_3', points: 400, minTier: 'st_john',
+                prompt: 'Which Qene composition — ranging from 7 to 11 lines — is chanted during the offering of incense (literally "burning incense")?',
+                answer: 'Etane Moger (ዕጣነ ሞገር)',
+                options: ['Etane Moger (ዕጣነ ሞገር)', 'Gubae Qana (ጉባኤ ቃና)', 'Kibrye\'iti (ክብር ይእቲ)', 'Ze\'amlakiye (ዘአምላኪየ)'],
+                insight: 'Etane Moger ("incense of the censer") accompanies the solemn censing of the sanctuary with rich typology linking Old and New Testaments.'
+            },
+            {
+                id: 'sp_500_1', points: 500, minTier: 'st_john',
+                prompt: 'Which two historic Ethiopian regions — especially Gojjam (Wadela / Gonj / Washera) and Gondar — became the premier centers of Qene schools?',
+                answer: 'Gojjam (Washera / Gonj) and Wadela / Gondar',
+                options: [
+                    'Gojjam (Washera / Gonj) and Wadela / Gondar',
+                    'Axum and Adulis only',
+                    'Alexandria and Cairo',
+                    'Lalibela and Harar only'
+                ],
+                insight: 'Washera, Gonj, and Wadela became famed Qene styles, each recognized for its distinct melodic cadence and grammatical subtlety.'
+            },
+            {
+                id: 'sp_500_2', points: 500, minTier: 'st_john',
+                prompt: 'What is the Ge\'ez name for the "pivotal word" in a Wax-and-Gold Qene that carries both the literal and hidden meanings simultaneously?',
+                answer: 'Hibre Qal (ኅብረ ቃል — "union of words")',
+                options: ['Hibre Qal (ኅብረ ቃል — "union of words")', 'Milikit (ምልክት)', 'Qum Nebab (ቁም ንባብ)', 'Bahre Hasab (ባሕረ ሐሳብ)'],
+                insight: 'Through Hibre Qal — splitting, re-grouping, or punning on a Ge\'ez phrase — the poet unlocks a second biblical meaning inside the exact same sounds.'
+            },
+            {
+                id: 'sp_500_3', points: 500, minTier: 'st_john',
+                prompt: 'In Haile Gebriel Dagne\'s outline of the traditional Qene curriculum, which 4-line poem praises the glory of the feast ("Glorious is she...")?',
+                answer: 'Kibrye\'iti (ክብር ይእቲ)',
+                options: ['Kibrye\'iti (ክብር ይእቲ)', 'Mewadis (መወድስ)', 'Gubae Qana (ጉባኤ ቃና)', 'Wazema (ዋዜማ)'],
+                insight: 'Kibrye\'iti ("glorious is she", 4 lines) and Zeyize (5–6 lines) round out the classical repertoire of liturgical Qene meters.'
+            }
+        ],
+
+        school_books: [
+            {
+                id: 'sb_100_1', points: 100, minTier: 'hitsanat',
+                prompt: 'How many books make up the complete Biblical Canon of the Ethiopian Orthodox Tewahedo Church (46 Old Testament + 35 New Testament)?',
+                answer: '81 books (ሰማንያ ወአሐዱ)',
+                options: ['81 books (ሰማንያ ወአሐዱ)', '66 books', '73 books', '50 books'],
+                insight: 'The EOTC preserves the 81-book canon (46 Beluy / Old Testament + 35 Haddis / New Testament), including Enoch and Jubilees.'
+            },
+            {
+                id: 'sb_100_2', points: 100, minTier: 'hitsanat',
+                prompt: 'What is the highest school of the traditional EOTC educational system, dedicated to deep Scripture and Patristic commentary?',
+                answer: 'Metsehaf Bet (መጽሐፍ ቤት — House of Books)',
+                options: ['Metsehaf Bet (መጽሐፍ ቤት — House of Books)', 'Nebab Bet (ንባብ ቤት)', 'Zema Bet (ዜማ ቤት)', 'Qene Bet (ቅኔ ቤት)'],
+                insight: 'Metsehaf Bet ("House of Books") is the postgraduate pinnacle of EOTC scholarship, where students study the Andemta commentary tradition.'
+            },
+            {
+                id: 'sb_100_3', points: 100, minTier: 'hitsanat',
+                prompt: 'Which Old Testament prophet foretold, "Behold, the virgin shall conceive and bear a Son, and shall call His name Immanuel" (Isa. 7:14)?',
+                answer: 'Prophet Isaiah',
+                options: ['Prophet Isaiah', 'Prophet Micah', 'Prophet Jonah', 'Prophet Amos'],
+                insight: 'Isaiah 7:14 is celebrated throughout the Fast of the Prophets and the Nativity as the clearest prophecy of the Virgin Birth.'
+            },
+            {
+                id: 'sb_200_1', points: 200, minTier: 'st_arsema',
+                prompt: 'What are the four classical branches (Guba\'eyat) studied in Metsehaf Bet (the House of Books)?',
+                answer: 'Beluy (Old Testament), Haddis (New Testament), Liqawent (Church Fathers), and Menekosat (Monastic Fathers)',
+                options: [
+                    'Beluy (Old Testament), Haddis (New Testament), Liqawent (Church Fathers), and Menekosat (Monastic Fathers)',
+                    'Matthew, Mark, Luke, and John',
+                    'Ge\'ez, Ezel, Araray, and Aquaquam',
+                    'Qutir, Ge\'ez, Wurdnebab, and Qum Nebab'
+                ],
+                insight: 'A scholar who masters all four branches of Metsehaf Bet earns the revered title "Arat Ayna" (አራት ዓይና — "Four-Eyed Scholar").'
+            },
+            {
+                id: 'sb_200_2', points: 200, minTier: 'st_arsema',
+                prompt: 'What is the Ethiopian Orthodox commentary method called — known by the Amharic word meaning "and one [interpretation]..."?',
+                answer: 'Andemta (አንድምታ)',
+                options: ['Andemta (አንድምታ)', 'Abugida (አቡጊዳ)', 'Zaima (ዜማ)', 'Kidan (ኪዳን)'],
+                insight: 'Andemta ("and one...") weaves literal, historical, typological, and spiritual interpretations from the Fathers side by side.'
+            },
+            {
+                id: 'sb_200_3', points: 200, minTier: 'st_arsema',
+                prompt: 'Which prophet foretold that the Ruler of Israel would be born in little Bethlehem Ephrathah (Micah 5:2)?',
+                answer: 'Prophet Micah',
+                options: ['Prophet Micah', 'Prophet Ezekiel', 'Prophet Daniel', 'Prophet Zechariah'],
+                insight: 'In Matthew 2:5–6, the chief priests and scribes cited Micah 5:2 to King Herod to identify Bethlehem as the Messiah\'s birthplace.'
+            },
+            {
+                id: 'sb_300_1', points: 300, minTier: 'st_arsema',
+                prompt: 'What is the name of the great Ethiopian Patristic anthology ("Faith of the Fathers") studied in the Liqawent branch of Metsehaf Bet?',
+                answer: 'Haymanote Abew (ሃይማኖተ አበው)',
+                options: ['Haymanote Abew (ሃይማኖተ አበው)', 'Wudase Maryam', 'Tsome Deggua', 'Synaxarium'],
+                insight: 'Haymanote Abew collects doctrinal treatises of Sts. Athanasius, Cyril, Basil, Gregory, John Chrysostom, and Severus on the Trinity and Incarnation.'
+            },
+            {
+                id: 'sb_300_2', points: 300, minTier: 'st_arsema',
+                prompt: 'In Metsehaf Bet, what does the specialized discipline "Bahre Hasab" (ባሕረ ሐሳብ — "Sea of Computations") teach scholars to calculate?',
+                answer: 'The Ethiopian ecclesiastical calendar, movable fasts (like Nineveh & Great Lent), and Pascha/Easter dates',
+                options: [
+                    'The Ethiopian ecclesiastical calendar, movable fasts (like Nineveh & Great Lent), and Pascha/Easter dates',
+                    'The melodies of St. Yared\'s Deggua',
+                    'The 7 vowel orders of Ge\'ez Fidel',
+                    'The architecture of church domes'
+                ],
+                insight: 'Attributed to St. Demetrius of Alexandria, Bahre Hasab calculates Wenber, Abekte, Metqi, and Mebaja Hamer to set every movable feast.'
+            },
+            {
+                id: 'sb_300_3', points: 300, minTier: 'st_arsema',
+                prompt: 'Which famous Church Father — honored in Ethiopian commentary as "Afe-Werq" (Golden-Mouthed) — authored the classic homilies on Hebrews and the Epistles studied in Liqawent?',
+                answer: 'St. John Chrysostom (ቅዱስ ዮሐንስ አፈወርቅ)',
+                options: ['St. John Chrysostom (ቅዱስ ዮሐንስ አፈወርቅ)', 'St. Irenaeus of Lyons', 'St. Ephraim the Syrian', 'St. Anthony the Great'],
+                insight: 'St. John Chrysostom ("Afe-Werq") is one of the primary pillars of the Liqawent branch in Metsehaf Bet, alongside St. Cyril of Alexandria.'
+            },
+            {
+                id: 'sb_400_1', points: 400, minTier: 'st_john',
+                prompt: 'What is the honored traditional title given to a rare Metsehaf Bet master who completes all four commentary branches (Beluy, Haddis, Liqawent, and Menekosat)?',
+                answer: 'Arat Ayna (አራት ዓይና — "Four-Eyed Scholar")',
+                options: ['Arat Ayna (አራት ዓይና — "Four-Eyed Scholar")', 'Merigeta', 'Liqe Diyaqon', 'Debtera'],
+                insight: 'Completing even one branch of Metsehaf Bet takes many years; mastering all four earned the supreme title Arat Ayna.'
+            },
+            {
+                id: 'sb_400_2', points: 400, minTier: 'st_john',
+                prompt: 'Which three monastic classics form the core of the "Menekosat" (Monastic Literature) branch of Metsehaf Bet?',
+                answer: 'Mar Yishaq (St. Isaac the Syrian), Filiksiyus (Philoxenus), and Aregawi Menfesawi (John of Dalyatha)',
+                options: [
+                    'Mar Yishaq (St. Isaac the Syrian), Filiksiyus (Philoxenus), and Aregawi Menfesawi (John of Dalyatha)',
+                    'Genesis, Exodus, and Leviticus',
+                    'Deggua, Zimare, and Mewas\'it',
+                    'Gubae Qana, Wazema, and Mewadis'
+                ],
+                insight: 'These three Syriac-origin ascetic masters guide monks and scholars in humility, watchfulness, and pure prayer of the heart.'
+            },
+            {
+                id: 'sb_400_3', points: 400, minTier: 'st_john',
+                prompt: 'Which legal and canonical compilation — literally "Law of the Kings" — is studied within the Liqawent branch of Metsehaf Bet?',
+                answer: 'Fetha Negest (ፍትሐ ነገሥት)',
+                options: ['Fetha Negest (ፍትሐ ነገሥት)', 'Kibre Negest (ክብረ ነገሥት)', 'Mets\'hafe Senksar (ስንክሳር)', 'Mets\'hafe Gitsawe (ግጻዌ)'],
+                insight: 'Fetha Negest contains two major halves: ecclesiastical canon law (worship, sacraments, clergy) and civil/ethical law.'
+            },
+            {
+                id: 'sb_500_1', points: 500, minTier: 'st_john',
+                prompt: 'Which early Church Father wrote "Demonstration of the Apostolic Preaching", tracing Old Testament prophecies step by step to Christ\'s Incarnation and Resurrection?',
+                answer: 'St. Irenaeus of Lyons',
+                options: ['St. Irenaeus of Lyons', 'St. John of Damascus', 'St. Gregory Palamas', 'St. Bede'],
+                insight: 'St. Irenaeus (2nd century) demonstrated how Moses, David, Isaiah, Micah, and Daniel all proclaimed the coming of Christ.'
+            },
+            {
+                id: 'sb_500_2', points: 500, minTier: 'st_john',
+                prompt: 'Which Old Testament book preserved in full ONLY in the Ethiopian Ge\'ez Bible is quoted directly by St. Jude (Jude 1:14–15)?',
+                answer: 'The Book of Enoch (መጽሐፈ ሄኖክ)',
+                options: ['The Book of Enoch (መጽሐፈ ሄኖክ)', 'The Book of Tobit', 'The Wisdom of Solomon', 'The Book of Baruch'],
+                insight: 'The Ethiopian Orthodox Church faithfully preserved the complete Ge\'ez text of 1 Enoch and Jubilees (Kufale) within its 81-book canon.'
+            },
+            {
+                id: 'sb_500_3', points: 500, minTier: 'st_john',
+                prompt: 'Which liturgical lectionary book prescribes the appointed Bible readings (Matins, Epistles, Acts, Misbak, Gospel, and Vespers) for every day of the EOTC year?',
+                answer: 'Gitsawe (መጽሐፈ ግጻዌ)',
+                options: ['Gitsawe (መጽሐፈ ግጻዌ)', 'Me\'eraf (ምዕራፍ)', 'Sewasiw (ሰዋስው)', 'Haymanote Abew (ሃይማኖተ አበው)'],
+                insight: 'Gitsawe ("table/outline of appointed readings") guides parishes through Scripture across all 13 Ethiopian months and movable fasts.'
+            }
+        ],
+
         geez_vocab: [
             {
                 id: 'gv_100_1', points: 100, minTier: 'hitsanat',
@@ -3627,8 +4272,221 @@
         }
     ];
 
+    // ========================================================================
+    // TRADITIONAL EOTC CHURCH SCHOOL SYSTEM (5 HOUSES) — REFERENCE OVERVIEW
+    // Grounded in Haile Gebriel Dagne, "The Ethiopian Orthodox Church School
+    // System," in The Church of Ethiopia (ed. Sergew Hable Sellassie &
+    // Tadesse Tamerat, Addis Ababa, December 1970).
+    // ========================================================================
+    const EOTC_CHURCH_SCHOOLS = [
+        {
+            id: 'reading',
+            stageNumber: 1,
+            title: 'Reading',
+            fullEnglish: 'House of Reading',
+            geez: 'ንባብ ቤት',
+            phonetic: 'Nebab Bet',
+            summary: 'The primary school where children master the Ge\'ez Fidel (Ha-Hu & Abugida), Ethiopic numerals (Qutir), daily oral prayers (Our Father & Salutation of St. Gabriel), 1 John (Fidel Hawarya), and graduate by reading the Psalter of David (Dawit) fluently.'
+        },
+        {
+            id: 'liturgy',
+            stageNumber: 2,
+            title: 'Liturgy',
+            fullEnglish: 'House of Liturgy',
+            geez: 'ቅዳሴ ቤት',
+            phonetic: 'Qedasse Bet',
+            summary: 'Prepares deacons and priests to celebrate the Divine Liturgy (Ser\'ate Qidase), the 14 Anaphoras, the Book of Hours (Sa\'atat), congregational responses (Tewasio), and sacred sanctuary order.'
+        },
+        {
+            id: 'chant',
+            stageNumber: 3,
+            title: 'Chant',
+            fullEnglish: 'House of Chant',
+            geez: 'ዜማ ቤት',
+            phonetic: 'Zema Bet',
+            summary: 'Preserves the sacred music of St. Yared across the three modes (Ge\'ez, Ezel, Araray), studying Deggua, Tsome Deggua, Me\'eraf, Zimare, Mewas\'it, Zaima musical notation, and Aquaquam liturgical rhythm.'
+        },
+        {
+            id: 'poetry',
+            stageNumber: 4,
+            title: 'Poetry',
+            fullEnglish: 'House of Poetry',
+            geez: 'ቅኔ ቤት',
+            phonetic: 'Qene Bet',
+            summary: 'Teaches deep Ge\'ez grammar (Sewasiw), verb roots (Gis), and improvised oral composition of Sem-enna Worq ("Wax and Gold") hymns — from 2-line Gubae Qana to 8-line Mewadis — honoring Christ and His saints.'
+        },
+        {
+            id: 'books',
+            stageNumber: 5,
+            title: 'Books',
+            fullEnglish: 'House of Books',
+            geez: 'መጽሐፍ ቤት',
+            phonetic: 'Metsehaf Bet',
+            summary: 'The pinnacle school of biblical and Patristic interpretation (Andemta) spanning four great branches: Beluy (Old Testament), Haddis (New Testament), Liqawent (Church Fathers & Fetha Negest), and Menekosat (Monastic Fathers), plus Bahre Hasab.'
+        }
+    ];
+
+    // ========================================================================
+    // NEBAB BET (ንባብ ቤት) CLASSROOM ALPHABET & FIRST PRAYERS DATASET (AGES 4–6)
+    // ========================================================================
+    const FIDEL_VOWEL_ORDERS = [
+        { order: 1, geez: 'ግእዝ', name: 'Ge\'ez', vowelHint: 'e / a' },
+        { order: 2, geez: 'ካዕብ', name: 'Ka\'ib', vowelHint: 'u' },
+        { order: 3, geez: 'ሣልስ', name: 'Salis', vowelHint: 'ī' },
+        { order: 4, geez: 'ራብዕ', name: 'Rabi\'', vowelHint: 'a' },
+        { order: 5, geez: 'ኃምስ', name: 'Hamis', vowelHint: 'é' },
+        { order: 6, geez: 'ሳድስ', name: 'Sadis', vowelHint: 'i / (bare)' },
+        { order: 7, geez: 'ሳብዕ', name: 'Sabi\'', vowelHint: 'o' }
+    ];
+
+    const FIDEL_REGULAR_ROWS = [
+        { id: 'ha', base: 'ሀ', family: 'Hoy', chars: ['ሀ', 'ሁ', 'ሂ', 'ሃ', 'ሄ', 'ህ', 'ሆ'], sounds: ['ha', 'hu', 'hī', 'ha', 'hé', 'h', 'ho'], isAmharicExt: false },
+        { id: 'le', base: 'ለ', family: 'Lawi', chars: ['ለ', 'ሉ', 'ሊ', 'ላ', 'ሌ', 'ል', 'ሎ'], sounds: ['le', 'lu', 'lī', 'la', 'lé', 'l', 'lo'], isAmharicExt: false },
+        { id: 'hha', base: 'ሐ', family: 'Ḥawt', chars: ['ሐ', 'ሑ', 'ሒ', 'ሓ', 'ሔ', 'ሕ', 'ሖ'], sounds: ['ḥa', 'ḥu', 'ḥī', 'ḥa', 'ḥé', 'ḥ', 'ḥo'], isAmharicExt: false },
+        { id: 'me', base: 'መ', family: 'May', chars: ['መ', 'ሙ', 'ሚ', 'ማ', 'ሜ', 'ም', 'ሞ'], sounds: ['me', 'mu', 'mī', 'ma', 'mé', 'm', 'mo'], isAmharicExt: false },
+        { id: 'sze', base: 'ሠ', family: 'Śawt', chars: ['ሠ', 'ሡ', 'ሢ', 'ሣ', 'ሤ', 'ሥ', 'ሦ'], sounds: ['se', 'su', 'sī', 'sa', 'sé', 's', 'so'], isAmharicExt: false },
+        { id: 're', base: 'ረ', family: 'Re\'is', chars: ['ረ', 'ሩ', 'ሪ', 'ራ', 'ሬ', 'ር', 'ሮ'], sounds: ['re', 'ru', 'rī', 'ra', 'ré', 'r', 'ro'], isAmharicExt: false },
+        { id: 'se', base: 'ሰ', family: 'Sat', chars: ['ሰ', 'ሱ', 'ሲ', 'ሳ', 'ሴ', 'ስ', 'ሶ'], sounds: ['se', 'su', 'sī', 'sa', 'sé', 's', 'so'], isAmharicExt: false },
+        { id: 'she', base: 'ሸ', family: 'Sha', chars: ['ሸ', 'ሹ', 'ሺ', 'ሻ', 'ሼ', 'ሽ', 'ሾ'], sounds: ['she', 'shu', 'shī', 'sha', 'shé', 'sh', 'sho'], isAmharicExt: true },
+        { id: 'qe', base: 'ቀ', family: 'Ḳaf', chars: ['ቀ', 'ቁ', 'ቂ', 'ቃ', 'ቄ', 'ቅ', 'ቆ'], sounds: ['ḳe', 'ḳu', 'ḳī', 'ḳa', 'ḳé', 'ḳ', 'ḳo'], isAmharicExt: false },
+        { id: 'be', base: 'በ', family: 'Bét', chars: ['በ', 'ቡ', 'ቢ', 'ባ', 'ቤ', 'ብ', 'ቦ'], sounds: ['be', 'bu', 'bī', 'ba', 'bé', 'b', 'bo'], isAmharicExt: false },
+        { id: 'te', base: 'ተ', family: 'Tawi', chars: ['ተ', 'ቱ', 'ቲ', 'ታ', 'ቴ', 'ት', 'ቶ'], sounds: ['te', 'tu', 'tī', 'ta', 'té', 't', 'to'], isAmharicExt: false },
+        { id: 'che', base: 'ቸ', family: 'Cha', chars: ['ቸ', 'ቹ', 'ቺ', 'ቻ', 'ቼ', 'ች', 'ቾ'], sounds: ['che', 'chu', 'chī', 'cha', 'ché', 'ch', 'cho'], isAmharicExt: true },
+        { id: 'xha', base: 'ኀ', family: 'Ḫarm', chars: ['ኀ', 'ኁ', 'ኂ', 'ኃ', 'ኄ', 'ኅ', 'ኆ'], sounds: ['ḫa', 'ḫu', 'ḫī', 'ḫa', 'ḫé', 'ḫ', 'ḫo'], isAmharicExt: false },
+        { id: 'ne', base: 'ነ', family: 'Neḥas', chars: ['ነ', 'ኑ', 'ኒ', 'ና', 'ኔ', 'ን', 'ኖ'], sounds: ['ne', 'nu', 'nī', 'na', 'né', 'n', 'no'], isAmharicExt: false },
+        { id: 'nye', base: 'ኘ', family: 'Nya', chars: ['ኘ', 'ኙ', 'ኚ', 'ኛ', 'ኜ', 'ኝ', 'ኞ'], sounds: ['nye', 'nyu', 'nyī', 'nya', 'nyé', 'ny', 'nyo'], isAmharicExt: true },
+        { id: 'a', base: 'አ', family: 'Alf', chars: ['አ', 'ኡ', 'ኢ', 'ኣ', 'ኤ', 'እ', 'ኦ'], sounds: ['a', 'u', 'ī', 'a', 'é', 'i', 'o'], isAmharicExt: false },
+        { id: 'ke', base: 'ከ', family: 'Kaf', chars: ['ከ', 'ኩ', 'ኪ', 'ካ', 'ኬ', 'ክ', 'ኮ'], sounds: ['ke', 'ku', 'kī', 'ka', 'ké', 'k', 'ko'], isAmharicExt: false },
+        { id: 'khe', base: 'ኸ', family: 'Kha', chars: ['ኸ', 'ኹ', 'ኺ', 'ኻ', 'ኼ', 'ኽ', 'ኾ'], sounds: ['he', 'hu', 'hī', 'ha', 'hé', 'h', 'ho'], isAmharicExt: true },
+        { id: 'we', base: 'ወ', family: 'Wawe', chars: ['ወ', 'ዉ', 'ዊ', 'ዋ', 'ዌ', 'ው', 'ዎ'], sounds: ['we', 'wu', 'wī', 'wa', 'wé', 'w', 'wo'], isAmharicExt: false },
+        { id: 'aa', base: 'ዐ', family: 'Ayn', chars: ['ዐ', 'ዑ', 'ዒ', 'ዓ', 'ዔ', 'ዕ', 'ዖ'], sounds: ['\'a', '\'u', '\'ī', '\'a', '\'é', '\'i', '\'o'], isAmharicExt: false },
+        { id: 'ze', base: 'ዘ', family: 'Zay', chars: ['ዘ', 'ዙ', 'ዚ', 'ዛ', 'ዜ', 'ዝ', 'ዞ'], sounds: ['ze', 'zu', 'zī', 'za', 'zé', 'z', 'zo'], isAmharicExt: false },
+        { id: 'zhe', base: 'ዠ', family: 'Zha', chars: ['ዠ', 'ዡ', 'ዢ', 'ዣ', 'ዤ', 'ዥ', 'ዦ'], sounds: ['zhe', 'zhu', 'zhī', 'zha', 'zhé', 'zh', 'zho'], isAmharicExt: true },
+        { id: 'ye', base: 'የ', family: 'Yeman', chars: ['የ', 'ዩ', 'ዪ', 'ያ', 'ዬ', 'ይ', 'ዮ'], sounds: ['ye', 'yu', 'yī', 'ya', 'yé', 'y', 'yo'], isAmharicExt: false },
+        { id: 'de', base: 'ደ', family: 'Dent', chars: ['ደ', 'ዱ', 'ዲ', 'ዳ', 'ዴ', 'ድ', 'ዶ'], sounds: ['de', 'du', 'dī', 'da', 'dé', 'd', 'do'], isAmharicExt: false },
+        { id: 'je', base: 'ጀ', family: 'Ja', chars: ['ጀ', 'ጁ', 'ጂ', 'ጃ', 'ጄ', 'ጅ', 'ጆ'], sounds: ['je', 'ju', 'jī', 'ja', 'jé', 'j', 'jo'], isAmharicExt: true },
+        { id: 'ge', base: 'ገ', family: 'Geml', chars: ['ገ', 'ጉ', 'ጊ', 'ጋ', 'ጌ', 'ግ', 'ጎ'], sounds: ['ge', 'gu', 'gī', 'ga', 'gé', 'g', 'go'], isAmharicExt: false },
+        { id: 'tte', base: 'ጠ', family: 'Ṭayt', chars: ['ጠ', 'ጡ', 'ጢ', 'ጣ', 'ጤ', 'ጥ', 'ጦ'], sounds: ['ṭe', 'ṭu', 'ṭī', 'ṭa', 'ṭé', 'ṭ', 'ṭo'], isAmharicExt: false },
+        { id: 'cche', base: 'ጨ', family: 'Ch\'a', chars: ['ጨ', 'ጩ', 'ጪ', 'ጫ', 'ጬ', 'ጭ', 'ጮ'], sounds: ['ch\'e', 'ch\'u', 'ch\'ī', 'ch\'a', 'ch\'é', 'ch\'', 'ch\'o'], isAmharicExt: true },
+        { id: 'ppe', base: 'ጰ', family: 'Ṗayt', chars: ['ጰ', 'ጱ', 'ጲ', 'ጳ', 'ጴ', 'ጵ', 'ጶ'], sounds: ['ṗe', 'ṗu', 'ṗī', 'ṗa', 'ṗé', 'ṗ', 'ṗo'], isAmharicExt: false },
+        { id: 'tse', base: 'ጸ', family: 'Tsaday', chars: ['ጸ', 'ጹ', 'ጺ', 'ጻ', 'ጼ', 'ጽ', 'ጾ'], sounds: ['tse', 'tsu', 'tsī', 'tsa', 'tsé', 'ts', 'tso'], isAmharicExt: false },
+        { id: 'tzse', base: 'ፀ', family: 'Tsappa', chars: ['ፀ', 'ፁ', 'ፂ', 'ፃ', 'ፄ', 'ፅ', 'ፆ'], sounds: ['tse', 'tsu', 'tsī', 'tsa', 'tsé', 'ts', 'tso'], isAmharicExt: false },
+        { id: 'fe', base: 'ፈ', family: 'Af', chars: ['ፈ', 'ፉ', 'ፊ', 'ፋ', 'ፌ', 'ፍ', 'ፎ'], sounds: ['fe', 'fu', 'fī', 'fa', 'fé', 'f', 'fo'], isAmharicExt: false },
+        { id: 'pe', base: 'ፐ', family: 'Psa', chars: ['ፐ', 'ፑ', 'ፒ', 'ፓ', 'ፔ', 'ፕ', 'ፖ'], sounds: ['pe', 'pu', 'pī', 'pa', 'pé', 'p', 'po'], isAmharicExt: false }
+    ];
+
+    // Traditional Abugida sequence (26 classic Ge'ez consonants in Abugida order: አ በ ገ ደ ሀ ወ ዘ ሐ ጠ የ ከ ለ መ ነ ሠ ዐ ፈ ጸ ቀ ረ ሰ ተ ኀ ጰ ፀ ፐ)
+    const FIDEL_ABUGIDA_BASE_IDS = [
+        'a', 'be', 'ge', 'de', 'ha', 'we', 'ze', 'hha', 'tte', 'ye',
+        'ke', 'le', 'me', 'ne', 'sze', 'aa', 'fe', 'tse', 'qe', 're',
+        'se', 'te', 'xha', 'ppe', 'tzse', 'pe'
+    ];
+
+    // Stepped Abugida rows (starting with the iconic "አ ቡ ጊ ዳ ሄ ው ዞ") for traditional Nebab Bet verification!
+    const FIDEL_ABUGIDA_ROWS = (() => {
+        const byId = Object.fromEntries(FIDEL_REGULAR_ROWS.map(r => [r.id, r]));
+        const ordered = FIDEL_ABUGIDA_BASE_IDS.map(id => byId[id]).filter(Boolean);
+        // Build 26 rows: each row steps across 7 consonants with vowel orders 1..7 (e.g. Row 1: አ ቡ ጊ ዳ ሄ ው ዞ)
+        // Plus full 7-order consonant rows in Abugida consonant order for clean class recitation
+        const steppedGroups = [];
+        for (let start = 0; start < ordered.length; start += 7) {
+            const slice = ordered.slice(start, start + 7);
+            const chars = [];
+            const sounds = [];
+            const orders = [];
+            for (let i = 0; i < slice.length; i++) {
+                chars.push(slice[i].chars[i]);
+                sounds.push(slice[i].sounds[i]);
+                orders.push(i + 1);
+            }
+            steppedGroups.push({
+                id: 'abugida_step_' + (steppedGroups.length + 1),
+                label: chars.join(' '),
+                chars,
+                sounds,
+                orders
+            });
+        }
+        return {
+            steppedGroups,
+            consonantRows: ordered
+        };
+    })();
+
+    const FIDEL_NUMERALS = [
+        { value: 1, geez: '፩', nameGeez: 'አሐዱ', phonetic: 'Aḥadu', english: 'One' },
+        { value: 2, geez: '፪', nameGeez: 'ክልኤቱ', phonetic: 'Kil\'étu', english: 'Two' },
+        { value: 3, geez: '፫', nameGeez: 'ሠለስቱ', phonetic: 'Selestu', english: 'Three' },
+        { value: 4, geez: '፬', nameGeez: 'አርባዕቱ', phonetic: 'Arba\'itu', english: 'Four' },
+        { value: 5, geez: '፭', nameGeez: 'ኃምስቱ', phonetic: 'Hamstu', english: 'Five' },
+        { value: 6, geez: '፮', nameGeez: 'ስድስቱ', phonetic: 'Sidistu', english: 'Six' },
+        { value: 7, geez: '፯', nameGeez: 'ሰብዐቱ', phonetic: 'Seb\'atu', english: 'Seven' },
+        { value: 8, geez: '፰', nameGeez: 'ሰመንቱ', phonetic: 'Sementu', english: 'Eight' },
+        { value: 9, geez: '፱', nameGeez: 'ተሰዐቱ', phonetic: 'Tese\'atu', english: 'Nine' },
+        { value: 10, geez: '፲', nameGeez: 'ዐሠርቱ', phonetic: 'Asertu', english: 'Ten' },
+        { value: 11, geez: '፲፩', nameGeez: 'ዐሠርቱ ወአሐዱ', phonetic: 'Asertu we-aḥadu', english: 'Eleven' },
+        { value: 12, geez: '፲፪', nameGeez: 'ዐሠርቱ ወክልኤቱ', phonetic: 'Asertu we-kil\'étu', english: 'Twelve (12 Apostles)' },
+        { value: 13, geez: '፲፫', nameGeez: 'ዐሠርቱ ወሠለስቱ', phonetic: 'Asertu we-selestu', english: 'Thirteen' },
+        { value: 14, geez: '፲፬', nameGeez: 'ዐሠርቱ ወአርባዕቱ', phonetic: 'Asertu we-arba\'itu', english: 'Fourteen (14 Anaphoras)' },
+        { value: 15, geez: '፲፭', nameGeez: 'ዐሠርቱ ወኃምስቱ', phonetic: 'Asertu we-hamstu', english: 'Fifteen' },
+        { value: 16, geez: '፲፮', nameGeez: 'ዐሠርቱ ወስድስቱ', phonetic: 'Asertu we-sidistu', english: 'Sixteen' },
+        { value: 17, geez: '፲፯', nameGeez: 'ዐሠርቱ ወሰብዐቱ', phonetic: 'Asertu we-seb\'atu', english: 'Seventeen' },
+        { value: 18, geez: '፲፰', nameGeez: 'ዐሠርቱ ወሰመንቱ', phonetic: 'Asertu we-sementu', english: 'Eighteen' },
+        { value: 19, geez: '፲፱', nameGeez: 'ዐሠርቱ ወተሰዐቱ', phonetic: 'Asertu we-tese\'atu', english: 'Nineteen' },
+        { value: 20, geez: '፳', nameGeez: 'ዕሥራ', phonetic: '\'Isra', english: 'Twenty' },
+        { value: 30, geez: '፴', nameGeez: 'ሠላሳ', phonetic: 'Selasa', english: 'Thirty' },
+        { value: 40, geez: '፵', nameGeez: 'አርብዓ', phonetic: 'Arb\'a', english: 'Forty (40 Days of Lent)' },
+        { value: 50, geez: '፶', nameGeez: 'ኃምሳ', phonetic: 'Hamsa', english: 'Fifty (50 Days of Pascha)' },
+        { value: 60, geez: '፷', nameGeez: 'ስሳ', phonetic: 'Sisa', english: 'Sixty' },
+        { value: 70, geez: '፸', nameGeez: 'ሰብዓ', phonetic: 'Seb\'a', english: 'Seventy' },
+        { value: 80, geez: '፹', nameGeez: 'ሰማንያ', phonetic: 'Semanya', english: 'Eighty' },
+        { value: 90, geez: '፺', nameGeez: 'ተሰዓ', phonetic: 'Tese\'a', english: 'Ninety' },
+        { value: 100, geez: '፻', nameGeez: 'ምእት', phonetic: 'Mi\'it', english: 'One Hundred' }
+    ];
+
+    const FIDEL_FIRST_PRAYERS = {
+        sacredWords: [
+            { word: 'አብ', syllables: ['አ', 'ብ'], phonetic: '\'Ab', english: 'Father' },
+            { word: 'ወልድ', syllables: ['ወ', 'ል', 'ድ'], phonetic: 'Weld', english: 'Son' },
+            { word: 'መንፈስ ቅዱስ', syllables: ['መ', 'ን', 'ፈ', 'ስ', ' ', 'ቅ', 'ዱ', 'ስ'], phonetic: 'Menfes Ḳidus', english: 'Holy Spirit' },
+            { word: 'ኢየሱስ', syllables: ['ኢ', 'የ', 'ሱ', 'ስ'], phonetic: 'Īyesus', english: 'Jesus' },
+            { word: 'ማርያም', syllables: ['ማ', 'ር', 'ያ', 'ም'], phonetic: 'Maryam', english: 'Mary' },
+            { word: 'መስቀል', syllables: ['መ', 'ስ', 'ቀ', 'ል'], phonetic: 'Mesḳel', english: 'Cross' },
+            { word: 'ቅዱስ', syllables: ['ቅ', 'ዱ', 'ስ'], phonetic: 'Ḳidus', english: 'Holy' },
+            { word: 'ሰላም', syllables: ['ሰ', 'ላ', 'ም'], phonetic: 'Selam', english: 'Peace' },
+            { word: 'አሜን', syllables: ['አ', 'ሜ', 'ን'], phonetic: 'Amén', english: 'Amen' },
+            { word: 'ሃሌ ሉያ', syllables: ['ሃ', 'ሌ', ' ', 'ሉ', 'ያ'], phonetic: 'Halé Luya', english: 'Praise the Lord' },
+            { word: 'እግዚአብሔር', syllables: ['እ', 'ግ', 'ዚ', 'አ', 'ብ', 'ሔ', 'ር'], phonetic: 'Igzī\'abḥér', english: 'God / Lord' },
+            { word: 'ምሕረት', syllables: ['ም', 'ሕ', 'ረ', 'ት'], phonetic: 'Miḥret', english: 'Mercy' }
+        ],
+        ourFather: [
+            { geez: 'አቡነ ዘበሰማያት', phonetic: 'Abune zebe-semayat', english: 'Our Father who art in heaven,' },
+            { geez: 'ይትቀደስ ስምከ', phonetic: 'Yitḳedes simke', english: 'Hallowed be Thy name.' },
+            { geez: 'ትምጻእ መንግሥትከ', phonetic: 'Timtsa\'i mengistke', english: 'Thy kingdom come.' },
+            { geez: 'ወይኩን ፈቃድከ በከመ በሰማይ ከማሁ በምድር', phonetic: 'We-yikun feḳadke bekeme be-semay kemahu be-midir', english: 'Thy will be done on earth as it is in heaven.' },
+            { geez: 'ሲሳየነ ዘለለ ዕለትነ ሀበነ ዮም', phonetic: 'Sīsayene zelele \'iletne habene yom', english: 'Give us this day our daily bread.' },
+            { geez: 'ኅድግ ለነ አበሳነ ወጌጋየነ ከመ ንሕነኒ ንኅድግ ለዘአበሰ ለነ', phonetic: 'Ḫidig lene abesane we-gégayene keme niḥnenī niḫidig leze-abese lene', english: 'And forgive us our trespasses as we forgive those who trespass against us.' },
+            { geez: 'ኢታብአነ እግዚኦ ውስተ መንሱት አላ አድኅነነ ወባልሐነ እምኵሉ እኩይ', phonetic: 'Ītab\'ane Igzī\'o wiste mensut ala adḫinene we-balḥane im-kwlu ikuy', english: 'Lead us not into temptation, O Lord, but deliver and rescue us from all evil.' },
+            { geez: 'እስመ ዚአከ ይእቲ መንግሥት ኃይል ወስብሐት ለዓለመ ዓለም። አሜን።', phonetic: 'Isme zī\'ake yi\'itī mengist ḥayl we-sibḥat le\'aleme \'alem. Amén.', english: 'For Thine is the kingdom, the power, and the glory, forever and ever. Amen.' }
+        ],
+        salutationGabriel: [
+            { geez: 'በሰላመ ቅዱስ ገብርኤል መልአክ', phonetic: 'Be-selame Ḳidus Gebri\'él mel\'ak', english: 'With the salutation of Saint Gabriel the Angel,' },
+            { geez: 'ኦ እግዝእትየ ማርያም ሰላም ለኪ', phonetic: 'O Igz\'itiye Maryam selam lekī', english: 'O my Lady Mary, peace be unto you.' },
+            { geez: 'ድንግል በሕሊናኪ ወድንግል በሥጋኪ', phonetic: 'Dingil be-ḥilīnakī we-dingil be-sigakī', english: 'Virgin in your mind and Virgin in your body.' },
+            { geez: 'እመ እግዚአብሔር ጸባዖት ሰላም ለኪ', phonetic: 'Ime Igzī\'abḥér Tseba\'ot selam lekī', english: 'Mother of God of Hosts, peace be unto you.' },
+            { geez: 'ቡርክት አንቲ እምአንስት ወቡሩክ ፍሬ ከርሥኪ', phonetic: 'Burkit antī im-anist we-buruk firé kersikī', english: 'Blessed are you among women, and blessed is the fruit of your womb.' },
+            { geez: 'ተፈሥሒ ፍሥሕት ኦ ምልእተ ጸጋ እግዚአብሔር ምስሌኪ። ሰአሊ ወጸልዪ ምሕረተ ኀበ ፍቁር ወልድኪ ኢየሱስ ክርስቶስ ከመ ይሥረይ ለነ ኃጣውኢነ።', phonetic: 'Tefesḥī fisḥit O mil\'ite tsega Igzī\'abḥér mislékī. Se\'alī we-tseliyī miḥrete ḫabe fiḳur weldikī Īyesus Kristos keme yisrey lene ḫaṭaw\'īne.', english: 'Rejoice, O full of grace, the Lord is with you. Intercede and pray for mercy to your beloved Son Jesus Christ, that He may forgive us our sins.' }
+        ]
+    };
+
     const GeezLexiconService = {
         SUNDAY_SCHOOL_CLASSES,
+        EOTC_CHURCH_SCHOOLS,
+        FIDEL_VOWEL_ORDERS,
+        FIDEL_REGULAR_ROWS,
+        FIDEL_ABUGIDA_ROWS,
+        FIDEL_NUMERALS,
+        FIDEL_FIRST_PRAYERS,
         GEEZ_PREFIX_RULES,
         GEEZ_SUFFIX_RULES,
         GEEZ_WORD_DICTIONARY,

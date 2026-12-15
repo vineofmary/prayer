@@ -95,7 +95,7 @@
             id: 'learn',
             label: 'Home & Learning',
             duration: '20s',
-            summary: 'Quick prayers, Readings, Games & Study',
+            summary: 'Quick prayers, Read & 5 Church Schools',
             requiredTab: 'learn',
             steps: [
                 {
@@ -106,14 +106,14 @@
                 },
                 {
                     selector: '#home-hub-readings-section',
-                    title: 'Daily & Liturgy Readings',
-                    body: 'Read official Divine Liturgy passages, the Daily Bible plan, or Night Hours (Se\'atat) Scriptures.',
+                    title: 'Read Scriptures & Miracles',
+                    body: 'Open Liturgy, Vespers, Daily Bible, Night Hours, or Miracles of Mary readings.',
                     sidebar: 'close'
                 },
                 {
-                    selector: '[data-hub-tile="games"], #home-hub-learn-section',
-                    title: 'Games & Liturgy Study',
-                    body: 'Play Sunday School games or study Ge\'ez Grammar, the 11-Station Map, Zaima Notations, Basics, and Etiquette.',
+                    selector: '#home-hub-learn-section',
+                    title: 'Learn — 5 Church Schools',
+                    body: 'Explore Books, Poetry, Chant, Liturgy, and Reading — from Jeopardy and Prophecy to Ge\'ez Alphabet.',
                     sidebar: 'close'
                 }
             ]

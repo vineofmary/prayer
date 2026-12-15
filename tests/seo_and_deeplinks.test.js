@@ -370,6 +370,7 @@ describe('SEO Deep-Linking, Direct Prayer Navigation & AI/Agent Corpus Generatio
       expect(sitemap).toContain('<loc>https://mountofmercy.app/</loc>');
       expect(sitemap).toContain('<loc>https://mountofmercy.app/learn</loc>');
       expect(sitemap).toContain('<loc>https://mountofmercy.app/learn/prophecies</loc>');
+      expect(sitemap).toContain('<loc>https://mountofmercy.app/learn/alphabet</loc>');
       expect(sitemap).toContain('<loc>https://mountofmercy.app/our-father</loc>');
       expect(sitemap).toContain('<loc>https://mountofmercy.app/nicene-creed</loc>');
       expect(sitemap).toContain('<loc>https://mountofmercy.app/anaphora-of-the-apostles</loc>');
@@ -381,6 +382,15 @@ describe('SEO Deep-Linking, Direct Prayer Navigation & AI/Agent Corpus Generatio
       expect(propheciesHtml).toContain('Messianic Prophecies Game');
       expect(propheciesHtml).toContain('<div id="splash-screen" class="hidden">');
       expect(propheciesHtml).toContain('<div id="app-container">');
+
+      // Dedicated pre-rendered /learn/alphabet page for Nebab Bet Classroom Fidel poster
+      const alphabetHtml = fs.readFileSync(path.join(tmpDir, 'learn/alphabet.html'), 'utf8');
+      expect(alphabetHtml).toContain('<base href="/">');
+      expect(alphabetHtml).toContain('<link rel="canonical" href="https://mountofmercy.app/learn/alphabet">');
+      expect(alphabetHtml).toContain('Alphabet (Fidel) Classroom');
+      expect(alphabetHtml).toContain('ንባብ ቤት');
+      expect(alphabetHtml).toContain('<div id="splash-screen" class="hidden">');
+      expect(alphabetHtml).toContain('<div id="app-container">');
 
       // Homepage also includes <base href="/"> and synchronous mom-js-ready guard so JS browsers never flash the crawler directory
       const indexHtml = fs.readFileSync(path.join(tmpDir, 'index.html'), 'utf8');

@@ -731,6 +731,7 @@ function buildSitemapXml(allEntries, baseUrl, lastmod) {
     { loc: `${baseUrl}/`, priority: '1.0', changefreq: 'daily' },
     { loc: `${baseUrl}/learn`, priority: '0.8', changefreq: 'weekly' },
     { loc: `${baseUrl}/learn/prophecies`, priority: '0.8', changefreq: 'weekly' },
+    { loc: `${baseUrl}/learn/alphabet`, priority: '0.8', changefreq: 'weekly' },
     ...allEntries.map(e => ({
       loc: `${baseUrl}/${e.slug}`,
       priority: e.category.startsWith('Daily') || e.slug === 'praise-of-mary' || e.slug === 'order-of-the-liturgy' ? '0.9' : '0.8',
@@ -987,7 +988,7 @@ export function generateSeoAndAiArtifacts(options = {}) {
   const homepageHtml = renderHomepageHtml(templateHtml, allEntries, baseUrl);
   fs.writeFileSync(path.join(outDir, 'index.html'), homepageHtml, 'utf8');
 
-  // 4b. Pre-rendered shareable Learning sub-routes (/learn/prophecies)
+  // 4b. Pre-rendered shareable Learning sub-routes (/learn/prophecies, /learn/alphabet)
   const learnDir = path.join(outDir, 'learn');
   fs.mkdirSync(learnDir, { recursive: true });
   const propheciesHtml = renderLearnSubRouteHtml(
@@ -1000,6 +1001,17 @@ export function generateSeoAndAiArtifacts(options = {}) {
     baseUrl
   );
   fs.writeFileSync(path.join(learnDir, 'prophecies.html'), propheciesHtml, 'utf8');
+
+  const alphabetHtml = renderLearnSubRouteHtml(
+    templateHtml,
+    {
+      path: 'learn/alphabet',
+      title: "Ge'ez Alphabet (Fidel) Classroom — ንባብ ቤት",
+      description: "Classroom Ge'ez Fidel poster (ሀ ሁ ሂ), traditional Abugida chart (አ ቡ ጊ ዳ), Ethiopic numerals (፩ ፪ ፫), and first prayers for Sunday School children."
+    },
+    baseUrl
+  );
+  fs.writeFileSync(path.join(learnDir, 'alphabet.html'), alphabetHtml, 'utf8');
 
   // 5. Structured JSON Catalog (/api/v1/catalog.json)
   const catalogPayload = {

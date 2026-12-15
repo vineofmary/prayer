@@ -774,10 +774,49 @@
         return modalEl;
     }
 
-    function openLiturgyGuideModal(initialTab = 'map') {
+    const STANDALONE_TAB_HEADERS = {
+        map: {
+            eyebrow: 'መርሐ ሥርዓተ ቅዳሴ',
+            title: 'Heavenly Liturgy Map (11 Stations)'
+        },
+        zaima: {
+            eyebrow: 'ዜማ ወምልክተ ያሬድ',
+            title: 'St. Yared Zaima Notations'
+        },
+        lexicon: {
+            eyebrow: 'መዝገበ ቅዳሴ',
+            title: '100 Essential Liturgical Words'
+        },
+        sanctuary: {
+            eyebrow: 'ሥርዓተ ቤተ ክርስቲያን',
+            title: 'Sanctuary & Posture Etiquette'
+        }
+    };
+
+    function openLiturgyGuideModal(initialTab = 'map', options = {}) {
         const modal = ensureLiturgyGuideModal();
         if (!modal) return;
-        modal._switchTab(initialTab || 'map');
+        const tabKey = STANDALONE_TAB_HEADERS[initialTab] ? initialTab : 'map';
+        const isStandalone = Boolean(options && options.standalone);
+        const tabsBar = modal.querySelector('.lg-tabs-bar');
+        const eyebrowEl = modal.querySelector('.lg-modal-eyebrow');
+        const titleEl = modal.querySelector('#liturgy-guide-modal-title');
+
+        modal.dataset.standalone = isStandalone ? 'true' : 'false';
+        modal.classList.toggle('lg-modal-standalone', isStandalone);
+        if (tabsBar) {
+            tabsBar.style.display = isStandalone ? 'none' : '';
+        }
+        if (isStandalone) {
+            const hdr = STANDALONE_TAB_HEADERS[tabKey];
+            if (eyebrowEl) eyebrowEl.textContent = hdr.eyebrow;
+            if (titleEl) titleEl.textContent = hdr.title;
+        } else {
+            if (eyebrowEl) eyebrowEl.textContent = 'መዝገበ ቅዳሴ ወመርሐ ሥርዓተ ቅዳሴ';
+            if (titleEl) titleEl.textContent = 'Heavenly Liturgy Map, St. Yared Zaima & Guide';
+        }
+
+        modal._switchTab(tabKey);
         modal.style.display = 'flex';
     }
 

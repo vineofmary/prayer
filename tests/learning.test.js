@@ -187,8 +187,8 @@ describe('Learning & Games Module, Interlinear Ge\'ez, and Header/Sidebar Reorga
       state.selectedClassId = 'st_michael';
     });
 
-    it('Generate New Board button visibly rotates categories and serves fresh non-repeating clues across clicks', () => {
-      // Every curated category must have at least 3 clues per point tier (100..500)
+    it('defaults Ages 13+ Jeopardy to the 5 Traditional EOTC Church Schools and Generate New Board serves fresh non-repeating clues across clicks', () => {
+      // Every curated category (including all 5 Church School categories) must have at least 3 clues per point tier (100..500)
       for (const [catId, clues] of Object.entries(lexicon.CURATED_JEOPARDY_CLUES)) {
         for (const pts of [100, 200, 300, 400, 500]) {
           const tierCount = clues.filter(c => c.points === pts).length;
@@ -204,17 +204,27 @@ describe('Learning & Games Module, Interlinear Ge\'ez, and Header/Sidebar Reorga
       state.userCustomizedCategories = false;
       state.prioritizeSelectedReadings = true;
       learning.buildProceduralJeopardyBoard();
+      learning.openLearnSubView('games', 'jeopardy');
 
       const board1 = learning.getState().jeopardyBoard.map(col => ({
         categoryId: col.categoryId,
+        title: col.title,
+        ethiopic: col.ethiopic,
         clueIds: col.clues.map(c => c.id)
       }));
       const board1ClueIds = new Set(board1.flatMap(c => c.clueIds));
       const board1CatIds = board1.map(c => c.categoryId);
 
-      // Re-render and click the real "Generate New Board" button
-      const jeopardyTabBtn = learningView.querySelector('[data-tab="jeopardy"]');
-      if (jeopardyTabBtn) jeopardyTabBtn.click();
+      // Default 5 columns map 1-to-1 to the 5 Traditional EOTC Church Schools
+      expect(board1CatIds).toEqual([
+        'school_reading',
+        'school_liturgy',
+        'school_chant',
+        'school_poetry',
+        'school_books'
+      ]);
+      expect(board1.map(c => c.title)).toEqual(['Reading', 'Liturgy', 'Chant', 'Poetry', 'Books']);
+      expect(board1.map(c => c.ethiopic)).toEqual(['ንባብ ቤት', 'ቅዳሴ ቤት', 'ዜማ ቤት', 'ቅኔ ቤት', 'መጽሐፍ ቤት']);
 
       const newBoardBtn = learningView.querySelector('#jeopardy-new-board-btn');
       expect(newBoardBtn).not.toBeNull();
@@ -227,11 +237,8 @@ describe('Learning & Games Module, Interlinear Ge\'ez, and Header/Sidebar Reorga
       const board2ClueIds = board2.flatMap(c => c.clueIds);
       const board2CatIds = board2.map(c => c.categoryId);
 
-      // Categories should rotate (bringing in unseen categories while keeping active_lectionary first)
-      expect(board2CatIds[0]).toBe('active_lectionary');
-      expect(board2CatIds).not.toEqual(board1CatIds);
-
-      // Every clue on the new board should be fresh compared to the previous board
+      // Keeps the 5 Traditional EOTC Church Schools structure intact while serving 100% fresh clues
+      expect(board2CatIds).toEqual(board1CatIds);
       const overlapCount = board2ClueIds.filter(id => board1ClueIds.has(id)).length;
       expect(overlapCount).toBe(0);
 
@@ -241,23 +248,24 @@ describe('Learning & Games Module, Interlinear Ge\'ez, and Header/Sidebar Reorga
     });
   });
 
-  describe('Refined Learning Games UI, Mascot, Themes, Scoreboard, and Tab Filtering', () => {
-    it('shows Games sub-view with Back to Home button, compact class dropdown, and 3 game tabs (Jeopardy, Trivia, Matchy)', () => {
+  describe('Refined Standalone Learning Activities UI, Themes, Scoreboard, and Class Scaling', () => {
+    it('shows standalone Jeopardy and Trivia views with Back to Home button, compact class dropdown, and NO distracting cross-game tab bar', () => {
       learning.openLearnSubView('games', 'jeopardy');
       const learningView = document.getElementById('learning-view');
       expect(learningView).not.toBeNull();
       expect(learningView.classList.contains('hidden')).toBe(false);
 
-      // Back to Home pill is present in Games sub-view
+      // Back to Home pill & standalone title present; cross-game tab switcher bar removed
       const backBtn = learningView.querySelector('#learning-back-home-btn');
       expect(backBtn).not.toBeNull();
       expect(backBtn.textContent).toContain('Home');
+      expect(learningView.querySelector('.learning-subview-title').textContent).toContain('Jeopardy');
+      expect(learningView.querySelector('.learning-tabs-nav')).toBeNull();
+      expect(learningView.querySelectorAll('.learning-tab-btn')).toHaveLength(0);
 
-      // No "Learning Games" title or Ge'ez badge
+      // No "Learning Games" title or mascot/exit/FX clutter
       expect(learningView.querySelector('.learning-title')).toBeNull();
       expect(learningView.querySelector('.learning-brand-badge')).toBeNull();
-
-      // Simplified header: no mascot icon, exit X button, or FX toggle button
       expect(learningView.querySelector('#learning-plushy-mascot-btn')).toBeNull();
       expect(learningView.querySelector('#learning-exit-btn')).toBeNull();
       expect(learningView.querySelector('#learning-fx-toggle-btn')).toBeNull();
@@ -286,14 +294,10 @@ describe('Learning & Games Module, Interlinear Ge\'ez, and Header/Sidebar Reorga
       expect(state.selectedClassId).toBe('st_michael');
       expect(state.activeTab).toBe('jeopardy');
 
-      // Games sub-view shows Jeopardy, Trivia, Prophecies, Matchy (Ge'ez is now its own dedicated Home tile)
-      const tabBtns = Array.from(learningView.querySelectorAll('.learning-tab-btn'));
-      const labels = tabBtns.map(btn => btn.querySelector('.tab-label').textContent);
-      expect(labels).toEqual(['Jeopardy', 'Trivia', 'Prophecies', 'Matchy']);
-
-      // Switch to Trivia tab to verify button copy updates: "Reveal Clue" and "Next →"
-      const blitzTabBtn = learningView.querySelector('.learning-tab-btn[data-tab="blitz"]');
-      if (blitzTabBtn) blitzTabBtn.click();
+      // Open standalone Trivia view -> verify button copy updates: "Reveal Clue" and "Next →"
+      learning.openLearnSubView('games', 'blitz');
+      expect(learningView.querySelector('.learning-tabs-nav')).toBeNull();
+      expect(learningView.querySelector('.learning-subview-title').textContent).toContain('Trivia');
       const revealBtn = learningView.querySelector('#blitz-reveal-phonetic-btn');
       expect(revealBtn).not.toBeNull();
       expect(revealBtn.textContent).toBe('Reveal Clue');
@@ -302,43 +306,38 @@ describe('Learning & Games Module, Interlinear Ge\'ez, and Header/Sidebar Reorga
       expect(nextBtn.textContent).toBe('Next →');
     });
 
-    it('filters available game tabs based on selected Sunday school class via dropdown', () => {
+    it('adapts Jeopardy board size cleanly across Sunday school age tiers without kicking out of the standalone activity', () => {
+      learning.openLearnSubView('games', 'jeopardy');
       const learningView = document.getElementById('learning-view');
 
-      // Select St. Kirkos' Kids (Under 7): only Trivia and Matchy should be visible
+      // Under 7 (st_kirkos) -> 3x3 board, remains in Jeopardy
       let classSelect = learningView.querySelector('#learning-class-select');
       classSelect.value = 'st_kirkos';
       classSelect.dispatchEvent(new Event('change'));
-      let tabBtns = Array.from(learningView.querySelectorAll('.learning-tab-btn'));
-      let tabIds = tabBtns.map(btn => btn.getAttribute('data-tab'));
-      expect(tabIds).toEqual(['blitz', 'matcher']);
+      expect(learning.getState().activeTab).toBe('jeopardy');
+      expect(learningView.querySelector('.jeopardy-board-grid.cols-3')).not.toBeNull();
 
-      // Select St. Arsema's Kids (7–9): Jeopardy, Trivia, Prophecies, Matchy
+      // Ages 7-9 (st_arsema) -> 4x4 board
       classSelect = learningView.querySelector('#learning-class-select');
       classSelect.value = 'st_arsema';
       classSelect.dispatchEvent(new Event('change'));
-      tabBtns = Array.from(learningView.querySelectorAll('.learning-tab-btn'));
-      tabIds = tabBtns.map(btn => btn.getAttribute('data-tab'));
-      expect(tabIds).toEqual(['jeopardy', 'blitz', 'prophecies', 'matcher']);
+      expect(learningView.querySelector('.jeopardy-board-grid.cols-4')).not.toBeNull();
 
-      // Select St. John's Kids (10–12): Jeopardy, Trivia, Prophecies, Matchy
+      // Ages 10-12 (st_john) -> 5x5 board
       classSelect = learningView.querySelector('#learning-class-select');
       classSelect.value = 'st_john';
       classSelect.dispatchEvent(new Event('change'));
-      tabBtns = Array.from(learningView.querySelectorAll('.learning-tab-btn'));
-      tabIds = tabBtns.map(btn => btn.getAttribute('data-tab'));
-      expect(tabIds).toEqual(['jeopardy', 'blitz', 'prophecies', 'matcher']);
+      expect(learningView.querySelector('.jeopardy-board-grid.cols-5')).not.toBeNull();
 
-      // Return to St. Michael's Kids (13+): Jeopardy, Trivia, Prophecies, Matchy
+      // Return to Ages 13+ (st_michael) -> 5x5 board
       classSelect = learningView.querySelector('#learning-class-select');
       classSelect.value = 'st_michael';
       classSelect.dispatchEvent(new Event('change'));
-      tabBtns = Array.from(learningView.querySelectorAll('.learning-tab-btn'));
-      tabIds = tabBtns.map(btn => btn.getAttribute('data-tab'));
-      expect(tabIds).toEqual(['jeopardy', 'blitz', 'prophecies', 'matcher']);
+      expect(learningView.querySelector('.jeopardy-board-grid.cols-5')).not.toBeNull();
     });
 
     it('renders team scoreboard below stage body with default 2 teams and "Your Turn" badge', () => {
+      learning.openLearnSubView('games', 'jeopardy');
       const learningView = document.getElementById('learning-view');
       const stageBody = learningView.querySelector('#learning-stage-body');
       const scoreboard = learningView.querySelector('.learning-scoreboard-bar');
@@ -369,10 +368,11 @@ describe('Learning & Games Module, Interlinear Ge\'ez, and Header/Sidebar Reorga
       expect(updatedInputs.length).toBe(4);
     });
 
-    it('places Vocabulary Pack controls below matching cards and removes Moves counter in Match It', () => {
+    it('places Vocabulary Pack controls below matching cards and removes Moves counter in standalone Matchy', () => {
+      learning.openLearnSubView('games', 'matcher');
       const learningView = document.getElementById('learning-view');
-      const matcherTabBtn = learningView.querySelector('[data-tab="matcher"]');
-      matcherTabBtn.click();
+      expect(learningView.querySelector('.learning-tabs-nav')).toBeNull();
+      expect(learningView.querySelector('.learning-subview-title').textContent).toContain('Matchy');
 
       const boardCols = learningView.querySelector('.matcher-board-columns');
       const bottomControls = learningView.querySelector('.matcher-bottom-controls');
@@ -426,24 +426,20 @@ describe('Learning & Games Module, Interlinear Ge\'ez, and Header/Sidebar Reorga
       vibeSelect.dispatchEvent(new Event('change'));
       expect(learningView.getAttribute('data-game-theme')).toBe('st_john_meadow');
 
-      const triviaTabBtn = learningView.querySelector('[data-tab="blitz"]');
-      triviaTabBtn.click();
+      learning.openLearnSubView('games', 'blitz');
       expect(learningView.querySelector('.blitz-pack-tag')).toBeNull();
       expect(learningView.querySelector('.jeopardy-board-info')).toBeNull();
     });
 
     it('renders mobile-safe Jeopardy clue modal with top-bar close button, backdrop dismiss, and responsive CSS rules', () => {
+      learning.openLearnSubView('games', 'jeopardy');
       const learningView = document.getElementById('learning-view');
 
-      // Switch to Ages 13+ (st_michael -> 5 columns) and Jeopardy tab
+      // Switch to Ages 13+ (st_michael -> 5 columns)
       const classSelect = learningView.querySelector('#learning-class-select');
       expect(classSelect).not.toBeNull();
       classSelect.value = 'st_michael';
       classSelect.dispatchEvent(new Event('change'));
-
-      const jeopardyTabBtn = learningView.querySelector('[data-tab="jeopardy"]');
-      expect(jeopardyTabBtn).not.toBeNull();
-      jeopardyTabBtn.click();
 
       const boardGrid = learningView.querySelector('.jeopardy-board-grid.cols-5');
       expect(boardGrid).not.toBeNull();
@@ -571,7 +567,7 @@ describe('Learning & Games Module, Interlinear Ge\'ez, and Header/Sidebar Reorga
   });
 
   describe('Home Hub Launchpad, Prayer Presets, Readings & Heavenly Liturgy Guide', () => {
-    it('opens to the borderless 3-section Home Hub (Pray 6, Readings 3, Learn 6) with transparent Games icon and verified assets', () => {
+    it('opens to the borderless 3-section Home Hub (Pray 6, Read 5, Learn 5 Traditional Schools / 10 tiles) with verified assets & info button', () => {
       learning.openHomeHub();
       const learningView = document.getElementById('learning-view');
       expect(learning.isLearningMode).toBe(true);
@@ -585,6 +581,10 @@ describe('Learning & Games Module, Interlinear Ge\'ez, and Header/Sidebar Reorga
       expect(praySection).not.toBeNull();
       expect(readingsSection).not.toBeNull();
       expect(learnSection).not.toBeNull();
+
+      // Read section renamed from Readings -> Read | ንባብ
+      expect(readingsSection.querySelector('.home-hub-section-title').textContent.trim()).toBe('Read');
+      expect(readingsSection.querySelector('.home-hub-section-ethiopic').textContent.trim()).toBe('ንባብ');
 
       const prayTiles = Array.from(praySection.querySelectorAll('[data-hub-tile]'));
       expect(prayTiles.map(el => el.getAttribute('data-hub-tile'))).toEqual([
@@ -609,32 +609,44 @@ describe('Learning & Games Module, Interlinear Ge\'ez, and Header/Sidebar Reorga
       const readingsTiles = Array.from(readingsSection.querySelectorAll('[data-hub-tile]'));
       expect(readingsTiles.map(el => el.getAttribute('data-hub-tile'))).toEqual([
         'liturgy_readings',
+        'vespers_readings',
         'daily_scriptures',
-        'night_hours'
+        'night_hours',
+        'miracles_of_mary'
       ]);
       expect(readingsTiles.map(el => el.querySelector('.home-hub-tile-title').textContent)).toEqual([
         'Liturgy',
+        'Vespers',
         'Daily Bible',
-        'Night Hours'
+        'Night Hours',
+        'Miracles of Mary'
       ]);
 
-      const learnTiles = Array.from(learnSection.querySelectorAll('[data-hub-tile]'));
-      expect(learnTiles.map(el => el.getAttribute('data-hub-tile'))).toEqual([
-        'games',
-        'grammar',
-        'map',
-        'notations',
-        'basics',
-        'etiquette'
+      // Learn section organized into the 5 Traditional EOTC Church Schools in flipped high-to-low order
+      const schoolSubsections = Array.from(learnSection.querySelectorAll('.home-hub-subsection'));
+      expect(schoolSubsections.map(el => el.querySelector('.home-hub-subsection-title').textContent.trim())).toEqual([
+        'Books',
+        'Poetry',
+        'Chant',
+        'Liturgy',
+        'Reading'
       ]);
-      expect(learnTiles.map(el => el.querySelector('.home-hub-tile-title').textContent)).toEqual([
-        'Games',
-        'Grammar',
-        'Map',
-        'Notations',
-        'Basics',
-        'Etiquette'
+      expect(schoolSubsections.map(el => el.querySelector('.home-hub-subsection-ethiopic').textContent.trim())).toEqual([
+        'መጽሐፍ ቤት',
+        'ቅኔ ቤት',
+        'ዜማ ቤት',
+        'ቅዳሴ ቤት',
+        'ንባብ ቤት'
       ]);
+
+      // Verify exact tiles per school subsection (umbrella "games" tile removed)
+      const tileIdsInSub = (idx) => Array.from(schoolSubsections[idx].querySelectorAll('[data-hub-tile]')).map(el => el.getAttribute('data-hub-tile'));
+      expect(tileIdsInSub(0)).toEqual(['jeopardy', 'prophecy']);
+      expect(tileIdsInSub(1)).toEqual(['grammar']);
+      expect(tileIdsInSub(2)).toEqual(['notations']);
+      expect(tileIdsInSub(3)).toEqual(['basics', 'map', 'etiquette', 'matchy']);
+      expect(tileIdsInSub(4)).toEqual(['alphabet', 'trivia']);
+      expect(learnSection.querySelector('[data-hub-tile="games"]')).toBeNull();
 
       // Every tile icon path in HOME_HUB_SECTIONS must exist on disk in public/ and app/src/main/assets/
       for (const sec of learning.HOME_HUB_SECTIONS) {
@@ -646,34 +658,49 @@ describe('Learning & Games Module, Interlinear Ge\'ez, and Header/Sidebar Reorga
         }
       }
 
-      // Learn section carries a Beta pill right of "Learn ትምህርት" (Pray & Readings do not)
+      // Learn section carries Beta pill AND circular (i) info button right of "Learn ትምህርት"
       expect(praySection.querySelector('.home-hub-section-beta-pill')).toBeNull();
       expect(readingsSection.querySelector('.home-hub-section-beta-pill')).toBeNull();
       const learnBetaPill = learnSection.querySelector('.home-hub-section-beta-pill');
       expect(learnBetaPill).toBeTruthy();
       expect(learnBetaPill.textContent.trim()).toBe('Beta');
 
-      // Verify Games icon (oakland_dmkm-eotc.png) is identical across public/ & Android and RGBA PNG (colorType 6)
+      const infoBtn = learnSection.querySelector('#learn-schools-info-btn');
+      expect(infoBtn).not.toBeNull();
+      infoBtn.click();
+      const schoolsModal = document.getElementById('eotc-schools-info-modal');
+      expect(schoolsModal).not.toBeNull();
+      expect(schoolsModal.style.display).toBe('flex');
+      expect(schoolsModal.textContent).toContain('Nebab Bet');
+      expect(schoolsModal.textContent).toContain('Metsehaf Bet');
+      expect(schoolsModal.textContent).toContain('Haile Gebriel Dagne');
+      learning.closeChurchSchoolsInfoModal();
+      expect(schoolsModal.style.display).toBe('none');
+
+      // Verify Games emblem (oakland_dmkm-eotc.png) is identical across public/ & Android and RGBA PNG (colorType 6)
       const pubGamesPng = fs.readFileSync(path.resolve(process.cwd(), 'public/img/oakland_dmkm-eotc.png'));
       const andGamesPng = fs.readFileSync(path.resolve(process.cwd(), 'app/src/main/assets/img/oakland_dmkm-eotc.png'));
       expect(pubGamesPng.equals(andGamesPng)).toBe(true);
-      expect(pubGamesPng[25]).toBe(6); // PNG IHDR colorType 6 = RGBA with alpha channel
+      expect(pubGamesPng[25]).toBe(6);
 
-      // Verify Pray section Five Mysteries + Good Shepherd & Readings/Learn framed icons across public/ & Android
+      // Verify framed icons across public/ & Android
       const expectedFramedIcons = [
         ['yaredawi_psalter', 'img/king-david-icon.jpg'],
         ['current_liturgy', 'img/mystery-of-communion-icon.jpg'],
         ['prayer_night', 'img/st-michael-icon.jpg'],
         ['customize', 'img/good-shepherd-icon.jpg?v=2'],
         ['liturgy_readings', 'img/jesus-the-teacher-icon.jpg'],
+        ['vespers_readings', 'img/vespers-readings-icon.jpg'],
         ['daily_scriptures', 'img/christ-reading-scripture-temple-icon.jpg?v=2'],
         ['night_hours', 'img/night-hours-icon.jpg'],
+        ['miracles_of_mary', 'img/miracles-of-mary-icon.jpg'],
         ['map', 'img/christ-teaching-disciples-icon.jpg'],
         ['basics', 'img/christ-teaching-multitude-icon.jpg'],
         ['etiquette', 'img/18th-19th-century-Mary-blesses-Ephrem-original-unedited.jpg']
       ];
       expect(learningView.querySelector('[data-hub-tile="daily_prayer"] img').getAttribute('src')).toBe('img/Silus-Kidus.svg?v=2');
       expect(learningView.querySelector('[data-hub-tile="praise_of_mary"] img').getAttribute('src')).toBe('img/With-her-beloved-Son.png');
+      expect(learningView.querySelector('[data-hub-tile="alphabet"] img').getAttribute('src')).toBe('img/fidel-alphabet-icon.svg');
       for (const [tileId, expectedSrc] of expectedFramedIcons) {
         const imgEl = learningView.querySelector(`[data-hub-tile="${tileId}"] img`);
         expect(imgEl.getAttribute('src')).toBe(expectedSrc);
@@ -684,7 +711,7 @@ describe('Learning & Games Module, Interlinear Ge\'ez, and Header/Sidebar Reorga
         expect(pubBuf.equals(andBuf)).toBe(true);
       }
 
-      // Verify borderless icon-first tile CSS styling and red rounded icon border
+      // Verify borderless icon-first tile CSS styling and uniform #b22713 red rounded border
       const cssContent = fs.readFileSync(path.resolve(process.cwd(), 'public/css/style.css'), 'utf8');
       expect(cssContent).toContain('.home-hub-tile {\n');
       expect(cssContent).toContain('border: none;\n    background: transparent;');
@@ -699,7 +726,7 @@ describe('Learning & Games Module, Interlinear Ge\'ez, and Header/Sidebar Reorga
       expect(app.buildUrlStateObject().lt).toBe('home');
     });
 
-    it('uses active effective date for Liturgy & Readings metadata without changing the header date and maps all 7 Yaredawi days', () => {
+    it('uses active effective date for Liturgy & Read metadata without changing the header date and maps all 7 Yaredawi days', () => {
       // Friday Dec 11, 2026 -> Liturgy shows Fri, Dec 11 (NOT jumping ahead to Sunday)
       const friday = new Date(2026, 11, 11, 10, 30, 0);
       const friMeta = app.getHomePresetMetadata(friday);
@@ -707,6 +734,9 @@ describe('Learning & Games Module, Interlinear Ge\'ez, and Header/Sidebar Reorga
       expect(friMeta.current_liturgy.subtitle).toContain('Fri, Dec 11');
       expect(friMeta.liturgy_readings.title).toBe('Liturgy');
       expect(friMeta.liturgy_readings.subtitle).toContain('Official Lectionary');
+      expect(friMeta.vespers_readings.title).toBe('Vespers');
+      expect(friMeta.vespers_readings.subtitle).toContain('Evening Lectionary');
+      expect(friMeta.miracles_of_mary.title).toBe('Miracles of Mary');
       expect(friMeta.daily_scriptures.title).toBe('Daily Bible');
       expect(friMeta.daily_scriptures.subtitle).toContain('Morning');
       expect(friMeta.night_hours.title).toBe('Night Hours');
@@ -737,7 +767,7 @@ describe('Learning & Games Module, Interlinear Ge\'ez, and Header/Sidebar Reorga
       }
     });
 
-    it('launches Pray, Readings, Psalm Picker, Prayer Night, Liturgy Readings Only, and Customize flows cleanly', async () => {
+    it('launches Pray, Read (Liturgy with Matins + collapsed + date/set banner + clean footers, Vespers, Daily Bible, Night Hours, Miracles of Mary), and Customize flows cleanly', async () => {
       const mondayDate = new Date(2026, 11, 14, 9, 0, 0); // Monday, Dec 14, 2026
       app.setCustomDateTimeOverride(mondayDate, { render: false });
 
@@ -818,7 +848,7 @@ describe('Learning & Games Module, Interlinear Ge\'ez, and Header/Sidebar Reorga
       expect(snap.showDailyLectionary).toBe(true);
       expect(snap.showSeatatReadings).toBe(true);
 
-      // 7. Readings -> Liturgy (Liturgy Readings Only mode)
+      // 7. Read -> Liturgy (Matins + Liturgy Readings Only, ALL collapsed by default, banner date picker, clean card footers)
       learning.openHomeHub();
       expect(app.applyHomePreset('liturgy_readings')).toBe(true);
       app._renderPrayersSync();
@@ -828,13 +858,34 @@ describe('Learning & Games Module, Interlinear Ge\'ez, and Header/Sidebar Reorga
       const readingsBanner = document.getElementById('liturgy-readings-only-banner');
       expect(readingsBanner).not.toBeNull();
       expect(readingsBanner.textContent).toContain('Divine Liturgy Readings');
-      const renderedHeadings = Array.from(document.querySelectorAll('#prayer-display .section-title')).map(el => el.textContent);
+      expect(readingsBanner.querySelector('.inline-liturgical-date-pill')).not.toBeNull();
+      expect(readingsBanner.querySelector('#open-full-liturgy-from-readings-btn')).not.toBeNull();
+
+      const sectionEls = Array.from(document.querySelectorAll('#prayer-display .section-title'));
+      const renderedHeadings = sectionEls.map(el => el.textContent);
+      expect(renderedHeadings.some(h => h.includes('Matins Psalm (Misbak)'))).toBe(true);
+      expect(renderedHeadings.some(h => h.includes('Matins Gospel'))).toBe(true);
       expect(renderedHeadings.some(h => h.includes('Pauline Epistle'))).toBe(true);
       expect(renderedHeadings.some(h => h.includes('Universal Epistle'))).toBe(true);
       expect(renderedHeadings.some(h => h.includes('Acts of the Apostles'))).toBe(true);
       expect(renderedHeadings.some(h => h.includes('Liturgy Psalm (Misbak)'))).toBe(true);
       expect(renderedHeadings.some(h => h.includes('Holy Gospel'))).toBe(true);
       expect(renderedHeadings.some(h => h.includes('Order of the Liturgy'))).toBe(false);
+
+      // Every reading section starts collapsed by default
+      sectionEls.forEach(el => {
+        expect(el.classList.contains('collapsed')).toBe(true);
+      });
+
+      // Every prayer card footer uses clean English labels (NO "LiturgyReadings-pauline-1" hyphenated slugs!)
+      const cardFooters = Array.from(document.querySelectorAll('#prayer-display .prayer-label')).map(el => el.textContent.trim());
+      expect(cardFooters.length).toBeGreaterThan(0);
+      cardFooters.forEach(lbl => {
+        expect(lbl).not.toMatch(/LiturgyReadings|VespersReadings|-[0-9]+$/);
+      });
+      expect(cardFooters).toContain('Pauline Epistle');
+      expect(cardFooters).toContain('Holy Gospel');
+      expect(cardFooters).toContain('Matins Psalm (Misbak)');
 
       // Switching back to Liturgy tab exits Readings-Only mode automatically
       app.switchPrimaryTab('liturgy');
@@ -843,7 +894,27 @@ describe('Learning & Games Module, Interlinear Ge\'ez, and Header/Sidebar Reorga
       expect(snap.showLiturgyReadingsOnly).toBe(false);
       expect(document.getElementById('liturgy-readings-only-banner')).toBeNull();
 
-      // 8. Readings -> Daily Bible
+      // 8. Read -> Vespers (Vespers Psalm & Gospel, collapsed by default, banner controls, clean footers)
+      learning.openHomeHub();
+      expect(app.applyHomePreset('vespers_readings')).toBe(true);
+      app._renderPrayersSync();
+      snap = app.getActiveLectionaryReadingsSnapshot();
+      expect(snap.activePrimaryTab).toBe('liturgy');
+      expect(snap.showVespersReadingsOnly).toBe(true);
+      const vespersBanner = document.getElementById('vespers-readings-only-banner');
+      expect(vespersBanner).not.toBeNull();
+      expect(vespersBanner.textContent).toContain('Vespers Readings');
+      expect(vespersBanner.querySelector('.inline-liturgical-date-pill')).not.toBeNull();
+      const vespersSections = Array.from(document.querySelectorAll('#prayer-display .section-title'));
+      expect(vespersSections.map(el => el.textContent).some(h => h.includes('Vespers Psalm (Misbak)'))).toBe(true);
+      expect(vespersSections.map(el => el.textContent).some(h => h.includes('Vespers Gospel'))).toBe(true);
+      vespersSections.forEach(el => expect(el.classList.contains('collapsed')).toBe(true));
+      const vespersFooters = Array.from(document.querySelectorAll('#prayer-display .prayer-label')).map(el => el.textContent.trim());
+      expect(vespersFooters).toContain('Vespers Psalm (Misbak)');
+      expect(vespersFooters).toContain('Vespers Gospel');
+      vespersFooters.forEach(lbl => expect(lbl).not.toMatch(/VespersReadings/));
+
+      // 9. Read -> Daily Bible
       learning.openHomeHub();
       expect(app.applyHomePreset('daily_scriptures')).toBe(true);
       snap = app.getActiveLectionaryReadingsSnapshot();
@@ -851,7 +922,7 @@ describe('Learning & Games Module, Interlinear Ge\'ez, and Header/Sidebar Reorga
       expect(snap.showDailyLectionary).toBe(true);
       expect(snap.collapsedSections['Daily Scripture Readings']).toBe(false);
 
-      // 9. Readings -> Night Hours (Se'atat)
+      // 10. Read -> Night Hours (Se'atat)
       learning.openHomeHub();
       expect(app.applyHomePreset('night_hours')).toBe(true);
       snap = app.getActiveLectionaryReadingsSnapshot();
@@ -860,17 +931,32 @@ describe('Learning & Games Module, Interlinear Ge\'ez, and Header/Sidebar Reorga
       expect(snap.selectedSeatatLectionaryDay).toBe('Monday');
       expect(snap.collapsedSections["<i>Se'atat</i> Readings | ምንባባተ ሰዓታት"]).toBe(false);
 
+      // 11. Read -> Miracles of Mary (standalone Miracles reading view with Choose Story picker button)
+      learning.openHomeHub();
+      expect(app.applyHomePreset('miracles_of_mary')).toBe(true);
+      app._renderPrayersSync();
+      snap = app.getActiveLectionaryReadingsSnapshot();
+      expect(snap.activePrimaryTab).toBe('pray');
+      expect(snap.showMiraclesReadingOnly).toBe(true);
+      const miraclesBanner = document.getElementById('miracles-readings-only-banner');
+      expect(miraclesBanner).not.toBeNull();
+      expect(miraclesBanner.textContent).toContain('Miracles of Mary');
+      expect(miraclesBanner.querySelector('#open-miracles-picker-from-readings-btn')).not.toBeNull();
+      app.switchPrimaryTab('pray');
+      expect(app.getActiveLectionaryReadingsSnapshot().showMiraclesReadingOnly).toBe(false);
+
       app.clearCustomDateTimeOverride({ render: false });
     });
 
-    it('opens Games, Grammar (even for Under-7), and all 4 Heavenly Liturgy Guide tabs directly from Learn tiles', () => {
+    it('opens standalone Jeopardy, Prophecy, Matchy, Trivia, Grammar, Alphabet, and tabless single-topic Liturgy Guide modals directly from the 5-School Learn tiles', () => {
       const learningView = document.getElementById('learning-view');
 
-      // Click Games tile from Home Hub
+      // 1. Standalone Jeopardy tile -> no cross-game tab bar
       learning.openHomeHub();
-      learningView.querySelector('[data-hub-tile="games"]').click();
+      learningView.querySelector('[data-hub-tile="jeopardy"]').click();
       expect(learning.getState().viewMode).toBe('games');
-      expect(learningView.querySelector('#learning-class-select')).not.toBeNull();
+      expect(learning.getState().activeTab).toBe('jeopardy');
+      expect(learningView.querySelector('.learning-tabs-nav')).toBeNull();
       expect(learningView.querySelector('#learning-back-home-btn')).not.toBeNull();
 
       // Switch class to Under 7 (st_kirkos), return Home via Back button
@@ -881,7 +967,27 @@ describe('Learning & Games Module, Interlinear Ge\'ez, and Header/Sidebar Reorga
       expect(learning.getState().viewMode).toBe('home');
       expect(learningView.querySelector('#home-hub-container')).not.toBeNull();
 
-      // Click Grammar tile — opens Ge'ez Interlinear directly even when st_kirkos was previously selected
+      // 2. Standalone Prophecy tile -> opens Prophecies directly with no tab bar
+      learningView.querySelector('[data-hub-tile="prophecy"]').click();
+      expect(learning.getState().viewMode).toBe('games');
+      expect(learning.getState().activeTab).toBe('prophecies');
+      expect(learningView.querySelector('.learning-tabs-nav')).toBeNull();
+      expect(learningView.querySelector('.prophecy-workspace')).not.toBeNull();
+      learningView.querySelector('#learning-back-home-btn').click();
+
+      // 3. Standalone Matchy tile -> opens Matcher directly with no tab bar
+      learningView.querySelector('[data-hub-tile="matchy"]').click();
+      expect(learning.getState().activeTab).toBe('matcher');
+      expect(learningView.querySelector('.learning-tabs-nav')).toBeNull();
+      learningView.querySelector('#learning-back-home-btn').click();
+
+      // 4. Standalone Trivia tile -> opens Blitz directly with no tab bar
+      learningView.querySelector('[data-hub-tile="trivia"]').click();
+      expect(learning.getState().activeTab).toBe('blitz');
+      expect(learningView.querySelector('.learning-tabs-nav')).toBeNull();
+      learningView.querySelector('#learning-back-home-btn').click();
+
+      // 5. Grammar tile -> opens Ge'ez Interlinear directly even when st_kirkos was previously selected
       learningView.querySelector('[data-hub-tile="grammar"]').click();
       expect(learning.getState().viewMode).toBe('geez');
       expect(learningView.querySelector('.learning-subview-title').textContent).toContain('Grammar');
@@ -892,15 +998,20 @@ describe('Learning & Games Module, Interlinear Ge\'ez, and Header/Sidebar Reorga
       expect(learning.isLearningMode).toBe(true);
       expect(learning.getState().viewMode).toBe('home');
 
-      // Click Map, Notations, Basics, Etiquette tiles -> open exact respective tabs in Liturgy Guide modal
-      const openedTabs = [];
+      // 6. Map, Notations, Basics, Etiquette tiles -> open standalone Liturgy Guide modal with { standalone: true } hiding .lg-tabs-bar
+      const openedCalls = [];
       const origOpenGuide = window.openLiturgyGuideModal;
-      window.openLiturgyGuideModal = (tab) => { openedTabs.push(tab); };
+      window.openLiturgyGuideModal = (tab, opts) => { openedCalls.push({ tab, opts }); };
       learningView.querySelector('[data-hub-tile="map"]').click();
       learningView.querySelector('[data-hub-tile="notations"]').click();
       learningView.querySelector('[data-hub-tile="basics"]').click();
       learningView.querySelector('[data-hub-tile="etiquette"]').click();
-      expect(openedTabs).toEqual(['map', 'zaima', 'lexicon', 'sanctuary']);
+      expect(openedCalls).toEqual([
+        { tab: 'map', opts: { standalone: true } },
+        { tab: 'zaima', opts: { standalone: true } },
+        { tab: 'lexicon', opts: { standalone: true } },
+        { tab: 'sanctuary', opts: { standalone: true } }
+      ]);
       window.openLiturgyGuideModal = origOpenGuide;
 
       // Restore default class & exit cleanly
@@ -908,7 +1019,65 @@ describe('Learning & Games Module, Interlinear Ge\'ez, and Header/Sidebar Reorga
       learning.toggleLearningMode(false);
     });
 
-    it('preserves word-for-word priest-approved Heavenly Liturgy Map & Sanctuary Etiquette text in parity across web and Android', () => {
+    it('renders the Classroom Alphabet (Nebab Bet / ንባብ ቤት) tool across Ha-Hu, Abugida & Qutir shuffle, Ethiopic Numbers, and First Prayers + /learn/alphabet routing', () => {
+      const learningView = document.getElementById('learning-view');
+      learning.openHomeHub();
+      learningView.querySelector('[data-hub-tile="alphabet"]').click();
+
+      expect(learning.getState().viewMode).toBe('alphabet');
+      expect(learning.getCanonicalLearnPath()).toBe('/learn/alphabet');
+      expect(learningView.querySelector('.learning-subview-title').textContent).toContain('Alphabet');
+      expect(learningView.querySelector('.learning-subview-title').textContent).toContain('ንባብ ቤት');
+
+      // 1. Default Ha-Hu Poster shows 26 classic Ge'ez rows x 7 orders = 182 cells
+      expect(learningView.querySelectorAll('.fidel-poster-row')).toHaveLength(26);
+      expect(learningView.querySelector('#fidel-spotlight-glyph').textContent).toBe('ሀ');
+
+      // Next pointer moves from ሀ -> ሁ
+      learningView.querySelector('#fidel-next-btn').click();
+      expect(learningView.querySelector('#fidel-spotlight-glyph').textContent).toBe('ሁ');
+
+      // Toggling 7 Amharic extensions expands poster to 33 rows (231 chars)
+      const amhToggle = learningView.querySelector('#fidel-amharic-ext-toggle');
+      amhToggle.checked = true;
+      amhToggle.dispatchEvent(new Event('change'));
+      expect(learningView.querySelectorAll('.fidel-poster-row')).toHaveLength(33);
+
+      // Zoom Row (TV) focuses down to 1 giant row
+      learningView.querySelector('#fidel-row-focus-btn').click();
+      expect(learningView.querySelectorAll('.fidel-poster-row')).toHaveLength(1);
+      learningView.querySelector('#fidel-row-focus-btn').click();
+
+      // 2. Abugida & Qutir Shuffle Drill
+      learningView.querySelector('[data-fidel-mode="abugida"]').click();
+      expect(learningView.textContent).toContain('አ ቡ ጊ ዳ ሄ ው ዞ');
+      learningView.querySelector('#fidel-abugida-shuffle-btn').click();
+      expect(learningView.querySelector('.fidel-abugida-shuffle-grid')).not.toBeNull();
+
+      // 3. Ethiopic Numbers
+      learningView.querySelector('[data-fidel-mode="numbers"]').click();
+      expect(learningView.querySelectorAll('.fidel-numeral-btn').length).toBeGreaterThanOrEqual(28);
+      expect(learningView.querySelector('.fidel-spotlight-glyph').textContent).toBe('፩');
+      learningView.querySelector('#fidel-num-next-btn').click();
+      expect(learningView.querySelector('.fidel-spotlight-glyph').textContent).toBe('፪');
+
+      // 4. First Prayers & Simple Sacred Words
+      learningView.querySelector('[data-fidel-mode="prayers"]').click();
+      expect(learningView.querySelectorAll('.fidel-word-letter-tile').length).toBeGreaterThan(0);
+      learningView.querySelector('[data-fidel-prayer-sub="our_father"]').click();
+      expect(learningView.textContent).toContain('አቡነ ዘበሰማያት');
+      learningView.querySelector('[data-fidel-prayer-sub="gabriel"]').click();
+      expect(learningView.textContent).toContain('በሰላመ ቅዱስ ገብርኤል');
+
+      // Direct URL route helper recognizes /learn/alphabet & /learn/fidel
+      expect(learning.getLearnTabFromUrl({ pathname: '/learn/alphabet', search: '', hash: '' })).toBe('alphabet');
+      expect(learning.getLearnTabFromUrl({ pathname: '/learn/fidel', search: '', hash: '' })).toBe('alphabet');
+      learning.openLearnFromUrlRoute('alphabet');
+      expect(learning.getState().viewMode).toBe('alphabet');
+      learning.toggleLearningMode(false);
+    });
+
+    it('preserves word-for-word priest-approved Heavenly Liturgy Map & Sanctuary Etiquette text and hides modal tabs in standalone mode', () => {
       const pubPath = path.resolve(process.cwd(), 'public/js/liturgy_guide_data.js');
       const andPath = path.resolve(process.cwd(), 'app/src/main/assets/js/liturgy_guide_data.js');
       const pubSrc = fs.readFileSync(pubPath, 'utf8');
@@ -961,11 +1130,19 @@ describe('Learning & Games Module, Interlinear Ge\'ez, and Header/Sidebar Reorga
       expect(allEtiquetteDescs).toContain('MARY is the golden censer and incense; JESUS is the coal of fire and incense (Rev. 8:3-5)');
       expect(allEtiquetteDescs).toContain('All baptized and received Christians of the Oriental Orthodox Church who have examined themselves through prayer, repentance and fasting are invited to partake of the Holy Communion (1 Cor. 11:27-32; 2 Cor. 13:5).');
 
-      guideData.openLiturgyGuideModal('sanctuary');
+      // Standalone modal hides the 4-tab bar and sets specific topic header
+      guideData.openLiturgyGuideModal('sanctuary', { standalone: true });
+      const modalEl = document.getElementById('liturgy-guide-modal');
+      expect(modalEl.querySelector('.lg-tabs-bar').style.display).toBe('none');
+      expect(modalEl.querySelector('#liturgy-guide-modal-title').textContent).toBe('Sanctuary & Posture Etiquette');
       const modalPanel = document.getElementById('lg-tab-panel');
       expect(modalPanel.textContent).toContain('IN THE NAME OF THE FATHER AND OF THE SON AND OF THE HOLY SPIRIT, ONE GOD. AMEN!');
       expect(modalPanel.textContent).toContain('Approved by Liqe Syuman Kesis Nebiyou Elias of Oakland Debre Meheret Kidus Michael Ethiopian Orthodox Tewahedo Church.');
       expect(modalPanel.textContent).toContain('1st edition published February 7th, 2025.');
+
+      // Non-standalone modal preserves the 4-tab bar
+      guideData.openLiturgyGuideModal('map');
+      expect(modalEl.querySelector('.lg-tabs-bar').style.display).toBe('');
       guideData.closeLiturgyGuideModal();
     });
   });
@@ -1028,7 +1205,7 @@ describe('Learning & Games Module, Interlinear Ge\'ez, and Header/Sidebar Reorga
       expect(paschaSeason.seasonId).toBe('resurrection_ascension');
     });
 
-    it('renders Prophecies game UI, reveals hints & Patristic commentary, awards team points, and filters by season', () => {
+    it('renders standalone Prophecies game UI, reveals hints & Patristic commentary, awards team points, and filters by season', () => {
       // Pin calendar date to Fast of the Prophets (Dec 14, 2026)
       app.setCustomDateTimeOverride('2026-12-14T14:00', { render: false });
       const st = learning.getState();
@@ -1041,8 +1218,9 @@ describe('Learning & Games Module, Interlinear Ge\'ez, and Header/Sidebar Reorga
       learning.openLearnSubView('games', 'prophecies');
       const learningView = document.getElementById('learning-view');
 
-      // Tab is active and Team Scoreboard is rendered
-      expect(learningView.querySelector('[data-tab="prophecies"].active')).not.toBeNull();
+      // Standalone Prophecy view renders with NO cross-game tab bar and Team Scoreboard present
+      expect(learningView.querySelector('[data-standalone-activity="prophecies"]')).not.toBeNull();
+      expect(learningView.querySelector('.learning-tabs-nav')).toBeNull();
       expect(learningView.querySelector('.learning-scoreboard-bar')).not.toBeNull();
 
       // Auto-selected season is Incarnation & Nativity with "Now" badge
@@ -1092,18 +1270,20 @@ describe('Learning & Games Module, Interlinear Ge\'ez, and Header/Sidebar Reorga
       expect(learning.getState().prophecySeasonFilter).toBe('all');
       expect(learning.getState().prophecyQueue.length).toBeGreaterThanOrEqual(48);
 
-      // Direct URL route helper recognizes /learn/prophecies, /learn/prophecies/, #/learn/prophecies, ?tab=prophecies, and other clean /learn/<subtab> paths
+      // Direct URL route helper recognizes /learn/prophecies, /learn/prophecy, /learn/alphabet, and other clean /learn/<subtab> paths
       expect(learning.isLearnUrlRoute({ pathname: '/learn/prophecies', search: '', hash: '' })).toBe(true);
       expect(learning.isLearnUrlRoute({ pathname: '/learn/prophecies/', search: '', hash: '' })).toBe(true);
       expect(learning.isLearnUrlRoute({ pathname: '/', search: '', hash: '#/learn/prophecies' })).toBe(true);
       expect(learning.isLearnUrlRoute({ pathname: '/', search: '?tab=prophecies', hash: '' })).toBe(true);
 
       expect(learning.getLearnTabFromUrl({ pathname: '/learn/prophecies', search: '', hash: '' })).toBe('prophecies');
+      expect(learning.getLearnTabFromUrl({ pathname: '/learn/prophecy', search: '', hash: '' })).toBe('prophecies');
       expect(learning.getLearnTabFromUrl({ pathname: '/learn/prophecies/', search: '', hash: '' })).toBe('prophecies');
       expect(learning.getLearnTabFromUrl({ pathname: '/', search: '', hash: '#/learn/prophecies' })).toBe('prophecies');
       expect(learning.getLearnTabFromUrl({ pathname: '/learn/trivia', search: '', hash: '' })).toBe('blitz');
       expect(learning.getLearnTabFromUrl({ pathname: '/learn/matchy', search: '', hash: '' })).toBe('matcher');
       expect(learning.getLearnTabFromUrl({ pathname: '/learn/geez', search: '', hash: '' })).toBe('interlinear');
+      expect(learning.getLearnTabFromUrl({ pathname: '/learn/alphabet', search: '', hash: '' })).toBe('alphabet');
       expect(learning.getLearnTabFromUrl({ pathname: '/learn', search: '', hash: '' })).toBeUndefined();
 
       // Opening from /learn/prophecies sets canonical path to /learn/prophecies and keeps activeTab='prophecies'
@@ -1116,14 +1296,14 @@ describe('Learning & Games Module, Interlinear Ge\'ez, and Header/Sidebar Reorga
       learning.toggleLearningMode(false);
     });
 
-    it('renders <=15-word desktop hover tooltips, unifies all red tile borders to #b22713, and defaults base URL (/) to Home Hub', () => {
+    it('renders <=15-word desktop hover tooltips across all 21 Home Hub tiles, unifies red tile borders to #b22713, and defaults base URL (/) to Home Hub', () => {
       learning.openHomeHub();
       const hub = document.getElementById('home-hub-container');
       expect(hub).not.toBeNull();
 
-      // Every tile has a concise tooltip (<= 15 words) rendered in .home-hub-tile-tooltip
+      // Every tile (6 Pray + 5 Read + 10 Learn = 21) has a concise tooltip (<= 15 words) rendered in .home-hub-tile-tooltip
       const allTiles = learning.HOME_HUB_SECTIONS.flatMap(sec => sec.tiles);
-      expect(allTiles.length).toBe(15);
+      expect(allTiles.length).toBe(21);
       allTiles.forEach(tile => {
         expect(typeof tile.tooltip).toBe('string');
         const wordCount = tile.tooltip.trim().split(/\s+/).length;
@@ -1140,15 +1320,17 @@ describe('Learning & Games Module, Interlinear Ge\'ez, and Header/Sidebar Reorga
       expect(hub.querySelector('[data-hub-tile="prayer_night"] .home-hub-tile-tooltip').textContent).toContain('Oakland St. Michael');
       expect(hub.querySelector('[data-hub-tile="liturgy_readings"] .home-hub-tile-tooltip').textContent).toMatch(/official EOTC lectionary/i);
 
-      // Etiquette tile now uses the uniform #b22713 icon-framed border, and SVGs match #b22713
+      // Etiquette & new Read tiles use uniform #b22713 icon-framed border, and SVGs match #b22713
       const etiquetteImg = hub.querySelector('[data-hub-tile="etiquette"] img');
       expect(etiquetteImg.classList.contains('home-hub-tile-img--icon-framed')).toBe(true);
       const silusSvg = fs.readFileSync(path.resolve(process.cwd(), 'public/img/Silus-Kidus.svg'), 'utf8');
       const ephraimSvg = fs.readFileSync(path.resolve(process.cwd(), 'public/img/Mary-Blesses-Ephraim.svg'), 'utf8');
+      const fidelSvg = fs.readFileSync(path.resolve(process.cwd(), 'public/img/fidel-alphabet-icon.svg'), 'utf8');
       expect(silusSvg).toContain('#b22713');
       expect(silusSvg).not.toContain('#d35b3b');
       expect(ephraimSvg).toContain('#b22713');
       expect(ephraimSvg).not.toContain('#863635');
+      expect(fidelSvg).toContain('#b22713');
 
       // Base URL (/, /index.html, /home) defaults to Home Hub; deep links, #s= state, and /learn/* stay on their targets
       expect(app.shouldDefaultToHomeHub({ pathname: '/', search: '', hash: '' }, document)).toBe(true);
@@ -1156,6 +1338,7 @@ describe('Learning & Games Module, Interlinear Ge\'ez, and Header/Sidebar Reorga
       expect(app.shouldDefaultToHomeHub({ pathname: '/home', search: '', hash: '' }, document)).toBe(true);
       expect(app.shouldDefaultToHomeHub({ pathname: '/our-father', search: '', hash: '' }, document)).toBe(false);
       expect(app.shouldDefaultToHomeHub({ pathname: '/learn/prophecies', search: '', hash: '' }, document)).toBe(false);
+      expect(app.shouldDefaultToHomeHub({ pathname: '/learn/alphabet', search: '', hash: '' }, document)).toBe(false);
       expect(app.shouldDefaultToHomeHub({ pathname: '/', search: '', hash: '#s=abc123' }, document)).toBe(false);
       expect(app.shouldDefaultToHomeHub({ pathname: '/', search: '?tab=pray', hash: '' }, document)).toBe(false);
       expect(app.shouldDefaultToHomeHub({ pathname: '/', search: '?psalm=50', hash: '' }, document)).toBe(false);
