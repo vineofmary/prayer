@@ -4793,32 +4793,32 @@ const EOTC_FESTAL_DAYS = {
 };
 
 const EOTC_1938_SCAN_PAGES = [
-    { bookPage: 139, pdfPage: 129, ethMonth: 1,  label: 'p. 139 — Meskerem | መስከረም (1–30)' },
-    { bookPage: 140, pdfPage: 130, ethMonth: 2,  label: 'p. 140 — Tikimt | ጥቅምት (1–30)' },
-    { bookPage: 141, pdfPage: 130, ethMonth: 3,  label: 'p. 141 — Hidar | ኅዳር (1–30)' },
-    { bookPage: 142, pdfPage: 131, ethMonth: 4,  label: 'p. 142 — Tahsas | ታኅሣሥ (1–30)' },
-    { bookPage: 143, pdfPage: 131, ethMonth: 5,  label: 'p. 143 — Tir | ጥር (1–30)' },
-    { bookPage: 144, pdfPage: 132, ethMonth: 6,  label: 'p. 144 — Yekatit | የካቲት (1–30)' },
-    { bookPage: 145, pdfPage: 132, ethMonth: 7,  label: 'p. 145 — Megabit | መጋቢት (1–30)' },
-    { bookPage: 146, pdfPage: 133, ethMonth: 8,  label: 'p. 146 — Miazia | ሚያዝያ (1–30)' },
-    { bookPage: 147, pdfPage: 133, ethMonth: 9,  label: 'p. 147 — Ginbot | ግንቦት (1–30)' },
-    { bookPage: 148, pdfPage: 134, ethMonth: 10, label: 'p. 148 — Sene | ሰኔ (1–30)' },
-    { bookPage: 149, pdfPage: 134, ethMonth: 11, label: 'p. 149 — Hamle | ሐምሌ (1–30)' },
-    { bookPage: 150, pdfPage: 135, ethMonth: 12, label: 'p. 150 — Nehase & Pagumen | ነሐሴ ወጳጕሜን' },
-    { bookPage: 151, pdfPage: 135, ethMonth: null, label: 'p. 151 — Movable Seasons & Sundays I | በዓላት ወአጽዋማት ፩' },
-    { bookPage: 152, pdfPage: 136, ethMonth: null, label: 'p. 152 — Movable Seasons & Sundays II | በዓላት ወአጽዋማት ፪' },
-    { bookPage: 153, pdfPage: 136, ethMonth: null, label: 'p. 153 — Movable Seasons & Sundays III | በዓላት ወአጽዋማት ፫' },
-    { bookPage: 154, pdfPage: 137, ethMonth: null, label: 'p. 154 — Movable Seasons & Sundays IV | በዓላት ወአጽዋማት ፬' },
-    { bookPage: 155, pdfPage: 137, ethMonth: null, label: 'p. 155 — Movable Seasons & Sundays V | በዓላት ወአጽዋማት ፭' },
-    { bookPage: 156, pdfPage: 138, ethMonth: null, label: 'p. 156 — Movable Seasons & Sundays VI | በዓላት ወአጽዋማት ፮' },
-    { bookPage: 157, pdfPage: 138, ethMonth: null, label: 'p. 157 — Fixed Annual Feasts I | በዓላት ዘዓመት ፩' },
-    { bookPage: 158, pdfPage: 139, ethMonth: null, label: 'p. 158 — Fixed Annual Feasts II | በዓላት ዘዓመት ፪' },
-    { bookPage: 159, pdfPage: 139, ethMonth: null, label: 'p. 159 — Fixed Annual Feasts III | በዓላት ዘዓመት ፫' },
-    { bookPage: 160, pdfPage: 140, ethMonth: null, label: 'p. 160 — Fixed Annual Feasts IV | በዓላት ዘዓመት ፬' },
-    { bookPage: 161, pdfPage: 140, ethMonth: null, label: 'p. 161 — Fixed Annual Feasts V | በዓላት ዘዓመት ፭' },
-    { bookPage: 162, pdfPage: 141, ethMonth: null, label: 'p. 162 — Fixed Annual Feasts VI | በዓላት ዘዓመት ፮' },
-    { bookPage: 163, pdfPage: 141, ethMonth: null, label: 'p. 163 — Fixed Annual Feasts VII | በዓላት ዘዓመት ፯' },
-    { bookPage: 164, pdfPage: 142, ethMonth: null, label: 'p. 164 — Fixed Annual Feasts VIII | በዓላት ዘዓመት ፰' }
+    { bookPage: 139, pdfPage: 129, ethMonth: 1,  period: 'sunset',  label: 'p. 139 — Meskerem | መስከረም (Evening / የማታ)' },
+    { bookPage: 140, pdfPage: 130, ethMonth: 2,  period: 'morning', label: 'p. 140 — Tikimt | ጥቅምት (Morning / የጧት)' },
+    { bookPage: 141, pdfPage: 130, ethMonth: 2,  period: 'sunset',  label: 'p. 141 — Tikimt | ጥቅምት (Evening / የማታ)' },
+    { bookPage: 142, pdfPage: 131, ethMonth: 3,  period: 'morning', label: 'p. 142 — Hidar | ኅዳር (Morning / የጧት)' },
+    { bookPage: 143, pdfPage: 131, ethMonth: 3,  period: 'sunset',  label: 'p. 143 — Hidar | ኅዳር (Evening / የማታ)' },
+    { bookPage: 144, pdfPage: 132, ethMonth: 4,  period: 'morning', label: 'p. 144 — Tahsas | ታኅሣሥ (Morning / የጧት)' },
+    { bookPage: 145, pdfPage: 132, ethMonth: 4,  period: 'sunset',  label: 'p. 145 — Tahsas | ታኅሣሥ (Evening / የማታ)' },
+    { bookPage: 146, pdfPage: 133, ethMonth: 5,  period: 'morning', label: 'p. 146 — Tir | ጥር (Morning / የጧት)' },
+    { bookPage: 147, pdfPage: 133, ethMonth: 5,  period: 'sunset',  label: 'p. 147 — Tir | ጥር (Evening / የማታ)' },
+    { bookPage: 148, pdfPage: 134, ethMonth: 6,  period: 'morning', label: 'p. 148 — Yekatit | የካቲት (Morning / የጧት)' },
+    { bookPage: 149, pdfPage: 134, ethMonth: 6,  period: 'sunset',  label: 'p. 149 — Yekatit | የካቲት (Evening / የማታ)' },
+    { bookPage: 150, pdfPage: 135, ethMonth: 7,  period: 'morning', label: 'p. 150 — Megabit | መጋቢት (Morning / የጧት)' },
+    { bookPage: 151, pdfPage: 135, ethMonth: 7,  period: 'sunset',  label: 'p. 151 — Megabit | መጋቢት (Evening / የማታ)' },
+    { bookPage: 152, pdfPage: 136, ethMonth: 8,  period: 'morning', label: 'p. 152 — Miazia | ሚያዝያ (Morning / የጧት)' },
+    { bookPage: 153, pdfPage: 136, ethMonth: 8,  period: 'sunset',  label: 'p. 153 — Miazia | ሚያዝያ (Evening / የማታ)' },
+    { bookPage: 154, pdfPage: 137, ethMonth: 9,  period: 'morning', label: 'p. 154 — Ginbot | ግንቦት (Morning / የጧት)' },
+    { bookPage: 155, pdfPage: 137, ethMonth: 9,  period: 'sunset',  label: 'p. 155 — Ginbot | ግንቦት (Evening / የማታ)' },
+    { bookPage: 156, pdfPage: 138, ethMonth: 10, period: 'morning', label: 'p. 156 — Sene | ሰኔ (Morning / የጧት)' },
+    { bookPage: 157, pdfPage: 138, ethMonth: 10, period: 'sunset',  label: 'p. 157 — Sene | ሰኔ (Evening / የማታ)' },
+    { bookPage: 158, pdfPage: 139, ethMonth: 11, period: 'morning', label: 'p. 158 — Hamle | ሐምሌ (Morning / የጧት)' },
+    { bookPage: 159, pdfPage: 139, ethMonth: 11, period: 'sunset',  label: 'p. 159 — Hamle | ሐምሌ (Evening / የማታ)' },
+    { bookPage: 160, pdfPage: 140, ethMonth: 12, period: 'morning', label: 'p. 160 — Nehase | ነሐሴ (Morning / የጧት)' },
+    { bookPage: 161, pdfPage: 140, ethMonth: 12, period: 'sunset',  label: 'p. 161 — Nehase | ነሐሴ (Evening / የማታ)' },
+    { bookPage: 162, pdfPage: 141, ethMonth: 13, period: 'morning', label: 'p. 162 — Pagumen | ጳጕሜን (Morning / የጧት)' },
+    { bookPage: 163, pdfPage: 141, ethMonth: 13, period: 'sunset',  label: 'p. 163 — Pagumen | ጳጕሜን (Evening / የማታ)' },
+    { bookPage: 164, pdfPage: 142, ethMonth: null, period: null,    label: 'p. 164 — Movable Feasts & Fasts Guide | የበዓላትና የአጽዋማት ማስታወቂያ' }
 ];
 
 function getEotcLectionaryEntry(ethMonth, ethDay) {
@@ -4831,9 +4831,11 @@ function getEotcFeastInfo(ethMonth, ethDay) {
     return EOTC_FESTAL_DAYS[key] || null;
 }
 
-function get1938ScanPageForMonth(ethMonth) {
+function get1938ScanPageForMonth(ethMonth, period) {
     const m = parseInt(ethMonth, 10);
-    if (m === 13) return 150;
+    const normPeriod = (period === 'sunset' || period === 'evening') ? 'sunset' : 'morning';
+    const exact = EOTC_1938_SCAN_PAGES.find(p => p.ethMonth === m && p.period === normPeriod);
+    if (exact) return exact.bookPage;
     const found = EOTC_1938_SCAN_PAGES.find(p => p.ethMonth === m);
     return found ? found.bookPage : 139;
 }

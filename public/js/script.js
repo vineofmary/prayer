@@ -8384,16 +8384,19 @@ function openCalendarInfoModal(actionType, modalOptions = {}) {
         const scanPages = (typeof window !== 'undefined' && Array.isArray(window.EOTC_1938_SCAN_PAGES))
             ? window.EOTC_1938_SCAN_PAGES
             : (typeof EOTC_1938_SCAN_PAGES !== 'undefined' && Array.isArray(EOTC_1938_SCAN_PAGES) ? EOTC_1938_SCAN_PAGES : []);
-        const resolveScanPageForMonth = (mNum) => {
+        const resolveScanPageForMonth = (mNum, periodArg) => {
+            const m = parseInt(mNum, 10) || 1;
+            const p = periodArg || (now.getHours() >= 18 ? 'sunset' : 'morning');
             if (typeof window !== 'undefined' && typeof window.get1938ScanPageForMonth === 'function') {
-                return window.get1938ScanPageForMonth(mNum);
+                return window.get1938ScanPageForMonth(m, p);
             }
             if (typeof get1938ScanPageForMonth === 'function') {
-                return get1938ScanPageForMonth(mNum);
+                return get1938ScanPageForMonth(m, p);
             }
-            return mNum === 13 ? 150 : Math.min(150, Math.max(139, 138 + (parseInt(mNum, 10) || 1)));
+            if (m === 1) return 139;
+            return Math.min(163, Math.max(139, 136 + (m * 2) + (p === 'sunset' ? 1 : 0)));
         };
-        const initialScanPage = resolveScanPageForMonth(eth.ethMonth);
+        const initialScanPage = resolveScanPageForMonth(eth.ethMonth, modalOptions && modalOptions.scansPeriod ? modalOptions.scansPeriod : (now.getHours() >= 18 ? 'sunset' : 'morning'));
         const scanOptsHtml = scanPages.map(sp =>
             `<option value="${sp.bookPage}" ${sp.bookPage === initialScanPage ? 'selected' : ''}>${sp.label}</option>`
         ).join('');
@@ -8619,6 +8622,124 @@ function openCalendarInfoModal(actionType, modalOptions = {}) {
         });
 
         updateBannerAndSyncEth(true);
+        openModal(calendarInfoModal);
+        return;
+    }
+
+    if (actionType === 'lectionary-scans') {
+        const scansPeriod = (modalOptions && (modalOptions.scansPeriod === 'sunset' || modalOptions.scansPeriod === 'evening'))
+            ? 'sunset'
+            : 'morning';
+        const periodLabel = scansPeriod === 'sunset' ? 'Evening (Sunset / የማታ)' : 'Morning (የጧት)';
+        calendarInfoTitle.innerHTML = `1938 Prayer Book Lectionary | የዕለታት ምንባብ`;
+
+        const scanPages = (typeof window !== 'undefined' && Array.isArray(window.EOTC_1938_SCAN_PAGES))
+            ? window.EOTC_1938_SCAN_PAGES
+            : (typeof EOTC_1938_SCAN_PAGES !== 'undefined' && Array.isArray(EOTC_1938_SCAN_PAGES) ? EOTC_1938_SCAN_PAGES : []);
+        const resolveScanPage = (mNum, pKey) => {
+            const m = parseInt(mNum, 10) || 1;
+            const p = (pKey === 'sunset' || pKey === 'evening') ? 'sunset' : 'morning';
+            if (typeof window !== 'undefined' && typeof window.get1938ScanPageForMonth === 'function') {
+                return window.get1938ScanPageForMonth(m, p);
+            }
+            if (typeof get1938ScanPageForMonth === 'function') {
+                return get1938ScanPageForMonth(m, p);
+            }
+            if (m === 1) return 139;
+            return Math.min(163, Math.max(139, 136 + (m * 2) + (p === 'sunset' ? 1 : 0)));
+        };
+
+        const initialScanPage = resolveScanPage(eth.ethMonth, scansPeriod);
+        const scanOptsHtml = scanPages.map(sp =>
+            `<option value="${sp.bookPage}" ${sp.bookPage === initialScanPage ? 'selected' : ''}>${sp.label}</option>`
+        ).join('');
+
+        calendarInfoBody.innerHTML = `
+            <p class="cal-dt-intro-copy">
+                Original scanned tables from the <strong>1938 AD EOTC Prayer Book</strong> (<i>Yä-Betä Krəstiyan Ṣälot</i> / የቤተ ክርስቲያን ጸሎት, Berhanena Selam).
+                Showing <strong>${eth.monthName} ${eth.ethDay} (${eth.geezMonth} ${eth.geezDate}) — ${periodLabel}</strong>.
+                On major feast days marked <strong>ከበዓላት ይበል</strong> (“Read from the Feasts”), the daily chapter plan pauses for the appointed Feast readings.
+            </p>
+            <div id="cal-dt-scans-drawer" class="cal-dt-scans-drawer">
+                <div class="cal-dt-scans-toolbar">
+                    <button type="button" id="cal-dt-scan-prev" class="cal-dt-scan-nav-btn" aria-label="Previous scan page" title="Previous page">&#8249;</button>
+                    <select id="cal-dt-scan-page-select" aria-label="Select 1938 AD Lectionary page">${scanOptsHtml}</select>
+                    <button type="button" id="cal-dt-scan-next" class="cal-dt-scan-nav-btn" aria-label="Next scan page" title="Next page">&#8250;</button>
+                </div>
+                <div class="cal-dt-scan-caption">
+                    <span>1938 AD <i>Yä-Betä Krəstiyan Ṣälot</i> (የቤተ ክርስቲያን ጸሎት)</span>
+                    <span id="cal-dt-scan-pdf-meta"></span>
+                </div>
+                <div id="cal-dt-scan-img-wrap" class="cal-dt-scan-img-wrap" title="Click scan to toggle zoom">
+                    <img id="cal-dt-scan-img" alt="1938 AD EOTC Lectionary Page Scan">
+                </div>
+            </div>
+            <div class="cal-dt-transparency-footer">
+                Spot a discrepancy in our transcription? Let us know in the feedback section <a href="#" id="cal-dt-open-feedback-link" class="cal-dt-inline-link">here</a>.
+            </div>
+        `;
+
+        const scanPageSelect = calendarInfoBody.querySelector('#cal-dt-scan-page-select');
+        const scanPrevBtn = calendarInfoBody.querySelector('#cal-dt-scan-prev');
+        const scanNextBtn = calendarInfoBody.querySelector('#cal-dt-scan-next');
+        const scanImgWrap = calendarInfoBody.querySelector('#cal-dt-scan-img-wrap');
+        const scanImg = calendarInfoBody.querySelector('#cal-dt-scan-img');
+        const scanPdfMeta = calendarInfoBody.querySelector('#cal-dt-scan-pdf-meta');
+        const openFeedbackLink = calendarInfoBody.querySelector('#cal-dt-open-feedback-link');
+
+        const renderScanPage = (bookPageNum) => {
+            if (!scanImg || !scanPageSelect) return;
+            const pNum = Math.max(139, Math.min(164, parseInt(bookPageNum, 10) || 139));
+            scanPageSelect.value = String(pNum);
+            const meta = scanPages.find(sp => sp.bookPage === pNum);
+            scanImg.src = `img/lectionary-1938/p${pNum}.webp`;
+            scanImg.alt = meta ? `1938 AD EOTC Lectionary — ${meta.label}` : `1938 AD EOTC Lectionary — Book p. ${pNum}`;
+            if (scanPdfMeta) {
+                scanPdfMeta.textContent = meta ? `Book p. ${meta.bookPage} (PDF p. ${meta.pdfPage}) · Tap scan to zoom` : `Book p. ${pNum}`;
+            }
+            if (scanPrevBtn) scanPrevBtn.disabled = pNum <= 139;
+            if (scanNextBtn) scanNextBtn.disabled = pNum >= 164;
+        };
+
+        if (scanPageSelect) {
+            scanPageSelect.addEventListener('change', () => {
+                if (scanImgWrap) scanImgWrap.classList.remove('is-zoomed');
+                renderScanPage(scanPageSelect.value);
+            });
+        }
+        if (scanPrevBtn) {
+            scanPrevBtn.addEventListener('click', () => {
+                if (scanImgWrap) scanImgWrap.classList.remove('is-zoomed');
+                renderScanPage((parseInt(scanPageSelect.value, 10) || 139) - 1);
+            });
+        }
+        if (scanNextBtn) {
+            scanNextBtn.addEventListener('click', () => {
+                if (scanImgWrap) scanImgWrap.classList.remove('is-zoomed');
+                renderScanPage((parseInt(scanPageSelect.value, 10) || 139) + 1);
+            });
+        }
+        if (scanImgWrap) {
+            scanImgWrap.addEventListener('click', () => {
+                scanImgWrap.classList.toggle('is-zoomed');
+            });
+        }
+        if (openFeedbackLink) {
+            openFeedbackLink.addEventListener('click', (e) => {
+                e.preventDefault();
+                closeModal();
+                const fbModal = feedbackModal || document.getElementById('feedback-modal');
+                if (fbModal) {
+                    openModal(fbModal);
+                    const fbInput = document.getElementById('feedback-textarea');
+                    if (fbInput && typeof fbInput.focus === 'function') {
+                        setTimeout(() => fbInput.focus(), 60);
+                    }
+                }
+            });
+        }
+
+        renderScanPage(initialScanPage);
         openModal(calendarInfoModal);
         return;
     }
@@ -11602,12 +11723,7 @@ function showPwaInstallPrompt(eligibilityOverride) {
     title.className = 'worshipper-nudge-title';
     title.textContent = 'Add Mount of Mercy to Home Screen';
 
-    const subtitle = document.createElement('div');
-    subtitle.className = 'worshipper-nudge-subtitle';
-    subtitle.textContent = '1-tap Sunday Liturgy & offline prayer';
-
     copy.appendChild(title);
-    copy.appendChild(subtitle);
 
     const actions = document.createElement('div');
     actions.className = 'worshipper-nudge-actions';
@@ -12101,7 +12217,9 @@ function _renderPrayersSync() {
 
     // Subtle 5-second auto-dismissing floating toast (never permanently occupies prayer canvas)
     const presetSummaryText = getActivePrayerViewPresetSummary();
-    if (presetSummaryText && displayOptions.presentationMode !== 'slides') {
+    const isOverlayModeActive = typeof document !== 'undefined' && document.body &&
+        (document.body.classList.contains('learning-mode-active') || document.body.classList.contains('targuma-mode-active'));
+    if (presetSummaryText && displayOptions.presentationMode !== 'slides' && !isOverlayModeActive) {
         const toastKey = `${activePrimaryTab}|${presetSummaryText}`;
         if (_lastPresetToastShownKey !== toastKey) {
             _lastPresetToastShownKey = toastKey;
@@ -14334,6 +14452,20 @@ function renderDailyLectionarySection(addSectionTitleCallback) {
     dateNavGroup.appendChild(dateLabel);
     dateNavGroup.appendChild(nextDayBtn);
 
+    const scansInfoBtn = document.createElement('button');
+    scansInfoBtn.type = 'button';
+    scansInfoBtn.id = 'daily-readings-scans-info-btn';
+    scansInfoBtn.className = 'daily-readings-scans-btn';
+    scansInfoBtn.setAttribute('aria-label', 'View original 1938 Prayer Book lectionary scan');
+    scansInfoBtn.title = 'View original 1938 Prayer Book lectionary table scan';
+    scansInfoBtn.innerHTML = '<span aria-hidden="true">i</span>';
+    scansInfoBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        openCalendarInfoModal('lectionary-scans', { initialDate: targetDate, scansPeriod: period });
+    });
+    dateNavGroup.appendChild(scansInfoBtn);
+
     if (dailyLectionaryDayOffset !== 0) {
         const resetDayBtn = document.createElement('button');
         resetDayBtn.type = 'button';
@@ -14381,6 +14513,13 @@ function renderDailyLectionarySection(addSectionTitleCallback) {
         metaWrap.appendChild(feastLine);
     }
 
+    if (period !== 'sunset' && !hasMorning && entry.festalHiatus) {
+        const hiatusNote = document.createElement('div');
+        hiatusNote.className = 'daily-readings-hiatus-note';
+        hiatusNote.innerHTML = '1938 Prayer Book rubric: <i>“Read from the Feasts”</i> (ከበዓላት ይበል) — continuous morning chapters pause for today’s Feast readings and resume at Sunset.';
+        metaWrap.appendChild(hiatusNote);
+    }
+
     addSectionTitleCallback(
         sectionTitle,
         true,
@@ -14417,6 +14556,18 @@ function renderDailyLectionarySection(addSectionTitleCallback) {
             }
             if (entry.matins.gospel) {
                 appendDailyLectionaryReadingCards(entry.matins.gospel, 'morning', { isMatins: true, showLeadingPills: true, feastInfo, dailyReadingIndex: dailySubIdx++, targetDate }, addSectionTitleCallback);
+            }
+        } else if (!hasMorning && entry.festalHiatus) {
+            const noteCard = createPrayerCardElement({
+                chapter: 'DailyLectionary',
+                stanza: 'FestalHiatusNote',
+                english: '<i>1938 Prayer Book rubric: “Read from the Feasts” (ከበዓላት ይበል). Open the Liturgy tab for today’s festal readings, or toggle to Sunset for the evening daily chapters.</i>',
+                amharic_script: '<i>የ፲፱፻፴ ዓ.ም. የቤተ ክርስቲያን ጸሎት ሥርዓት፦ «ከበዓላት ይበል»። የዕለቱን የበዓል ምንባባት በቅዳሴ ክፍል ይመልከቱ ወይም የማታውን ምንባብ ለማየት ወደ Sunset ይቀይሩ።</i>',
+                geez_script: '<i>ከበዓላት ይበል።</i>'
+            }, -1, false);
+            prayerDisplay.appendChild(noteCard);
+            if (displayOptions.presentationMode !== 'slides' && window.isRenderingCollapsed) {
+                noteCard.style.display = 'none';
             }
         }
     }
@@ -18628,6 +18779,37 @@ function dismissSplashScreenSafely(splashScreen, appContainer, immediate = false
     }
 }
 
+function shouldDefaultToHomeHub(locationObj, documentObj) {
+    try {
+        const loc = locationObj || (typeof window !== 'undefined' ? window.location : null);
+        if (!loc) return false;
+        const pathname = String(loc.pathname || '/');
+        const hash = String(loc.hash || '');
+        const search = String(loc.search || '');
+        if (/^\/home(\/|$)/i.test(pathname) || /^#\/?home(\/|\?|$)/i.test(hash)) {
+            return true;
+        }
+        if (/^\/learn(\/|$)/i.test(pathname) || /^#\/?learn(\/|\?|$)/i.test(hash)) {
+            return false;
+        }
+        if (hash && (hash.startsWith('#s=') || hash.startsWith('#id=') || hash === '#open-full-app')) {
+            return false;
+        }
+        const params = new URLSearchParams(search);
+        const tabParam = (params.get('tab') || params.get('mode') || '').toLowerCase();
+        if (tabParam === 'home') return true;
+        if (['pray', 'liturgy', 'targuma', 'learn', 'jeopardy', 'prophecies', 'prophecy', 'trivia', 'blitz', 'matchy', 'matcher', 'geez', 'grammar', 'interlinear'].includes(tabParam)) {
+            return false;
+        }
+        if (parseDeepLinkFromLocation(loc, documentObj)) {
+            return false;
+        }
+        return !pathname || pathname === '/' || /(^|\/)index\.html$/i.test(pathname);
+    } catch (e) {
+        return false;
+    }
+}
+
 async function initApp() {
 
     const splashScreen = document.getElementById('splash-screen');
@@ -18635,13 +18817,17 @@ async function initApp() {
     const isDirectLearnRoute = (window.learningService && typeof window.learningService.isLearnUrlRoute === 'function' && window.learningService.isLearnUrlRoute()) ||
         /^\/learn(\/|$)/i.test(window.location.pathname || '') ||
         /^#\/?learn(\/|\?|$)/i.test(window.location.hash || '');
+    const isDirectHomeRoute = (window.learningService && typeof window.learningService.isHomeUrlRoute === 'function' && window.learningService.isHomeUrlRoute()) ||
+        /^\/home(\/|$)/i.test(window.location.pathname || '') ||
+        /^#\/?home(\/|\?|$)/i.test(window.location.hash || '');
     const hasHashState = Boolean(window.location.hash && (window.location.hash.startsWith('#s=') || window.location.hash.startsWith('#id=')));
     const wantsImmediateFullApp = window.location.hash === '#open-full-app';
-    const parsedDeepLink = !isDirectLearnRoute ? parseDeepLinkFromLocation(window.location, document) : null;
+    const parsedDeepLink = !isDirectLearnRoute && !isDirectHomeRoute ? parseDeepLinkFromLocation(window.location, document) : null;
     // Explicit path slugs (/our-father) or query params (?prayer=, ?psalm=, ?card=) take precedence over stale #s= hashes
     const deepLinkTarget = parsedDeepLink && (parsedDeepLink.source !== 'meta' || !hasHashState)
         ? parsedDeepLink
         : null;
+    const shouldOpenHomeHubOnInit = !isDirectLearnRoute && !deepLinkTarget && shouldDefaultToHomeHub(window.location, document);
 
     if (deepLinkTarget && (hasHashState || wantsImmediateFullApp) && typeof history !== 'undefined' && typeof history.replaceState === 'function') {
         try {
@@ -18659,12 +18845,15 @@ async function initApp() {
     if (prayerDisplay) {
         const homeSsrShell = prayerDisplay.querySelector('.ssr-prayer-shell[data-ssr-slug="home"]');
         if (homeSsrShell) homeSsrShell.remove();
+        if ((shouldOpenHomeHubOnInit || isDirectLearnRoute) && window.learningService) {
+            prayerDisplay.classList.add('hidden');
+        }
     }
 
     dismissSplashScreenSafely(
         splashScreen,
         appContainer,
-        Boolean(isDirectLearnRoute || deepLinkTarget || alreadyShownSplash)
+        Boolean(isDirectLearnRoute || isDirectHomeRoute || deepLinkTarget || alreadyShownSplash)
     );
 
     if (deepLinkTarget) {
@@ -18711,7 +18900,6 @@ async function initApp() {
 
     isInitializing = false;
     saveSettings();
-    syncStateToUrl();
     updatePsalmSummary();
     updateProphetSongsSummary();
     updateLanguageOrderList();
@@ -18724,6 +18912,12 @@ async function initApp() {
         } else if (aState && aState.optOutQueryAction === 'enabled') {
             showCopyNotification('Analytics re-enabled on this device.', 4000);
         }
+    }
+
+    if (shouldOpenHomeHubOnInit && window.learningService && typeof window.learningService.openHomeHub === 'function') {
+        window.learningService.openHomeHub({ preserveSplash: !isDirectHomeRoute });
+    } else if (!isDirectLearnRoute) {
+        syncStateToUrl();
     }
 
     if (deepLinkTarget && wantsImmediateFullApp) {
@@ -18744,7 +18938,7 @@ async function initApp() {
         _deepLinkReleaseTimer = setTimeout(() => {
             releaseActiveDeepLinkAnchor();
         }, 8000);
-    } else {
+    } else if (!shouldOpenHomeHubOnInit || !window.learningService) {
         renderPrayers();
     }
 
@@ -18754,6 +18948,9 @@ async function initApp() {
 
     if (isDirectLearnRoute && window.learningService && typeof window.learningService.openLearnFromUrlRoute === 'function') {
         window.learningService.openLearnFromUrlRoute();
+    } else if (shouldOpenHomeHubOnInit && window.learningService && typeof window.learningService.openHomeHub === 'function') {
+        scheduleLanguageNudge();
+        initPwaInstallPrompt();
     } else {
         scheduleLanguageNudge();
         initPwaInstallPrompt();
@@ -20284,7 +20481,8 @@ const appCoreExports = {
         selectedPsalms: Array.isArray(selectedPsalms) ? [...selectedPsalms] : [],
         selectedPsalmVerseRanges: selectedPsalmVerseRanges ? JSON.parse(JSON.stringify(selectedPsalmVerseRanges)) : {},
         selectedProphetSongs: Array.isArray(selectedProphetSongs) ? [...selectedProphetSongs] : []
-    })
+    }),
+    shouldDefaultToHomeHub
 };
 
 if (typeof window !== 'undefined') {

@@ -278,7 +278,8 @@ describe('Worshipper Onboarding & Retention Nudges (D1 Smart Language & D2 Offli
 
       const banner = document.getElementById('pwa-install-banner');
       expect(banner).not.toBeNull();
-      expect(banner.textContent).toContain('offline prayer');
+      expect(banner.textContent).toContain('Add Mount of Mercy to Home Screen');
+      expect(banner.querySelector('.worshipper-nudge-subtitle')).toBeNull();
 
       const cta = document.getElementById('pwa-install-cta-btn');
       expect(cta.textContent).toBe('Install');

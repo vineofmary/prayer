@@ -669,9 +669,10 @@ describe('Learning & Games Module, Interlinear Ge\'ez, and Header/Sidebar Reorga
         ['daily_scriptures', 'img/christ-reading-scripture-temple-icon.jpg?v=2'],
         ['night_hours', 'img/night-hours-icon.jpg'],
         ['map', 'img/christ-teaching-disciples-icon.jpg'],
-        ['basics', 'img/christ-teaching-multitude-icon.jpg']
+        ['basics', 'img/christ-teaching-multitude-icon.jpg'],
+        ['etiquette', 'img/18th-19th-century-Mary-blesses-Ephrem-original-unedited.jpg']
       ];
-      expect(learningView.querySelector('[data-hub-tile="daily_prayer"] img').getAttribute('src')).toBe('img/Silus-Kidus.svg');
+      expect(learningView.querySelector('[data-hub-tile="daily_prayer"] img').getAttribute('src')).toBe('img/Silus-Kidus.svg?v=2');
       expect(learningView.querySelector('[data-hub-tile="praise_of_mary"] img').getAttribute('src')).toBe('img/With-her-beloved-Son.png');
       for (const [tileId, expectedSrc] of expectedFramedIcons) {
         const imgEl = learningView.querySelector(`[data-hub-tile="${tileId}"] img`);
@@ -1112,6 +1113,53 @@ describe('Learning & Games Module, Interlinear Ge\'ez, and Header/Sidebar Reorga
       expect(learning.getCanonicalLearnPath()).toBe('/learn/prophecies');
 
       app.clearCustomDateTimeOverride({ render: false });
+      learning.toggleLearningMode(false);
+    });
+
+    it('renders <=15-word desktop hover tooltips, unifies all red tile borders to #b22713, and defaults base URL (/) to Home Hub', () => {
+      learning.openHomeHub();
+      const hub = document.getElementById('home-hub-container');
+      expect(hub).not.toBeNull();
+
+      // Every tile has a concise tooltip (<= 15 words) rendered in .home-hub-tile-tooltip
+      const allTiles = learning.HOME_HUB_SECTIONS.flatMap(sec => sec.tiles);
+      expect(allTiles.length).toBe(15);
+      allTiles.forEach(tile => {
+        expect(typeof tile.tooltip).toBe('string');
+        const wordCount = tile.tooltip.trim().split(/\s+/).length;
+        expect(wordCount).toBeGreaterThanOrEqual(5);
+        expect(wordCount).toBeLessThanOrEqual(15);
+        const btn = hub.querySelector(`[data-hub-tile="${tile.id}"]`);
+        expect(btn).not.toBeNull();
+        expect(btn.querySelector('.home-hub-tile-tooltip')?.textContent).toBe(tile.tooltip);
+      });
+
+      // Specific clarity checks requested by Amman
+      expect(hub.querySelector('[data-hub-tile="daily_scriptures"] .home-hub-tile-tooltip').textContent).toContain('1938');
+      expect(hub.querySelector('[data-hub-tile="night_hours"] .home-hub-tile-tooltip').textContent).toMatch(/not the chanted hymns/i);
+      expect(hub.querySelector('[data-hub-tile="prayer_night"] .home-hub-tile-tooltip').textContent).toContain('Oakland St. Michael');
+      expect(hub.querySelector('[data-hub-tile="liturgy_readings"] .home-hub-tile-tooltip').textContent).toMatch(/official EOTC lectionary/i);
+
+      // Etiquette tile now uses the uniform #b22713 icon-framed border, and SVGs match #b22713
+      const etiquetteImg = hub.querySelector('[data-hub-tile="etiquette"] img');
+      expect(etiquetteImg.classList.contains('home-hub-tile-img--icon-framed')).toBe(true);
+      const silusSvg = fs.readFileSync(path.resolve(process.cwd(), 'public/img/Silus-Kidus.svg'), 'utf8');
+      const ephraimSvg = fs.readFileSync(path.resolve(process.cwd(), 'public/img/Mary-Blesses-Ephraim.svg'), 'utf8');
+      expect(silusSvg).toContain('#b22713');
+      expect(silusSvg).not.toContain('#d35b3b');
+      expect(ephraimSvg).toContain('#b22713');
+      expect(ephraimSvg).not.toContain('#863635');
+
+      // Base URL (/, /index.html, /home) defaults to Home Hub; deep links, #s= state, and /learn/* stay on their targets
+      expect(app.shouldDefaultToHomeHub({ pathname: '/', search: '', hash: '' }, document)).toBe(true);
+      expect(app.shouldDefaultToHomeHub({ pathname: '/index.html', search: '', hash: '' }, document)).toBe(true);
+      expect(app.shouldDefaultToHomeHub({ pathname: '/home', search: '', hash: '' }, document)).toBe(true);
+      expect(app.shouldDefaultToHomeHub({ pathname: '/our-father', search: '', hash: '' }, document)).toBe(false);
+      expect(app.shouldDefaultToHomeHub({ pathname: '/learn/prophecies', search: '', hash: '' }, document)).toBe(false);
+      expect(app.shouldDefaultToHomeHub({ pathname: '/', search: '', hash: '#s=abc123' }, document)).toBe(false);
+      expect(app.shouldDefaultToHomeHub({ pathname: '/', search: '?tab=pray', hash: '' }, document)).toBe(false);
+      expect(app.shouldDefaultToHomeHub({ pathname: '/', search: '?psalm=50', hash: '' }, document)).toBe(false);
+
       learning.toggleLearningMode(false);
     });
   });

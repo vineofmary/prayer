@@ -45,7 +45,8 @@
                     presetId: 'daily_prayer',
                     defaultTitle: 'Daily',
                     defaultSubtitle: 'Zezewetir Tselot',
-                    iconSrc: 'img/Silus-Kidus.svg',
+                    tooltip: 'Daily prayers (Zezewetir Tselot) — Our Father, Hail Mary, and Nicene Creed.',
+                    iconSrc: 'img/Silus-Kidus.svg?v=2',
                     iconAlt: 'Icon of the Holy Trinity (Silus Kidus)',
                     iconFit: 'contain',
                     iconStyle: 'clean'
@@ -56,6 +57,7 @@
                     presetId: 'praise_of_mary',
                     defaultTitle: 'Theotokia',
                     defaultSubtitle: 'Widasé Maryam',
+                    tooltip: 'Today’s Praise of Mary (Widasé Maryam) and the Angels Praise Mary.',
                     iconSrc: 'img/With-her-beloved-Son.png',
                     iconAlt: 'Icon of the Virgin Mary with her beloved Son',
                     iconFit: 'contain',
@@ -68,6 +70,7 @@
                     presetId: 'yaredawi_psalter',
                     defaultTitle: 'Psalms',
                     defaultSubtitle: 'Yaredawi Psalter',
+                    tooltip: 'Pick traditional Psalm combinations or build your own Psalms of David set.',
                     iconSrc: 'img/king-david-icon.jpg',
                     iconAlt: 'Icon of King David playing the begena harp',
                     iconFit: 'contain',
@@ -79,6 +82,7 @@
                     presetId: 'current_liturgy',
                     defaultTitle: 'Liturgy',
                     defaultSubtitle: 'Divine Liturgy',
+                    tooltip: 'Full Divine Liturgy (Ḳidasé) with today’s appointed lectionary readings and Anaphora.',
                     iconSrc: 'img/mystery-of-communion-icon.jpg',
                     iconAlt: 'Icon of the Mystery of Holy Communion',
                     iconFit: 'contain',
@@ -91,6 +95,7 @@
                     presetId: 'prayer_night',
                     defaultTitle: 'Prayer Night',
                     defaultSubtitle: 'Saturday • Oakland DMKM',
+                    tooltip: 'Prayers for our weekly English service at Oakland St. Michael Ethiopian Orthodox Church.',
                     iconSrc: 'img/st-michael-icon.jpg',
                     iconAlt: 'Icon of Archangel St. Michael watching over the faithful',
                     iconFit: 'contain',
@@ -102,6 +107,7 @@
                     presetId: 'customize',
                     defaultTitle: 'Customize',
                     defaultSubtitle: 'Prayers & Languages',
+                    tooltip: 'Pick your exact prayers, readings, and parallel languages in one place.',
                     iconSrc: 'img/good-shepherd-icon.jpg?v=2',
                     iconAlt: 'Icon of Christ the Good Shepherd',
                     iconFit: 'contain',
@@ -120,6 +126,7 @@
                     presetId: 'liturgy_readings',
                     defaultTitle: 'Liturgy',
                     defaultSubtitle: 'Official Lectionary',
+                    tooltip: 'Today’s official EOTC lectionary Bible readings for Divine Liturgy only.',
                     iconSrc: 'img/jesus-the-teacher-icon.jpg',
                     iconAlt: 'Icon of Jesus Christ the Teacher holding the Gospel',
                     iconFit: 'contain',
@@ -131,6 +138,7 @@
                     presetId: 'daily_scriptures',
                     defaultTitle: 'Daily Bible',
                     defaultSubtitle: 'Morning / Sunset',
+                    tooltip: 'Morning & evening Bible reading plan from the 1938 EOTC Prayer Book.',
                     iconSrc: 'img/christ-reading-scripture-temple-icon.jpg?v=2',
                     iconAlt: 'Illuminated manuscript of the Child Jesus reading Scripture in the Temple',
                     iconFit: 'contain',
@@ -142,6 +150,7 @@
                     presetId: 'night_hours',
                     defaultTitle: 'Night Hours',
                     defaultSubtitle: "Se'atat Readings",
+                    tooltip: 'Weekly rotating scripture readings for Night Hours (Se\'atat), not the chanted hymns.',
                     iconSrc: 'img/night-hours-icon.jpg',
                     iconAlt: 'Icon of Our Lady Mary blessing St. Ephrem',
                     iconFit: 'contain',
@@ -161,6 +170,7 @@
                     viewMode: 'games',
                     defaultTitle: 'Games',
                     defaultSubtitle: 'Jeopardy, Trivia & Matchy',
+                    tooltip: 'Interactive Sunday School games: Jeopardy, Ge\'ez Trivia, Messianic Prophecies, and Matchy.',
                     iconSrc: 'img/oakland_dmkm-eotc.png',
                     iconAlt: 'Sunday School Games emblem',
                     iconFit: 'contain',
@@ -172,7 +182,8 @@
                     viewMode: 'geez',
                     defaultTitle: 'Grammar',
                     defaultSubtitle: "Ge'ez Interlinear",
-                    iconSrc: 'img/Mary-Blesses-Ephraim.svg',
+                    tooltip: 'Word-by-word Ge\'ez interlinear breakdown with roots, prefixes, and liturgy concordance.',
+                    iconSrc: 'img/Mary-Blesses-Ephraim.svg?v=2',
                     iconAlt: 'St. Ephrem blessed by Our Lady Mary',
                     iconFit: 'contain',
                     iconStyle: 'clean'
@@ -184,6 +195,7 @@
                     modalTab: 'map',
                     defaultTitle: 'Map',
                     defaultSubtitle: '11-Station Liturgy',
+                    tooltip: 'Visual 11-station walkthrough of the Ethiopian Orthodox Divine Liturgy.',
                     iconSrc: 'img/christ-teaching-disciples-icon.jpg',
                     iconAlt: 'Illuminated manuscript of Our Lord teaching His disciples',
                     iconFit: 'contain',
@@ -196,6 +208,7 @@
                     modalTab: 'zaima',
                     defaultTitle: 'Notations',
                     defaultSubtitle: 'St. Yared Zaima',
+                    tooltip: 'Reference guide to St. Yared’s Zaima musical notation marks.',
                     iconSrc: 'img/hareg-header-frame1.svg',
                     iconAlt: '15th-century Gunda Gunde Hareg manuscript frame',
                     iconFit: 'contain',
@@ -208,6 +221,7 @@
                     modalTab: 'lexicon',
                     defaultTitle: 'Basics',
                     defaultSubtitle: '100 Essential Words',
+                    tooltip: '100 essential Ge\'ez liturgical words and phrases with English meanings.',
                     iconSrc: 'img/christ-teaching-multitude-icon.jpg',
                     iconAlt: 'Icon of Christ teaching the multitude',
                     iconFit: 'contain',
@@ -220,10 +234,11 @@
                     modalTab: 'sanctuary',
                     defaultTitle: 'Etiquette',
                     defaultSubtitle: 'Sanctuary & Posture',
+                    tooltip: 'Sanctuary posture, liturgical customs, and Holy Communion preparation guide.',
                     iconSrc: 'img/18th-19th-century-Mary-blesses-Ephrem-original-unedited.jpg',
                     iconAlt: 'Ethiopian Orthodox manuscript icon',
-                    iconFit: 'cover',
-                    iconStyle: 'framed'
+                    iconFit: 'contain',
+                    iconStyle: 'icon-framed'
                 }
             ]
         }
@@ -1346,13 +1361,21 @@
             const tilesHtml = section.tiles.map(tile => {
                 const live = (tile.presetId && dynamicMeta && dynamicMeta[tile.presetId]) ? dynamicMeta[tile.presetId] : null;
                 const titleText = (live && live.title) || tile.defaultTitle;
+                const tooltipText = tile.tooltip || '';
                 const fitClass = tile.iconFit === 'contain' ? 'home-hub-tile-img--contain' : 'home-hub-tile-img--cover';
                 const styleClass = tile.iconStyle === 'clean'
                     ? 'home-hub-tile-img--clean'
                     : (tile.iconStyle === 'icon-framed' ? 'home-hub-tile-img--icon-framed' : 'home-hub-tile-img--framed');
+                const tooltipAttr = tooltipText
+                    ? ` data-tooltip="${escapeHtml(tooltipText)}" aria-description="${escapeHtml(tooltipText)}"`
+                    : '';
+                const tooltipEl = tooltipText
+                    ? `<span class="home-hub-tile-tooltip" role="tooltip">${escapeHtml(tooltipText)}</span>`
+                    : '';
 
                 return `
-                    <button type="button" class="home-hub-tile" data-hub-tile="${escapeHtml(tile.id)}" data-hub-action="${escapeHtml(tile.actionType)}">
+                    <button type="button" class="home-hub-tile" data-hub-tile="${escapeHtml(tile.id)}" data-hub-action="${escapeHtml(tile.actionType)}"${tooltipAttr}>
+                        ${tooltipEl}
                         <span class="home-hub-tile-art">
                             <img src="${escapeHtml(tile.iconSrc)}" alt="${escapeHtml(tile.iconAlt || titleText)}" class="home-hub-tile-img ${fitClass} ${styleClass}" decoding="async" />
                         </span>
@@ -3141,8 +3164,10 @@
         } catch (e) {}
     }
 
-    function openHomeHub() {
-        dismissSplashForDirectRoute();
+    function openHomeHub(options = {}) {
+        if (!options || !options.preserveSplash) {
+            dismissSplashForDirectRoute();
+        }
         state.viewMode = 'home';
         if (!state.isActive) {
             toggleLearningMode(true, { keepViewMode: true });

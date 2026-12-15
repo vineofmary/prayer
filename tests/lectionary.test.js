@@ -472,11 +472,11 @@ describe('Canonical 1938 AD EOTC Annual Lectionary (All 13 Months / 366 Days)', 
       expect(scansDrawer).toBeTruthy();
       expect(scansDrawer.hidden).toBe(true);
 
-      // Click first "here" -> reveals 1938 AD scan synced to Hidar (Book p. 141)
+      // Click first "here" -> reveals 1938 AD scan synced to Hidar Morning (Book p. 142)
       scansToggle.click();
       expect(scansDrawer.hidden).toBe(false);
       const scanImg = scansDrawer.querySelector('#cal-dt-scan-img');
-      expect(scanImg?.getAttribute('src')).toContain('img/lectionary-1938/p141.webp');
+      expect(scanImg?.getAttribute('src')).toContain('img/lectionary-1938/p142.webp');
 
       // Click second "here" -> closes Date/Time modal and opens #feedback-modal
       feedbackLink.click();
@@ -484,6 +484,42 @@ describe('Canonical 1938 AD EOTC Annual Lectionary (All 13 Months / 366 Days)', 
       const feedbackModal = document.getElementById('feedback-modal');
       expect(calModal?.style.display).toBe('none');
       expect(feedbackModal?.style.display).toBe('block');
+    });
+
+    it('maps 1938 scans accurately by month & Morning/Sunset period and opens scans directly from Daily Scripture Readings on Tahsas 24', () => {
+      expect(window.get1938ScanPageForMonth(3, 'morning')).toBe(142);
+      expect(window.get1938ScanPageForMonth(3, 'sunset')).toBe(143);
+      expect(window.get1938ScanPageForMonth(4, 'morning')).toBe(144);
+      expect(window.get1938ScanPageForMonth(4, 'sunset')).toBe(145);
+      expect(window.get1938ScanPageForMonth(13, 'morning')).toBe(162);
+      expect(window.get1938ScanPageForMonth(13, 'sunset')).toBe(163);
+
+      // Verify Tahsas 24 (Nativity of Abune Tekle Haymanot) shows festalHiatus rubric note & (i) scan button
+      const tahsas24 = ethToGregDate(2019, 4, 24, { forWazemaEvening: false, hours: 9, minutes: 0 });
+      app.setCustomDateTimeOverride(tahsas24, { render: false });
+      app.applyHomePreset('daily_scriptures');
+      app.setDailyLectionaryPeriod('morning', { keepExpanded: true, render: false });
+      app._renderPrayersSync();
+
+      const hiatusNote = document.querySelector('#prayer-display .daily-readings-hiatus-note');
+      expect(hiatusNote).not.toBeNull();
+      expect(hiatusNote.textContent).toContain('ከበዓላት ይበል');
+
+      const scansInfoBtn = document.getElementById('daily-readings-scans-info-btn');
+      expect(scansInfoBtn).not.toBeNull();
+      scansInfoBtn.click();
+
+      const body = document.getElementById('calendar-info-body');
+      const scanImg = body?.querySelector('#cal-dt-scan-img');
+      expect(scanImg?.getAttribute('src')).toContain('img/lectionary-1938/p144.webp');
+
+      // Switch to Sunset -> (i) scan button opens Tahsas Evening scan (Book p. 145)
+      app.setDailyLectionaryPeriod('sunset', { keepExpanded: true, render: false });
+      app._renderPrayersSync();
+      document.getElementById('daily-readings-scans-info-btn').click();
+      expect(document.querySelector('#calendar-info-body #cal-dt-scan-img')?.getAttribute('src')).toContain('img/lectionary-1938/p145.webp');
+
+      app.clearCustomDateTimeOverride({ render: false });
     });
   });
 
