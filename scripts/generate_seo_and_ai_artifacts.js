@@ -592,6 +592,12 @@ ${JSON.stringify(jsonLd, null, 2).replace(/<\/script>/gi, '<\\/script>')}
 
 function renderHomepageHtml(templateHtml, allEntries, baseUrl) {
   let html = injectWebBaseHref(templateHtml);
+  if (!html.includes('mom-js-ready')) {
+    html = html.replace(
+      '<base href="/">',
+      `<base href="/">\n    <script>document.documentElement.classList.add('mom-js-ready');</script>\n    <noscript><style>#splash-screen { display: none !important; } #app-container.hidden { display: block !important; } #left-sidebar, #right-sidebar { display: none !important; }</style></noscript>`
+    );
+  }
   if (baseUrl !== 'https://mountofmercy.app') {
     html = html.replaceAll('https://mountofmercy.app', baseUrl);
   }

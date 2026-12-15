@@ -382,9 +382,15 @@ describe('SEO Deep-Linking, Direct Prayer Navigation & AI/Agent Corpus Generatio
       expect(propheciesHtml).toContain('<div id="splash-screen" class="hidden">');
       expect(propheciesHtml).toContain('<div id="app-container">');
 
-      // Homepage also includes <base href="/"> so any nested SPA fallback route loads root assets cleanly
+      // Homepage also includes <base href="/"> and synchronous mom-js-ready guard so JS browsers never flash the crawler directory
       const indexHtml = fs.readFileSync(path.join(tmpDir, 'index.html'), 'utf8');
       expect(indexHtml).toContain('<base href="/">');
+      expect(indexHtml).toContain("document.documentElement.classList.add('mom-js-ready')");
+      expect(indexHtml).toContain('data-ssr-slug="home"');
+
+      // CSS hides the home SSR directory when mom-js-ready is present (leaving prayer deep links and no-JS crawlers intact)
+      const css = fs.readFileSync(path.resolve(process.cwd(), 'public/css/style.css'), 'utf8');
+      expect(css).toContain('html.mom-js-ready .ssr-prayer-shell[data-ssr-slug="home"]');
 
       const llmsTxt = fs.readFileSync(path.join(tmpDir, 'llms.txt'), 'utf8');
       expect(llmsTxt).toContain('# The Mount of Mercy');
@@ -421,6 +427,18 @@ describe('SEO Deep-Linking, Direct Prayer Navigation & AI/Agent Corpus Generatio
         const p = fs.readFileSync(path.resolve(process.cwd(), 'public', rel));
         expect(a.equals(p), `Parity mismatch for ${rel}`).toBe(true);
       }
+    });
+
+    it('replaces unhydrated .ssr-prayer-shell synchronously on Frame 1 when renderPrayers() starts', async () => {
+      const prayerDisplay = document.getElementById('prayer-display');
+      prayerDisplay.innerHTML = '<div class="ssr-prayer-shell" data-ssr-slug="home"><h2>Directory</h2></div>';
+      expect(prayerDisplay.querySelector('.ssr-prayer-shell')).not.toBeNull();
+
+      // Call renderPrayers() and assert synchronously (before awaiting) that the SSR shell is already replaced!
+      const renderPromise = app.renderPrayers();
+      expect(prayerDisplay.querySelector('.ssr-prayer-shell')).toBeNull();
+      expect(prayerDisplay.querySelectorAll('.prayer-card').length).toBeGreaterThan(0);
+      await renderPromise;
     });
   });
 });

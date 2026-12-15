@@ -6313,6 +6313,11 @@ body.presentation-mode-slides .day-nav-group .day-nav-btn {
     padding: 0 0.5rem;
 }
 
+/* Hide no-JS homepage SEO directory immediately in JS-enabled browsers so users never see a flash before hydration */
+html.mom-js-ready .ssr-prayer-shell[data-ssr-slug="home"] {
+    display: none !important;
+}
+
 .ssr-prayer-shell .ssr-prayer-meta {
     font-size: 0.9rem;
     opacity: 0.85;

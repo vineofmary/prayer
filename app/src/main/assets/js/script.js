@@ -10839,7 +10839,8 @@ async function renderPrayers() {
     isRendering = true;
 
     try {
-        if (prayerDisplay && (prayerDisplay.children.length === 0 || bibleData.loaded)) {
+        const hasSsrShell = Boolean(prayerDisplay && prayerDisplay.querySelector('.ssr-prayer-shell'));
+        if (prayerDisplay && (prayerDisplay.children.length === 0 || hasSsrShell || bibleData.loaded)) {
             _renderPrayersSync();
             if (!_focusedDeepLinkTarget && _activeDeepLinkTarget && !_deepLinkUserInteracted && !isInitializing) {
                 if (applyDeepLinkNavigation(_activeDeepLinkTarget, { isReanchor: _deepLinkHasScrolledOnce })) {
@@ -18653,6 +18654,11 @@ async function initApp() {
         alreadyShownSplash = Boolean(sessionStorage.getItem('splashShown'));
     } catch (_) {
         alreadyShownSplash = false;
+    }
+
+    if (prayerDisplay) {
+        const homeSsrShell = prayerDisplay.querySelector('.ssr-prayer-shell[data-ssr-slug="home"]');
+        if (homeSsrShell) homeSsrShell.remove();
     }
 
     dismissSplashScreenSafely(
