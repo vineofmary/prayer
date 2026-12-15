@@ -369,9 +369,22 @@ describe('SEO Deep-Linking, Direct Prayer Navigation & AI/Agent Corpus Generatio
       const sitemap = fs.readFileSync(path.join(tmpDir, 'sitemap.xml'), 'utf8');
       expect(sitemap).toContain('<loc>https://mountofmercy.app/</loc>');
       expect(sitemap).toContain('<loc>https://mountofmercy.app/learn</loc>');
+      expect(sitemap).toContain('<loc>https://mountofmercy.app/learn/prophecies</loc>');
       expect(sitemap).toContain('<loc>https://mountofmercy.app/our-father</loc>');
       expect(sitemap).toContain('<loc>https://mountofmercy.app/nicene-creed</loc>');
       expect(sitemap).toContain('<loc>https://mountofmercy.app/anaphora-of-the-apostles</loc>');
+
+      // Dedicated pre-rendered /learn/prophecies page with <base href="/"> for nested asset resolution + rich share preview
+      const propheciesHtml = fs.readFileSync(path.join(tmpDir, 'learn/prophecies.html'), 'utf8');
+      expect(propheciesHtml).toContain('<base href="/">');
+      expect(propheciesHtml).toContain('<link rel="canonical" href="https://mountofmercy.app/learn/prophecies">');
+      expect(propheciesHtml).toContain('Messianic Prophecies Game');
+      expect(propheciesHtml).toContain('<div id="splash-screen" class="hidden">');
+      expect(propheciesHtml).toContain('<div id="app-container">');
+
+      // Homepage also includes <base href="/"> so any nested SPA fallback route loads root assets cleanly
+      const indexHtml = fs.readFileSync(path.join(tmpDir, 'index.html'), 'utf8');
+      expect(indexHtml).toContain('<base href="/">');
 
       const llmsTxt = fs.readFileSync(path.join(tmpDir, 'llms.txt'), 'utf8');
       expect(llmsTxt).toContain('# The Mount of Mercy');

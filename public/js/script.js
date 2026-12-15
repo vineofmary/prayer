@@ -4051,6 +4051,12 @@ let _lastSyncedUrlHash = null;
 
 function syncStateToUrl() {
     if (isInitializing || _preserveCleanDeepLinkUrl) return;
+    if (typeof window !== 'undefined' && window.location) {
+        const curPath = window.location.pathname || '/';
+        if (/^\/(learn|home)(\/|$)/i.test(curPath) || (window.learningService && window.learningService.isLearningMode)) {
+            return;
+        }
+    }
     try {
         const state = buildUrlStateObject(false);
         const encoded = toBase64(JSON.stringify(state));
@@ -4058,7 +4064,8 @@ function syncStateToUrl() {
             const nextHash = "#s=" + encoded;
             if (window.location.hash === nextHash) return;
             _lastSyncedUrlHash = nextHash;
-            history.replaceState(null, null, nextHash);
+            const basePath = (window.location.pathname || '/') + (window.location.search || '');
+            history.replaceState(null, null, basePath + nextHash);
         }
     } catch (e) {
         console.error("Failed to sync state to URL:", e);
@@ -18626,7 +18633,7 @@ async function initApp() {
     const appContainer = document.getElementById('app-container');
     const isDirectLearnRoute = (window.learningService && typeof window.learningService.isLearnUrlRoute === 'function' && window.learningService.isLearnUrlRoute()) ||
         /^\/learn(\/|$)/i.test(window.location.pathname || '') ||
-        /^#\/?learn(\?|$)/i.test(window.location.hash || '');
+        /^#\/?learn(\/|\?|$)/i.test(window.location.hash || '');
     const hasHashState = Boolean(window.location.hash && (window.location.hash.startsWith('#s=') || window.location.hash.startsWith('#id=')));
     const wantsImmediateFullApp = window.location.hash === '#open-full-app';
     const parsedDeepLink = !isDirectLearnRoute ? parseDeepLinkFromLocation(window.location, document) : null;
@@ -18926,10 +18933,31 @@ async function initApp() {
         });
     }
 
+    // Keep internal #fragment footnote links working smoothly even on nested paths with <base href="/">
+    if (typeof document !== 'undefined' && !document._momFragmentAnchorBound) {
+        document._momFragmentAnchorBound = true;
+        document.addEventListener('click', (e) => {
+            const link = e.target && e.target.closest ? e.target.closest('a[href^="#"]') : null;
+            if (!link) return;
+            const rawHref = link.getAttribute('href') || '';
+            if (rawHref.length <= 1) return;
+            const targetId = rawHref.slice(1);
+            const targetEl = document.getElementById(targetId);
+            if (targetEl) {
+                e.preventDefault();
+                if (typeof targetEl.scrollIntoView === 'function') {
+                    targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+            }
+        });
+    }
+
     // PWA Service Worker Registration
     if ('serviceWorker' in navigator) {
         window.addEventListener('load', () => {
-            navigator.serviceWorker.register('./service-worker.js')
+            const isAndroidWebView = typeof window !== 'undefined' && window.location && window.location.hostname === 'appassets.androidplatform.net';
+            const swUrl = isAndroidWebView ? './service-worker.js' : '/service-worker.js';
+            navigator.serviceWorker.register(swUrl)
                 .then(reg => {
                     console.log('Service worker registered successfully', reg);
 

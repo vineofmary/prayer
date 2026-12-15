@@ -496,8 +496,13 @@ ${jsonStr}
     <!-- SEO_JSONLD_END -->`;
 }
 
+function injectWebBaseHref(html) {
+  if (/<base\s+href=/i.test(html)) return html;
+  return html.replace(/<meta\s+charset="UTF-8"\s*\/?>/i, (m) => `${m}\n    <base href="/">`);
+}
+
 function renderEntryHtml(templateHtml, entry, stanzas, allEntries, baseUrl) {
-  let html = templateHtml;
+  let html = injectWebBaseHref(templateHtml);
   const metaRegex = /<!-- SEO_META_START -->[\s\S]*?<!-- SEO_META_END -->/;
   const jsonLdRegex = /<!-- SEO_JSONLD_START -->[\s\S]*?<!-- SEO_JSONLD_END -->/;
   if (!metaRegex.test(html) || !jsonLdRegex.test(html)) {
@@ -515,8 +520,78 @@ function renderEntryHtml(templateHtml, entry, stanzas, allEntries, baseUrl) {
   return html;
 }
 
+function renderLearnSubRouteHtml(templateHtml, routeConfig, baseUrl) {
+  let html = injectWebBaseHref(templateHtml);
+  const metaRegex = /<!-- SEO_META_START -->[\s\S]*?<!-- SEO_META_END -->/;
+  const jsonLdRegex = /<!-- SEO_JSONLD_START -->[\s\S]*?<!-- SEO_JSONLD_END -->/;
+  if (!metaRegex.test(html) || !jsonLdRegex.test(html)) {
+    throw new Error('SEO_META or SEO_JSONLD markers not found in app/src/main/assets/index.html');
+  }
+
+  const canonicalUrl = `${baseUrl}/${routeConfig.path}`;
+  const fullTitle = `${routeConfig.title} — The Mount of Mercy | ደብረ ምሕረት`;
+  const ogImage = `${baseUrl}/img/With-her-beloved-Son.png`;
+
+  const metaBlock = `<!-- SEO_META_START -->
+    <title>${escapeHtml(fullTitle)}</title>
+    <meta name="description" content="${escapeHtml(routeConfig.description)}">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+    <link rel="canonical" href="${escapeHtml(canonicalUrl)}">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="The Mount of Mercy | ደብረ ምሕረት">
+    <meta property="og:title" content="${escapeHtml(fullTitle)}">
+    <meta property="og:description" content="${escapeHtml(routeConfig.description)}">
+    <meta property="og:url" content="${escapeHtml(canonicalUrl)}">
+    <meta property="og:image" content="${escapeHtml(ogImage)}">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="${escapeHtml(fullTitle)}">
+    <meta name="twitter:description" content="${escapeHtml(routeConfig.description)}">
+    <meta name="twitter:image" content="${escapeHtml(ogImage)}">
+    <!-- SEO_META_END -->`;
+
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'The Mount of Mercy', item: `${baseUrl}/` },
+          { '@type': 'ListItem', position: 2, name: 'Learn', item: `${baseUrl}/learn` },
+          { '@type': 'ListItem', position: 3, name: routeConfig.title, item: canonicalUrl }
+        ]
+      },
+      {
+        '@type': 'Quiz',
+        '@id': `${canonicalUrl}#quiz`,
+        url: canonicalUrl,
+        name: routeConfig.title,
+        description: routeConfig.description,
+        isAccessibleForFree: true,
+        about: [
+          'Old Testament Messianic Prophecies',
+          'Ethiopian Orthodox Tewahedo Church',
+          'Eritrean Orthodox Tewahedo Church',
+          'Church Fathers',
+          'St. Irenaeus of Lyons'
+        ]
+      }
+    ]
+  };
+  const jsonLdBlock = `<!-- SEO_JSONLD_START -->
+    <script type="application/ld+json">
+${JSON.stringify(jsonLd, null, 2).replace(/<\/script>/gi, '<\\/script>')}
+    </script>
+    <!-- SEO_JSONLD_END -->`;
+
+  html = html.replace(metaRegex, metaBlock);
+  html = html.replace(jsonLdRegex, jsonLdBlock);
+  html = html.replace('<div id="splash-screen">', '<div id="splash-screen" class="hidden">');
+  html = html.replace('<div id="app-container" class="hidden">', '<div id="app-container">');
+  return html;
+}
+
 function renderHomepageHtml(templateHtml, allEntries, baseUrl) {
-  let html = templateHtml;
+  let html = injectWebBaseHref(templateHtml);
   if (baseUrl !== 'https://mountofmercy.app') {
     html = html.replaceAll('https://mountofmercy.app', baseUrl);
   }
@@ -649,6 +724,7 @@ function buildSitemapXml(allEntries, baseUrl, lastmod) {
   const urls = [
     { loc: `${baseUrl}/`, priority: '1.0', changefreq: 'daily' },
     { loc: `${baseUrl}/learn`, priority: '0.8', changefreq: 'weekly' },
+    { loc: `${baseUrl}/learn/prophecies`, priority: '0.8', changefreq: 'weekly' },
     ...allEntries.map(e => ({
       loc: `${baseUrl}/${e.slug}`,
       priority: e.category.startsWith('Daily') || e.slug === 'praise-of-mary' || e.slug === 'order-of-the-liturgy' ? '0.9' : '0.8',
@@ -904,6 +980,20 @@ export function generateSeoAndAiArtifacts(options = {}) {
   // 4. Enriched homepage index.html with crawlable internal prayer directory + FAQ JSON-LD
   const homepageHtml = renderHomepageHtml(templateHtml, allEntries, baseUrl);
   fs.writeFileSync(path.join(outDir, 'index.html'), homepageHtml, 'utf8');
+
+  // 4b. Pre-rendered shareable Learning sub-routes (/learn/prophecies)
+  const learnDir = path.join(outDir, 'learn');
+  fs.mkdirSync(learnDir, { recursive: true });
+  const propheciesHtml = renderLearnSubRouteHtml(
+    templateHtml,
+    {
+      path: 'learn/prophecies',
+      title: 'Messianic Prophecies Game',
+      description: 'Guess which Old Testament prophet foretold each Messianic prophecy — organized by the Ethiopian & Eritrean Orthodox liturgical seasons, with New Testament fulfillments and commentary from St. Irenaeus & the Church Fathers.'
+    },
+    baseUrl
+  );
+  fs.writeFileSync(path.join(learnDir, 'prophecies.html'), propheciesHtml, 'utf8');
 
   // 5. Structured JSON Catalog (/api/v1/catalog.json)
   const catalogPayload = {

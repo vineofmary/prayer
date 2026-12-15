@@ -1091,8 +1091,25 @@ describe('Learning & Games Module, Interlinear Ge\'ez, and Header/Sidebar Reorga
       expect(learning.getState().prophecySeasonFilter).toBe('all');
       expect(learning.getState().prophecyQueue.length).toBeGreaterThanOrEqual(48);
 
-      // Direct URL route helper recognizes ?tab=prophecies
+      // Direct URL route helper recognizes /learn/prophecies, /learn/prophecies/, #/learn/prophecies, ?tab=prophecies, and other clean /learn/<subtab> paths
+      expect(learning.isLearnUrlRoute({ pathname: '/learn/prophecies', search: '', hash: '' })).toBe(true);
+      expect(learning.isLearnUrlRoute({ pathname: '/learn/prophecies/', search: '', hash: '' })).toBe(true);
+      expect(learning.isLearnUrlRoute({ pathname: '/', search: '', hash: '#/learn/prophecies' })).toBe(true);
       expect(learning.isLearnUrlRoute({ pathname: '/', search: '?tab=prophecies', hash: '' })).toBe(true);
+
+      expect(learning.getLearnTabFromUrl({ pathname: '/learn/prophecies', search: '', hash: '' })).toBe('prophecies');
+      expect(learning.getLearnTabFromUrl({ pathname: '/learn/prophecies/', search: '', hash: '' })).toBe('prophecies');
+      expect(learning.getLearnTabFromUrl({ pathname: '/', search: '', hash: '#/learn/prophecies' })).toBe('prophecies');
+      expect(learning.getLearnTabFromUrl({ pathname: '/learn/trivia', search: '', hash: '' })).toBe('blitz');
+      expect(learning.getLearnTabFromUrl({ pathname: '/learn/matchy', search: '', hash: '' })).toBe('matcher');
+      expect(learning.getLearnTabFromUrl({ pathname: '/learn/geez', search: '', hash: '' })).toBe('interlinear');
+      expect(learning.getLearnTabFromUrl({ pathname: '/learn', search: '', hash: '' })).toBeUndefined();
+
+      // Opening from /learn/prophecies sets canonical path to /learn/prophecies and keeps activeTab='prophecies'
+      learning.openLearnFromUrlRoute(learning.getLearnTabFromUrl({ pathname: '/learn/prophecies', search: '', hash: '' }));
+      expect(learning.getState().viewMode).toBe('games');
+      expect(learning.getState().activeTab).toBe('prophecies');
+      expect(learning.getCanonicalLearnPath()).toBe('/learn/prophecies');
 
       app.clearCustomDateTimeOverride({ render: false });
       learning.toggleLearningMode(false);

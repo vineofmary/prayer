@@ -2445,6 +2445,7 @@
             tabBtn.addEventListener('click', () => {
                 state.activeTab = tabBtn.getAttribute('data-tab');
                 saveLearningSettings();
+                syncLearnUrlState(true);
                 renderLearningView();
                 if (typeof window.syncStateToUrl === 'function') {
                     window.syncStateToUrl();
@@ -3033,6 +3034,17 @@
         return false;
     }
 
+    function normalizeLearnTabSlug(rawSlug) {
+        const s = String(rawSlug || '').trim().toLowerCase();
+        if (!s) return undefined;
+        if (s === 'prophecies' || s === 'prophecy') return 'prophecies';
+        if (s === 'jeopardy') return 'jeopardy';
+        if (s === 'blitz' || s === 'trivia') return 'blitz';
+        if (s === 'matcher' || s === 'matchy') return 'matcher';
+        if (s === 'interlinear' || s === 'geez' || s === 'grammar') return 'interlinear';
+        return undefined;
+    }
+
     function isLearnUrlRoute(loc) {
         try {
             const targetLoc = loc || (typeof window !== 'undefined' ? window.location : null);
@@ -3040,12 +3052,12 @@
             const pathname = String(targetLoc.pathname || '').toLowerCase();
             if (/^\/learn(\/|$)/.test(pathname)) return true;
             const hash = String(targetLoc.hash || '').toLowerCase();
-            if (hash === '#learn' || hash === '#/learn' || hash.startsWith('#learn?') || hash.startsWith('#/learn?')) return true;
+            if (/^#\/?learn(\/|\?|$)/.test(hash)) return true;
             const search = String(targetLoc.search || '');
             if (search) {
                 const params = new URLSearchParams(search);
                 const tabParam = (params.get('tab') || params.get('mode') || '').toLowerCase();
-                if (tabParam === 'learn' || tabParam === 'jeopardy' || tabParam === 'prophecies') return true;
+                if (tabParam === 'learn' || Boolean(normalizeLearnTabSlug(tabParam))) return true;
             }
         } catch (e) {}
         return false;
@@ -3055,16 +3067,36 @@
         try {
             const targetLoc = loc || (typeof window !== 'undefined' ? window.location : null);
             if (!targetLoc) return undefined;
+            const pathname = String(targetLoc.pathname || '').toLowerCase();
+            const pathMatch = pathname.match(/^\/learn\/([^\/?#]+)/);
+            if (pathMatch && pathMatch[1]) {
+                const normalizedPathTab = normalizeLearnTabSlug(pathMatch[1]);
+                if (normalizedPathTab) return normalizedPathTab;
+            }
+            const hash = String(targetLoc.hash || '').toLowerCase();
+            const hashMatch = hash.match(/^#\/?learn\/([^\/?#]+)/);
+            if (hashMatch && hashMatch[1]) {
+                const normalizedHashTab = normalizeLearnTabSlug(hashMatch[1]);
+                if (normalizedHashTab) return normalizedHashTab;
+            }
             const search = String(targetLoc.search || '');
             if (search) {
                 const params = new URLSearchParams(search);
                 const tabParam = (params.get('tab') || params.get('mode') || '').toLowerCase();
-                if (['jeopardy', 'blitz', 'prophecies', 'matcher', 'interlinear', 'geez'].includes(tabParam)) {
-                    return tabParam;
-                }
+                const normalizedQueryTab = normalizeLearnTabSlug(tabParam);
+                if (normalizedQueryTab) return normalizedQueryTab;
             }
         } catch (e) {}
         return undefined;
+    }
+
+    function getCanonicalLearnPath() {
+        if (state.viewMode === 'home') return '/home';
+        if (state.viewMode === 'geez') return '/learn/geez';
+        if (state.activeTab === 'prophecies') return '/learn/prophecies';
+        if (state.activeTab === 'blitz') return '/learn/trivia';
+        if (state.activeTab === 'matcher') return '/learn/matchy';
+        return '/learn';
     }
 
     function syncLearnUrlState(isEntering) {
@@ -3080,14 +3112,17 @@
             const currentPath = window.location.pathname || '/';
             const currentSearch = window.location.search || '';
             const rawHash = window.location.hash || '';
-            const cleanHash = /^#\/?(learn|home)(\?|$)/i.test(rawHash) ? '' : rawHash;
+            const cleanHash = /^#\/?(learn|home)(\/|\?|$)/i.test(rawHash) ? '' : rawHash;
             if (isEntering) {
-                const targetPath = state.viewMode === 'home' ? '/home' : '/learn';
-                if (currentPath !== targetPath) {
-                    history.replaceState(null, null, targetPath + currentSearch + cleanHash);
+                const targetPath = getCanonicalLearnPath();
+                const learnHash = /^#s=/i.test(cleanHash) ? '' : cleanHash;
+                const desiredUrl = targetPath + currentSearch + learnHash;
+                const currentUrl = currentPath + currentSearch + rawHash;
+                if (currentUrl !== desiredUrl) {
+                    history.replaceState(null, null, desiredUrl);
                 }
             } else {
-                if (/^\/(learn|home)(\/|$)/i.test(currentPath) || /^#\/?(learn|home)(\?|$)/i.test(rawHash)) {
+                if (/^\/(learn|home)(\/|$)/i.test(currentPath) || /^#\/?(learn|home)(\/|\?|$)/i.test(rawHash)) {
                     history.replaceState(null, null, '/' + currentSearch + cleanHash);
                 }
             }
@@ -3340,6 +3375,8 @@
         renderHomeHubIfActive,
         isHomeUrlRoute,
         isLearnUrlRoute,
+        getLearnTabFromUrl,
+        getCanonicalLearnPath,
         openLearnFromUrlRoute,
         syncLearnUrlState,
         initLearningFeature,
