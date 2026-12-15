@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" width="320" height="320" role="img" aria-label="Ge'ez Fidel Alphabet Tablet (ሀ ሁ ሂ ሃ ሄ ህ ሆ)">
+  <defs>
+    <linearGradient id="parchmentBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fbf3dc"/>
+      <stop offset="50%" stop-color="#f6e9c8"/>
+      <stop offset="100%" stop-color="#efe0b4"/>
+    </linearGradient>
+    <linearGradient id="goldAccent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#c9932c"/>
+      <stop offset="50%" stop-color="#e3b64b"/>
+      <stop offset="100%" stop-color="#c9932c"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Outer uniform #b22713 traditional Ethiopic manuscript frame -->
+  <rect x="6" y="6" width="308" height="308" rx="28" ry="28" fill="#b22713"/>
+  <!-- Inner parchment canvas -->
+  <rect x="18" y="18" width="284" height="284" rx="19" ry="19" fill="url(#parchmentBg)" stroke="#c9932c" stroke-width="2.5"/>
+
+  <!-- Top miniature Hareg geometric ribbon -->
+  <rect x="34" y="34" width="252" height="20" rx="5" fill="#1e4b3c" opacity="0.92"/>
+  <path d="M40 44 L52 38 L64 44 L76 38 L88 44 L100 38 L112 44 L124 38 L136 44 L148 38 L160 44 L172 38 L184 44 L196 38 L208 44 L220 38 L232 44 L244 38 L256 44 L268 38 L280 44"
+        fill="none" stroke="#e3b64b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M40 44 L52 50 L64 44 L76 50 L88 44 L100 50 L112 44 L124 50 L136 44 L148 50 L160 44 L172 50 L184 44 L196 50 L208 44 L220 50 L232 44 L244 50 L256 44 L268 50 L280 44"
+        fill="none" stroke="#d95d39" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Subtle Ethiopian cross motif in header divider -->
+  <g transform="translate(160, 72)" fill="#b22713">
+    <rect x="-2" y="-8" width="4" height="16" rx="1"/>
+    <rect x="-8" y="-2" width="16" height="4" rx="1"/>
+    <circle cx="-18" cy="0" r="2.2" fill="#c9932c"/>
+    <circle cx="18" cy="0" r="2.2" fill="#c9932c"/>
+  </g>
+  <line x1="42" y1="72" x2="132" y2="72" stroke="#c9932c" stroke-width="1.4" opacity="0.7"/>
+  <line x1="188" y1="72" x2="278" y2="72" stroke="#c9932c" stroke-width="1.4" opacity="0.7"/>
+
+  <!-- Row 1: Classic Ge'ez Ha-Hu-Hi (Red & Black Manuscript Ink) -->
+  <g font-family="'Noto Serif Ethiopic', 'Abyssinica SIL', 'Nyala', serif" font-weight="700" text-anchor="middle">
+    <text x="72" y="138" font-size="54" fill="#b22713">ሀ</text>
+    <text x="160" y="138" font-size="54" fill="#1f1a17">ሁ</text>
+    <text x="248" y="138" font-size="54" fill="#1f1a17">ሂ</text>
+
+    <!-- Row 2: Ha-He-Hi-Ho -->
+    <text x="64" y="212" font-size="48" fill="#1f1a17">ሃ</text>
+    <text x="128" y="212" font-size="48" fill="#1f1a17">ሄ</text>
+    <text x="192" y="212" font-size="48" fill="#b22713">ህ</text>
+    <text x="256" y="212" font-size="48" fill="#1f1a17">ሆ</text>
+  </g>
+
+  <!-- Subtle manuscript rule line & bottom Ethiopic numeral & Abugida footer -->
+  <line x1="42" y1="238" x2="278" y2="238" stroke="#c9932c" stroke-width="1.4" opacity="0.65"/>
+  <text x="160" y="276" font-family="'Noto Serif Ethiopic', 'Abyssinica SIL', 'Nyala', serif" font-size="28" font-weight="700" text-anchor="middle" fill="#1e4b3c" letter-spacing="4">አ ቡ ጊ ዳ • ፩ ፪ ፫</text>
+</svg>

@@ -1043,6 +1043,7 @@ let currentTheme = {};
 let isLeftSidebarCollapsed = false;
 let isRightSidebarCollapsed = true;
 let isServantsCornerActive = false;
+let _servantsReturnTab = null;
 let displayOptions = {};
 let displayedLanguages = {};
 let fontSizes = {};
@@ -1060,6 +1061,7 @@ let showSeatatReadings = false;
 let showLiturgyReadingsOnly = false;
 let showVespersReadingsOnly = false;
 let showMiraclesReadingOnly = false;
+let includePrayerNightKidan = false;
 let _psalmComboSelectionCallback = null;
 let _athanasiusSelectionCallback = null;
 let showDailyLectionary = true;
@@ -1073,6 +1075,16 @@ let selectedKidaseDay = 'sunday';
 let selectedCovenantPrayer = 'morning';
 let showAnaphora = false;
 let hideQuietPrayers = false;
+const DEFAULT_PRE_LITURGY_KIDAN_PREFS = {
+    matins: { scope: 'all', showQuiet: true },
+    vespers: { scope: 'afternoon', showQuiet: true },
+    prayer_night: { scope: 'afternoon', showQuiet: true }
+};
+let preLiturgyKidanPrefs = {
+    matins: { ...DEFAULT_PRE_LITURGY_KIDAN_PREFS.matins },
+    vespers: { ...DEFAULT_PRE_LITURGY_KIDAN_PREFS.vespers },
+    prayer_night: { ...DEFAULT_PRE_LITURGY_KIDAN_PREFS.prayer_night }
+};
 let isHolyFiftyDays = false;
 let useExternalBibleAPI = true;
 let globalEnglishTranslation = 'nkjv';
@@ -2452,6 +2464,9 @@ function applyTheme() {
     }
     if (typeof _focusedDeepLinkTarget !== 'undefined' && _focusedDeepLinkTarget) {
         body.classList.add('focused-deeplink-view');
+    }
+    if (isServantsCornerActive) {
+        body.classList.add('servants-corner-active');
     }
     if (hadChromeBarsHidden) {
         body.classList.add('chrome-bars-hidden');
@@ -4740,7 +4755,7 @@ function getHomePresetMetadata(baseDate = null) {
             litDay
         },
         miracles_of_mary: {
-            title: 'Miracles of Mary',
+            title: 'Miracles',
             subtitle: "Te'amire Maryam"
         }
     };
@@ -4821,6 +4836,16 @@ function openHomePsalmPickerModal(options = {}) {
         `<button type="button" class="home-psalm-chip" data-quick-psalm="${num}">Ps. ${num}</button>`
     ).join('');
 
+    const prayerNightKidanOptionHtml = isPrayerNight
+        ? `<label class="home-picker-kidan-toggle-row" for="home-prayer-night-kidan-toggle">
+               <input type="checkbox" id="home-prayer-night-kidan-toggle" />
+               <span class="home-picker-kidan-toggle-copy">
+                   <strong>Include <em>Kidan ZeSerk</em> (Evening Prayer of the Covenant)</strong>
+                   <small>Added right after the last Psalm and before Closing Prayer | ሰአሊ ለነ ማርያም</small>
+               </span>
+           </label>`
+        : '';
+
     modal.innerHTML = `
         <div class="home-hub-modal-card">
             <div class="home-hub-modal-header">
@@ -4829,6 +4854,7 @@ function openHomePsalmPickerModal(options = {}) {
             </div>
             <div class="home-hub-modal-body">
                 ${introBannerHtml}
+                ${prayerNightKidanOptionHtml}
 
                 <div class="home-picker-actions-stack">
                     <button type="button" id="home-psalm-combos-btn" class="home-picker-option-btn home-picker-primary-option">
@@ -4874,14 +4900,17 @@ function openHomePsalmPickerModal(options = {}) {
     const athanasiusBtn = modal.querySelector('#home-psalm-athanasius-btn');
     const customInput = modal.querySelector('#home-psalm-custom-input');
     const startBtn = modal.querySelector('#home-psalm-start-btn');
+    const prayerNightKidanToggle = modal.querySelector('#home-prayer-night-kidan-toggle');
 
     const launchWithSelection = (psalmsList, prophetList = [], verseRanges = {}, label = '') => {
+        const wantPrayerNightKidan = Boolean(isPrayerNight && prayerNightKidanToggle && prayerNightKidanToggle.checked);
         closeHomePsalmPickerModal();
         const presetId = isPrayerNight ? 'prayer_night' : 'yaredawi_psalter';
         applyHomePreset(presetId, {
             psalms: Array.isArray(psalmsList) ? psalmsList : [],
             prophetSongs: Array.isArray(prophetList) ? prophetList : [],
             verseRanges: verseRanges || {},
+            includeKidanZeSerk: wantPrayerNightKidan,
             presetLabel: label
         });
     };
@@ -5325,9 +5354,13 @@ function applyHomePreset(presetId, options = {}) {
         closeSearch(true);
     }
 
+    if (isServantsCornerActive) {
+        exitServantsCornerUI();
+    }
     showLiturgyReadingsOnly = false;
     showVespersReadingsOnly = false;
     showMiraclesReadingOnly = false;
+    includePrayerNightKidan = false;
     let targetTab = 'pray';
     let profile = null;
     let toastMessage = '';
@@ -5509,6 +5542,7 @@ function applyHomePreset(presetId, options = {}) {
             : (Array.isArray(satCombo.psalms) ? [...satCombo.psalms] : [131, 132, 133, 134, 135]);
         const chosenProphetSongs = Array.isArray(options.prophetSongs) ? [...options.prophetSongs] : [];
         const chosenVerseRanges = options.verseRanges ? JSON.parse(JSON.stringify(options.verseRanges)) : {};
+        const wantKidanZeSerk = Boolean(options.includeKidanZeSerk);
         const computed = getDefaultKidaseRefsAndAnaphoraForDate(effDate, selectedKidaseReadingSetIndex || 0);
         targetTab = 'pray';
         profile = {
@@ -5519,6 +5553,7 @@ function applyHomePreset(presetId, options = {}) {
             selectedPsalms: chosenPsalms,
             selectedPsalmVerseRanges: chosenVerseRanges,
             selectedProphetSongs: chosenProphetSongs,
+            includePrayerNightKidan: wantKidanZeSerk,
             showDailyLectionary: false,
             showSeatatReadings: false,
             selectedSeatatLectionaryDay: litDay,
@@ -5540,9 +5575,10 @@ function applyHomePreset(presetId, options = {}) {
                 "Psalms & Songs of the Prophets": false
             }
         };
+        const kidanSuffix = wantKidanZeSerk ? ' + Kidan ZeSerk' : '';
         toastMessage = options.presetLabel
-            ? `Prayer Night • ${options.presetLabel}`
-            : 'Prayer Night (Oakland DMKM)';
+            ? `Prayer Night • ${options.presetLabel}${kidanSuffix}`
+            : `Prayer Night (Oakland DMKM)${kidanSuffix}`;
     } else if (normalizedPresetId === 'daily_scriptures') {
         dailyLectionaryPeriodOverride = null;
         dailyLectionaryDayOffset = 0;
@@ -5726,6 +5762,7 @@ function captureCurrentTabProfile() {
         selectedPsalms: [...selectedPsalms],
         selectedPsalmVerseRanges: JSON.parse(JSON.stringify(selectedPsalmVerseRanges || {})),
         selectedProphetSongs: [...selectedProphetSongs],
+        includePrayerNightKidan: Boolean(includePrayerNightKidan),
         showDailyLectionary,
         showSeatatReadings,
         selectedSeatatLectionaryDay,
@@ -5752,6 +5789,7 @@ function applyTabProfile(profile) {
     selectedPsalms = Array.isArray(profile.selectedPsalms) ? [...profile.selectedPsalms] : [];
     selectedPsalmVerseRanges = profile.selectedPsalmVerseRanges ? JSON.parse(JSON.stringify(profile.selectedPsalmVerseRanges)) : {};
     selectedProphetSongs = Array.isArray(profile.selectedProphetSongs) ? [...profile.selectedProphetSongs] : [];
+    includePrayerNightKidan = !!profile.includePrayerNightKidan;
     showDailyLectionary = profile.showDailyLectionary !== undefined ? !!profile.showDailyLectionary : !(profile.isKidaseModeActive || profile.showAnaphora);
     showSeatatReadings = !!profile.showSeatatReadings;
     selectedSeatatLectionaryDay = profile.selectedSeatatLectionaryDay || getSeatatLiturgicalDay();
@@ -5860,6 +5898,11 @@ function switchPrimaryTab(tabName) {
         }
     }
 
+    const wasInServantsCorner = Boolean(isServantsCornerActive);
+    if (wasInServantsCorner) {
+        exitServantsCornerUI();
+    }
+
     const wasInLiturgyReadingsOnly = Boolean(showLiturgyReadingsOnly || showVespersReadingsOnly || showMiraclesReadingOnly);
     if (tabName === 'pray' || tabName === 'liturgy') {
         showLiturgyReadingsOnly = false;
@@ -5868,6 +5911,7 @@ function switchPrimaryTab(tabName) {
     }
 
     const isOverlayOpen = Boolean(
+        wasInServantsCorner ||
         (window.learningService && window.learningService.isLearningMode) ||
         (window.targumaService && window.targumaService.isTargumaMode) ||
         (header && header.classList.contains('search-active'))
@@ -6060,6 +6104,8 @@ function saveSettings() {
     localStorage.setItem('selectedKidaseDay', selectedKidaseDay);
     localStorage.setItem('selectedCovenantPrayer', selectedCovenantPrayer);
     localStorage.setItem('hideQuietPrayers', hideQuietPrayers);
+    localStorage.setItem('preLiturgyKidanPrefs', JSON.stringify(preLiturgyKidanPrefs));
+    localStorage.setItem('includePrayerNightKidan', includePrayerNightKidan);
     localStorage.setItem('isHolyFiftyDays', isHolyFiftyDays);
     localStorage.setItem('kidaseLectionaryRefs', JSON.stringify(kidaseLectionaryRefs));
     localStorage.setItem('selectedTypicalPsalmIds', JSON.stringify(selectedTypicalPsalmIds || {}));
@@ -6303,6 +6349,21 @@ async function loadSettings() {
             : (localStorage.getItem('selectedCovenantPrayer') || defaultSettings.selectedCovenantPrayer);
         showAnaphora = localStorage.getItem('showAnaphora') !== null ? localStorage.getItem('showAnaphora') === 'true' : defaultSettings.showAnaphora;
         hideQuietPrayers = localStorage.getItem('hideQuietPrayers') !== null ? localStorage.getItem('hideQuietPrayers') === 'true' : defaultSettings.hideQuietPrayers;
+        try {
+            const savedKidanPrefs = JSON.parse(localStorage.getItem('preLiturgyKidanPrefs') || '{}');
+            preLiturgyKidanPrefs = {
+                matins: { ...DEFAULT_PRE_LITURGY_KIDAN_PREFS.matins, ...(savedKidanPrefs.matins || {}) },
+                vespers: { ...DEFAULT_PRE_LITURGY_KIDAN_PREFS.vespers, ...(savedKidanPrefs.vespers || {}) },
+                prayer_night: { ...DEFAULT_PRE_LITURGY_KIDAN_PREFS.prayer_night, ...(savedKidanPrefs.prayer_night || {}) }
+            };
+        } catch (e) {
+            preLiturgyKidanPrefs = {
+                matins: { ...DEFAULT_PRE_LITURGY_KIDAN_PREFS.matins },
+                vespers: { ...DEFAULT_PRE_LITURGY_KIDAN_PREFS.vespers },
+                prayer_night: { ...DEFAULT_PRE_LITURGY_KIDAN_PREFS.prayer_night }
+            };
+        }
+        includePrayerNightKidan = localStorage.getItem('includePrayerNightKidan') === 'true';
         isHolyFiftyDays = localStorage.getItem('isHolyFiftyDays') !== null ? localStorage.getItem('isHolyFiftyDays') === 'true' : defaultSettings.isHolyFiftyDays;
         if (isNewLiturgicalDay && initialComputed.entry) {
             kidaseLectionaryRefs = { ...defaultSettings.kidaseLectionaryRefs };
@@ -10163,6 +10224,387 @@ function renderSelectedMiracle(addSectionTitleCallback, renderKidaseSectionCallb
 
 let collapsedSections = {};
 
+function getPreLiturgyKidanPref(context = 'matins') {
+    const key = (context === 'vespers' || context === 'prayer_night') ? context : 'matins';
+    const def = DEFAULT_PRE_LITURGY_KIDAN_PREFS[key] || { scope: 'all', showQuiet: true };
+    const cur = (preLiturgyKidanPrefs && preLiturgyKidanPrefs[key]) ? preLiturgyKidanPrefs[key] : {};
+    return {
+        scope: ['all', 'midnight', 'morning', 'afternoon'].includes(cur.scope) ? cur.scope : def.scope,
+        showQuiet: typeof cur.showQuiet === 'boolean' ? cur.showQuiet : def.showQuiet
+    };
+}
+
+function classifyPreLiturgyKidanCard(card) {
+    if (!card) return 'closing';
+    if (card.chapter === 'Kidan') {
+        if (card.stanza === 'Intro') return 'intro';
+        if (card.stanza === 'Part1') return 'midnight';
+        if (card.stanza === 'Part2') return 'morning';
+        if (card.stanza === 'Part3') return 'afternoon';
+    }
+    return 'closing';
+}
+
+function isKidanInaudibleCard(card) {
+    return Boolean(card && card.instruction && /Inaudible Prayer/i.test(card.instruction));
+}
+
+function filterPreLiturgyKidanChunk(chunk, pref) {
+    const list = Array.isArray(chunk) ? chunk : [];
+    const scope = (pref && pref.scope) ? pref.scope : 'all';
+    const showQuiet = pref ? Boolean(pref.showQuiet) : true;
+    const result = [];
+    list.forEach((card, origIdx) => {
+        const part = classifyPreLiturgyKidanCard(card);
+        if (part === 'midnight' || part === 'morning' || part === 'afternoon') {
+            if (scope !== 'all' && scope !== part) return;
+        }
+        const isQuiet = isKidanInaudibleCard(card);
+        if (!showQuiet && isQuiet) return;
+        result.push({ card, origIdx, part, isQuiet });
+    });
+    return result;
+}
+
+function closeAllKidanPopovers() {
+    if (typeof document === 'undefined') return;
+    document.querySelectorAll('.kidan-quick-popover.open').forEach(el => {
+        el.classList.remove('open');
+        const btn = el.parentElement && el.parentElement.querySelector('.kidan-quick-menu-btn');
+        if (btn) btn.setAttribute('aria-expanded', 'false');
+    });
+}
+
+if (typeof document !== 'undefined' && !document._momKidanPopoverGlobalBound) {
+    document._momKidanPopoverGlobalBound = true;
+    document.addEventListener('click', (e) => {
+        if (!e.target || !e.target.closest || !e.target.closest('.kidan-quick-menu-wrap')) {
+            closeAllKidanPopovers();
+        }
+    });
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeAllKidanPopovers();
+    });
+}
+
+function jumpToKidanCardElement(targetCard) {
+    if (!targetCard || !prayerDisplay) return false;
+    if (displayOptions.presentationMode === 'slides') {
+        const allSlides = Array.from(prayerDisplay.querySelectorAll('.prayer-card, .section-title.collapsible'));
+        const idx = allSlides.indexOf(targetCard);
+        if (idx !== -1) {
+            currentSlideIndex = idx;
+            showSlide(currentSlideIndex);
+            return true;
+        }
+        return false;
+    }
+    // Ensure parent section(s) are expanded in Scroll Mode
+    let prev = targetCard.previousElementSibling;
+    while (prev) {
+        if (prev.classList && prev.classList.contains('section-title') && prev.classList.contains('collapsible')) {
+            if (prev.classList.contains('collapsed')) {
+                prev.classList.remove('collapsed');
+                if (prev.dataset.stateKey) collapsedSections[prev.dataset.stateKey] = false;
+            }
+            if (prev.dataset.indentLevel === '0' || prev.dataset.indentLevel === undefined) break;
+        }
+        prev = prev.previousElementSibling;
+    }
+    syncSectionTreeVisibility(prayerDisplay);
+    if (typeof targetCard.scrollIntoView === 'function') {
+        targetCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+    targetCard.classList.remove('kidan-jump-highlight');
+    void targetCard.offsetWidth;
+    targetCard.classList.add('kidan-jump-highlight');
+    setTimeout(() => targetCard.classList.remove('kidan-jump-highlight'), 1400);
+    return true;
+}
+
+function updatePreLiturgyKidanPref(context, patch = {}, anchorOpts = {}) {
+    const key = (context === 'vespers' || context === 'prayer_night') ? context : 'matins';
+    const current = getPreLiturgyKidanPref(key);
+    const next = {
+        scope: patch.scope !== undefined ? patch.scope : current.scope,
+        showQuiet: patch.showQuiet !== undefined ? Boolean(patch.showQuiet) : current.showQuiet
+    };
+    preLiturgyKidanPrefs[key] = next;
+    closeAllKidanPopovers();
+    saveSettings();
+
+    const wasSlides = displayOptions.presentationMode === 'slides';
+    const targetPart = anchorOpts.jumpPart || null;
+    const preferredUid = anchorOpts.preferredUid || null;
+    const fallbackRefrainUid = anchorOpts.fallbackRefrainUid || null;
+
+    if (!isServantsCornerActive) {
+        _renderPrayersSync();
+    }
+
+    if (!prayerDisplay) return;
+    let targetCard = null;
+    if (targetPart) {
+        targetCard = prayerDisplay.querySelector(`.prayer-card[data-kidan-context="${key}"][data-kidan-part="${targetPart}"]`);
+    }
+    if (!targetCard && preferredUid) {
+        targetCard = prayerDisplay.querySelector(`.prayer-card[data-kidan-uid="${preferredUid}"]`);
+    }
+    if (!targetCard && fallbackRefrainUid) {
+        targetCard = prayerDisplay.querySelector(`.prayer-card[data-kidan-uid="${fallbackRefrainUid}"]`);
+    }
+    if (!targetCard && (wasSlides || targetPart)) {
+        targetCard = prayerDisplay.querySelector(`.prayer-card[data-kidan-context="${key}"]`);
+    }
+    if (targetCard && (wasSlides || targetPart)) {
+        jumpToKidanCardElement(targetCard);
+    }
+}
+
+function createKidanHeaderControlsElement(context) {
+    const pref = getPreLiturgyKidanPref(context);
+    const wrap = document.createElement('div');
+    wrap.className = 'kidan-header-controls';
+    wrap.dataset.kidanContext = context;
+
+    const scopeSelect = document.createElement('select');
+    scopeSelect.className = 'kidan-scope-select';
+    scopeSelect.dataset.kidanContext = context;
+    scopeSelect.setAttribute('aria-label', 'Select Kidan parts');
+    const scopeOptions = [
+        { value: 'all', label: 'All 3 Kidans' },
+        { value: 'afternoon', label: 'Evening (ZeSerk)' },
+        { value: 'morning', label: 'Morning Only' },
+        { value: 'midnight', label: 'Midnight Only' }
+    ];
+    scopeOptions.forEach(opt => {
+        const o = document.createElement('option');
+        o.value = opt.value;
+        o.textContent = opt.label;
+        if (opt.value === pref.scope) o.selected = true;
+        scopeSelect.appendChild(o);
+    });
+    scopeSelect.addEventListener('click', (e) => e.stopPropagation());
+    scopeSelect.addEventListener('change', (e) => {
+        e.stopPropagation();
+        updatePreLiturgyKidanPref(context, { scope: scopeSelect.value });
+    });
+
+    const quietBtn = document.createElement('button');
+    quietBtn.type = 'button';
+    quietBtn.className = `kidan-quiet-toggle-btn${pref.showQuiet ? ' is-active' : ''}`;
+    quietBtn.dataset.kidanContext = context;
+    quietBtn.setAttribute('aria-pressed', pref.showQuiet ? 'true' : 'false');
+    quietBtn.title = 'Toggle priest quiet prayers in this Kidan section (does not affect Order of the Liturgy)';
+    quietBtn.textContent = pref.showQuiet ? 'Quiet: Shown' : 'Quiet: Hidden';
+    quietBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        updatePreLiturgyKidanPref(context, { showQuiet: !getPreLiturgyKidanPref(context).showQuiet });
+    });
+
+    wrap.appendChild(scopeSelect);
+    wrap.appendChild(quietBtn);
+    return wrap;
+}
+
+function buildKidanQuickPopover(meta) {
+    const popover = document.createElement('div');
+    popover.className = 'kidan-quick-popover';
+    popover.setAttribute('role', 'menu');
+
+    const pref = getPreLiturgyKidanPref(meta.context);
+    popover.innerHTML = `
+        <div class="kidan-pop-section">
+            <div class="kidan-pop-label">Quiet Prayers (${meta.context === 'matins' ? 'Matins' : (meta.context === 'prayer_night' ? 'Prayer Night' : 'Vespers')})</div>
+            <button type="button" class="kidan-pop-toggle-btn ${pref.showQuiet ? 'is-on' : ''}" data-kidan-pop-action="toggle-quiet">
+                ${pref.showQuiet ? '● Quiet Prayers: Shown (Aloud)' : '○ Quiet Prayers: Hidden'}
+            </button>
+        </div>
+        <div class="kidan-pop-section">
+            <div class="kidan-pop-label">Show Parts</div>
+            <div class="kidan-pop-pill-row">
+                <button type="button" class="kidan-pop-pill ${pref.scope === 'afternoon' ? 'active' : ''}" data-kidan-pop-scope="afternoon">Evening (ZeSerk)</button>
+                <button type="button" class="kidan-pop-pill ${pref.scope === 'all' ? 'active' : ''}" data-kidan-pop-scope="all">All 3</button>
+                <button type="button" class="kidan-pop-pill ${pref.scope === 'morning' ? 'active' : ''}" data-kidan-pop-scope="morning">Morning</button>
+                <button type="button" class="kidan-pop-pill ${pref.scope === 'midnight' ? 'active' : ''}" data-kidan-pop-scope="midnight">Midnight</button>
+            </div>
+        </div>
+        <div class="kidan-pop-section">
+            <div class="kidan-pop-label">Jump Directly To</div>
+            <div class="kidan-pop-pill-row">
+                <button type="button" class="kidan-pop-jump" data-kidan-pop-jump="intro">Intro</button>
+                <button type="button" class="kidan-pop-jump" data-kidan-pop-jump="midnight">Midnight</button>
+                <button type="button" class="kidan-pop-jump" data-kidan-pop-jump="morning">Morning</button>
+                <button type="button" class="kidan-pop-jump" data-kidan-pop-jump="afternoon">Evening (ZeSerk)</button>
+                <button type="button" class="kidan-pop-jump" data-kidan-pop-jump="closing">Closing</button>
+            </div>
+        </div>
+    `;
+
+    popover.addEventListener('click', (e) => e.stopPropagation());
+
+    popover.querySelector('[data-kidan-pop-action="toggle-quiet"]')?.addEventListener('click', () => {
+        const cur = getPreLiturgyKidanPref(meta.context);
+        updatePreLiturgyKidanPref(meta.context, { showQuiet: !cur.showQuiet }, {
+            preferredUid: meta.uid,
+            fallbackRefrainUid: meta.nextRefrainUid
+        });
+    });
+
+    popover.querySelectorAll('[data-kidan-pop-scope]').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const nextScope = btn.getAttribute('data-kidan-pop-scope');
+            const jumpTargetPart = nextScope === 'all' ? meta.part : nextScope;
+            updatePreLiturgyKidanPref(meta.context, { scope: nextScope }, {
+                jumpPart: jumpTargetPart
+            });
+        });
+    });
+
+    popover.querySelectorAll('[data-kidan-pop-jump]').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const jumpPart = btn.getAttribute('data-kidan-pop-jump');
+            const cur = getPreLiturgyKidanPref(meta.context);
+            const needsScopeSwitch = (jumpPart === 'midnight' || jumpPart === 'morning' || jumpPart === 'afternoon') &&
+                cur.scope !== 'all' && cur.scope !== jumpPart;
+            if (needsScopeSwitch) {
+                const nextScope = meta.context === 'matins' ? 'all' : jumpPart;
+                updatePreLiturgyKidanPref(meta.context, { scope: nextScope }, { jumpPart });
+            } else {
+                closeAllKidanPopovers();
+                const target = prayerDisplay
+                    ? prayerDisplay.querySelector(`.prayer-card[data-kidan-context="${meta.context}"][data-kidan-part="${jumpPart}"]`)
+                    : null;
+                if (target) jumpToKidanCardElement(target);
+            }
+        });
+    });
+
+    return popover;
+}
+
+function attachKidanCardFooterControls(card, meta) {
+    if (!card || !meta) return;
+    const pFooter = card.querySelector('.prayer-footer');
+    const pActions = card.querySelector('.prayer-actions');
+    if (!pFooter) return;
+
+    const bar = document.createElement('div');
+    bar.className = 'kidan-footer-controls';
+
+    // 1. 1-Tap Skip to People's Refrain / Doxology button (shown ONLY on Quiet Prayer slides/cards)
+    if (meta.isQuiet && meta.nextRefrainUid) {
+        const skipBtn = document.createElement('button');
+        skipBtn.type = 'button';
+        skipBtn.className = 'kidan-skip-refrain-btn';
+        skipBtn.dataset.jumpKidanUid = meta.nextRefrainUid;
+        skipBtn.title = `Jump straight to ${meta.nextRefrainLabel || 'People refrain'} (if quiet prayer is skipped)`;
+        skipBtn.textContent = `⏭ ${meta.nextRefrainShort || 'People'}`;
+        skipBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            const target = prayerDisplay ? prayerDisplay.querySelector(`.prayer-card[data-kidan-uid="${meta.nextRefrainUid}"]`) : null;
+            if (target) jumpToKidanCardElement(target);
+        });
+        bar.appendChild(skipBtn);
+    }
+
+    // 2. Single-row compact Kidan ▾ quick-menu button (popover built lazily on first click for zero render overhead)
+    const menuWrap = document.createElement('div');
+    menuWrap.className = 'kidan-quick-menu-wrap';
+
+    const menuBtn = document.createElement('button');
+    menuBtn.type = 'button';
+    menuBtn.className = 'kidan-quick-menu-btn';
+    menuBtn.setAttribute('aria-haspopup', 'true');
+    menuBtn.setAttribute('aria-expanded', 'false');
+    menuBtn.title = 'Kidan quick controls: toggle quiet prayers, switch parts, or jump directly';
+    menuBtn.textContent = 'Kidan ▾';
+
+    let popover = null;
+    menuBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        if (!popover) {
+            popover = buildKidanQuickPopover(meta);
+            menuWrap.appendChild(popover);
+        }
+        const isOpen = popover.classList.contains('open');
+        closeAllKidanPopovers();
+        if (!isOpen) {
+            popover.classList.add('open');
+            menuBtn.setAttribute('aria-expanded', 'true');
+        }
+    });
+
+    menuWrap.appendChild(menuBtn);
+    bar.appendChild(menuWrap);
+
+    if (pActions) {
+        pFooter.insertBefore(bar, pActions);
+    } else {
+        pFooter.appendChild(bar);
+    }
+}
+
+function renderPreLiturgyKidanBlock(addSectionTitleCallback, preLiturgyKidanChunk, context = 'matins', options = {}) {
+    if (!Array.isArray(preLiturgyKidanChunk) || preLiturgyKidanChunk.length === 0) return;
+    const pref = getPreLiturgyKidanPref(context);
+    const headerControls = createKidanHeaderControlsElement(context);
+    const defaultCollapsed = options.defaultCollapsed !== undefined ? options.defaultCollapsed : true;
+
+    addSectionTitleCallback(
+        "→ <i>Kidan</i> — Prayer of the Covenant | ጸሎተ ኪዳን",
+        true,
+        { customElement: headerControls },
+        { defaultCollapsed }
+    );
+
+    const items = filterPreLiturgyKidanChunk(preLiturgyKidanChunk, pref);
+    // Pre-compute next audible refrain target UID for every quiet prayer card
+    const enriched = items.map((entry, idx) => ({
+        ...entry,
+        uid: `${context}-kidan-${entry.origIdx}`,
+        nextRefrainUid: null,
+        nextRefrainLabel: null,
+        nextRefrainShort: null
+    }));
+
+    for (let i = 0; i < enriched.length; i++) {
+        if (!enriched[i].isQuiet) continue;
+        for (let j = i + 1; j < enriched.length; j++) {
+            if (!enriched[j].isQuiet) {
+                enriched[i].nextRefrainUid = enriched[j].uid;
+                const txt = (enriched[j].card.english || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+                const isPeople = /People:/i.test(txt);
+                enriched[i].nextRefrainLabel = isPeople ? txt.slice(0, 60) : 'Closing Doxology';
+                enriched[i].nextRefrainShort = isPeople ? 'People' : 'Doxology';
+                break;
+            }
+        }
+    }
+
+    enriched.forEach(entry => {
+        const cardEl = createPrayerCardElement(entry.card, -1, true);
+        cardEl.dataset.kidanContext = context;
+        cardEl.dataset.kidanPart = entry.part;
+        cardEl.dataset.kidanQuiet = entry.isQuiet ? 'true' : 'false';
+        cardEl.dataset.kidanUid = entry.uid;
+        attachKidanCardFooterControls(cardEl, {
+            context,
+            part: entry.part,
+            isQuiet: entry.isQuiet,
+            uid: entry.uid,
+            nextRefrainUid: entry.nextRefrainUid,
+            nextRefrainLabel: entry.nextRefrainLabel,
+            nextRefrainShort: entry.nextRefrainShort,
+            pref
+        });
+        prayerDisplay.appendChild(cardEl);
+    });
+}
+
 function renderSelectedKidase(addSectionTitleCallback, options = {}) {
     if (options.onlyPrepPsalms) {
         if (showPrepPsalms && bibleData.loaded) {
@@ -10175,10 +10617,6 @@ function renderSelectedKidase(addSectionTitleCallback, options = {}) {
     }
 
     if (typeof kidaseData === 'undefined') return;
-    const renderVespersHere = !options.skipVespers && showVespers;
-    const renderPostSeatatHere = !options.onlyVespers && ((!options.skipPrepPsalms && showPrepPsalms) || showMatins || showTeklil || isKidaseModeActive || showAnaphora);
-    if (!renderVespersHere && !renderPostSeatatHere) return;
-
     const allOrderPrayers = kidaseData.order;
 
     // 1. Find dynamic markers to divide the sequence
@@ -10200,6 +10638,16 @@ function renderSelectedKidase(addSectionTitleCallback, options = {}) {
     const morningGospelChunk = allOrderPrayers.slice(mGospelStart, kidanStart);
     const preLiturgyKidanChunk = allOrderPrayers.slice(kidanStart, liturgyStart);
 
+    // Special standalone insertion for Prayer Night: ONLY Kidan ZeSerk (no Prayer of the Gospel)
+    if (options.onlyPrayerNightKidan) {
+        renderPreLiturgyKidanBlock(addSectionTitleCallback, preLiturgyKidanChunk, 'prayer_night', { defaultCollapsed: true });
+        return;
+    }
+
+    const renderVespersHere = !options.skipVespers && showVespers;
+    const renderPostSeatatHere = !options.onlyVespers && ((!options.skipPrepPsalms && showPrepPsalms) || showMatins || showTeklil || isKidaseModeActive || showAnaphora);
+    if (!renderVespersHere && !renderPostSeatatHere) return;
+
     // "Order of the Liturgy" is the catch-all for everything else (Prep + Main Liturgy)
     const mainLiturgyArray = [];
 
@@ -10210,7 +10658,11 @@ function renderSelectedKidase(addSectionTitleCallback, options = {}) {
 
     // A. Vespers (Evening Prayers)
     if (renderVespersHere) {
-        addSectionTitleCallback("<i>Vespers</i> — Sunset Prayer | ጸሎተ ሠርክ", true, null, { isParentGroup: true, defaultCollapsed: true });
+        addSectionTitleCallback("<i>Vespers</i> — Sunset Prayer | ጸሎተ ሠርክ", true, null, {
+            isParentGroup: true,
+            resetParentGroup: Boolean(options.resetVespersParentGroup),
+            defaultCollapsed: true
+        });
         addSectionTitleCallback("→ Prayer of the Gospel | ጸሎተ ወንጌል", true, null, { defaultCollapsed: true });
         
         // Deep clone the chunk and swap morning placeholders for evening placeholders
@@ -10239,8 +10691,7 @@ function renderSelectedKidase(addSectionTitleCallback, options = {}) {
         });
 
         renderKidaseSection(eveningGospelChunk);
-        addSectionTitleCallback("→ <i>Kidan</i> — Prayer of the Covenant | ጸሎተ ኪዳን", true, null, { defaultCollapsed: true });
-        renderKidaseSection(preLiturgyKidanChunk);
+        renderPreLiturgyKidanBlock(addSectionTitleCallback, preLiturgyKidanChunk, 'vespers', { defaultCollapsed: true });
     }
 
     if (options.onlyVespers) return;
@@ -10414,8 +10865,7 @@ function renderSelectedKidase(addSectionTitleCallback, options = {}) {
 
         addSectionTitleCallback("→ Prayer of the Gospel | ጸሎተ ወንጌል", true, null, { defaultCollapsed: true });
         renderKidaseSection(morningGospelChunk);
-        addSectionTitleCallback("→ <i>Kidan</i> — Prayer of the Covenant | ጸሎተ ኪዳን", true, null, { defaultCollapsed: true });
-        renderKidaseSection(preLiturgyKidanChunk);
+        renderPreLiturgyKidanBlock(addSectionTitleCallback, preLiturgyKidanChunk, 'matins', { defaultCollapsed: true });
 
         if (showTeklil && typeof teklilData !== 'undefined') {
             addSectionTitleCallback("→ <i>Teklil</i> — Exhortation | ምክር", true, null, { defaultCollapsed: true });
@@ -12881,11 +13331,6 @@ function _renderPrayersSync() {
         }
     });
 
-    // Render Vespers (Sunset Prayer) BEFORE Songs of the Prophets & Se'atat when toggled ON
-    if (showVespers) {
-        renderSelectedKidase(addSectionTitle, { onlyVespers: true });
-    }
-
     // Conditionally render Psalm-related prayers
     if (psalmsRendered || prophetSongsRendered) {
         const isProphetsOnlyGroup = (selectedPsalms.length === 0 && prophetSongsRendered);
@@ -12956,8 +13401,13 @@ function _renderPrayersSync() {
         });
     }
 
-    // Render Conclusion if Psalms or Prophet Songs were rendered
-    if (psalmsRendered || prophetSongsRendered) {
+    // Prayer Night Kidan ZeSerk: inserted right after the last Psalm and before Closing Prayer | ሰአሊ ለነ ማርያም
+    if (includePrayerNightKidan) {
+        renderSelectedKidase(addSectionTitle, { onlyPrayerNightKidan: true });
+    }
+
+    // Render Conclusion if Psalms, Prophet Songs, or Prayer Night Kidan were rendered
+    if (psalmsRendered || prophetSongsRendered || includePrayerNightKidan) {
         const closingPrayers = prayers.filter(p => p.chapter === 'Psalms' && p.stanza === 'Closing');
         if (closingPrayers.length > 0) {
             addSectionTitle(getSectionTitle(closingPrayers[0]), true, null, { defaultCollapsed: true });
@@ -12966,6 +13416,11 @@ function _renderPrayersSync() {
                 prayerDisplay.appendChild(prayerCard);
             });
         }
+    }
+
+    // Render manual Vespers (Sunset Prayer) AFTER Psalms & Songs of the Prophets when toggled ON
+    if (showVespers) {
+        renderSelectedKidase(addSectionTitle, { onlyVespers: true, resetVespersParentGroup: !wrapBeforeLiturgy });
     }
 
     // Render Daily Scripture Readings immediately after the Psalms section (before Supplications & Se'atat)
@@ -19381,145 +19836,12 @@ async function initApp() {
         });
     }
 
-    function renderServantsCorner() {
-        // Force exit from slide mode to ensure this view is always a scrollable list
-        if (displayOptions.presentationMode === 'slides') {
-            displayOptions.presentationMode = 'scroll';
-            applyTheme();
-            updateAllTogglesInSettingsPanel();
-            saveSettings();
-        }
-        // It's also crucial to clean up any lingering slide-specific classes/styles
-        removeSlides();
-
-        isServantsCornerActive = true;
-        prayerDisplay.innerHTML = '';
-
-        const headerContent = document.querySelector('.header-content');
-        const headerActions = document.querySelector('.header-actions');
-
-        // Hide original header content, but store it
-        headerContent.style.display = 'none';
-        headerActions.style.display = 'none';
-
-        // Create a new temporary header
-        const servantsHeader = document.createElement('div');
-        servantsHeader.id = 'servants-header';
-        servantsHeader.style.display = 'flex';
-        servantsHeader.style.justifyContent = 'space-between';
-        servantsHeader.style.alignItems = 'center';
-        servantsHeader.style.width = '100%';
-        servantsHeader.style.padding = '0 1rem';
-
-
-        const backButton = document.createElement('button');
-        backButton.innerHTML = '←';
-        backButton.style.fontSize = '1rem';
-        backButton.style.fontWeight = 'bold';
-        backButton.style.cursor = 'pointer';
-        backButton.style.border = 'none';
-        backButton.style.background = 'none';
-        backButton.style.color = 'var(--text-color)';
-        backButton.addEventListener('click', goBackToMainView);
-
-        const newTitle = document.createElement('h1');
-        newTitle.textContent = "Prayers for Servants | ጸሎታት ለአግብርት";
-        newTitle.classList.add('ethiopic-label');
-
-
-        servantsHeader.appendChild(backButton);
-        servantsHeader.appendChild(newTitle);
-
-        // Add a placeholder on the right to keep title centered
-        const placeholder = document.createElement('div');
-        placeholder.style.width = backButton.offsetWidth + 'px';
-        servantsHeader.appendChild(placeholder);
-
-
-        header.insertBefore(servantsHeader, header.firstChild);
-
-
-        servantsPrayers.forEach(prayer => {
-            const prayerCard = document.createElement('div');
-            prayerCard.classList.add('prayer-card');
-
-            const prayerCardMainContent = document.createElement('div');
-            prayerCardMainContent.classList.add('prayer-card-main-content');
-
-            const prayerContent = document.createElement('div');
-            prayerContent.classList.add('prayer-content', 'layout-row');
-
-            const langSection = document.createElement('div');
-            langSection.classList.add('language-section');
-
-            const langHeader = document.createElement('h4');
-            langHeader.textContent = prayer.title;
-            langHeader.style.borderBottom = 'none';
-            langHeader.style.marginBottom = '1.5rem'; // Increased margin
-            langHeader.style.fontSize = '1.2rem'; // Larger font size
-            langHeader.style.fontWeight = 'bold'; // Bold text
-            langHeader.style.color = 'var(--accent-color)'; // Accent color
-
-
-            const langText = document.createElement('p');
-            langText.classList.add('language-text');
-            langText.style.whiteSpace = 'pre-wrap';
-            langText.textContent = prayer.prayer.join('\n\n');
-
-            const reference = document.createElement('p');
-            reference.style.fontSize = '0.8rem';
-            reference.style.fontStyle = 'italic';
-            reference.style.opacity = '0.7';
-            reference.style.marginTop = '1rem';
-            reference.textContent = prayer.reference;
-
-            langSection.appendChild(langHeader);
-            langSection.appendChild(langText);
-            langSection.appendChild(reference);
-            prayerContent.appendChild(langSection);
-            prayerCardMainContent.appendChild(prayerContent);
-            prayerCard.appendChild(prayerCardMainContent);
-
-            if (isScribeModeActive) {
-                const editBtnCorner = document.createElement('button');
-                editBtnCorner.classList.add('edit-stanza-btn');
-                editBtnCorner.style.display = 'flex';
-                editBtnCorner.innerHTML = '&#9998;';
-                editBtnCorner.title = 'Edit Servant Prayer';
-                editBtnCorner.addEventListener('click', (e) => {
-                    e.stopPropagation();
-                    window.openScribeEditor(prayer);
-                });
-                prayerCard.appendChild(editBtnCorner);
-            }
-
-            prayerDisplay.appendChild(prayerCard);
+    if (bibleVerseSidebar) {
+        bibleVerseSidebar.addEventListener('click', () => {
+            collapseSidebar();
+            setTimeout(() => openServantsCorner(), 350);
         });
     }
-
-    function goBackToMainView() {
-        isServantsCornerActive = false;
-
-        const servantsHeader = document.getElementById('servants-header');
-        if (servantsHeader) {
-            servantsHeader.remove();
-        }
-
-        document.querySelector('.header-content').style.display = 'flex';
-        document.querySelector('.header-actions').style.display = 'flex';
-
-        if (isScribeModeActive) {
-            document.body.classList.add('scribe-mode-active');
-        }
-
-        renderPrayers();
-    }
-
-
-    bibleVerseSidebar.addEventListener('click', () => {
-        collapseSidebar();
-        setTimeout(renderServantsCorner, 350);
-    });
 
     // --- Scribe System Logic ---
     const scribeLoginLink = document.getElementById('scribe-login-link');
@@ -20464,6 +20786,198 @@ if (typeof document !== 'undefined') {
     }
 }
 
+function exitServantsCornerUI() {
+    isServantsCornerActive = false;
+    if (typeof document === 'undefined') return;
+    document.body.classList.remove('servants-corner-active');
+    const servantsHeader = document.getElementById('servants-header');
+    if (servantsHeader) {
+        servantsHeader.remove();
+    }
+    const pDisplay = prayerDisplay || document.getElementById('prayer-display');
+    if (pDisplay && pDisplay.dataset.servantsRendered === 'true') {
+        pDisplay.innerHTML = '';
+        delete pDisplay.dataset.servantsRendered;
+    }
+    const headerContent = document.querySelector('.header-content');
+    const headerActions = document.querySelector('.header-actions');
+    if (headerContent) headerContent.style.display = 'flex';
+    if (headerActions) headerActions.style.display = 'flex';
+}
+
+function openServantsCorner(options = {}) {
+    if (typeof document === 'undefined') return;
+    const isCurrentlyHome = Boolean(
+        (window.learningService && window.learningService.isLearningMode) ||
+        document.body.classList.contains('learning-mode-active')
+    );
+    _servantsReturnTab = options.returnTab || (isCurrentlyHome ? 'learn' : (activePrimaryTab || 'pray'));
+
+    // Exit Home/Learning, Targuma, and Search overlays so they never overlap #prayer-display
+    if (window.learningService && window.learningService.isLearningMode && typeof window.learningService.exitLearningMode === 'function') {
+        window.learningService.exitLearningMode();
+    }
+    if (window.targumaService && window.targumaService.isTargumaMode && typeof window.targumaService.exitTargumaMode === 'function') {
+        window.targumaService.exitTargumaMode();
+    }
+    document.body.classList.remove('learning-mode-active', 'targuma-mode-active', 'focused-deeplink-view');
+    const learningViewEl = document.getElementById('learning-view');
+    if (learningViewEl) learningViewEl.classList.add('hidden');
+    if (header && header.classList.contains('search-active')) {
+        closeSearch(true);
+    }
+
+    // Force exit from slide mode to ensure this view is always a scrollable list
+    if (displayOptions.presentationMode === 'slides') {
+        displayOptions.presentationMode = 'scroll';
+        applyTheme();
+        updateAllTogglesInSettingsPanel();
+        saveSettings();
+    }
+    removeSlides();
+
+    // Prevent duplicate header if opened twice
+    const existingServantsHeader = document.getElementById('servants-header');
+    if (existingServantsHeader) existingServantsHeader.remove();
+
+    isServantsCornerActive = true;
+    document.body.classList.add('servants-corner-active');
+
+    const pDisplay = prayerDisplay || document.getElementById('prayer-display');
+    const hdr = header || document.querySelector('header');
+    if (!pDisplay || !hdr) return;
+
+    if (typeof collapseSidebar === 'function') collapseSidebar();
+    pDisplay.classList.remove('hidden');
+    pDisplay.innerHTML = '';
+    pDisplay.dataset.servantsRendered = 'true';
+
+    const headerContent = document.querySelector('.header-content');
+    const headerActions = document.querySelector('.header-actions');
+    if (headerContent) headerContent.style.display = 'none';
+    if (headerActions) headerActions.style.display = 'none';
+
+    const servantsHeader = document.createElement('div');
+    servantsHeader.id = 'servants-header';
+    servantsHeader.className = 'servants-header';
+    servantsHeader.style.display = 'flex';
+    servantsHeader.style.justifyContent = 'space-between';
+    servantsHeader.style.alignItems = 'center';
+    servantsHeader.style.width = '100%';
+    servantsHeader.style.padding = '0 1rem';
+
+    const backButton = document.createElement('button');
+    backButton.type = 'button';
+    backButton.id = 'servants-back-btn';
+    backButton.innerHTML = '←';
+    backButton.setAttribute('aria-label', 'Back');
+    backButton.style.fontSize = '1.15rem';
+    backButton.style.fontWeight = 'bold';
+    backButton.style.cursor = 'pointer';
+    backButton.style.border = 'none';
+    backButton.style.background = 'none';
+    backButton.style.color = 'var(--text-color)';
+    backButton.style.padding = '0.35rem 0.5rem';
+    backButton.addEventListener('click', goBackToMainView);
+
+    const newTitle = document.createElement('h1');
+    newTitle.textContent = "Prayers for Servants | ጸሎታት ለአግብርት";
+    newTitle.classList.add('ethiopic-label');
+    newTitle.style.fontSize = '1.15rem';
+    newTitle.style.margin = '0';
+
+    const placeholder = document.createElement('div');
+    placeholder.style.width = '32px';
+
+    servantsHeader.appendChild(backButton);
+    servantsHeader.appendChild(newTitle);
+    servantsHeader.appendChild(placeholder);
+    hdr.insertBefore(servantsHeader, hdr.firstChild);
+
+    const list = typeof servantsPrayers !== 'undefined' ? servantsPrayers : [];
+    list.forEach(prayer => {
+        const prayerCard = document.createElement('div');
+        prayerCard.classList.add('prayer-card');
+
+        const prayerCardMainContent = document.createElement('div');
+        prayerCardMainContent.classList.add('prayer-card-main-content');
+
+        const prayerContent = document.createElement('div');
+        prayerContent.classList.add('prayer-content', 'layout-row');
+
+        const langSection = document.createElement('div');
+        langSection.classList.add('language-section');
+
+        const langHeader = document.createElement('h4');
+        langHeader.textContent = prayer.title;
+        langHeader.style.borderBottom = 'none';
+        langHeader.style.marginBottom = '1.25rem';
+        langHeader.style.fontSize = '1.2rem';
+        langHeader.style.fontWeight = 'bold';
+        langHeader.style.color = 'var(--accent-color)';
+
+        const langText = document.createElement('p');
+        langText.classList.add('language-text');
+        langText.style.whiteSpace = 'pre-wrap';
+        langText.textContent = Array.isArray(prayer.prayer) ? prayer.prayer.join('\n\n') : String(prayer.prayer || '');
+
+        const reference = document.createElement('p');
+        reference.style.fontSize = '0.82rem';
+        reference.style.fontStyle = 'italic';
+        reference.style.opacity = '0.72';
+        reference.style.marginTop = '1rem';
+        reference.textContent = prayer.reference || '';
+
+        langSection.appendChild(langHeader);
+        langSection.appendChild(langText);
+        langSection.appendChild(reference);
+        prayerContent.appendChild(langSection);
+        prayerCardMainContent.appendChild(prayerContent);
+        prayerCard.appendChild(prayerCardMainContent);
+
+        if (isScribeModeActive) {
+            const editBtnCorner = document.createElement('button');
+            editBtnCorner.classList.add('edit-stanza-btn');
+            editBtnCorner.style.display = 'flex';
+            editBtnCorner.innerHTML = '&#9998;';
+            editBtnCorner.title = 'Edit Servant Prayer';
+            editBtnCorner.addEventListener('click', (e) => {
+                e.stopPropagation();
+                if (typeof window.openScribeEditor === 'function') {
+                    window.openScribeEditor(prayer);
+                }
+            });
+            prayerCard.appendChild(editBtnCorner);
+        }
+
+        pDisplay.appendChild(prayerCard);
+    });
+
+    if (typeof updatePrimaryNavTabsUI === 'function') {
+        updatePrimaryNavTabsUI('pray');
+    }
+    if (typeof window !== 'undefined' && typeof window.scrollTo === 'function') {
+        window.scrollTo({ top: 0, behavior: 'auto' });
+    }
+}
+
+function goBackToMainView() {
+    const returnTo = _servantsReturnTab;
+    _servantsReturnTab = null;
+    exitServantsCornerUI();
+
+    if (isScribeModeActive && typeof document !== 'undefined') {
+        document.body.classList.add('scribe-mode-active');
+    }
+
+    if (returnTo === 'learn' && window.learningService && typeof window.learningService.openHomeHub === 'function') {
+        window.learningService.openHomeHub();
+        return;
+    }
+
+    renderPrayers();
+}
+
 // --- Testing & Debugging Export Bridge ---
 const appCoreExports = {
     LANGUAGE_REGISTRY,
@@ -20636,6 +21150,13 @@ const appCoreExports = {
     closeHomePsalmPickerModal,
     openHomeCustomizeModal,
     closeHomeCustomizeModal,
+    openServantsCorner,
+    goBackToMainView,
+    exitServantsCornerUI,
+    getPreLiturgyKidanPref,
+    updatePreLiturgyKidanPref,
+    filterPreLiturgyKidanChunk,
+    loadBibleData,
     getDisplayedLanguages: () => ({ ...displayedLanguages }),
     findDeepLinkTargetCard,
     applyDeepLinkNavigation,
@@ -20650,6 +21171,9 @@ const appCoreExports = {
     setPreserveCleanDeepLinkUrl: (val) => { _preserveCleanDeepLinkUrl = Boolean(val); },
     getActiveLectionaryReadingsSnapshot: () => ({
         activePrimaryTab,
+        isServantsCornerActive,
+        includePrayerNightKidan,
+        preLiturgyKidanPrefs: JSON.parse(JSON.stringify(preLiturgyKidanPrefs || {})),
         showLiturgyReadingsOnly,
         showVespersReadingsOnly,
         showMiraclesReadingOnly,

@@ -36,7 +36,7 @@
     const LEARN_SCHOOL_SUBSECTIONS = [
         {
             id: 'school_books',
-            title: 'Books',
+            title: 'Scriptures / Patristics',
             ethiopic: 'መጽሐፍ ቤት',
             tiles: [
                 {
@@ -46,8 +46,11 @@
                     gameTab: 'jeopardy',
                     defaultTitle: 'Jeopardy',
                     defaultSubtitle: '5 Church Schools',
+                    stamp: 'Game',
                     tooltip: 'Classroom Jeopardy spanning all five traditional Ethiopian Orthodox Church schools.',
-                    iconSrc: 'img/oakland_dmkm-eotc.png',
+                    iconSrc: 'img/tiles/oakland-church.webp',
+                    iconW: 306,
+                    iconH: 178,
                     iconAlt: 'Classroom Jeopardy emblem',
                     iconFit: 'contain',
                     iconStyle: 'clean'
@@ -59,8 +62,11 @@
                     gameTab: 'prophecies',
                     defaultTitle: 'Prophecy',
                     defaultSubtitle: 'Messianic Prophecies',
+                    stamp: 'Game',
                     tooltip: 'Guess which prophet foretold each Messianic prophecy with Church Fathers\' commentary.',
-                    iconSrc: 'img/oakland_dmkm-eotc.png',
+                    iconSrc: 'img/tiles/oakland-church.webp',
+                    iconW: 306,
+                    iconH: 178,
                     iconAlt: 'Messianic Prophecies game emblem',
                     iconFit: 'contain',
                     iconStyle: 'clean'
@@ -79,10 +85,26 @@
                     defaultTitle: 'Grammar',
                     defaultSubtitle: "Ge'ez Interlinear",
                     tooltip: 'Word-by-word Ge\'ez interlinear breakdown with roots, prefixes, and liturgy concordance.',
-                    iconSrc: 'img/Mary-Blesses-Ephraim.svg?v=2',
+                    iconSrc: 'img/tiles/mary-blesses-ephraim.webp',
+                    iconW: 303,
+                    iconH: 320,
                     iconAlt: 'St. Ephrem blessed by Our Lady Mary',
                     iconFit: 'contain',
                     iconStyle: 'clean'
+                },
+                {
+                    id: 'qine',
+                    actionType: 'modal',
+                    modal: 'qene_guide',
+                    defaultTitle: 'Qine',
+                    defaultSubtitle: 'Wax & Gold Poetry',
+                    tooltip: 'Guide to Wax & Gold (Sem-enna Worq), Qene modes, forms, and annotated poems.',
+                    iconSrc: 'img/tiles/qine.jpg',
+                    iconW: 320,
+                    iconH: 298,
+                    iconAlt: '15th-century Gunda Gunde illuminated Ge\'ez manuscript arch',
+                    iconFit: 'contain',
+                    iconStyle: 'icon-framed'
                 }
             ]
         },
@@ -98,8 +120,11 @@
                     modalTab: 'zaima',
                     defaultTitle: 'Notations',
                     defaultSubtitle: 'St. Yared Zaima',
+                    betaBadge: true,
                     tooltip: 'Reference guide to St. Yared’s Zaima musical notation marks.',
-                    iconSrc: 'img/hareg-header-frame1.svg',
+                    iconSrc: 'img/tiles/hareg-notations.webp',
+                    iconW: 320,
+                    iconH: 245,
                     iconAlt: '15th-century Gunda Gunde Hareg manuscript frame',
                     iconFit: 'contain',
                     iconStyle: 'clean'
@@ -119,7 +144,9 @@
                     defaultTitle: 'Basics',
                     defaultSubtitle: '100 Essential Words',
                     tooltip: '100 essential Ge\'ez liturgical words and phrases with English meanings.',
-                    iconSrc: 'img/christ-teaching-multitude-icon.jpg',
+                    iconSrc: 'img/tiles/basics.jpg',
+                    iconW: 312,
+                    iconH: 320,
                     iconAlt: 'Icon of Christ teaching the multitude',
                     iconFit: 'contain',
                     iconStyle: 'icon-framed'
@@ -132,7 +159,9 @@
                     defaultTitle: 'Map',
                     defaultSubtitle: '11-Station Liturgy',
                     tooltip: 'Visual 11-station walkthrough of the Ethiopian Orthodox Divine Liturgy.',
-                    iconSrc: 'img/christ-teaching-disciples-icon.jpg',
+                    iconSrc: 'img/tiles/map.jpg',
+                    iconW: 320,
+                    iconH: 276,
                     iconAlt: 'Illuminated manuscript of Our Lord teaching His disciples',
                     iconFit: 'contain',
                     iconStyle: 'icon-framed'
@@ -145,7 +174,9 @@
                     defaultTitle: 'Etiquette',
                     defaultSubtitle: 'Sanctuary & Posture',
                     tooltip: 'Sanctuary posture, liturgical customs, and Holy Communion preparation guide.',
-                    iconSrc: 'img/18th-19th-century-Mary-blesses-Ephrem-original-unedited.jpg',
+                    iconSrc: 'img/tiles/etiquette.jpg',
+                    iconW: 201,
+                    iconH: 320,
                     iconAlt: 'Ethiopian Orthodox manuscript icon',
                     iconFit: 'contain',
                     iconStyle: 'icon-framed'
@@ -157,8 +188,11 @@
                     gameTab: 'matcher',
                     defaultTitle: 'Matchy',
                     defaultSubtitle: 'Liturgical Matcher',
+                    stamp: 'Game',
                     tooltip: 'Match Ge\'ez liturgical phrases and responses with their English meanings.',
-                    iconSrc: 'img/oakland_dmkm-eotc.png',
+                    iconSrc: 'img/tiles/oakland-church.webp',
+                    iconW: 306,
+                    iconH: 178,
                     iconAlt: 'Matchy liturgical vocabulary game emblem',
                     iconFit: 'contain',
                     iconStyle: 'clean'
@@ -176,8 +210,11 @@
                     viewMode: 'alphabet',
                     defaultTitle: 'Alphabet',
                     defaultSubtitle: 'Fidel & First Prayers',
+                    betaBadge: true,
                     tooltip: 'Classroom Ge\'ez Fidel poster, Abugida, Ethiopic numbers, and first prayers for kids.',
-                    iconSrc: 'img/fidel-alphabet-icon.svg',
+                    iconSrc: 'img/tiles/fidel-alphabet.svg',
+                    iconW: 320,
+                    iconH: 320,
                     iconAlt: 'Illuminated Ge\'ez Fidel alphabet tablet (ሀ ሁ ሂ ሃ ሄ ህ ሆ)',
                     iconFit: 'contain',
                     iconStyle: 'clean'
@@ -189,8 +226,11 @@
                     gameTab: 'blitz',
                     defaultTitle: 'Trivia',
                     defaultSubtitle: "Ge'ez Words Trivia",
+                    stamp: 'Game',
                     tooltip: 'Quick multiple-choice Ge\'ez liturgical vocabulary trivia for classes and groups.',
-                    iconSrc: 'img/oakland_dmkm-eotc.png',
+                    iconSrc: 'img/tiles/oakland-church.webp',
+                    iconW: 306,
+                    iconH: 178,
                     iconAlt: 'Ge\'ez Trivia game emblem',
                     iconFit: 'contain',
                     iconStyle: 'clean'
@@ -204,6 +244,9 @@
             id: 'pray',
             title: 'Pray',
             ethiopic: 'ጸሎት',
+            layout: 'shelf-two-row',
+            hasInfoModal: true,
+            infoModalType: 'pray',
             tiles: [
                 {
                     id: 'daily_prayer',
@@ -211,8 +254,11 @@
                     presetId: 'daily_prayer',
                     defaultTitle: 'Daily',
                     defaultSubtitle: 'Zezewetir Tselot',
+                    rowSlot: 1,
                     tooltip: 'Daily prayers (Zezewetir Tselot) — Our Father, Hail Mary, and Nicene Creed.',
-                    iconSrc: 'img/Silus-Kidus.svg?v=2',
+                    iconSrc: 'img/tiles/silus-kidus.webp',
+                    iconW: 265,
+                    iconH: 320,
                     iconAlt: 'Icon of the Holy Trinity (Silus Kidus)',
                     iconFit: 'contain',
                     iconStyle: 'clean'
@@ -223,8 +269,11 @@
                     presetId: 'praise_of_mary',
                     defaultTitle: 'Theotokia',
                     defaultSubtitle: 'Widasé Maryam',
+                    rowSlot: 1,
                     tooltip: 'Today’s Praise of Mary (Widasé Maryam) and the Angels Praise Mary.',
-                    iconSrc: 'img/With-her-beloved-Son.png',
+                    iconSrc: 'img/tiles/theotokia.webp',
+                    iconW: 320,
+                    iconH: 314,
                     iconAlt: 'Icon of the Virgin Mary with her beloved Son',
                     iconFit: 'contain',
                     iconStyle: 'clean'
@@ -236,8 +285,11 @@
                     presetId: 'yaredawi_psalter',
                     defaultTitle: 'Psalms',
                     defaultSubtitle: 'Yaredawi Psalter',
+                    rowSlot: 1,
                     tooltip: 'Pick traditional Psalm combinations or build your own Psalms of David set.',
-                    iconSrc: 'img/king-david-icon.jpg',
+                    iconSrc: 'img/tiles/king-david.jpg',
+                    iconW: 255,
+                    iconH: 320,
                     iconAlt: 'Icon of King David playing the begena harp',
                     iconFit: 'contain',
                     iconStyle: 'icon-framed'
@@ -248,8 +300,11 @@
                     presetId: 'current_liturgy',
                     defaultTitle: 'Liturgy',
                     defaultSubtitle: 'Divine Liturgy',
+                    rowSlot: 2,
                     tooltip: 'Full Divine Liturgy (Ḳidasé) with today’s appointed lectionary readings and Anaphora.',
-                    iconSrc: 'img/mystery-of-communion-icon.jpg',
+                    iconSrc: 'img/tiles/mystery-of-communion.jpg',
+                    iconW: 320,
+                    iconH: 207,
                     iconAlt: 'Icon of the Mystery of Holy Communion',
                     iconFit: 'contain',
                     iconStyle: 'icon-framed'
@@ -261,8 +316,11 @@
                     presetId: 'prayer_night',
                     defaultTitle: 'Prayer Night',
                     defaultSubtitle: 'Saturday • Oakland DMKM',
+                    rowSlot: 2,
                     tooltip: 'Prayers for our weekly English service at Oakland St. Michael Ethiopian Orthodox Church.',
-                    iconSrc: 'img/st-michael-icon.jpg',
+                    iconSrc: 'img/tiles/st-michael.jpg',
+                    iconW: 296,
+                    iconH: 320,
                     iconAlt: 'Icon of Archangel St. Michael watching over the faithful',
                     iconFit: 'contain',
                     iconStyle: 'icon-framed'
@@ -273,9 +331,26 @@
                     presetId: 'customize',
                     defaultTitle: 'Customize',
                     defaultSubtitle: 'Prayers & Languages',
+                    rowSlot: 2,
                     tooltip: 'Pick your exact prayers, readings, and parallel languages in one place.',
-                    iconSrc: 'img/good-shepherd-icon.jpg?v=2',
+                    iconSrc: 'img/tiles/good-shepherd.jpg',
+                    iconW: 189,
+                    iconH: 320,
                     iconAlt: 'Icon of Christ the Good Shepherd',
+                    iconFit: 'contain',
+                    iconStyle: 'icon-framed'
+                },
+                {
+                    id: 'servants',
+                    actionType: 'servants',
+                    defaultTitle: 'Servants',
+                    defaultSubtitle: 'Prayers for Servants',
+                    rowSlot: 1,
+                    tooltip: 'Prayers for Sunday School and church servants before teaching or ministry.',
+                    iconSrc: 'img/tiles/servants.jpg',
+                    iconW: 320,
+                    iconH: 210,
+                    iconAlt: 'Icon of St. John Chrysostom shepherding the faithful',
                     iconFit: 'contain',
                     iconStyle: 'icon-framed'
                 }
@@ -284,7 +359,10 @@
         {
             id: 'readings',
             title: 'Read',
-            ethiopic: 'ንባብ',
+            ethiopic: 'ምንባባት',
+            layout: 'shelf-one-row',
+            hasInfoModal: true,
+            infoModalType: 'read',
             tiles: [
                 {
                     id: 'liturgy_readings',
@@ -293,7 +371,9 @@
                     defaultTitle: 'Liturgy',
                     defaultSubtitle: 'Official Lectionary',
                     tooltip: 'Today’s Matins and Divine Liturgy Bible readings from the official EOTC lectionary.',
-                    iconSrc: 'img/jesus-the-teacher-icon.jpg',
+                    iconSrc: 'img/tiles/jesus-the-teacher.jpg',
+                    iconW: 187,
+                    iconH: 320,
                     iconAlt: 'Icon of Jesus Christ the Teacher holding the Gospel',
                     iconFit: 'contain',
                     iconStyle: 'icon-framed'
@@ -305,7 +385,9 @@
                     defaultTitle: 'Vespers',
                     defaultSubtitle: 'Evening Lectionary',
                     tooltip: 'Evening Vespers Psalm (Misbak) and Gospel readings from the official EOTC lectionary.',
-                    iconSrc: 'img/vespers-readings-icon.jpg',
+                    iconSrc: 'img/tiles/vespers-readings.jpg',
+                    iconW: 320,
+                    iconH: 292,
                     iconAlt: 'Illuminated manuscript of evening prayer with uplifted hands',
                     iconFit: 'contain',
                     iconStyle: 'icon-framed'
@@ -317,7 +399,9 @@
                     defaultTitle: 'Daily Bible',
                     defaultSubtitle: 'Morning / Sunset',
                     tooltip: 'Morning & evening Bible reading plan from the 1938 EOTC Prayer Book.',
-                    iconSrc: 'img/christ-reading-scripture-temple-icon.jpg?v=2',
+                    iconSrc: 'img/tiles/daily-bible.jpg',
+                    iconW: 320,
+                    iconH: 313,
                     iconAlt: 'Illuminated manuscript of the Child Jesus reading Scripture in the Temple',
                     iconFit: 'contain',
                     iconStyle: 'icon-framed'
@@ -329,7 +413,9 @@
                     defaultTitle: 'Night Hours',
                     defaultSubtitle: "Se'atat Readings",
                     tooltip: 'Weekly rotating scripture readings for Night Hours (Se\'atat), not the chanted hymns.',
-                    iconSrc: 'img/night-hours-icon.jpg',
+                    iconSrc: 'img/tiles/night-hours.jpg',
+                    iconW: 288,
+                    iconH: 320,
                     iconAlt: 'Icon of Our Lady Mary blessing St. Ephrem',
                     iconFit: 'contain',
                     iconStyle: 'icon-framed'
@@ -338,10 +424,13 @@
                     id: 'miracles_of_mary',
                     actionType: 'preset',
                     presetId: 'miracles_of_mary',
-                    defaultTitle: 'Miracles of Mary',
+                    defaultTitle: 'Miracles',
                     defaultSubtitle: "Te'amire Maryam",
+                    betaBadge: true,
                     tooltip: 'Read stories from the Miracles of Mary (Te\'amire Maryam) with English translations.',
-                    iconSrc: 'img/miracles-of-mary-icon.jpg',
+                    iconSrc: 'img/tiles/miracles.jpg',
+                    iconW: 315,
+                    iconH: 320,
                     iconAlt: '17th-century Ethiopian icon of Our Lady Mary and Christ under the Covenant of Mercy',
                     iconFit: 'contain',
                     iconStyle: 'icon-framed'
@@ -352,8 +441,8 @@
             id: 'learn',
             title: 'Learn',
             ethiopic: 'ትምህርት',
-            badge: 'Beta',
             hasInfoModal: true,
+            infoModalType: 'learn',
             subsections: LEARN_SCHOOL_SUBSECTIONS,
             tiles: LEARN_SCHOOL_SUBSECTIONS.flatMap(sub => sub.tiles)
         }
@@ -1651,6 +1740,235 @@
         if (modal) modal.style.display = 'none';
     }
 
+    const BRIEF_SECTION_INFO = {
+        pray: {
+            title: 'Pray',
+            ethiopic: 'ጸሎት',
+            intro: 'One-tap prayer presets that open directly into your parallel prayer book — ready for personal devotion, parish worship, or group prayer nights.',
+            bullets: [
+                { label: 'Daily, Theotokia & Psalms', text: 'Core daily prayers (Zezewetir), the day\'s Praise of Mary (Widasé Maryam), and traditional Psalm combinations.' },
+                { label: 'Liturgy & Prayer Night', text: 'Full Divine Liturgy (Ḳidasé) for today\'s calendar date, or Oakland DMKM\'s weekly English Prayer Night sequence.' },
+                { label: 'Customize & Servants', text: 'Assemble your own prayer list and languages, or open Prayers for Servants before teaching and ministry.' }
+            ]
+        },
+        read: {
+            title: 'Read',
+            ethiopic: 'ምንባባት',
+            intro: 'Jump straight to Scripture passages and Miracles without loading the full prayer order.',
+            bullets: [
+                { label: 'Liturgy & Vespers', text: 'Official EOTC Gitsawe lectionary readings for today\'s Matins, Divine Liturgy, and Evening Vespers — with inline date and reading-set controls.' },
+                { label: 'Daily Bible & Night Hours', text: 'The morning/evening annual Bible reading plan from the 1938 EOTC Prayer Book, plus weekly rotating Night Hours (Se\'atat) scriptures.' },
+                { label: 'Miracles', text: 'Stories from the Miracles of Mary (Te\'amire Maryam) with parallel English translations and voice search.' }
+            ]
+        }
+    };
+
+    function openHomeSectionInfoModal(sectionType) {
+        if (typeof document === 'undefined') return;
+        const spec = BRIEF_SECTION_INFO[sectionType];
+        if (!spec) return;
+
+        let modal = document.getElementById('home-section-info-modal');
+        if (!modal) {
+            modal = document.createElement('div');
+            modal.id = 'home-section-info-modal';
+            modal.className = 'home-hub-overlay-modal home-section-info-modal';
+            modal.setAttribute('role', 'dialog');
+            modal.setAttribute('aria-modal', 'true');
+            modal.setAttribute('aria-labelledby', 'home-section-info-title');
+            modal.innerHTML = `
+                <div class="home-hub-modal-card">
+                    <div class="home-hub-modal-header">
+                        <h3 id="home-section-info-title" class="home-hub-modal-title"></h3>
+                        <button type="button" id="close-home-section-info-modal" class="home-hub-modal-close" aria-label="Close Section Guide">&times;</button>
+                    </div>
+                    <div class="home-hub-modal-body" id="home-section-info-body"></div>
+                    <div class="home-hub-modal-footer">
+                        <button type="button" id="done-home-section-info-modal" class="home-hub-modal-cta-btn">Close</button>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(modal);
+            const closeFn = () => { modal.style.display = 'none'; };
+            modal.querySelector('#close-home-section-info-modal')?.addEventListener('click', closeFn);
+            modal.querySelector('#done-home-section-info-modal')?.addEventListener('click', closeFn);
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) closeFn();
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && modal && modal.style.display === 'flex') {
+                    closeFn();
+                }
+            });
+        }
+
+        const titleEl = modal.querySelector('#home-section-info-title');
+        const bodyEl = modal.querySelector('#home-section-info-body');
+        if (titleEl) {
+            titleEl.innerHTML = `${escapeHtml(spec.title)} <span class="ethiopic-label">${escapeHtml(spec.ethiopic)}</span>`;
+        }
+        if (bodyEl) {
+            bodyEl.innerHTML = `
+                <p class="eotc-schools-intro">${escapeHtml(spec.intro)}</p>
+                <div class="home-section-info-bullets">
+                    ${spec.bullets.map(b => `
+                        <div class="home-section-info-bullet">
+                            <strong>${escapeHtml(b.label)}:</strong> ${escapeHtml(b.text)}
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+        modal.dataset.sectionType = sectionType;
+        modal.style.display = 'flex';
+    }
+
+    function ensureQeneGuideModal() {
+        if (typeof document === 'undefined') return null;
+        let modal = document.getElementById('qene-guide-modal');
+        if (modal) return modal;
+
+        const lex = getLexicon();
+        const data = lex && lex.QENE_GUIDE_DATA ? lex.QENE_GUIDE_DATA : null;
+        if (!data) return null;
+
+        modal = document.createElement('div');
+        modal.id = 'qene-guide-modal';
+        modal.className = 'home-hub-overlay-modal qene-guide-modal';
+        modal.setAttribute('role', 'dialog');
+        modal.setAttribute('aria-modal', 'true');
+        modal.setAttribute('aria-labelledby', 'qene-guide-modal-title');
+
+        const conceptsHtml = (data.coreConcepts || []).map(c => `
+            <div class="qene-card">
+                <div class="qene-card-head">
+                    <strong>${escapeHtml(c.term)}</strong>
+                    <span class="qene-card-geez ethiopic-label">${escapeHtml(c.geez)}</span>
+                </div>
+                <p class="qene-card-body">${escapeHtml(c.summary)}</p>
+            </div>
+        `).join('');
+
+        const modesHtml = (data.modes || []).map(m => `
+            <div class="qene-mode-pill">
+                <span class="qene-mode-geez ethiopic-label">${escapeHtml(m.geez)}</span>
+                <strong>${escapeHtml(m.name)}</strong>
+                <span class="qene-mode-mood">${escapeHtml(m.mood)}</span>
+            </div>
+        `).join('');
+
+        const typesHtml = (data.types || []).map(t => `
+            <div class="qene-card">
+                <div class="qene-card-head">
+                    <strong>${escapeHtml(t.name)}</strong>
+                    <span class="qene-card-geez ethiopic-label">${escapeHtml(t.geez)}</span>
+                </div>
+                <div class="qene-card-meta">${escapeHtml(t.bets)} &bull; ${escapeHtml(t.modes)} mode</div>
+                <p class="qene-card-body">${escapeHtml(t.note)}</p>
+            </div>
+        `).join('');
+
+        const examplesHtml = (data.examples || []).map(ex => `
+            <article class="qene-example-card">
+                <div class="qene-example-head">
+                    <h4 class="qene-example-title">${escapeHtml(ex.title)}</h4>
+                    <div class="qene-example-meta">${escapeHtml(ex.composer)} &bull; ${escapeHtml(ex.type)}</div>
+                </div>
+                <div class="qene-example-geez ethiopic-label">
+                    ${(ex.geezLines || []).map(line => `<div>${escapeHtml(line)}</div>`).join('')}
+                </div>
+                <div class="qene-example-layer">
+                    <span class="qene-layer-tag qene-layer-tag--wax">Wax (Plain)</span>
+                    <p>${escapeHtml(ex.plainWax)}</p>
+                </div>
+                <div class="qene-example-layer">
+                    <span class="qene-layer-tag qene-layer-tag--gold">Gold (Theology)</span>
+                    <p>${escapeHtml(ex.goldReflection)}</p>
+                </div>
+                <div class="qene-example-scriptures">${escapeHtml(ex.scriptures)}</div>
+            </article>
+        `).join('');
+
+        modal.innerHTML = `
+            <div class="home-hub-modal-card home-hub-modal-card--wide">
+                <div class="home-hub-modal-header">
+                    <h3 id="qene-guide-modal-title" class="home-hub-modal-title">
+                        ${escapeHtml(data.title)}
+                        <span class="ethiopic-label">${escapeHtml(data.geezTitle)}</span>
+                    </h3>
+                    <button type="button" id="close-qene-guide-modal" class="home-hub-modal-close" aria-label="Close Qine Guide">&times;</button>
+                </div>
+                <div class="qene-subtabs-bar" role="tablist" aria-label="Qine guide sections">
+                    <button type="button" class="qene-subtab-btn active" data-qene-tab="overview" role="tab" aria-selected="true">Wax &amp; Gold</button>
+                    <button type="button" class="qene-subtab-btn" data-qene-tab="types" role="tab" aria-selected="false">Types (${(data.types || []).length})</button>
+                    <button type="button" class="qene-subtab-btn" data-qene-tab="examples" role="tab" aria-selected="false">Selected Qǝne (${(data.examples || []).length})</button>
+                </div>
+                <div class="home-hub-modal-body">
+                    <div class="qene-tab-panel" data-qene-panel="overview">
+                        <p class="eotc-schools-intro">${escapeHtml(data.intro)}</p>
+                        <h4 class="qene-section-heading">The Three Musical Modes <span class="ethiopic-label">ስልት</span></h4>
+                        <div class="qene-modes-grid">${modesHtml}</div>
+                        <h4 class="qene-section-heading">Core Concepts of Qǝne</h4>
+                        <div class="qene-cards-grid">${conceptsHtml}</div>
+                    </div>
+                    <div class="qene-tab-panel" data-qene-panel="types" style="display:none;">
+                        <p class="eotc-schools-intro">There are 7 primary full-verse (<em>mulu bet</em>) Qǝne forms and additional derived forms totaling 22 subtypes—distinguished by line count (<em>bets</em>), musical mode (<em>sǝlt</em>), and liturgical placement.</p>
+                        <div class="qene-cards-grid">${typesHtml}</div>
+                    </div>
+                    <div class="qene-tab-panel" data-qene-panel="examples" style="display:none;">
+                        <div class="qene-examples-list">${examplesHtml}</div>
+                    </div>
+                    <p class="eotc-schools-citation">
+                        <strong>Source &amp; Open-Source Attribution:</strong> ${escapeHtml(data.attribution)}
+                    </p>
+                </div>
+                <div class="home-hub-modal-footer">
+                    <button type="button" id="done-qene-guide-modal" class="home-hub-modal-cta-btn">Close</button>
+                </div>
+            </div>
+        `;
+        document.body.appendChild(modal);
+
+        const closeFn = () => closeQeneGuideModal();
+        modal.querySelector('#close-qene-guide-modal')?.addEventListener('click', closeFn);
+        modal.querySelector('#done-qene-guide-modal')?.addEventListener('click', closeFn);
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeFn();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && modal && modal.style.display === 'flex') {
+                closeFn();
+            }
+        });
+
+        modal.querySelectorAll('.qene-subtab-btn').forEach(tabBtn => {
+            tabBtn.addEventListener('click', () => {
+                const target = tabBtn.getAttribute('data-qene-tab');
+                modal.querySelectorAll('.qene-subtab-btn').forEach(b => {
+                    const active = b.getAttribute('data-qene-tab') === target;
+                    b.classList.toggle('active', active);
+                    b.setAttribute('aria-selected', active ? 'true' : 'false');
+                });
+                modal.querySelectorAll('.qene-tab-panel').forEach(panel => {
+                    panel.style.display = panel.getAttribute('data-qene-panel') === target ? 'block' : 'none';
+                });
+            });
+        });
+
+        return modal;
+    }
+
+    function openQeneGuideModal() {
+        const modal = ensureQeneGuideModal();
+        if (modal) modal.style.display = 'flex';
+    }
+
+    function closeQeneGuideModal() {
+        if (typeof document === 'undefined') return;
+        const modal = document.getElementById('qene-guide-modal');
+        if (modal) modal.style.display = 'none';
+    }
+
     function renderHomeHubTileButton(tile, dynamicMeta) {
         const live = (tile.presetId && dynamicMeta && dynamicMeta[tile.presetId]) ? dynamicMeta[tile.presetId] : null;
         const titleText = (live && live.title) || tile.defaultTitle;
@@ -1659,6 +1977,7 @@
         const styleClass = tile.iconStyle === 'clean'
             ? 'home-hub-tile-img--clean'
             : (tile.iconStyle === 'icon-framed' ? 'home-hub-tile-img--icon-framed' : 'home-hub-tile-img--framed');
+        const dimAttrs = (tile.iconW && tile.iconH) ? ` width="${tile.iconW}" height="${tile.iconH}"` : '';
         const tooltipAttr = tooltipText
             ? ` data-tooltip="${escapeHtml(tooltipText)}" aria-description="${escapeHtml(tooltipText)}"`
             : '';
@@ -1666,16 +1985,59 @@
             ? `<span class="home-hub-tile-tooltip" role="tooltip">${escapeHtml(tooltipText)}</span>`
             : '';
 
+        const badges = [];
+        if (tile.stamp) {
+            badges.push(`<span class="home-hub-tile-stamp home-hub-tile-stamp--game">${escapeHtml(tile.stamp)}</span>`);
+        }
+        if (tile.betaBadge) {
+            badges.push(`<span class="home-hub-tile-stamp home-hub-tile-stamp--beta" title="This feature is actively being refined">BETA</span>`);
+        }
+        const badgesHtml = badges.length > 0 ? `<span class="home-hub-tile-badges">${badges.join('')}</span>` : '';
+
         return `
             <button type="button" class="home-hub-tile" data-hub-tile="${escapeHtml(tile.id)}" data-hub-action="${escapeHtml(tile.actionType)}"${tooltipAttr}>
                 ${tooltipEl}
                 <span class="home-hub-tile-art">
-                    <img src="${escapeHtml(tile.iconSrc)}" alt="${escapeHtml(tile.iconAlt || titleText)}" class="home-hub-tile-img ${fitClass} ${styleClass}" decoding="async" />
+                    <img src="${escapeHtml(tile.iconSrc)}" alt="${escapeHtml(tile.iconAlt || titleText)}" class="home-hub-tile-img ${fitClass} ${styleClass}"${dimAttrs} loading="eager" decoding="async" />
                 </span>
                 <span class="home-hub-tile-copy">
-                    <span class="home-hub-tile-title">${escapeHtml(titleText)}</span>
+                    <span class="home-hub-tile-title-row">
+                        <span class="home-hub-tile-title">${escapeHtml(titleText)}</span>
+                        ${badgesHtml}
+                    </span>
                 </span>
             </button>
+        `;
+    }
+
+    function renderHomeHubShelfHtml(shelfId, tiles, layoutMode, dynamicMeta) {
+        let innerHtml = '';
+        if (layoutMode === 'shelf-two-row') {
+            const row1Tiles = tiles.filter(t => t.rowSlot !== 2);
+            const row2Tiles = tiles.filter(t => t.rowSlot === 2);
+            innerHtml = `
+                <div class="home-hub-shelf-two-row-grid">
+                    <div class="home-hub-shelf-row">${row1Tiles.map(t => renderHomeHubTileButton(t, dynamicMeta)).join('')}</div>
+                    <div class="home-hub-shelf-row">${row2Tiles.map(t => renderHomeHubTileButton(t, dynamicMeta)).join('')}</div>
+                </div>
+            `;
+        } else {
+            innerHtml = `
+                <div class="home-hub-shelf-row home-hub-shelf-row--single">
+                    ${tiles.map(t => renderHomeHubTileButton(t, dynamicMeta)).join('')}
+                </div>
+            `;
+        }
+
+        const scrollerMod = layoutMode === 'shelf-two-row' ? 'home-hub-shelf-scroller--two-row' : 'home-hub-shelf-scroller--one-row';
+        return `
+            <div class="home-hub-shelf-wrap" data-shelf-id="${escapeHtml(shelfId)}">
+                <button type="button" class="home-hub-shelf-arrow home-hub-shelf-arrow--left" data-shelf-dir="-1" aria-label="Scroll left" tabindex="-1">&#8249;</button>
+                <div class="home-hub-shelf-scroller ${scrollerMod}" data-shelf-scroller="${escapeHtml(shelfId)}">
+                    ${innerHtml}
+                </div>
+                <button type="button" class="home-hub-shelf-arrow home-hub-shelf-arrow--right" data-shelf-dir="1" aria-label="Scroll right" tabindex="-1">&#8250;</button>
+            </div>
         `;
     }
 
@@ -1686,29 +2048,30 @@
             : {};
 
         const sectionsHtml = HOME_HUB_SECTIONS.map(section => {
-            const infoBtnHtml = section.hasInfoModal
-                ? `<button type="button" id="learn-schools-info-btn" class="home-hub-section-info-btn" title="About the Five Traditional EOTC Church Schools" aria-label="About the Five Traditional EOTC Church Schools">i</button>`
-                : '';
+            let infoBtnHtml = '';
+            if (section.hasInfoModal) {
+                if (section.infoModalType === 'learn') {
+                    infoBtnHtml = `<button type="button" id="learn-schools-info-btn" class="home-hub-section-info-btn" data-section-info="learn" title="About the Five Traditional EOTC Church Schools" aria-label="About the Five Traditional EOTC Church Schools">i</button>`;
+                } else if (section.infoModalType === 'pray') {
+                    infoBtnHtml = `<button type="button" id="pray-section-info-btn" class="home-hub-section-info-btn" data-section-info="pray" title="About Pray presets" aria-label="About Pray presets">i</button>`;
+                } else if (section.infoModalType === 'read') {
+                    infoBtnHtml = `<button type="button" id="read-section-info-btn" class="home-hub-section-info-btn" data-section-info="read" title="About Read scriptures and miracles" aria-label="About Read scriptures and miracles">i</button>`;
+                }
+            }
 
             let bodyHtml = '';
             if (Array.isArray(section.subsections) && section.subsections.length > 0) {
-                bodyHtml = section.subsections.map(sub => {
-                    const subTilesHtml = sub.tiles.map(t => renderHomeHubTileButton(t, dynamicMeta)).join('');
-                    return `
-                        <div class="home-hub-subsection" id="home-hub-sub-${escapeHtml(sub.id)}" data-school-subsection="${escapeHtml(sub.id)}">
-                            <div class="home-hub-subsection-header">
-                                <h3 class="home-hub-subsection-title">${escapeHtml(sub.title)}</h3>
-                                <span class="home-hub-subsection-ethiopic ethiopic-label">${escapeHtml(sub.ethiopic)}</span>
-                            </div>
-                            <div class="home-hub-grid">
-                                ${subTilesHtml}
-                            </div>
+                bodyHtml = section.subsections.map(sub => `
+                    <div class="home-hub-subsection" id="home-hub-sub-${escapeHtml(sub.id)}" data-school-subsection="${escapeHtml(sub.id)}">
+                        <div class="home-hub-subsection-header">
+                            <h3 class="home-hub-subsection-title">${escapeHtml(sub.title)}</h3>
+                            <span class="home-hub-subsection-ethiopic ethiopic-label">${escapeHtml(sub.ethiopic)}</span>
                         </div>
-                    `;
-                }).join('');
+                        ${renderHomeHubShelfHtml(sub.id, sub.tiles, 'shelf-one-row', dynamicMeta)}
+                    </div>
+                `).join('');
             } else {
-                const tilesHtml = section.tiles.map(t => renderHomeHubTileButton(t, dynamicMeta)).join('');
-                bodyHtml = `<div class="home-hub-grid">${tilesHtml}</div>`;
+                bodyHtml = renderHomeHubShelfHtml(section.id, section.tiles, section.layout || 'shelf-one-row', dynamicMeta);
             }
 
             return `
@@ -1716,7 +2079,6 @@
                     <div class="home-hub-section-header">
                         <h2 id="home-hub-heading-${escapeHtml(section.id)}" class="home-hub-section-title">${escapeHtml(section.title)}</h2>
                         <span class="home-hub-section-ethiopic ethiopic-label">${escapeHtml(section.ethiopic)}</span>
-                        ${section.badge ? `<span class="home-hub-section-beta-pill" title="This section is actively being refined">${escapeHtml(section.badge)}</span>` : ''}
                         ${infoBtnHtml}
                     </div>
                     ${bodyHtml}
@@ -1731,15 +2093,76 @@
         `;
     }
 
+    function updateShelfScrollState(wrap) {
+        if (!wrap) return;
+        const scroller = wrap.querySelector('.home-hub-shelf-scroller');
+        if (!scroller) return;
+        const maxScroll = Math.max(0, scroller.scrollWidth - scroller.clientWidth);
+        const scrollable = maxScroll > 6;
+        wrap.classList.toggle('is-scrollable', scrollable);
+        wrap.classList.toggle('can-scroll-left', scrollable && scroller.scrollLeft > 4);
+        wrap.classList.toggle('can-scroll-right', scrollable && scroller.scrollLeft < maxScroll - 4);
+    }
+
     function bindHomeHubEvents(container) {
         if (!container) return;
-        const infoBtn = container.querySelector('#learn-schools-info-btn');
-        if (infoBtn) {
+
+        // Mark tile images as loaded cleanly so placeholders never flash a red dot
+        container.querySelectorAll('.home-hub-tile-img').forEach(img => {
+            if (img.complete && img.naturalWidth > 0) {
+                img.classList.add('is-loaded');
+            } else {
+                const markReady = () => img.classList.add('is-loaded');
+                img.addEventListener('load', markReady, { once: true });
+                img.addEventListener('error', markReady, { once: true });
+            }
+        });
+
+        // Section (i) info buttons (Pray, Read, Learn)
+        container.querySelectorAll('.home-hub-section-info-btn').forEach(infoBtn => {
             infoBtn.addEventListener('click', (e) => {
                 e.preventDefault();
                 e.stopPropagation();
-                openChurchSchoolsInfoModal();
+                const kind = infoBtn.getAttribute('data-section-info');
+                if (kind === 'learn') {
+                    openChurchSchoolsInfoModal();
+                } else if (kind === 'pray' || kind === 'read') {
+                    openHomeSectionInfoModal(kind);
+                }
             });
+        });
+
+        // Horizontal shelf arrow navigation & overflow state
+        const shelfWraps = Array.from(container.querySelectorAll('.home-hub-shelf-wrap'));
+        shelfWraps.forEach(wrap => {
+            const scroller = wrap.querySelector('.home-hub-shelf-scroller');
+            if (!scroller) return;
+            updateShelfScrollState(wrap);
+            scroller.addEventListener('scroll', () => updateShelfScrollState(wrap), { passive: true });
+            wrap.querySelectorAll('.home-hub-shelf-arrow').forEach(arrow => {
+                arrow.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    const dir = Number(arrow.getAttribute('data-shelf-dir') || 1);
+                    const delta = Math.max(200, Math.round(scroller.clientWidth * 0.72));
+                    if (typeof scroller.scrollBy === 'function') {
+                        scroller.scrollBy({ left: dir * delta, behavior: 'smooth' });
+                    } else {
+                        scroller.scrollLeft += dir * delta;
+                    }
+                });
+            });
+        });
+        if (typeof window !== 'undefined') {
+            if (typeof window.requestAnimationFrame === 'function') {
+                window.requestAnimationFrame(() => shelfWraps.forEach(updateShelfScrollState));
+            }
+            if (!window._momShelfResizeBound) {
+                window._momShelfResizeBound = true;
+                window.addEventListener('resize', () => {
+                    document.querySelectorAll('.home-hub-shelf-wrap').forEach(updateShelfScrollState);
+                });
+            }
         }
 
         const allTiles = HOME_HUB_SECTIONS.flatMap(sec => sec.tiles);
@@ -1777,8 +2200,26 @@
                     return;
                 }
 
+                if (tile.actionType === 'servants') {
+                    if (appBridge && typeof appBridge.openServantsCorner === 'function') {
+                        appBridge.openServantsCorner({ returnTab: 'learn' });
+                    }
+                    if (window.momAnalytics) {
+                        window.momAnalytics.trackEvent('home_hub_action', { tile_id: 'servants' });
+                    }
+                    return;
+                }
+
                 if (tile.actionType === 'subview') {
                     openLearnSubView(tile.viewMode || 'games', tile.gameTab);
+                    return;
+                }
+
+                if (tile.actionType === 'modal' && tile.modal === 'qene_guide') {
+                    openQeneGuideModal();
+                    if (window.momAnalytics) {
+                        window.momAnalytics.trackEvent('home_hub_action', { tile_id: 'qine', modal: 'qene_guide' });
+                    }
                     return;
                 }
 
@@ -4330,6 +4771,9 @@
         openLearnSubView,
         openChurchSchoolsInfoModal,
         closeChurchSchoolsInfoModal,
+        openHomeSectionInfoModal,
+        openQeneGuideModal,
+        closeQeneGuideModal,
         renderHomeHubIfActive,
         isHomeUrlRoute,
         isLearnUrlRoute,

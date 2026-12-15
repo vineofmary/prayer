@@ -306,8 +306,8 @@ describe('State Serialization & Unicode URL Encoding', () => {
       expect(visibleAfterBeforeExpand).toEqual([
         'Before Liturgy | ዘቅድመ ቅዳሴ',
         'Before Liturgy | ዘቅድመ ቅዳሴ::Daily Prayer | ዘዘወትር ጸሎት',
-        'Before Liturgy | ዘቅድመ ቅዳሴ::<i>Vespers</i> — Sunset Prayer | ጸሎተ ሠርክ',
         'Before Liturgy | ዘቅድመ ቅዳሴ::Songs of the Prophets | መኃልየ ነቢያት',
+        'Before Liturgy | ዘቅድመ ቅዳሴ::<i>Vespers</i> — Sunset Prayer | ጸሎተ ሠርክ',
         "Before Liturgy | ዘቅድመ ቅዳሴ::<i>Se'atat</i> Readings | ምንባባተ ሰዓታት",
         '<i>Matins</i> — Morning Prayer | ጸሎተ ነግህ',
         '<i>Ḳidasé</i> — Liturgy | ቅዳሴ'

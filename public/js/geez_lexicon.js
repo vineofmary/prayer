@@ -979,7 +979,7 @@
         { id: 'school_liturgy', title: 'Liturgy', ethiopic: 'ቅዳሴ ቤት', isSchool: true, description: 'House of Liturgy (Qedasse Bet): Order of Qidase, Deacon & People responses, Sacraments & Sanctuary.' },
         { id: 'school_chant', title: 'Chant', ethiopic: 'ዜማ ቤት', isSchool: true, description: 'House of Chant (Zema Bet): St. Yared, Ge\'ez/Ezel/Araray modes, Zaima notations & liturgical hymns.' },
         { id: 'school_poetry', title: 'Poetry', ethiopic: 'ቅኔ ቤት', isSchool: true, description: 'House of Poetry (Qene Bet): Sem-enna Worq (Wax & Gold), Qene meters, Ge\'ez grammar & roots.' },
-        { id: 'school_books', title: 'Books', ethiopic: 'መጽሐፍ ቤት', isSchool: true, description: 'House of Books (Metsehaf Bet): 81-Book Canon, Messianic Prophecies, Church Fathers & today\'s readings.' },
+        { id: 'school_books', title: 'Scriptures / Patristics', ethiopic: 'መጽሐፍ ቤት', isSchool: true, description: 'House of Books (Metsehaf Bet): 81-Book Canon, Messianic Prophecies, Church Fathers & today\'s readings.' },
         { id: 'geez_vocab', title: 'Ge\'ez Roots & Words', ethiopic: 'ቃላተ ግእዝ', description: 'Sacred Ge\'ez words, prefixes, suffixes, and meanings.' },
         { id: 'qidase_responses', title: 'Deacon & People', ethiopic: 'ተዋሥኦ ቅዳሴ', description: 'Call-and-response chants between the Priest, Deacon, and Congregation.' },
         { id: 'daily_prayers', title: 'Daily Prayers', ethiopic: 'ዘዘወትር ጸሎት', description: 'Lines and meanings from Daily Prayer, Our Father, and the Creed.' },
@@ -1506,6 +1506,176 @@
                 answer: 'Kibrye\'iti (ክብር ይእቲ)',
                 options: ['Kibrye\'iti (ክብር ይእቲ)', 'Mewadis (መወድስ)', 'Gubae Qana (ጉባኤ ቃና)', 'Wazema (ዋዜማ)'],
                 insight: 'Kibrye\'iti ("glorious is she", 4 lines) and Zeyize (5–6 lines) round out the classical repertoire of liturgical Qene meters.'
+            },
+            {
+                id: 'sp_100_4', points: 100, minTier: 'hitsanat',
+                prompt: 'In Voicing the Mystery, what evocative phrase do traditional scholars (Liqawent) use to describe Qene as an unexpected visitor arriving at the door of the mind?',
+                answer: 'Engeda Derset (እንግዳ ድርሰት — "a guest sermon")',
+                options: ['Engeda Derset (እንግዳ ድርሰት — "a guest sermon")', 'Hahu (ሀሁ)', 'Tabot (ታቦት)', 'Netela (ነጠላ)'],
+                insight: 'Because Qene is improvised freshly for each service, scholars affectionately call it እንግዳ ድርሰት ("guest sermon") — bringing insights no one could predict (Samuelson & Lee, 2026).'
+            },
+            {
+                id: 'sp_100_5', points: 100, minTier: 'hitsanat',
+                prompt: 'What is the traditional title for a master composer of Ethiopian Orthodox Qene poetry?',
+                answer: 'Bale Qene (ባለ ቅኔ — Master-poet)',
+                options: ['Bale Qene (ባለ ቅኔ — Master-poet)', 'Abugida (አቡጊዳ)', 'Zaima (ዜማ)', 'Andemta (አንድምታ)'],
+                insight: 'A Bale Qene ("possessor/master of Qene") composes metered, rhyming Ge\'ez theological poems extemporaneously during worship.'
+            },
+            {
+                id: 'sp_100_6', points: 100, minTier: 'hitsanat',
+                prompt: 'What real-world metalwork craft gives Sem-enna Worq ("Wax and Gold") its famous metaphor?',
+                answer: 'Lost-wax casting (melting away a wax mold inside clay to reveal solid gold)',
+                options: [
+                    'Lost-wax casting (melting away a wax mold inside clay to reveal solid gold)',
+                    'Weaving linen prayer shawls on a loom',
+                    'Carving wooden crosses from olive trees',
+                    'Grinding red ink from flowers'
+                ],
+                insight: 'In cire perdue (lost-wax) casting, a wax figure is encased in clay, melted out, and replaced with gold — just as the plain "wax" meaning reveals the enduring theological "gold" (Samuelson & Lee, 2026).'
+            },
+            {
+                id: 'sp_200_4', points: 200, minTier: 'st_arsema',
+                prompt: 'What are the three traditional musical modes (ስልት / selt) in which Qene poems are intoned during church worship?',
+                answer: 'Ge\'ez (ግዕዝ), Ezel (ዕዝል), and Araray (አራራይ)',
+                options: [
+                    'Ge\'ez (ግዕዝ), Ezel (ዕዝል), and Araray (አራራይ)',
+                    'Major, Minor, and Dorian',
+                    'Matins, Vespers, and Nocturns',
+                    'Ha-Hu, Abugida, and Qutir'
+                ],
+                insight: 'Ge\'ez is strong and foundational, Ezel is broad and festal, and Araray is expressive and penitential (Samuelson & Lee, Voicing the Mystery, 2026).'
+            },
+            {
+                id: 'sp_200_5', points: 200, minTier: 'st_arsema',
+                prompt: 'In Gubae Qana ("Assembly of Cana"), what do its two poetic lines (bets) traditionally symbolize?',
+                answer: 'The divine and human natures united in Christ (revealed at the Wedding at Cana)',
+                options: [
+                    'The divine and human natures united in Christ (revealed at the Wedding at Cana)',
+                    'The two stone tablets of Sinai only',
+                    'Morning and sunset hours',
+                    'The sun and the moon'
+                ],
+                insight: 'Named after John 2 (the Wedding at Cana), Gubae Qana uses its 2-bet structure to meditate on Christ\'s divine-human mystery.'
+            },
+            {
+                id: 'sp_200_6', points: 200, minTier: 'st_arsema',
+                prompt: 'What is a "Malk\'e" (መልክዕ — "form / icon") in Ethiopian Orthodox sacred poetry?',
+                answer: 'A rhymed poetic hymn praising each member of the body of Christ, St. Mary, or a saint',
+                options: [
+                    'A rhymed poetic hymn praising each member of the body of Christ, St. Mary, or a saint',
+                    'A two-line proverb about fasting',
+                    'A list of church calendar feast dates',
+                    'A grammatical dictionary of nouns'
+                ],
+                insight: 'Malk\'e ("image/form") hymns typically have 22–52 five-line rhymed stanzas greeting each part of a saint\'s form from head to feet.'
+            },
+            {
+                id: 'sp_300_4', points: 300, minTier: 'st_arsema',
+                prompt: 'What is the "Menderderya" (መንደርደሪያ — literally "downward slope") inside a Qene poem?',
+                answer: 'The middle line (bet) that acts as a hinge or pivot shifting the poem\'s theme toward its climax',
+                options: [
+                    'The middle line (bet) that acts as a hinge or pivot shifting the poem\'s theme toward its climax',
+                    'The closing Amen sung by the people',
+                    'The red ink title above a manuscript',
+                    'A wooden staff used to beat rhythm'
+                ],
+                insight: 'In Wazema, Sellase, or Mewadis Qene, the Menderderya line pivots the audience\'s focus — e.g., turning from Eve to the Virgin Mary (Samuelson & Lee, 2026).'
+            },
+            {
+                id: 'sp_300_5', points: 300, minTier: 'st_arsema',
+                prompt: 'Which two Eucharistic Qene forms belong strictly to the celebration of the Divine Liturgy (Qidase) and focus on the Body and Blood of Christ?',
+                answer: 'Kibr Ye\'iti (ክብር ይእቲ) and Etane Moger (ዕጣነ ሞገር)',
+                options: [
+                    'Kibr Ye\'iti (ክብር ይእቲ) and Etane Moger (ዕጣነ ሞገር)',
+                    'Gubae Qana and Ze\'amlakiye',
+                    'Mibezhu and Zeyilebu',
+                    'Wazema and Mewadis'
+                ],
+                insight: 'Kibr Ye\'iti (4 bets) is always sung with Etane Moger (7 bets in Ge\'ez, 11 in Ezel), strictly centering on the Passion and Eucharistic sacrifice (Samuelson & Lee, 2026).'
+            },
+            {
+                id: 'sp_300_6', points: 300, minTier: 'st_arsema',
+                prompt: 'In the 5-bet long form of Wazema (ዋዜማ) Qene, what do the five lines (bets) traditionally symbolize?',
+                answer: 'The Five Pillars of Mystery (አምስቱ አዕማደ ምሥጢር)',
+                options: [
+                    'The Five Pillars of Mystery (አምስቱ አዕማደ ምሥጢር)',
+                    'The Five Books of Moses only',
+                    'The Five Senses of the body',
+                    'The Five Wounds of Jonah'
+                ],
+                insight: 'The long 5-bet Wazema represents the Five Pillars of Mystery (Trinity, Incarnation, Baptism, Eucharist, Resurrection), while the short 2-bet Lenten form symbolizes Christ\'s divine-human union.'
+            },
+            {
+                id: 'sp_400_4', points: 400, minTier: 'st_john',
+                prompt: 'How does Mälʾakä Bǝrhan Admasu\'s famous Zäʾamlakiyä Qene ("The Mystery of Three in One") use the Ge\'ez alphabet itself to teach the Holy Trinity?',
+                answer: 'Its three lines rhyme using the three distinct Ge\'ez "h" letters (ሀ, ሐ, ኀ) that share one identical sound',
+                options: [
+                    'Its three lines rhyme using the three distinct Ge\'ez "h" letters (ሀ, ሐ, ኀ) that share one identical sound',
+                    'It spells the word "Trinity" backwards in Amharic',
+                    'It uses only Ethiopic numerals instead of letters',
+                    'It translates Greek letters directly into Latin'
+                ],
+                insight: 'Because ሀ (be-ha), ሐ (ke-ḥa), and ኀ (bizu-ḫa) are three visually distinct characters sharing one sound, the poem playfully mirrors Three Persons in One God (Voicing the Mystery, Ex. 5).'
+            },
+            {
+                id: 'sp_400_5', points: 400, minTier: 'st_john',
+                prompt: 'In 15th-century composer Abba Śämrä Ab\'s Gubae Qana ("The Potter Partaking as Pottery"), how does Christ repair humanity\'s broken clay vessel?',
+                answer: 'Christ the Potter enters the clay of humanity and refortifies it through the new water of Baptism',
+                options: [
+                    'Christ the Potter enters the clay of humanity and refortifies it through the new water of Baptism',
+                    'He discards the clay vessel and makes a stone statue',
+                    'He sends angels to mend the pottery from afar',
+                    'He leaves the vessel unbroken in the wilderness'
+                ],
+                insight: 'Drawing on Gen. 2, Jer. 18, and 2 Cor. 4, Abba Śämrä Ab weaves Incarnation and Baptism into just two lines of Ge\'ez (Voicing the Mystery, Ex. 3).'
+            },
+            {
+                id: 'sp_400_6', points: 400, minTier: 'st_john',
+                prompt: 'From which biblical canticle does the long 5-bet form of Zeyize (ዘይእዜ) Qene take its name ("Now dismiss your servant...")?',
+                answer: 'The Song of Simeon (Nunc Dimittis — Luke 2:29)',
+                options: [
+                    'The Song of Simeon (Nunc Dimittis — Luke 2:29)',
+                    'The Song of Moses at the Red Sea (Exod. 15)',
+                    'The Magnificat of St. Mary (Luke 1:46)',
+                    'The Prayer of Hannah (1 Sam. 2)'
+                ],
+                insight: 'Long Zeyize precedes Simeon\'s Canticle ("ይእዜ ትስዕሮ ለገብርከ"), while short 3-bet Zeyize ("Sahilke") is sung after Psalm 51 (50).'
+            },
+            {
+                id: 'sp_500_4', points: 500, minTier: 'st_john',
+                prompt: 'How many primary ("mulu bet" / full-verse) Qene types exist — and how many total forms when derived subtypes are counted?',
+                answer: '7 primary types (mulu bet), expanding to 22 total forms with derived subtypes',
+                options: [
+                    '7 primary types (mulu bet), expanding to 22 total forms with derived subtypes',
+                    '3 primary types and 5 total forms',
+                    '12 primary types and 12 total forms',
+                    '10 primary types and 100 total forms'
+                ],
+                insight: 'Voicing the Mystery notes 7 primary mulu bet types, 4 derived forms, and additional subtypes totaling 22 distinct Qene forms.'
+            },
+            {
+                id: 'sp_500_5', points: 500, minTier: 'st_john',
+                prompt: 'In Qene poetics, what does the technique called "Megeśgeśa" (መገሥገሻ — "means for cramming") accomplish?',
+                answer: 'Packing multiple unresolved biblical images into a line until the final resolving clause unlocks them all at once',
+                options: [
+                    'Packing multiple unresolved biblical images into a line until the final resolving clause unlocks them all at once',
+                    'Chanting a hymn at double speed during Lent',
+                    'Repeating the exact same word ten times in a row',
+                    'Adding red dots between every syllable'
+                ],
+                insight: 'Megeśgeśa deliberately builds suspense in the listener\'s mind by stacking typological clues before the final line resolves the mystery (Samuelson & Lee, 2026).'
+            },
+            {
+                id: 'sp_500_6', points: 500, minTier: 'st_john',
+                prompt: 'Which Psalm opening ("Vindicate me..." — ፍታሕ ሊተ) gives the 8-bet Sunday Mewadis Qene its alternate name, and which Psalm gives its 9-bet sibling "Kwelikemu"?',
+                answer: 'Psalm 26 (25) for 8-bet Fetah Lite, and Psalm 47 (46) for 9-bet Kwelikemu',
+                options: [
+                    'Psalm 26 (25) for 8-bet Fetah Lite, and Psalm 47 (46) for 9-bet Kwelikemu',
+                    'Psalm 1 for Fetah Lite and Psalm 150 for Kwelikemu',
+                    'Psalm 23 for Fetah Lite and Psalm 91 for Kwelikemu',
+                    'Psalm 51 for Fetah Lite and Psalm 119 for Kwelikemu'
+                ],
+                insight: 'Mewadis is composed in Araray mode during Sunday liturgy before Ps. 26 (25) ("ፍታሕ ሊተ"), while 9-bet ኵልክሙ echoes Ps. 47 (46) ("Clap your hands, all you peoples").'
             }
         ],
 
@@ -4318,7 +4488,7 @@
         {
             id: 'books',
             stageNumber: 5,
-            title: 'Books',
+            title: 'Scriptures / Patristics',
             fullEnglish: 'House of Books',
             geez: 'መጽሐፍ ቤት',
             phonetic: 'Metsehaf Bet',
@@ -4479,9 +4649,144 @@
         ]
     };
 
+    // ========================================================================
+    // QENE BET (ቅኔ ቤት) — GUIDE TO THE QƏNE TRADITION
+    // Source: Calum A. Samuelson & Ralph Lee, "Voicing the Mystery: An Introduction
+    // to the Qǝne Tradition of the Täwaḥǝdo Orthodox Churches" (Bridwell Press, SMU, 2026;
+    // Foreword by Habtemichael Kidane). Open-source scholarly edition, used with attribution.
+    // ========================================================================
+    const QENE_GUIDE_DATA = {
+        title: 'Qine — Sacred Ge\'ez Poetry',
+        geezTitle: 'ቅኔ ቤት • ሰምና ወርቅ',
+        subtitle: 'Extemporized Theological Poetry ("Guest Sermon" / እንግዳ ድርሰት) of the Ethiopian & Eritrean Orthodox Tewahedo Churches',
+        intro: 'In the Tewahedo Orthodox tradition, Qǝne (ቅኔ) is improvised, metered, rhyming Ge\'ez poetry offered during worship as a living biblical meditation. Traditional teachers (Liqawent) fondly call it እንግዳ ድርሰት (engeda derset — a "guest sermon") that arrives unexpectedly at the door of the mind to open fresh glimpses into the inexhaustible mysteries of God.',
+        attribution: 'Adapted with gratitude from Calum A. Samuelson & Ralph Lee, Voicing the Mystery: An Introduction to the Qǝne Tradition of the Täwaḥǝdo Orthodox Churches (Foreword by Habtemichael Kidane; Dallas: Bridwell Press, SMU Libraries, 2026 — open-source edition).',
+        coreConcepts: [
+            {
+                term: 'Sem-enna Worq (Wax & Gold)',
+                geez: 'ሰምና ወርቅ',
+                summary: 'Named after lost-wax metalwork casting (cire perdue): a wax figure is encased in clay, melted away, and replaced with solid gold. The surface literal sense ("wax") gives shape to a deeper hidden theological mystery ("gold") without ever being entirely erased.'
+            },
+            {
+                term: 'Bale Qene (Master-Poet)',
+                geez: 'ባለ ቅኔ',
+                summary: 'A scholar formed in Qene Bet who composes metered, rhyming Ge\'ez poetry orally from memory—uniting deep Ge\'ez grammar (Sewasiw), Scripture, and the Andemta commentary tradition.'
+            },
+            {
+                term: 'Menderderya ("Downward Slope" / Pivot)',
+                geez: 'መንደርደሪያ',
+                summary: 'The central line (bet) of a Qene that serves as a structural hinge—pivoting the listener from the opening tension toward the poem\'s theological resolution (e.g., 2nd line of Wazema/Sellase, 3rd of Mewadis, 4th of Ge\'ez Etane Moger).'
+            },
+            {
+                term: 'Hibr (Double Meaning / Pun)',
+                geez: 'ኅብር',
+                summary: 'A pivotal word or sound-play carrying two meanings simultaneously—unlocking a biblical or Christological second layer inside the exact same Ge\'ez phrase.'
+            },
+            {
+                term: 'Megeśgeśa ("Cramming")',
+                geez: 'መገሥገሻ',
+                summary: 'Deliberately packing multiple unresolved biblical images and typologies into the opening lines until the final resolving clause illuminates them all together.'
+            },
+            {
+                term: 'Malk\'e ("Form / Icon")',
+                geez: 'መልክዕ',
+                summary: 'Chanted somatic prayers (22–52 five-line rhymed stanzas) greeting each member of Christ, St. Mary, or a saint from head to feet in poetic veneration.'
+            }
+        ],
+        modes: [
+            { name: 'Ge\'ez', geez: 'ግዕዝ', mood: 'Strong & foundational — the primary mode for spontaneous liturgical Qene.' },
+            { name: 'Ezel', geez: 'ዕዝል', mood: 'Broad, weighty, and elevated — suited for major feasts and fasting days.' },
+            { name: 'Araray', geez: 'አራራይ', mood: 'Expressive, sorrowful, and penitential — used especially in Wazema and Mewadis.' }
+        ],
+        types: [
+            { name: 'Gubaʾe Qana', geez: 'ጉባኤ ቃና', bets: '2 bets', modes: 'Ge\'ez & Ezel', note: 'Named for the Wedding at Cana (John 2); the foundational 2-bet form symbolizing Christ\'s divine and human natures.' },
+            { name: 'Zäʾamlakǝyä', geez: 'ዘአምላክየ', bets: '3 bets', modes: 'Ezel', note: 'From Ps. 63 (62) ("O God, my God..."); sung Mon/Tue/Thu and major feasts; its 3 bets represent the Holy Trinity.' },
+            { name: 'Mibäzǝḫu', geez: 'ሚበዝኁ', bets: '3 bets', modes: 'Ge\'ez', note: 'From Ps. 3:1 ("Lord, how they have increased..."); sung in the Deggua\'s Kistete Aryam reflecting unceasing angelic praise.' },
+            { name: 'Wazema', geez: 'ዋዜማ', bets: '2, 3, or 5 bets', modes: 'Araray', note: 'Vigil hymns before feasts; 5 bets symbolize the Five Pillars of Mystery, while the 2-bet Lenten form symbolizes Christ\'s union of divinity and humanity.' },
+            { name: 'Śǝllase', geez: 'ሥላሴ', bets: '6 bets', modes: 'Ezel', note: 'Celebrates the Holy Trinity after the Canticle of the Three Children (Dan. 3:52–56) and recalls the six works of mercy (Matt. 25).' },
+            { name: 'Ǝṭanä Mogär', geez: 'ዕጣነ ሞገር', bets: '7 (Ge\'ez) / 11 (Ezel)', modes: 'Ge\'ez & Ezel', note: '"Casting of incense" — strictly Eucharistic Qene centered on the Body and Blood of Christ during Qidase.' },
+            { name: 'Kǝbr Yǝʾǝti', geez: 'ክብር ይእቲ', bets: '4 bets', modes: 'Ge\'ez & Ezel', note: 'Always paired with Etane Moger strictly within the Divine Liturgy, contemplating the Passion and Eucharistic sacrifice.' },
+            { name: 'Zäyǝʾǝze', geez: 'ዘይእዜ', bets: '3 (short) / 5 (long)', modes: 'Ge\'ez', note: 'Long form precedes Simeon\'s Nunc Dimittis (Luke 2:29); short form ("Sahilke") is sung after Ps. 51 (50).' },
+            { name: 'Zäyǝlebu', geez: 'ዘይሌቡ', bets: '3 bets', modes: 'Ge\'ez & Ezel', note: 'Archaic shortened liturgical form taking its name from Ps. 41 (40):1 ("Blessed is the one who considers the poor").' },
+            { name: 'Mäwäddǝs', geez: 'መወደስ', bets: '8 (Fetah Lite) / 9 (Kwelikemu)', modes: 'Araray', note: 'Grand Sunday Qene composed before Ps. 26 (25) ("Vindicate me") or Ps. 47 (46) ("Clap your hands, all peoples").' }
+        ],
+        examples: [
+            {
+                id: 'ex_potter',
+                title: 'The Potter Partaking as Pottery',
+                composer: 'Abba Śämrä Ab (Early 15th c.)',
+                type: 'Gǝʿǝz Gubaʾe Qana (2 bets)',
+                scriptures: 'Gen. 2 • Jer. 18 • 2 Cor. 4',
+                geezLines: [
+                    'ድኅረ ተሰብረ አጽንዖ ለሰብእናነ ልሕኵት፤',
+                    'ለብሐዊ ክርስቶስ በማየ ሐዲስ ጥምቀት።'
+                ],
+                plainWax: 'After the hardened clay vessel of our personal self was broken, Christ the Potter (re)fortified it with the water of new baptism.',
+                goldReflection: 'Drawing on ancient Ethiopian pottery craft and Genesis 2, Abba Śämrä Ab shows how God did not discard fractured humanity from afar—the Fashioner Himself entered our clay in the Incarnation and refortified us through Baptism (Voicing the Mystery, Ex. 3).'
+            },
+            {
+                id: 'ex_three_in_one',
+                title: 'The Mystery of Three in One',
+                composer: 'Mälʾakä Bǝrhan Admasu',
+                type: 'Zäʾamlakiyä (3 bets)',
+                scriptures: 'Gen. 1 • Gen. 18 • Matt. 3',
+                geezLines: [
+                    'ለበውነ አብ ትሥልስተ ገጸከ በሀ።',
+                    'ዋሕድናከ ምስለ ትሥልስተከ ዘጠየቅነ ከሐ።',
+                    'እንበለ ሠለስቱ ገጻት እስመ ኢሀሎ ብዙኀ።'
+                ],
+                plainWax: 'We perceived, Father, the Trinity of your person—hail! Your oneness with your Trinity is what we observe there; for without three persons, abundance cannot exist.',
+                goldReflection: 'An alphabet tour-de-force only possible in Ge\'ez: its three lines rhyme on the three distinct "h" letters—ሀ (be-ha), ሐ (ke-ḥa), and ኀ (bizu-ḫa)—which share one identical sound, visually enacting Three Persons in One God (Voicing the Mystery, Ex. 5).'
+            },
+            {
+                id: 'ex_fear_of_god',
+                title: 'The Fear of God Alone',
+                composer: 'Mälʾakä Bǝrhan Admasu',
+                type: 'Gǝʿǝz Gubaʾe Qana (2 bets)',
+                scriptures: 'Gen. 1–2 • Ps. 104 (103) • Job 38–41',
+                geezLines: [
+                    'ባሕቲቶ ነቢረ እግዚአብሔር ፈርሀ፤',
+                    'እምኢሀልዎ ንዋም እስመ ዓለመ አንቅሀ።'
+                ],
+                plainWax: 'God was afraid of remaining alone; since He awoke the world from the sleep of non-existence.',
+                goldReflection: 'The first line intentionally provokes wonder ("God was afraid?!") so the listener probes deeper into God\'s eternal Trinitarian love—overflowing freely to awaken creation out of non-existence (Voicing the Mystery, Ex. 1).'
+            },
+            {
+                id: 'ex_virginity',
+                title: 'The Marvelous Virginity of the Virgin',
+                composer: 'Mämhǝr Akalä Wäld',
+                type: 'Räǧǧǝm Wazema (5 bets)',
+                scriptures: 'Gen. 3 • Exod. 3 • Luke 1',
+                geezLines: [
+                    'ደምዊ ለለ ወርኁ፥ ፍዳ ዘይቤላ ለሔዋን ተመትሮተ ፍሬ ወቈጽል',
+                    'ኢያትርፍ ቤዛ ኃጥኣን ዘበለስ ቅቱል፥',
+                    'እንዘ ዕፀ ሙሴ ንጽሕት እምደመ በለስ አካል፥',
+                    'ደመ ድንግልና ስብሐተ ለክብረ ድንግል',
+                    'ለለ ወርኁ ይክዑ ባዕል።'
+                ],
+                plainWax: 'Because Eve cut fruit and leaf, monthly blood was decreed; the ransom of sinners will not abandon her. Even as Moses\' burning bush was pure from fig sap, the praise of the Virgin\'s purity is poured out in feasting every month.',
+                goldReflection: 'Notice the central Mändärdärya (line 3, Moses\' unconsumed Burning Bush): it hinges the poem from Eve\'s sorrow to Our Lady Mary\'s spotless purity—turning "monthly" (ለለ ወርኁ) from lament into the joyful monthly Marian feasts of the Tewahedo calendar (Voicing the Mystery, Ex. 10).'
+            },
+            {
+                id: 'ex_abba_yebbabe',
+                title: 'One Likeness in Christ (Abba Yebbabe\'s Welcome)',
+                composer: 'Abba Yebbabe (Abbot of Nada Maryam, Gojjam — memory eternal)',
+                type: 'Gubaʾe Qana (2 bets)',
+                scriptures: 'Gen. 1:27 • Gal. 3:28 • Song 1:12',
+                geezLines: [
+                    'እመ ጸሊመ ኮነ ወጻዕዳ በኅብረ ምልክእ ናርዱ',
+                    'እምዘርአ አዳም ወሔዋን አልቦ ዘፈጠረነ አሓዱ'
+                ],
+                plainWax: 'Whether dark or light in outward hue, we share the one fragrance of nard—descended from Adam and Eve, none other than the One God fashioned us.',
+                goldReflection: 'Composed spontaneously by Abbot Abba Yebbabe while welcoming visiting pilgrims, turning outward contrast ("black and white") into shared dignity as bearers of God\'s one image (Voicing the Mystery, Acknowledgements).'
+            }
+        ]
+    };
+
     const GeezLexiconService = {
         SUNDAY_SCHOOL_CLASSES,
         EOTC_CHURCH_SCHOOLS,
+        QENE_GUIDE_DATA,
         FIDEL_VOWEL_ORDERS,
         FIDEL_REGULAR_ROWS,
         FIDEL_ABUGIDA_ROWS,

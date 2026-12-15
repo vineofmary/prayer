@@ -101,19 +101,19 @@
                 {
                     selector: '#home-hub-pray-section, #home-hub-container',
                     title: 'One-Tap Prayers',
-                    body: 'Open Daily, Theotokia, Psalms, Liturgy, Prayer Night, or Customize your own prayer setup.',
+                    body: 'Open Daily, Theotokia, Psalms, Servants, Liturgy, Prayer Night, or Customize your own prayer setup.',
                     sidebar: 'close'
                 },
                 {
                     selector: '#home-hub-readings-section',
                     title: 'Read Scriptures & Miracles',
-                    body: 'Open Liturgy, Vespers, Daily Bible, Night Hours, or Miracles of Mary readings.',
+                    body: 'Open Liturgy, Vespers, Daily Bible, Night Hours, or Miracles readings.',
                     sidebar: 'close'
                 },
                 {
                     selector: '#home-hub-learn-section',
                     title: 'Learn — 5 Church Schools',
-                    body: 'Explore Books, Poetry, Chant, Liturgy, and Reading — from Jeopardy and Prophecy to Ge\'ez Alphabet.',
+                    body: 'Explore Scriptures / Patristics, Poetry, Chant, Liturgy & Reading — from Jeopardy and Qine to Fidel.',
                     sidebar: 'close'
                 }
             ]

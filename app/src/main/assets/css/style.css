@@ -11894,6 +11894,8 @@ body[class*="-dark"] .mom-tour-install-status {
 }
 
 .home-hub-section-header {
+    position: relative;
+    z-index: 20;
     display: flex;
     align-items: baseline;
     gap: 0.5rem;
@@ -12055,7 +12057,18 @@ body.dark-theme .home-hub-tile-tooltip::after {
     width: 100%;
     height: 100%;
     display: block;
-    transition: transform 0.16s ease;
+    opacity: 0;
+    transition: transform 0.16s ease, opacity 0.18s ease;
+    animation: homeTileImgRevealFallback 0s linear 0.6s forwards;
+}
+
+.home-hub-tile-img.is-loaded {
+    opacity: 1;
+    animation: none;
+}
+
+@keyframes homeTileImgRevealFallback {
+    to { opacity: 1; }
 }
 
 .home-hub-tile-img--cover {
@@ -12086,7 +12099,7 @@ body.dark-theme .home-hub-tile-tooltip::after {
     box-sizing: content-box;
     border: 3.5px solid #b22713;
     border-radius: 10px;
-    background-color: #b22713;
+    background-color: transparent;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
 }
 
@@ -12714,8 +12727,13 @@ body.dark-theme .home-hub-tile-tooltip::after {
 }
 
 .home-hub-subsection-header {
+    position: relative;
+    z-index: 20;
     display: flex;
     align-items: baseline;
+    justify-content: center;
+    text-align: center;
+    flex-wrap: wrap;
     gap: 0.45rem;
     margin-bottom: 0.55rem;
     padding: 0.1rem 0 0.25rem;
@@ -13380,4 +13398,622 @@ body.dark-theme .fidel-word-letter-tile {
         grid-template-columns: repeat(4, minmax(0, 1fr));
     }
 }
+
+/* ============================================================================
+   HOME HUB — HORIZONTAL SHELVES, GAME & BETA STAMPS, INFO & QINE MODALS
+   ============================================================================ */
+.home-hub-shelf-wrap {
+    position: relative;
+    width: 100%;
+}
+
+.home-hub-shelf-scroller {
+    overflow-x: auto;
+    overflow-y: visible;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+    padding-top: 3.55rem;
+    margin-top: -3.25rem;
+    padding-bottom: 0.3rem;
+    padding-inline: 0.25rem;
+    scroll-padding-inline: 0.5rem;
+}
+
+.home-hub-shelf-scroller::-webkit-scrollbar {
+    display: none;
+}
+
+.home-hub-shelf-row {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: flex-start;
+    gap: 1rem;
+    width: max-content;
+}
+
+.home-hub-shelf-row--single {
+    margin: 0 auto;
+}
+
+.home-hub-shelf-two-row-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 1.05rem;
+    width: max-content;
+    margin: 0 auto;
+}
+
+.home-hub-shelf-row .home-hub-tile {
+    flex: 0 0 auto;
+    width: 172px;
+    scroll-snap-align: start;
+}
+
+.home-hub-shelf-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 25;
+    width: 34px;
+    height: 34px;
+    border-radius: 999px;
+    border: 1.5px solid var(--border-color);
+    background-color: var(--card-background);
+    color: var(--text-color);
+    font-size: 1.35rem;
+    line-height: 1;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+    opacity: 0.88;
+    transition: opacity 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+
+.home-hub-shelf-arrow--left {
+    left: -10px;
+}
+
+.home-hub-shelf-arrow--right {
+    right: -10px;
+}
+
+.home-hub-shelf-arrow:hover {
+    border-color: var(--accent-color);
+    color: var(--accent-color);
+    opacity: 1;
+    transform: translateY(-50%) scale(1.06);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .home-hub-shelf-wrap.can-scroll-left .home-hub-shelf-arrow--left {
+        display: inline-flex;
+    }
+    .home-hub-shelf-wrap.can-scroll-right .home-hub-shelf-arrow--right {
+        display: inline-flex;
+    }
+}
+
+.home-hub-tile-title-row {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+    max-width: 100%;
+}
+
+.home-hub-tile-badges {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.22rem;
+}
+
+.home-hub-tile-stamp {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.08rem 0.4rem;
+    border-radius: 999px;
+    font-size: 0.61rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    line-height: 1.25;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.home-hub-tile-stamp--game {
+    background-color: rgba(178, 39, 19, 0.13);
+    color: var(--accent-color);
+    border: 1px solid var(--accent-color);
+}
+
+.home-hub-tile-stamp--beta {
+    background-color: rgba(212, 175, 55, 0.16);
+    color: var(--accent-color);
+    border: 1px solid var(--accent-color);
+    opacity: 0.9;
+}
+
+.home-section-info-bullets {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+}
+
+.home-section-info-bullet {
+    padding: 0.55rem 0.72rem;
+    border-radius: 9px;
+    border: 1px solid var(--border-color);
+    background-color: var(--hover-color);
+    font-size: 0.84rem;
+    line-height: 1.45;
+}
+
+/* Qine Guide Modal */
+.qene-subtabs-bar {
+    display: flex;
+    gap: 0.4rem;
+    padding: 0.55rem 1.15rem;
+    border-bottom: 1px solid var(--border-color);
+    background-color: var(--card-background);
+    flex-wrap: wrap;
+}
+
+.qene-subtab-btn {
+    padding: 0.36rem 0.78rem;
+    border-radius: 999px;
+    border: 1px solid var(--border-color);
+    background-color: var(--hover-color);
+    color: var(--text-color);
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.qene-subtab-btn.active {
+    background-color: var(--accent-color);
+    border-color: var(--accent-color);
+    color: var(--accent-text-color, #fff);
+}
+
+.qene-section-heading {
+    margin: 0.9rem 0 0.5rem;
+    font-size: 0.88rem;
+    font-weight: 800;
+    color: var(--accent-color);
+    display: flex;
+    align-items: baseline;
+    gap: 0.4rem;
+}
+
+.qene-modes-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.55rem;
+    margin-bottom: 0.65rem;
+}
+
+.qene-mode-pill {
+    padding: 0.6rem 0.7rem;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+    background-color: var(--hover-color);
+    display: flex;
+    flex-direction: column;
+    gap: 0.18rem;
+}
+
+.qene-mode-geez {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--accent-color);
+}
+
+.qene-mode-mood {
+    font-size: 0.76rem;
+    line-height: 1.38;
+    opacity: 0.86;
+}
+
+.qene-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.55rem;
+}
+
+.qene-card {
+    padding: 0.65rem 0.78rem;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+    background-color: var(--hover-color);
+}
+
+.qene-card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.45rem;
+    margin-bottom: 0.22rem;
+    font-size: 0.86rem;
+}
+
+.qene-card-geez {
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: var(--accent-color);
+    white-space: nowrap;
+}
+
+.qene-card-meta {
+    font-size: 0.74rem;
+    font-weight: 600;
+    opacity: 0.75;
+    margin-bottom: 0.25rem;
+}
+
+.qene-card-body {
+    margin: 0;
+    font-size: 0.8rem;
+    line-height: 1.44;
+    opacity: 0.9;
+}
+
+.qene-examples-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.qene-example-card {
+    padding: 0.8rem 0.9rem;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    background-color: var(--hover-color);
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+}
+
+.qene-example-title {
+    margin: 0;
+    font-size: 0.95rem;
+    font-weight: 800;
+    color: var(--accent-color);
+}
+
+.qene-example-meta {
+    font-size: 0.75rem;
+    opacity: 0.76;
+    margin-top: 0.1rem;
+}
+
+.qene-example-geez {
+    padding: 0.55rem 0.7rem;
+    border-radius: 8px;
+    border-left: 3px solid var(--accent-color);
+    background-color: var(--card-background);
+    font-size: 0.96rem;
+    line-height: 1.55;
+    font-weight: 600;
+}
+
+.qene-example-layer {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+
+.qene-example-layer p {
+    margin: 0;
+    font-size: 0.82rem;
+    line-height: 1.46;
+}
+
+.qene-layer-tag {
+    align-self: flex-start;
+    padding: 0.08rem 0.45rem;
+    border-radius: 999px;
+    font-size: 0.66rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.qene-layer-tag--wax {
+    background-color: rgba(148, 163, 184, 0.22);
+    color: var(--text-color);
+}
+
+.qene-layer-tag--gold {
+    background-color: rgba(212, 175, 55, 0.22);
+    color: var(--accent-color);
+    border: 1px solid var(--accent-color);
+}
+
+.qene-example-scriptures {
+    font-size: 0.73rem;
+    font-style: italic;
+    opacity: 0.74;
+}
+
+/* Prayer Night Kidan ZeSerk Checkbox Row */
+.home-picker-kidan-toggle-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    padding: 0.62rem 0.78rem;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+    background-color: var(--hover-color);
+    cursor: pointer;
+    user-select: none;
+}
+
+.home-picker-kidan-toggle-row:hover {
+    border-color: var(--accent-color);
+}
+
+.home-picker-kidan-toggle-row input[type="checkbox"] {
+    margin-top: 0.2rem;
+    width: 17px;
+    height: 17px;
+    accent-color: var(--accent-color);
+    flex-shrink: 0;
+}
+
+.home-picker-kidan-toggle-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 0.14rem;
+    font-size: 0.85rem;
+    line-height: 1.3;
+}
+
+.home-picker-kidan-toggle-copy small {
+    font-size: 0.74rem;
+    opacity: 0.76;
+}
+
+/* ============================================================================
+   KIDAN (MATINS / VESPERS / PRAYER NIGHT) — INLINE HEADER & SINGLE-ROW FOOTER
+   ============================================================================ */
+.kidan-header-controls {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 0.35rem;
+}
+
+.kidan-scope-select {
+    width: auto;
+    margin-top: 0;
+    padding: 0.22rem 0.6rem;
+    border-radius: 999px;
+    border: 1px solid var(--border-color);
+    background-color: var(--card-background);
+    color: var(--text-color);
+    font-size: 0.75rem;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    flex-shrink: 0;
+}
+
+.kidan-quiet-toggle-btn {
+    padding: 0.22rem 0.6rem;
+    border-radius: 999px;
+    border: 1px solid var(--border-color);
+    background-color: var(--card-background);
+    color: var(--text-color);
+    font-size: 0.75rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.kidan-quiet-toggle-btn.is-active {
+    border-color: var(--accent-color);
+    color: var(--accent-color);
+    background-color: rgba(212, 175, 55, 0.12);
+}
+
+.kidan-footer-controls {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-left: auto;
+    margin-right: 0.35rem;
+    position: relative;
+    flex-shrink: 0;
+}
+
+.kidan-skip-refrain-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.22rem 0.58rem;
+    border-radius: 999px;
+    border: 1px solid var(--accent-color);
+    background-color: rgba(212, 175, 55, 0.15);
+    color: var(--accent-color);
+    font-size: 0.74rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    touch-action: manipulation;
+    transition: background-color 0.15s ease, transform 0.12s ease;
+}
+
+.kidan-skip-refrain-btn:hover {
+    background-color: var(--accent-color);
+    color: var(--accent-text-color, #fff);
+}
+
+.kidan-quick-menu-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+}
+
+.kidan-quick-menu-btn {
+    padding: 0.22rem 0.52rem;
+    border-radius: 999px;
+    border: 1px solid var(--border-color);
+    background-color: var(--hover-color);
+    color: var(--text-color);
+    font-size: 0.73rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    touch-action: manipulation;
+}
+
+.kidan-quick-menu-btn:hover,
+.kidan-quick-menu-btn[aria-expanded="true"] {
+    border-color: var(--accent-color);
+    color: var(--accent-color);
+}
+
+.kidan-quick-popover {
+    display: none;
+    position: absolute;
+    bottom: calc(100% + 8px);
+    right: 0;
+    z-index: 120;
+    width: min(295px, 86vw);
+    padding: 0.7rem 0.78rem;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    background-color: var(--card-background);
+    color: var(--text-color);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.34);
+    flex-direction: column;
+    gap: 0.58rem;
+    text-align: left;
+}
+
+.kidan-quick-popover.open {
+    display: flex;
+}
+
+.kidan-pop-section {
+    display: flex;
+    flex-direction: column;
+    gap: 0.32rem;
+}
+
+.kidan-pop-label {
+    font-size: 0.68rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    opacity: 0.72;
+}
+
+.kidan-pop-toggle-btn {
+    width: 100%;
+    text-align: left;
+    padding: 0.38rem 0.62rem;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    background-color: var(--hover-color);
+    color: var(--text-color);
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.kidan-pop-toggle-btn.is-on {
+    border-color: var(--accent-color);
+    color: var(--accent-color);
+}
+
+.kidan-pop-pill-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+}
+
+.kidan-pop-pill,
+.kidan-pop-jump {
+    padding: 0.26rem 0.52rem;
+    border-radius: 999px;
+    border: 1px solid var(--border-color);
+    background-color: var(--hover-color);
+    color: var(--text-color);
+    font-size: 0.73rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.kidan-pop-pill.active {
+    background-color: var(--accent-color);
+    border-color: var(--accent-color);
+    color: var(--accent-text-color, #fff);
+}
+
+.kidan-pop-jump:hover,
+.kidan-pop-pill:hover {
+    border-color: var(--accent-color);
+}
+
+@keyframes kidanJumpPulse {
+    0% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.55); }
+    60% { box-shadow: 0 0 0 8px rgba(212, 175, 55, 0); }
+    100% { box-shadow: none; }
+}
+
+.prayer-card.kidan-jump-highlight {
+    outline: 2px solid var(--accent-color);
+    animation: kidanJumpPulse 1.2s ease-out;
+}
+
+@media (max-width: 640px) {
+    .home-hub-shelf-arrow,
+    .home-hub-tile-tooltip {
+        display: none !important;
+    }
+
+    .home-hub-shelf-scroller {
+        padding-top: 0.25rem;
+        margin-top: 0;
+        padding-inline: 0.15rem;
+    }
+
+    .home-hub-shelf-row {
+        gap: 0.55rem;
+    }
+
+    .home-hub-shelf-two-row-grid {
+        gap: 0.72rem;
+    }
+
+    .home-hub-shelf-row .home-hub-tile {
+        /* 3 full tiles visible + clean right-edge peek of 4th tile when scrollable */
+        width: clamp(94px, 26.8vw, 112px);
+    }
+
+    .qene-modes-grid,
+    .qene-cards-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .kidan-footer-controls {
+        gap: 0.24rem;
+        margin-right: 0.2rem;
+    }
+
+    .kidan-skip-refrain-btn,
+    .kidan-quick-menu-btn {
+        font-size: 0.7rem;
+        padding: 0.2rem 0.44rem;
+    }
+}
+
 
