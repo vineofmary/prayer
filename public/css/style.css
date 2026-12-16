@@ -13523,27 +13523,30 @@ body.dark-theme .fidel-word-letter-tile {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    flex-wrap: wrap;
-    gap: 0.3rem;
-    max-width: 100%;
+    flex-wrap: nowrap;
+    white-space: nowrap;
+    gap: 0.28rem;
+    max-width: none;
 }
 
 .home-hub-tile-badges {
     display: inline-flex;
     align-items: center;
-    gap: 0.22rem;
+    flex-shrink: 0;
+    gap: 0.2rem;
 }
 
 .home-hub-tile-stamp {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 0.08rem 0.4rem;
+    flex-shrink: 0;
+    padding: 0.07rem 0.36rem;
     border-radius: 999px;
-    font-size: 0.61rem;
+    font-size: 0.59rem;
     font-weight: 800;
-    letter-spacing: 0.04em;
-    line-height: 1.25;
+    letter-spacing: 0.03em;
+    line-height: 1.2;
     text-transform: uppercase;
     white-space: nowrap;
 }
@@ -14020,6 +14023,20 @@ body.dark-theme .fidel-word-letter-tile {
     .home-hub-shelf-row .home-hub-tile {
         /* 3 full tiles visible + clean right-edge peek of 4th tile when scrollable */
         width: clamp(94px, 26.8vw, 112px);
+    }
+
+    .home-hub-tile-title-row {
+        gap: 0.2rem;
+    }
+
+    .home-hub-tile-title-row .home-hub-tile-title {
+        font-size: 0.8rem;
+    }
+
+    .home-hub-tile-stamp {
+        font-size: 0.52rem;
+        padding: 0.05rem 0.26rem;
+        letter-spacing: 0.015em;
     }
 
     .qene-modes-grid,

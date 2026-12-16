@@ -586,30 +586,30 @@ describe('Learning & Games Module, Interlinear Ge\'ez, and Header/Sidebar Reorga
       expect(readingsSection.querySelector('.home-hub-section-title').textContent.trim()).toBe('Read');
       expect(readingsSection.querySelector('.home-hub-section-ethiopic').textContent.trim()).toBe('ምንባባት');
 
-      // Pray section uses a 2-row horizontal shelf with Servants second-to-last (right before Customize)
+      // Pray section uses a 2-row horizontal shelf ranked top-left -> top-right -> bottom-left -> bottom-right -> top-row overflow
       const prayRows = Array.from(praySection.querySelectorAll('.home-hub-shelf-two-row-grid .home-hub-shelf-row'));
       expect(prayRows).toHaveLength(2);
       expect(Array.from(prayRows[0].querySelectorAll('[data-hub-tile]')).map(el => el.getAttribute('data-hub-tile'))).toEqual([
+        'current_liturgy',
         'daily_prayer',
         'praise_of_mary',
-        'yaredawi_psalter'
+        'customize'
       ]);
       expect(Array.from(prayRows[1].querySelectorAll('[data-hub-tile]')).map(el => el.getAttribute('data-hub-tile'))).toEqual([
-        'current_liturgy',
+        'yaredawi_psalter',
         'prayer_night',
-        'servants',
-        'customize'
+        'servants'
       ]);
 
       const prayTiles = Array.from(praySection.querySelectorAll('[data-hub-tile]'));
       expect(prayTiles.map(el => el.querySelector('.home-hub-tile-title').textContent)).toEqual([
+        'Liturgy',
         'Daily',
         'Theotokia',
+        'Customize',
         'Psalms',
-        'Liturgy',
         'Prayer Night',
-        'Servants',
-        'Customize'
+        'Servants'
       ]);
       // All Home Hub tiles render cleanly without subtitles (details appear after clicking)
       expect(learningView.querySelectorAll('.home-hub-tile-subtitle')).toHaveLength(0);
@@ -737,7 +737,7 @@ describe('Learning & Games Module, Interlinear Ge\'ez, and Header/Sidebar Reorga
         ['servants', 'img/tiles/servants.jpg?v=2'],
         ['customize', 'img/tiles/good-shepherd.jpg'],
         ['liturgy_readings', 'img/tiles/jesus-the-teacher.jpg'],
-        ['vespers_readings', 'img/tiles/vespers-readings.jpg?v=2'],
+        ['vespers_readings', 'img/tiles/vespers-readings.jpg?v=3'],
         ['daily_scriptures', 'img/tiles/daily-bible.jpg'],
         ['night_hours', 'img/tiles/night-hours.jpg?v=2'],
         ['miracles_of_mary', 'img/tiles/miracles.jpg'],
@@ -766,7 +766,7 @@ describe('Learning & Games Module, Interlinear Ge\'ez, and Header/Sidebar Reorga
       qineBtn.dispatchEvent(new Event('mouseleave'));
       expect(floatingTip.classList.contains('is-visible')).toBe(false);
 
-      // Verify borderless icon-first tile CSS styling, centered Learn subsection titles, portal tooltip CSS, and uniform #b22713 border with transparent bg
+      // Verify borderless icon-first tile CSS styling, centered Learn subsection titles, inline nowrap badge row, portal tooltip CSS, and uniform #b22713 border with transparent bg
       const cssContent = fs.readFileSync(path.resolve(process.cwd(), 'public/css/style.css'), 'utf8');
       expect(cssContent).toContain('.home-hub-tile {\n');
       expect(cssContent).toContain('border: none;\n    background: transparent;');
@@ -775,6 +775,7 @@ describe('Learning & Games Module, Interlinear Ge\'ez, and Header/Sidebar Reorga
       expect(cssContent).toContain('background-color: transparent;');
       expect(cssContent).toContain('.home-hub-floating-tooltip {\n');
       expect(cssContent).toContain('z-index: 99999;');
+      expect(cssContent).toMatch(/\.home-hub-tile-title-row\s*\{[^}]*flex-wrap:\s*nowrap;/);
       expect(cssContent).toMatch(/\.home-hub-subsection-header\s*\{[^}]*justify-content:\s*center;/);
 
       // /home URL routing detection & URL state lt='home'

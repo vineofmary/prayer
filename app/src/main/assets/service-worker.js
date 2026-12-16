@@ -1,9 +1,9 @@
-const CACHE_NAME = 'divine-liturgy-cache-v99';
+const CACHE_NAME = 'divine-liturgy-cache-v100';
 const urlsToCache = [
   './',
   './index.html',
   './manifest.json',
-  './css/style.css?v=73',
+  './css/style.css?v=74',
   './js/icons.js?v=10',
   './js/prayers.js?v=11',
   './js/songs.js?v=10',
@@ -20,7 +20,7 @@ const urlsToCache = [
   './js/tutorial_service.js?v=7',
   './js/targuma_service.js?v=9',
   './js/geez_lexicon.js?v=5',
-  './js/learning_service.js?v=25',
+  './js/learning_service.js?v=26',
   './js/zema_acoustic_model_data.js?v=2',
   './js/zaima_notation_data.js?v=2',
   './js/liturgy_guide_data.js?v=4',
@@ -35,7 +35,7 @@ const urlsToCache = [
   './img/tiles/good-shepherd.jpg',
   './img/tiles/servants.jpg?v=2',
   './img/tiles/jesus-the-teacher.jpg',
-  './img/tiles/vespers-readings.jpg?v=2',
+  './img/tiles/vespers-readings.jpg?v=3',
   './img/tiles/daily-bible.jpg',
   './img/tiles/night-hours.jpg?v=2',
   './img/tiles/miracles.jpg',
