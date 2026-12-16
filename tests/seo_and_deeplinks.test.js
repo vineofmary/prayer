@@ -35,6 +35,8 @@ describe('SEO Deep-Linking, Direct Prayer Navigation & AI/Agent Corpus Generatio
       expect(app.resolveDeepLinkSlug('kidan')?.slug).toBe('prayer-of-the-covenant');
       expect(app.resolveDeepLinkSlug('qidase-hawaryat')?.slug).toBe('anaphora-of-the-apostles');
       expect(app.resolveDeepLinkSlug('qidase-egzi')?.slug).toBe('anaphora-of-our-lord');
+      expect(app.resolveDeepLinkSlug('qidase-selestu-mit')?.slug).toBe('anaphora-of-the-300');
+      expect(app.resolveDeepLinkSlug('anaphora-of-the-300')?.cardId).toBe('The300-11');
       expect(app.resolveDeepLinkSlug('/nicene-creed.html')?.slug).toBe('nicene-creed');
     });
 

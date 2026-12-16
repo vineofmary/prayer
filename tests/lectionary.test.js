@@ -176,13 +176,14 @@ describe('Canonical 1938 AD EOTC Annual Lectionary (All 13 Months / 366 Days)', 
       expect(window.getEotcLectionaryEntry(12, 22).evening).toContain('Hebrews 12');
     });
 
-    it('maps Anaphora 2 (Our Lord) to "lord", Anaphora 4 (St. Mary) to "mary", Anaphora 12 (St. Jacob of Serug) to "jacob", and defaults unbundled Anaphoras to "apostles"', () => {
+    it('maps Anaphora 2 (Our Lord) to "lord", Anaphora 4 (St. Mary) to "mary", Anaphora 5 (The 300) to "the300", Anaphora 12 (St. Jacob of Serug) to "jacob", and defaults unbundled Anaphoras to "apostles"', () => {
       expect(window.resolveAppAnaphoraKey(2)).toBe('lord');
       expect(window.resolveAppAnaphoraKey(4)).toBe('mary');
+      expect(window.resolveAppAnaphoraKey(5)).toBe('the300');
       expect(window.resolveAppAnaphoraKey(12)).toBe('jacob');
       expect(window.resolveAppAnaphoraKey(1)).toBe('apostles');
       expect(window.resolveAppAnaphoraKey(null)).toBe('apostles');
-      for (const id of [3, 5, 6, 7, 8, 9, 10, 11, 13, 14]) {
+      for (const id of [3, 6, 7, 8, 9, 10, 11, 13, 14]) {
         expect(window.resolveAppAnaphoraKey(id)).toBe('apostles');
       }
       // Feast of St. Michael the Archangel (Megabit 12 = 7/12) and Meskerem 3 (1/3) appoint Anaphora 12 (St. Jacob of Serug)
@@ -192,6 +193,10 @@ describe('Canonical 1938 AD EOTC Annual Lectionary (All 13 Months / 366 Days)', 
       // Hidar 6 (3/6, Qosquam) appoints Anaphora 2 (Our Lord)
       expect(window.getEotcLectionaryEntry(3, 6).qidase.anaphora).toBe(2);
       expect(window.resolveAppAnaphoraKey(window.getEotcLectionaryEntry(3, 6).qidase.anaphora)).toBe('lord');
+      // Hidar 8 (3/8, Four Living Creatures) & Meskerem 21 (1/21) appoint Anaphora 5 (The 300)
+      expect(window.getEotcLectionaryEntry(3, 8).qidase.anaphora).toBe(5);
+      expect(window.resolveAppAnaphoraKey(window.getEotcLectionaryEntry(3, 8).qidase.anaphora)).toBe('the300');
+      expect(window.getEotcLectionaryEntry(1, 21).qidase.anaphora).toBe(5);
     });
   });
 

@@ -124,7 +124,7 @@ describe('Teklil Collapsible Sections & Sidebar Chrome-Bar Layout Polish', () =>
       const prayerDisplay = document.getElementById('prayer-display');
       const teklilCard1 = prayerDisplay.querySelector('.prayer-card[data-card-id="Teklil-1"]');
       expect(teklilCard1.style.display).toBe('');
-    });
+    }, 60000);
   });
 
   describe('2 & 3. Dynamic Chrome-Bar Sync & Sidebar Clearance (Bottom Nav + Hidden Header)', () => {

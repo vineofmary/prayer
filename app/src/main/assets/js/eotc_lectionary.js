@@ -16,7 +16,8 @@
  *     `convertLxxPsalmRefToMt()` when populating `kidaseLectionaryRefs`.
  *   - Anaphora numbers 1..14 follow the canonical Metsehafe Qidase / Gitsawie key (`EOTC_ANAPHORAS`).
  *     Currently the app includes full text for Anaphora 1 (Apostles -> 'apostles'),
- *     Anaphora 2 (Our Lord -> 'lord'), Anaphora 4 (St. Mary -> 'mary'), and
+ *     Anaphora 2 (Our Lord -> 'lord'), Anaphora 4 (St. Mary -> 'mary'),
+ *     Anaphora 5 (The 318 Nicene Fathers / The 300 -> 'the300'), and
  *     Anaphora 12 (St. Jacob of Serug -> 'jacob');
  *     other appointed Anaphoras temporarily default to 'apostles' until their texts are added.
  */
@@ -26,7 +27,7 @@ const EOTC_ANAPHORAS = {
     2:  { id: 2,  appKey: 'lord',     english: 'Anaphora of Our Lord', geez: 'ቅዳሴ እግዚእ' },
     3:  { id: 3,  appKey: 'apostles', english: 'Anaphora of St. John, Son of Thunder', geez: 'ቅዳሴ ዮሐንስ ወልደ ነጐድጓድ' },
     4:  { id: 4,  appKey: 'mary',     english: 'Anaphora of St. Mary (Our Lady)', geez: 'ቅዳሴ ማርያም' },
-    5:  { id: 5,  appKey: 'apostles', english: 'Anaphora of the 318 Nicene Fathers', geez: 'ቅዳሴ ሠለስቱ ምእት' },
+    5:  { id: 5,  appKey: 'the300',   english: 'Anaphora of the 318 Nicene Fathers', geez: 'ቅዳሴ ሠለስቱ ምእት' },
     6:  { id: 6,  appKey: 'apostles', english: 'Anaphora of St. Athanasius', geez: 'ቅዳሴ አትናቴዎስ' },
     7:  { id: 7,  appKey: 'apostles', english: 'Anaphora of St. Basil', geez: 'ቅዳሴ ባስልዮስ' },
     8:  { id: 8,  appKey: 'apostles', english: 'Anaphora of St. Gregory of Nyssa', geez: 'ቅዳሴ ጎርጎርዮስ ዘኑሲስ' },

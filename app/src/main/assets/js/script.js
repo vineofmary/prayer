@@ -1248,7 +1248,7 @@ function resolveAppAnaphoraHelper(anaphoraNum) {
     if (typeof resolveAppAnaphoraKey === 'function') {
         return resolveAppAnaphoraKey(anaphoraNum);
     }
-    return anaphoraNum === 2 ? 'lord' : (anaphoraNum === 4 ? 'mary' : (anaphoraNum === 12 ? 'jacob' : 'apostles'));
+    return anaphoraNum === 2 ? 'lord' : (anaphoraNum === 4 ? 'mary' : (anaphoraNum === 5 ? 'the300' : (anaphoraNum === 12 ? 'jacob' : 'apostles')));
 }
 
 function getActiveKidaseProfilesForDate(dateObj = getEffectiveDate()) {
@@ -2985,6 +2985,17 @@ const DEEP_LINK_CATALOG = {
         sectionMatch: 'Anaphora of Mary',
         state: { isKidaseModeActive: true, showAnaphora: true, selectedAnaphora: 'mary' }
     },
+    'anaphora-of-the-300': {
+        slug: 'anaphora-of-the-300',
+        title: "Anaphora of the 300 — Qidase Selestu M'it (ቅዳሴ ሠለስቱ ምእት)",
+        pillLabel: "Anaphora of the 300 (ቅዳሴ ሠለስቱ ምእት)",
+        description: "Follow the Eucharistic Anaphora of the 318 Orthodox Fathers of Nicaea (Qidase Selestu M'it) in Ge'ez, Amharic, Tigrinya, English, Arabic, and phonetics.",
+        tab: 'liturgy',
+        cardId: 'The300-11',
+        fallbackCardIds: ['The300-'],
+        sectionMatch: 'Anaphora of the 300',
+        state: { isKidaseModeActive: true, showAnaphora: true, selectedAnaphora: 'the300' }
+    },
     'anaphora-of-st-jacob-of-serug': {
         slug: 'anaphora-of-st-jacob-of-serug',
         title: "Anaphora of St. Jacob of Serug — Qidase Ya'iqob (ቅዳሴ ያዕቆብ ዘሥሩግ)",
@@ -3065,6 +3076,9 @@ const DEEP_LINK_ALIASES = {
     'anaphora-of-the-lord': 'anaphora-of-our-lord',
     'qidase-maryam': 'anaphora-of-mary',
     'anaphora-of-our-lady-mary': 'anaphora-of-mary',
+    'qidase-selestu-mit': 'anaphora-of-the-300',
+    'anaphora-of-the-318': 'anaphora-of-the-300',
+    'nicene-fathers-anaphora': 'anaphora-of-the-300',
     'qidase-yaiqob': 'anaphora-of-st-jacob-of-serug',
     'jacob-of-serug': 'anaphora-of-st-jacob-of-serug',
     'wedding': 'teklil',
@@ -3443,6 +3457,11 @@ function inferStateOverridesForCardId(cardId, explicitTab, explicitDay, explicit
         overrides.isKidaseModeActive = true;
         overrides.showAnaphora = true;
         overrides.selectedAnaphora = 'mary';
+    } else if (/^The300-(?!([1-9]|10)$)/.test(cardId)) {
+        overrides.tab = 'liturgy';
+        overrides.isKidaseModeActive = true;
+        overrides.showAnaphora = true;
+        overrides.selectedAnaphora = 'the300';
     } else if (cardId.startsWith('St.Jacob-')) {
         overrides.tab = 'liturgy';
         overrides.isKidaseModeActive = true;
@@ -3837,6 +3856,9 @@ function getFocusedPrayerItemsForTarget(target) {
             case 'anaphora-of-mary':
                 items = (typeof kidaseData !== 'undefined' && kidaseData && Array.isArray(kidaseData.mary)) ? kidaseData.mary : [];
                 break;
+            case 'anaphora-of-the-300':
+                items = (typeof kidaseData !== 'undefined' && kidaseData && Array.isArray(kidaseData.the300)) ? kidaseData.the300 : [];
+                break;
             case 'anaphora-of-st-jacob-of-serug':
                 items = (typeof kidaseData !== 'undefined' && kidaseData && Array.isArray(kidaseData.jacob)) ? kidaseData.jacob : [];
                 break;
@@ -3871,6 +3893,7 @@ function getFocusedPrayerItemsForTarget(target) {
             (typeof kidaseData !== 'undefined' && kidaseData && Array.isArray(kidaseData.apostles)) ? kidaseData.apostles : [],
             (typeof kidaseData !== 'undefined' && kidaseData && Array.isArray(kidaseData.lord)) ? kidaseData.lord : [],
             (typeof kidaseData !== 'undefined' && kidaseData && Array.isArray(kidaseData.mary)) ? kidaseData.mary : [],
+            (typeof kidaseData !== 'undefined' && kidaseData && Array.isArray(kidaseData.the300)) ? kidaseData.the300 : [],
             (typeof kidaseData !== 'undefined' && kidaseData && Array.isArray(kidaseData.jacob)) ? kidaseData.jacob : [],
             (typeof teklilData !== 'undefined' && teklilData && Array.isArray(teklilData.prayers)) ? teklilData.prayers : [],
             (typeof songs !== 'undefined' && Array.isArray(songs)) ? songs : []
@@ -4124,6 +4147,8 @@ const SECTION_SLUGS = {
     "Anaphora of Our Lord Jesus Christ | ቅዳሴ እግዚእ": "al",
     "→ Anaphora of Our Lord Jesus Christ | ቅዳሴ እግዚእ": "al",
     "Anaphora of Our Lady Mary | አኰቴተ ቍርባን ዘእግዝእትነ ማርያም": "am",
+    "Anaphora of the 300 | ቅዳሴ ሠለስቱ ምእት": "300",
+    "→ Anaphora of the 300 | ቅዳሴ ሠለስቱ ምእት": "300",
     "Anaphora of St. Jacob of Serug | ቅዳሴ ያዕቆብ ዘሥሩግ": "aj",
     "→ Anaphora of St. Jacob of Serug | ቅዳሴ ያዕቆብ ዘሥሩግ": "aj",
     "Daily Scripture Readings": "dr",
@@ -4680,11 +4705,13 @@ function getLiturgyTabDefaultProfile() {
             "<i>Ḳidasé</i> — Liturgy | ቅዳሴ::→ Anaphora of the Apostles | ቅዳሴ ሐዋርያት": true,
             "<i>Ḳidasé</i> — Liturgy | ቅዳሴ::→ Anaphora of Our Lord Jesus Christ | ቅዳሴ እግዚእ": true,
             "<i>Ḳidasé</i> — Liturgy | ቅዳሴ::→ Anaphora of Mary | ቅዳሴ ማርያም": true,
+            "<i>Ḳidasé</i> — Liturgy | ቅዳሴ::→ Anaphora of the 300 | ቅዳሴ ሠለስቱ ምእት": true,
             "<i>Ḳidasé</i> — Liturgy | ቅዳሴ::→ Anaphora of St. Jacob of Serug | ቅዳሴ ያዕቆብ ዘሥሩግ": true,
             "→ Order of the Liturgy | ሥርዓተ ቅዳሴ": true,
             "→ Anaphora of the Apostles | ቅዳሴ ሐዋርያት": true,
             "→ Anaphora of Our Lord Jesus Christ | ቅዳሴ እግዚእ": true,
             "→ Anaphora of Mary | ቅዳሴ ማርያም": true,
+            "→ Anaphora of the 300 | ቅዳሴ ሠለስቱ ምእት": true,
             "→ Anaphora of St. Jacob of Serug | ቅዳሴ ያዕቆብ ዘሥሩግ": true
         }
     };
@@ -5089,6 +5116,7 @@ function openHomeCustomizeModal() {
             <option value="apostles" ${selectedAnaphora === 'apostles' ? 'selected' : ''}>Anaphora of the Apostles</option>
             <option value="lord" ${selectedAnaphora === 'lord' ? 'selected' : ''}>Anaphora of Our Lord Jesus Christ</option>
             <option value="mary" ${selectedAnaphora === 'mary' ? 'selected' : ''}>Anaphora of St. Mary</option>
+            <option value="the300" ${selectedAnaphora === 'the300' ? 'selected' : ''}>Anaphora of the 300</option>
             <option value="jacob" ${selectedAnaphora === 'jacob' ? 'selected' : ''}>Anaphora of St. Jacob of Serug</option>
         `;
     }
@@ -9599,6 +9627,8 @@ function getPrayerLabel(prayer, isKidase = false) {
             chapterPrefix = 'Lord';
         } else if (chapter.toLowerCase() === 'st.mary' || chapter.toLowerCase() === 'mary') {
             chapterPrefix = 'Mary';
+        } else if (chapter.toLowerCase() === 'the300') {
+            chapterPrefix = 'The300';
         } else if (chapter.toLowerCase() === 'st.jacob' || chapter.toLowerCase() === 'jacob') {
             chapterPrefix = 'Jacob';
         } else if (chapter.toLowerCase() === 'apostles') {
@@ -11053,6 +11083,7 @@ function renderSelectedKidase(addSectionTitleCallback, options = {}) {
             'apostles': { name: '→ Anaphora of the Apostles | ቅዳሴ ሐዋርያት', data: kidaseData.apostles },
             'lord': { name: '→ Anaphora of Our Lord Jesus Christ | ቅዳሴ እግዚእ', data: kidaseData.lord },
             'mary': { name: '→ Anaphora of Mary | ቅዳሴ ማርያም', data: kidaseData.mary },
+            'the300': { name: '→ Anaphora of the 300 | ቅዳሴ ሠለስቱ ምእት', data: kidaseData.the300 },
             'jacob': { name: '→ Anaphora of St. Jacob of Serug | ቅዳሴ ያዕቆብ ዘሥሩግ', data: kidaseData.jacob }
         };
 
@@ -11815,7 +11846,9 @@ function getActivePrayerViewPresetSummary() {
             ? 'Anaphora of Mary'
             : (def.selectedAnaphora === 'lord'
                 ? 'Anaphora of Our Lord Jesus Christ'
-                : (def.selectedAnaphora === 'jacob' ? 'Anaphora of St. Jacob of Serug' : 'Anaphora of the Apostles'));
+                : (def.selectedAnaphora === 'the300'
+                    ? 'Anaphora of the 300'
+                    : (def.selectedAnaphora === 'jacob' ? 'Anaphora of St. Jacob of Serug' : 'Anaphora of the Apostles')));
         return `Preset for Liturgy: Daily Prayer, Vespers, Songs of the Prophets, Se\u2019atat Readings, Pre-Liturgy Psalms, Matins, Order of the Liturgy, ${anaphoraLabel}`;
     }
 
@@ -19856,6 +19889,7 @@ async function initApp() {
             const val = anaphoraSelector ? anaphoraSelector.value : 'apostles';
             if (val === 'lord') return 'Lord';
             if (val === 'mary') return 'St.Mary';
+            if (val === 'the300') return 'The300';
             if (val === 'jacob') return 'St.Jacob';
             return 'Apostles';
         }
@@ -19863,7 +19897,7 @@ async function initApp() {
         if (anaphoraBtn) {
             anaphoraBtn.addEventListener('click', () => {
                 const chapter = getAnaphoraChapter();
-                jumpToCard(`${chapter}-1`);
+                jumpToCard(chapter === 'The300' ? 'The300-11' : `${chapter}-1`);
             });
         }
 
@@ -20169,6 +20203,7 @@ async function initApp() {
                     updateAllMatches(kidaseData.apostles, criteria);
                     if (kidaseData.lord) updateAllMatches(kidaseData.lord, criteria);
                     updateAllMatches(kidaseData.mary, criteria);
+                    if (kidaseData.the300) updateAllMatches(kidaseData.the300, criteria);
                     if (kidaseData.jacob) updateAllMatches(kidaseData.jacob, criteria);
                 }
                 

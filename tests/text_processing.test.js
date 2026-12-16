@@ -351,9 +351,9 @@ describe('Text Processing & Liturgical Formatting', () => {
       expect(kidaseSrc).toContain('grant them rest and relief from His wrath (judgement).');
       expect(kidaseSrc).toContain('provoking to wrath (judgement) our Lord Jesus Christ,');
 
-      // All 4 Melk’aKwirban-18 occurrences (Apostles, St.Mary, St.Jacob, Lord) use consolidated Priest (People repeat)
+      // All 5 Melk’aKwirban-18 occurrences (Apostles, St.Mary, St.Jacob, Lord, The300) use consolidated Priest (People repeat)
       const melkaMatches = kidaseSrc.match(/"stanza": "Melk’aKwirban-18",\n\s*"english": "፨ Priest \(People repeat\): O Lord, have compassion on us, Christ\. \(3x\)\\n፨ Priest \(People repeat\): For the sake of Mary, have compassion on us, Christ\. \(3x\)"/g) || [];
-      expect(melkaMatches.length).toBe(4);
+      expect(melkaMatches.length).toBe(5);
 
       // Verify Anaphora of Our Lord Jesus Christ dataset presence, speaker labels, phonetics, and strict No-AI-Translation rule
       const vm = await import('node:vm');
@@ -379,6 +379,29 @@ describe('Text Processing & Liturgical Formatting', () => {
         const phon = `${c.geez_phonetic || ''} ${c.amharic_phonetic || ''} ${c.tigrinya_phonetic || ''}`;
         expect(phon).not.toMatch(/räre/i);
         expect(phon).not.toMatch(/[\u1200-\u135A\u1369-\u137C]/);
+      }
+
+      // Verify Anaphora of the 300 (ቅዳሴ ሠለስቱ ምእት) dataset presence, placeholders, phonetics, and strict No-AI-Translation rule
+      const the300Cards = ctx.window.kidaseData.the300;
+      expect(Array.isArray(the300Cards)).toBe(true);
+      expect(the300Cards.length).toBeGreaterThan(300);
+      const the300St11 = the300Cards.find(c => c.chapter === 'The300' && c.stanza === '11');
+      expect(the300St11).toBeDefined();
+      expect(the300St11.geez_script).toContain('ዘ፫፻፲ወ፰ቱ ርቱዓነ ሃይማኖት');
+      expect(the300St11.amharic_script).toContain('{{PATRIARCH NAME}}');
+      expect(the300St11.tigrinya_script).toContain('{{COUNTRY}}');
+      expect(the300St11.arabic).toContain('الكاهن:');
+      expect(the300St11.english).toContain('{{BISHOP NAME}}');
+      // Unavailable languages on The300-specific cards must remain empty (no AI translation)
+      for (const c of the300Cards) {
+        const phon = `${c.geez_phonetic || ''} ${c.amharic_phonetic || ''} ${c.tigrinya_phonetic || ''}`;
+        expect(phon).not.toMatch(/räre/i);
+        expect(phon).not.toMatch(/[\u1200-\u135A\u1369-\u137C]/);
+        if (c.chapter === 'The300' && !c.stanza.startsWith('Melk') && c.stanza !== 'End') {
+          for (const lang of ['spanish', 'spanish_pr', 'french', 'german', 'greek', 'hebrew', 'malayalam']) {
+            expect(c[lang]).toBe('');
+          }
+        }
       }
 
       // Verify chant recognition & Ge'ez phonetic filtering work seamlessly on the consolidated card

@@ -52,6 +52,7 @@ describe('State Serialization & Unicode URL Encoding', () => {
       expect(app.slugifyTitle('Anaphora of the Apostles | አኰቴተ ቍርባን ዘሐዋርያት')).toBe('aa');
       expect(app.slugifyTitle('Anaphora of Our Lord Jesus Christ | ቅዳሴ እግዚእ')).toBe('al');
       expect(app.slugifyTitle('Anaphora of Our Lady Mary | አኰቴተ ቍርባን ዘእግዝእትነ ማርያም')).toBe('am');
+      expect(app.slugifyTitle('Anaphora of the 300 | ቅዳሴ ሠለስቱ ምእት')).toBe('300');
       expect(app.slugifyTitle('Sunday | ዘእሁድ')).toBe('d_sun');
     });
 
@@ -102,6 +103,7 @@ describe('State Serialization & Unicode URL Encoding', () => {
       expect(cs['<i>Ḳidasé</i> — Liturgy | ቅዳሴ::→ Anaphora of the Apostles | ቅዳሴ ሐዋርያት']).toBe(true);
       expect(cs['<i>Ḳidasé</i> — Liturgy | ቅዳሴ::→ Anaphora of Our Lord Jesus Christ | ቅዳሴ እግዚእ']).toBe(true);
       expect(cs['<i>Ḳidasé</i> — Liturgy | ቅዳሴ::→ Anaphora of Mary | ቅዳሴ ማርያም']).toBe(true);
+      expect(cs['<i>Ḳidasé</i> — Liturgy | ቅዳሴ::→ Anaphora of the 300 | ቅዳሴ ሠለስቱ ምእት']).toBe(true);
     });
 
     it('preserves Pray tab collapsed state when switching from Liturgy to Pray and when re-clicking Pray or Liturgy', () => {
