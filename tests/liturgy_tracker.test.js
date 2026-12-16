@@ -242,6 +242,42 @@ describe('Kidase Audio Auto-Navigation, Sanctuary Interlude & Dual Red-Dot Track
       expect(step.anaphoraKey).toBe('jacob');
     });
 
+    it('detects Anaphora of Our Lord Jesus Christ when Apostles is selected and triggers a 3s Co-Pilot prompt', () => {
+      const apostlesSlides = (kidaseDataObj.apostles || []).slice(0, 10);
+      const graph = tracker.buildLiturgicalSlideGraph(apostlesSlides);
+      const shadowBranches = tracker.buildShadowLiturgicalBranches(kidaseDataObj, {
+        selectedAnaphora: 'apostles',
+        selectedKidaseDay: 'saturday'
+      });
+      expect(shadowBranches.unselectedAnaphora.some(b => b.anaphoraKey === 'lord')).toBe(true);
+
+      // Feed distinctive opening stanza of Anaphora of Our Lord ("እመጽሐፈ ኪዳን ዘነገሮሙ..." / Lord-1)
+      const lordStanza1 = kidaseDataObj.lord.find(p => p.chapter === 'Lord' && p.stanza === '1');
+      expect(lordStanza1).toBeDefined();
+      const lordObs = tracker.createObservationProfile(`${lordStanza1.geez_script} ${lordStanza1.amharic_script || ''}`);
+
+      const step = tracker.evaluateLiturgicalStep({
+        obsProfile: lordObs,
+        rms: 0.06,
+        phoneDensity: 0.5,
+        windowDurationMs: 500,
+        currentSlideIdx: 0,
+        graph,
+        shadowBranches,
+        trackerState: {
+          ...tracker.state,
+          autonomyMode: 'copilot',
+          anaphoraSwitchMode: 'prompt_3s',
+          unmatchedVoicedMs: 0,
+          suppressedTargets: new Map()
+        }
+      });
+
+      expect(step.action).toBe('prompt_copilot');
+      expect(step.branchType).toBe('anaphora');
+      expect(step.anaphoraKey).toBe('lord');
+    });
+
     it('falls back to Anaphora of the Apostles congregation chants when recovering from an unbundled Anaphora interlude', () => {
       const orderSample = (kidaseDataObj.order || []).slice(0, 12);
       const graph = tracker.buildLiturgicalSlideGraph(orderSample);

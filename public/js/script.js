@@ -1248,7 +1248,7 @@ function resolveAppAnaphoraHelper(anaphoraNum) {
     if (typeof resolveAppAnaphoraKey === 'function') {
         return resolveAppAnaphoraKey(anaphoraNum);
     }
-    return anaphoraNum === 4 ? 'mary' : (anaphoraNum === 12 ? 'jacob' : 'apostles');
+    return anaphoraNum === 2 ? 'lord' : (anaphoraNum === 4 ? 'mary' : (anaphoraNum === 12 ? 'jacob' : 'apostles'));
 }
 
 function getActiveKidaseProfilesForDate(dateObj = getEffectiveDate()) {
@@ -2963,6 +2963,17 @@ const DEEP_LINK_CATALOG = {
         sectionMatch: 'Anaphora of the Apostles',
         state: { isKidaseModeActive: true, showAnaphora: true, selectedAnaphora: 'apostles' }
     },
+    'anaphora-of-our-lord': {
+        slug: 'anaphora-of-our-lord',
+        title: "Anaphora of Our Lord Jesus Christ — Qidase Egzi (ቅዳሴ እግዚእ)",
+        pillLabel: "Anaphora of Our Lord (ቅዳሴ እግዚእ)",
+        description: "Follow the Eucharistic Anaphora of Our Lord Jesus Christ (from the Book of the Covenant / Metshafe Kidan) in Ge'ez, Amharic, Tigrinya, English, Spanish, Arabic, and phonetics.",
+        tab: 'liturgy',
+        cardId: 'Lord-1',
+        fallbackCardIds: ['Lord-'],
+        sectionMatch: 'Anaphora of Our Lord',
+        state: { isKidaseModeActive: true, showAnaphora: true, selectedAnaphora: 'lord' }
+    },
     'anaphora-of-mary': {
         slug: 'anaphora-of-mary',
         title: "Anaphora of Our Lady Mary — Qidase Maryam (ቅዳሴ ማርያም)",
@@ -3050,6 +3061,8 @@ const DEEP_LINK_ALIASES = {
     'qidus-egziabher': 'trisagion',
     'qidase-hawaryat': 'anaphora-of-the-apostles',
     'apostles-anaphora': 'anaphora-of-the-apostles',
+    'qidase-egzi': 'anaphora-of-our-lord',
+    'anaphora-of-the-lord': 'anaphora-of-our-lord',
     'qidase-maryam': 'anaphora-of-mary',
     'anaphora-of-our-lady-mary': 'anaphora-of-mary',
     'qidase-yaiqob': 'anaphora-of-st-jacob-of-serug',
@@ -3420,6 +3433,11 @@ function inferStateOverridesForCardId(cardId, explicitTab, explicitDay, explicit
     } else if (cardId.startsWith('Teklil-')) {
         overrides.tab = 'liturgy';
         overrides.showTeklil = true;
+    } else if (cardId.startsWith('Lord-')) {
+        overrides.tab = 'liturgy';
+        overrides.isKidaseModeActive = true;
+        overrides.showAnaphora = true;
+        overrides.selectedAnaphora = 'lord';
     } else if (cardId.startsWith('St.Mary-')) {
         overrides.tab = 'liturgy';
         overrides.isKidaseModeActive = true;
@@ -3813,6 +3831,9 @@ function getFocusedPrayerItemsForTarget(target) {
             case 'anaphora-of-the-apostles':
                 items = (typeof kidaseData !== 'undefined' && kidaseData && Array.isArray(kidaseData.apostles)) ? kidaseData.apostles : [];
                 break;
+            case 'anaphora-of-our-lord':
+                items = (typeof kidaseData !== 'undefined' && kidaseData && Array.isArray(kidaseData.lord)) ? kidaseData.lord : [];
+                break;
             case 'anaphora-of-mary':
                 items = (typeof kidaseData !== 'undefined' && kidaseData && Array.isArray(kidaseData.mary)) ? kidaseData.mary : [];
                 break;
@@ -3848,6 +3869,7 @@ function getFocusedPrayerItemsForTarget(target) {
             allPrayers,
             allOrder,
             (typeof kidaseData !== 'undefined' && kidaseData && Array.isArray(kidaseData.apostles)) ? kidaseData.apostles : [],
+            (typeof kidaseData !== 'undefined' && kidaseData && Array.isArray(kidaseData.lord)) ? kidaseData.lord : [],
             (typeof kidaseData !== 'undefined' && kidaseData && Array.isArray(kidaseData.mary)) ? kidaseData.mary : [],
             (typeof kidaseData !== 'undefined' && kidaseData && Array.isArray(kidaseData.jacob)) ? kidaseData.jacob : [],
             (typeof teklilData !== 'undefined' && teklilData && Array.isArray(teklilData.prayers)) ? teklilData.prayers : [],
@@ -4099,6 +4121,8 @@ const SECTION_SLUGS = {
     "Prayer of Abba Giyorgis: The Angels Praise Mary | ይዌድስዋ መላእክት ለማርያም": "ap",
     "Order of the Liturgy | ሥርዐተ ቅዳሴ": "ok",
     "Anaphora of the Apostles | አኰቴተ ቍርባን ዘሐዋርያት": "aa",
+    "Anaphora of Our Lord Jesus Christ | ቅዳሴ እግዚእ": "al",
+    "→ Anaphora of Our Lord Jesus Christ | ቅዳሴ እግዚእ": "al",
     "Anaphora of Our Lady Mary | አኰቴተ ቍርባን ዘእግዝእትነ ማርያም": "am",
     "Anaphora of St. Jacob of Serug | ቅዳሴ ያዕቆብ ዘሥሩግ": "aj",
     "→ Anaphora of St. Jacob of Serug | ቅዳሴ ያዕቆብ ዘሥሩግ": "aj",
@@ -4654,10 +4678,12 @@ function getLiturgyTabDefaultProfile() {
             "<i>Ḳidasé</i> — Liturgy | ቅዳሴ": true,
             "<i>Ḳidasé</i> — Liturgy | ቅዳሴ::→ Order of the Liturgy | ሥርዓተ ቅዳሴ": true,
             "<i>Ḳidasé</i> — Liturgy | ቅዳሴ::→ Anaphora of the Apostles | ቅዳሴ ሐዋርያት": true,
+            "<i>Ḳidasé</i> — Liturgy | ቅዳሴ::→ Anaphora of Our Lord Jesus Christ | ቅዳሴ እግዚእ": true,
             "<i>Ḳidasé</i> — Liturgy | ቅዳሴ::→ Anaphora of Mary | ቅዳሴ ማርያም": true,
             "<i>Ḳidasé</i> — Liturgy | ቅዳሴ::→ Anaphora of St. Jacob of Serug | ቅዳሴ ያዕቆብ ዘሥሩግ": true,
             "→ Order of the Liturgy | ሥርዓተ ቅዳሴ": true,
             "→ Anaphora of the Apostles | ቅዳሴ ሐዋርያት": true,
+            "→ Anaphora of Our Lord Jesus Christ | ቅዳሴ እግዚእ": true,
             "→ Anaphora of Mary | ቅዳሴ ማርያም": true,
             "→ Anaphora of St. Jacob of Serug | ቅዳሴ ያዕቆብ ዘሥሩግ": true
         }
@@ -5061,6 +5087,7 @@ function openHomeCustomizeModal() {
     } else {
         anaphoraOptsHtml = `
             <option value="apostles" ${selectedAnaphora === 'apostles' ? 'selected' : ''}>Anaphora of the Apostles</option>
+            <option value="lord" ${selectedAnaphora === 'lord' ? 'selected' : ''}>Anaphora of Our Lord Jesus Christ</option>
             <option value="mary" ${selectedAnaphora === 'mary' ? 'selected' : ''}>Anaphora of St. Mary</option>
             <option value="jacob" ${selectedAnaphora === 'jacob' ? 'selected' : ''}>Anaphora of St. Jacob of Serug</option>
         `;
@@ -9559,7 +9586,7 @@ function getPrayerLabel(prayer, isKidase = false) {
         return prayer.reference || '';
     }
     // Detect Kidase prayers (Liturgy)
-    const kidaseChapters = ['Kidan', 'order', 'Apostles', 'St.Mary', 'St.Jacob', 'Chrysostom', 'The300', 'mary', 'jacob', 'apostles'];
+    const kidaseChapters = ['Kidan', 'order', 'Apostles', 'Lord', 'St.Mary', 'St.Jacob', 'Chrysostom', 'The300', 'lord', 'mary', 'jacob', 'apostles'];
     const chapter = prayer.chapter || '';
     const isNumericChapter = /^\d+$/.test(chapter);
     const isKidaseChapter = isKidase || isNumericChapter || kidaseChapters.some(c => c.toLowerCase() === chapter.toLowerCase());
@@ -9568,6 +9595,8 @@ function getPrayerLabel(prayer, isKidase = false) {
         let chapterPrefix = chapter;
         if (isNumericChapter) {
             chapterPrefix = chapter; // Keep number as per user request
+        } else if (chapter.toLowerCase() === 'lord') {
+            chapterPrefix = 'Lord';
         } else if (chapter.toLowerCase() === 'st.mary' || chapter.toLowerCase() === 'mary') {
             chapterPrefix = 'Mary';
         } else if (chapter.toLowerCase() === 'st.jacob' || chapter.toLowerCase() === 'jacob') {
@@ -9774,7 +9803,7 @@ function filterGeezPhoneticForPeople(phoneticText, prayer) {
 function createPrayerCardElement(prayer, prayerIndex, isKidase = false) {
     const searchQuery = searchInput.value;
 
-    const kidaseChapters = ['Kidan', 'order', 'Apostles', 'St.Mary', 'St.Jacob', 'Chrysostom', 'The300', 'mary', 'jacob', 'apostles'];
+    const kidaseChapters = ['Kidan', 'order', 'Apostles', 'Lord', 'St.Mary', 'St.Jacob', 'Chrysostom', 'The300', 'lord', 'mary', 'jacob', 'apostles'];
     const chapterStr = prayer.chapter || '';
     const isNumericChapter = /^\d+$/.test(chapterStr);
     const isKidaseCard = isKidase || isNumericChapter || kidaseChapters.some(c => c.toLowerCase() === chapterStr.toLowerCase());
@@ -10095,7 +10124,7 @@ function createPrayerCardElement(prayer, prayerIndex, isKidase = false) {
     infoPanelContent.classList.add('info-panel-content');
 
     let infoHTML = "";
-    const isKidaseChapter = /^\d+$/.test(prayer.chapter) || ['Kidan', 'order', 'Apostles', 'St.Mary', 'St.Jacob', 'Chrysostom', 'The300', 'mary', 'jacob', 'apostles'].some(c => c.toLowerCase() === (prayer.chapter || '').toLowerCase());
+    const isKidaseChapter = /^\d+$/.test(prayer.chapter) || ['Kidan', 'order', 'Apostles', 'Lord', 'St.Mary', 'St.Jacob', 'Chrysostom', 'The300', 'lord', 'mary', 'jacob', 'apostles'].some(c => c.toLowerCase() === (prayer.chapter || '').toLowerCase());
     const isKidasePrayer = isKidase || (isKidaseChapter && prayer.chapter && prayer.stanza);
 
     if (!isKidasePrayer || prayer._isMiracle) {
@@ -11022,6 +11051,7 @@ function renderSelectedKidase(addSectionTitleCallback, options = {}) {
     if (showAnaphora) {
         const anaphoraMap = {
             'apostles': { name: '→ Anaphora of the Apostles | ቅዳሴ ሐዋርያት', data: kidaseData.apostles },
+            'lord': { name: '→ Anaphora of Our Lord Jesus Christ | ቅዳሴ እግዚእ', data: kidaseData.lord },
             'mary': { name: '→ Anaphora of Mary | ቅዳሴ ማርያም', data: kidaseData.mary },
             'jacob': { name: '→ Anaphora of St. Jacob of Serug | ቅዳሴ ያዕቆብ ዘሥሩግ', data: kidaseData.jacob }
         };
@@ -11783,7 +11813,9 @@ function getActivePrayerViewPresetSummary() {
         if (!isDefaultLiturgyView) return null;
         const anaphoraLabel = def.selectedAnaphora === 'mary'
             ? 'Anaphora of Mary'
-            : (def.selectedAnaphora === 'jacob' ? 'Anaphora of St. Jacob of Serug' : 'Anaphora of the Apostles');
+            : (def.selectedAnaphora === 'lord'
+                ? 'Anaphora of Our Lord Jesus Christ'
+                : (def.selectedAnaphora === 'jacob' ? 'Anaphora of St. Jacob of Serug' : 'Anaphora of the Apostles'));
         return `Preset for Liturgy: Daily Prayer, Vespers, Songs of the Prophets, Se\u2019atat Readings, Pre-Liturgy Psalms, Matins, Order of the Liturgy, ${anaphoraLabel}`;
     }
 
@@ -13650,7 +13682,7 @@ function fallbackCopyTextToClipboard(text, toastMessage = undefined) {
 function buildPrayerShareText(prayer, cardId) {
     let textToCopy = ``;
     textToCopy += `፨ ${getPrayerLabel(prayer)} ፨\n\n`;
-    const kidaseChapters = ['Kidan', 'order', 'Apostles', 'St.Mary', 'St.Jacob', 'Chrysostom', 'The300', 'mary', 'jacob', 'apostles'];
+    const kidaseChapters = ['Kidan', 'order', 'Apostles', 'Lord', 'St.Mary', 'St.Jacob', 'Chrysostom', 'The300', 'lord', 'mary', 'jacob', 'apostles'];
     const chapterStr = prayer.chapter || '';
     const isNumericChapter = /^\d+$/.test(chapterStr);
     const isKidaseCard = isNumericChapter || kidaseChapters.some(c => c.toLowerCase() === chapterStr.toLowerCase());
@@ -19822,6 +19854,7 @@ async function initApp() {
         function getAnaphoraChapter() {
             const anaphoraSelector = document.getElementById('anaphora-selector');
             const val = anaphoraSelector ? anaphoraSelector.value : 'apostles';
+            if (val === 'lord') return 'Lord';
             if (val === 'mary') return 'St.Mary';
             if (val === 'jacob') return 'St.Jacob';
             return 'Apostles';
@@ -20134,6 +20167,7 @@ async function initApp() {
                 if (typeof kidaseData !== 'undefined') {
                     updateAllMatches(kidaseData.order, criteria);
                     updateAllMatches(kidaseData.apostles, criteria);
+                    if (kidaseData.lord) updateAllMatches(kidaseData.lord, criteria);
                     updateAllMatches(kidaseData.mary, criteria);
                     if (kidaseData.jacob) updateAllMatches(kidaseData.jacob, criteria);
                 }

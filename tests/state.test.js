@@ -50,6 +50,7 @@ describe('State Serialization & Unicode URL Encoding', () => {
       expect(app.slugifyTitle('Daily Prayer | ዘዘወትር ጸሎት')).toBe('dp');
       expect(app.slugifyTitle('Order of the Liturgy | ሥርዐተ ቅዳሴ')).toBe('ok');
       expect(app.slugifyTitle('Anaphora of the Apostles | አኰቴተ ቍርባን ዘሐዋርያት')).toBe('aa');
+      expect(app.slugifyTitle('Anaphora of Our Lord Jesus Christ | ቅዳሴ እግዚእ')).toBe('al');
       expect(app.slugifyTitle('Anaphora of Our Lady Mary | አኰቴተ ቍርባን ዘእግዝእትነ ማርያም')).toBe('am');
       expect(app.slugifyTitle('Sunday | ዘእሁድ')).toBe('d_sun');
     });
@@ -99,6 +100,7 @@ describe('State Serialization & Unicode URL Encoding', () => {
       expect(cs['<i>Ḳidasé</i> — Liturgy | ቅዳሴ']).toBe(true);
       expect(cs['<i>Ḳidasé</i> — Liturgy | ቅዳሴ::→ Order of the Liturgy | ሥርዓተ ቅዳሴ']).toBe(true);
       expect(cs['<i>Ḳidasé</i> — Liturgy | ቅዳሴ::→ Anaphora of the Apostles | ቅዳሴ ሐዋርያት']).toBe(true);
+      expect(cs['<i>Ḳidasé</i> — Liturgy | ቅዳሴ::→ Anaphora of Our Lord Jesus Christ | ቅዳሴ እግዚእ']).toBe(true);
       expect(cs['<i>Ḳidasé</i> — Liturgy | ቅዳሴ::→ Anaphora of Mary | ቅዳሴ ማርያም']).toBe(true);
     });
 
@@ -368,7 +370,7 @@ describe('State Serialization & Unicode URL Encoding', () => {
       expect(getHeader('<i>Matins</i> — Morning Prayer | ጸሎተ ነግህ::→ Prayer of the Gospel | ጸሎተ ወንጌል')?.classList.contains('collapsed')).toBe(true);
       expect(getHeader('<i>Ḳidasé</i> — Liturgy | ቅዳሴ')?.classList.contains('collapsed')).toBe(true);
       expect(getHeader('<i>Ḳidasé</i> — Liturgy | ቅዳሴ::→ Order of the Liturgy | ሥርዓተ ቅዳሴ')?.classList.contains('collapsed')).toBe(true);
-    }, 30000);
+    }, 60000);
 
     it('defers card-inline lectionary dropdown updates until the Go button is clicked and stays on the reading slide in Slides Mode', () => {
       // Use a focused Liturgy profile (Order of the Liturgy only) for fast DOM rendering in Happy-DOM

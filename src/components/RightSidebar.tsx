@@ -256,7 +256,9 @@ export const RightSidebar: React.FC = () => {
             </h4>
             <select id="anaphora-selector" className="settings-select" defaultValue="apostles" style={{ marginTop: '0.25rem' }} aria-label="Anaphora">
               <option value="apostles">Apostles | ሐዋርያት</option>
+              <option value="lord">Our Lord | እግዚእ</option>
               <option value="mary">Mary | ማርያም</option>
+              <option value="jacob">Jacob of Serug | ያዕቆብ ዘሥሩግ</option>
             </select>
 
             <h4 id="melka-title-btn" className="settings-subtitle clickable-reading-title" style={{ marginTop: '0.75rem', cursor: 'pointer' }}>

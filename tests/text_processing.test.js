@@ -351,9 +351,35 @@ describe('Text Processing & Liturgical Formatting', () => {
       expect(kidaseSrc).toContain('grant them rest and relief from His wrath (judgement).');
       expect(kidaseSrc).toContain('provoking to wrath (judgement) our Lord Jesus Christ,');
 
-      // All 3 Melk’aKwirban-18 occurrences (Apostles, St.Mary, St.Jacob) use consolidated Priest (People repeat)
+      // All 4 Melk’aKwirban-18 occurrences (Apostles, St.Mary, St.Jacob, Lord) use consolidated Priest (People repeat)
       const melkaMatches = kidaseSrc.match(/"stanza": "Melk’aKwirban-18",\n\s*"english": "፨ Priest \(People repeat\): O Lord, have compassion on us, Christ\. \(3x\)\\n፨ Priest \(People repeat\): For the sake of Mary, have compassion on us, Christ\. \(3x\)"/g) || [];
-      expect(melkaMatches.length).toBe(3);
+      expect(melkaMatches.length).toBe(4);
+
+      // Verify Anaphora of Our Lord Jesus Christ dataset presence, speaker labels, phonetics, and strict No-AI-Translation rule
+      const vm = await import('node:vm');
+      const ctx = { window: {} };
+      vm.runInNewContext(kidaseSrc + '\nwindow.kidaseData = kidaseData;', ctx);
+      const lordCards = ctx.window.kidaseData.lord;
+      expect(Array.isArray(lordCards)).toBe(true);
+      expect(lordCards.length).toBeGreaterThan(250);
+      const lord1 = lordCards.find(c => c.chapter === 'Lord' && c.stanza === '1');
+      expect(lord1).toBeDefined();
+      expect(lord1.geez_script).toContain('እመጽሐፈ ኪዳን');
+      expect(lord1.tigrinya_script).toContain('መጽሓፍ ኪዳን');
+      expect(lord1.spanish_pr).toContain('Sacerdote:');
+      expect(lord1.arabic).toContain('الكاهن:');
+      // Stanzas 4, 5, 6 are omitted in the Puerto Rico Spanish PDF and must remain empty (no AI translation)
+      for (const s of ['4', '5', '6']) {
+        const c = lordCards.find(x => x.chapter === 'Lord' && x.stanza === s);
+        expect(c).toBeDefined();
+        expect(c.spanish_pr).toBe('');
+      }
+      // Zero "räre" artifacts and zero leftover Ethiopic characters in phonetics
+      for (const c of lordCards) {
+        const phon = `${c.geez_phonetic || ''} ${c.amharic_phonetic || ''} ${c.tigrinya_phonetic || ''}`;
+        expect(phon).not.toMatch(/räre/i);
+        expect(phon).not.toMatch(/[\u1200-\u135A\u1369-\u137C]/);
+      }
 
       // Verify chant recognition & Ge'ez phonetic filtering work seamlessly on the consolidated card
       const melkaCard = {

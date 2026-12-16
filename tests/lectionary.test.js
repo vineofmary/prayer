@@ -176,18 +176,22 @@ describe('Canonical 1938 AD EOTC Annual Lectionary (All 13 Months / 366 Days)', 
       expect(window.getEotcLectionaryEntry(12, 22).evening).toContain('Hebrews 12');
     });
 
-    it('maps Anaphora 4 (St. Mary) to "mary", Anaphora 12 (St. Jacob of Serug) to "jacob", and defaults unbundled Anaphoras to "apostles"', () => {
+    it('maps Anaphora 2 (Our Lord) to "lord", Anaphora 4 (St. Mary) to "mary", Anaphora 12 (St. Jacob of Serug) to "jacob", and defaults unbundled Anaphoras to "apostles"', () => {
+      expect(window.resolveAppAnaphoraKey(2)).toBe('lord');
       expect(window.resolveAppAnaphoraKey(4)).toBe('mary');
       expect(window.resolveAppAnaphoraKey(12)).toBe('jacob');
       expect(window.resolveAppAnaphoraKey(1)).toBe('apostles');
       expect(window.resolveAppAnaphoraKey(null)).toBe('apostles');
-      for (const id of [2, 3, 5, 6, 7, 8, 9, 10, 11, 13, 14]) {
+      for (const id of [3, 5, 6, 7, 8, 9, 10, 11, 13, 14]) {
         expect(window.resolveAppAnaphoraKey(id)).toBe('apostles');
       }
       // Feast of St. Michael the Archangel (Megabit 12 = 7/12) and Meskerem 3 (1/3) appoint Anaphora 12 (St. Jacob of Serug)
       expect(window.getEotcLectionaryEntry(7, 12).qidase.anaphora).toBe(12);
       expect(window.resolveAppAnaphoraKey(window.getEotcLectionaryEntry(7, 12).qidase.anaphora)).toBe('jacob');
       expect(window.getEotcLectionaryEntry(1, 3).qidase.anaphora).toBe(12);
+      // Hidar 6 (3/6, Qosquam) appoints Anaphora 2 (Our Lord)
+      expect(window.getEotcLectionaryEntry(3, 6).qidase.anaphora).toBe(2);
+      expect(window.resolveAppAnaphoraKey(window.getEotcLectionaryEntry(3, 6).qidase.anaphora)).toBe('lord');
     });
   });
 
@@ -201,7 +205,7 @@ describe('Canonical 1938 AD EOTC Annual Lectionary (All 13 Months / 366 Days)', 
     });
 
     it('treats 6:00 PM (18:00) as the start of the next liturgical day across Calendar, Wudasie, Se\'atat, and Qidase', () => {
-      // Saturday, Sep 26, 2026 at 5:59 PM -> still Saturday (Meskerem 16 = 1/16, 2014 Gitsawe A-2 Our Lord -> defaults to 'apostles')
+      // Saturday, Sep 26, 2026 at 5:59 PM -> still Saturday (Meskerem 16 = 1/16, 2014 Gitsawe A-2 Our Lord -> 'lord')
       const satBefore6pm = new Date(2026, 8, 26, 17, 59, 0);
       app.setCustomDateTimeOverride(satBefore6pm);
 
@@ -211,7 +215,7 @@ describe('Canonical 1938 AD EOTC Annual Lectionary (All 13 Months / 366 Days)', 
       expect(ethBefore.isWazemaEvening).toBe(false);
 
       let snap = app.getActiveLectionaryReadingsSnapshot();
-      expect(snap.selectedAnaphora).toBe('apostles'); // 2014 1/16 is A-2 (Anaphora of Our Lord -> 'apostles' fallback)
+      expect(snap.selectedAnaphora).toBe('lord'); // 2014 1/16 is A-2 (Anaphora of Our Lord -> 'lord')
       expect(snap.kidaseLectionaryRefs.pauline).toBe('1 Corinthians 3:10-18');
       expect(snap.kidaseLectionaryRefs.gospel).toBe('John 9:1-12');
 

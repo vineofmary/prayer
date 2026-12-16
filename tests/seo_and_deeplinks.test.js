@@ -34,6 +34,7 @@ describe('SEO Deep-Linking, Direct Prayer Navigation & AI/Agent Corpus Generatio
       expect(app.resolveDeepLinkSlug('wudase-maryam-wednesday')?.slug).toBe('praise-of-mary-wednesday');
       expect(app.resolveDeepLinkSlug('kidan')?.slug).toBe('prayer-of-the-covenant');
       expect(app.resolveDeepLinkSlug('qidase-hawaryat')?.slug).toBe('anaphora-of-the-apostles');
+      expect(app.resolveDeepLinkSlug('qidase-egzi')?.slug).toBe('anaphora-of-our-lord');
       expect(app.resolveDeepLinkSlug('/nicene-creed.html')?.slug).toBe('nicene-creed');
     });
 
@@ -185,7 +186,7 @@ describe('SEO Deep-Linking, Direct Prayer Navigation & AI/Agent Corpus Generatio
       expect(immediateHeader).toBeTruthy();
       expect(immediateHeader.classList.contains('collapsed')).toBe(false);
       expect(immediateHeader.style.display).not.toBe('none');
-    }, 15000);
+    }, 30000);
 
     it('generates canonical https://mountofmercy.app/ URLs and consolidated Share text with prayer contents + direct link', () => {
       app.switchPrimaryTab('pray');

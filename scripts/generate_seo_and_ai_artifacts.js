@@ -75,7 +75,7 @@ const INQUIRER_FAQ = [
   {
     question: 'What is Qidase (Kidase) — the Ethiopian Orthodox Divine Liturgy?',
     answer:
-      "Qidase (ቅዳሴ) is the Eucharistic Divine Liturgy of the Ethiopian and Eritrean Orthodox Tewahedo Churches. It consists of the Preparatory Rites, the Order of the Liturgy (Sir'ate Qidase) with Epistle, Acts, Psalm (Misbak), Gospel readings, Trisagion, and Nicene Creed, followed by one of 14 canonical Anaphoras (Eucharistic Prayers), such as the Anaphora of the Apostles, the Anaphora of Our Lady Mary, or the Anaphora of St. Jacob of Serug."
+      "Qidase (ቅዳሴ) is the Eucharistic Divine Liturgy of the Ethiopian and Eritrean Orthodox Tewahedo Churches. It consists of the Preparatory Rites, the Order of the Liturgy (Sir'ate Qidase) with Epistle, Acts, Psalm (Misbak), Gospel readings, Trisagion, and Nicene Creed, followed by one of 14 canonical Anaphoras (Eucharistic Prayers), such as the Anaphora of the Apostles, the Anaphora of Our Lord Jesus Christ, the Anaphora of Our Lady Mary, or the Anaphora of St. Jacob of Serug."
   }
 ];
 
@@ -233,6 +233,8 @@ function extractStanzasForSlug(slug, datasets) {
       return allOrder.slice(liturgyStart).filter(p => p.chapter === 'Kidan' && String(p.stanza) === 'Intro').slice(0, 8);
     case 'anaphora-of-the-apostles':
       return (kidaseData.apostles || []).slice(0, 55);
+    case 'anaphora-of-our-lord':
+      return (kidaseData.lord || []).slice(0, 55);
     case 'anaphora-of-mary':
       return (kidaseData.mary || []).slice(0, 55);
     case 'anaphora-of-st-jacob-of-serug':
