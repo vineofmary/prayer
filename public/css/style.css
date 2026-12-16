@@ -11962,63 +11962,86 @@ body[class*="-dark"] .mom-tour-install-status {
 }
 
 .home-hub-tile-tooltip {
-    position: absolute;
-    bottom: calc(100% + 6px);
-    left: 50%;
-    transform: translateX(-50%) translateY(4px);
+    display: none;
+}
+
+.home-hub-floating-tooltip {
+    position: fixed;
+    top: -9999px;
+    left: 0;
+    z-index: 99999;
     width: max-content;
-    max-width: min(230px, 78vw);
-    padding: 0.42rem 0.68rem;
-    border-radius: 9px;
-    background: rgba(24, 24, 27, 0.94);
+    max-width: min(245px, calc(100vw - 24px));
+    padding: 0.45rem 0.72rem;
+    border-radius: 10px;
+    background: rgba(24, 24, 27, 0.96);
     color: #f9fafb;
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28);
-    font-size: 0.74rem;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.34);
+    font-size: 0.75rem;
     font-weight: 500;
-    line-height: 1.35;
+    line-height: 1.38;
     text-align: center;
     white-space: normal;
     pointer-events: none;
     opacity: 0;
     visibility: hidden;
-    z-index: 40;
-    transition: opacity 0.16s ease, transform 0.16s ease, visibility 0.16s ease;
+    transform: translateY(4px);
+    transition: opacity 0.15s ease, transform 0.15s ease, visibility 0.15s ease;
+    --tip-arrow-x: 50%;
 }
 
-.home-hub-tile-tooltip::after {
-    content: '';
-    position: absolute;
-    top: 100%;
-    left: 50%;
-    transform: translateX(-50%);
-    border-width: 5px 5px 0 5px;
-    border-style: solid;
-    border-color: rgba(24, 24, 27, 0.94) transparent transparent transparent;
+.home-hub-floating-tooltip[data-placement="bottom"] {
+    transform: translateY(-4px);
 }
 
-body.dark-theme .home-hub-tile-tooltip {
-    background: rgba(32, 32, 36, 0.97);
-    border-color: rgba(255, 215, 0, 0.32);
-    color: #f5f5f5;
-}
-
-body.dark-theme .home-hub-tile-tooltip::after {
-    border-color: rgba(32, 32, 36, 0.97) transparent transparent transparent;
-}
-
-@media (hover: hover) and (pointer: fine) {
-    .home-hub-tile:hover .home-hub-tile-tooltip {
-        opacity: 1;
-        visibility: visible;
-        transform: translateX(-50%) translateY(0);
-    }
-}
-
-.home-hub-tile:focus-visible .home-hub-tile-tooltip {
+.home-hub-floating-tooltip.is-visible {
     opacity: 1;
     visibility: visible;
-    transform: translateX(-50%) translateY(0);
+    transform: translateY(0);
+}
+
+.home-hub-floating-tooltip::after {
+    content: '';
+    position: absolute;
+    left: var(--tip-arrow-x);
+    transform: translateX(-50%);
+    border-style: solid;
+}
+
+.home-hub-floating-tooltip[data-placement="top"]::after {
+    top: 100%;
+    border-width: 6px 6px 0 6px;
+    border-color: rgba(24, 24, 27, 0.96) transparent transparent transparent;
+}
+
+.home-hub-floating-tooltip[data-placement="bottom"]::after {
+    bottom: 100%;
+    border-width: 0 6px 6px 6px;
+    border-color: transparent transparent rgba(24, 24, 27, 0.96) transparent;
+}
+
+body.dark-theme .home-hub-floating-tooltip,
+body[class*="-dark"] .home-hub-floating-tooltip {
+    background: rgba(28, 28, 32, 0.97);
+    border-color: rgba(255, 215, 0, 0.36);
+    color: #f8f9fa;
+}
+
+body.dark-theme .home-hub-floating-tooltip[data-placement="top"]::after,
+body[class*="-dark"] .home-hub-floating-tooltip[data-placement="top"]::after {
+    border-color: rgba(28, 28, 32, 0.97) transparent transparent transparent;
+}
+
+body.dark-theme .home-hub-floating-tooltip[data-placement="bottom"]::after,
+body[class*="-dark"] .home-hub-floating-tooltip[data-placement="bottom"]::after {
+    border-color: transparent transparent rgba(28, 28, 32, 0.97) transparent;
+}
+
+@media (hover: none) and (pointer: coarse) {
+    .home-hub-floating-tooltip {
+        display: none !important;
+    }
 }
 
 .home-hub-tile:hover {
@@ -13413,8 +13436,8 @@ body.dark-theme .fidel-word-letter-tile {
     -webkit-overflow-scrolling: touch;
     scroll-snap-type: x proximity;
     scrollbar-width: none;
-    padding-top: 3.55rem;
-    margin-top: -3.25rem;
+    padding-top: 0.3rem;
+    margin-top: 0;
     padding-bottom: 0.3rem;
     padding-inline: 0.25rem;
     scroll-padding-inline: 0.5rem;

@@ -326,6 +326,20 @@
                     iconStyle: 'icon-framed'
                 },
                 {
+                    id: 'servants',
+                    actionType: 'servants',
+                    defaultTitle: 'Servants',
+                    defaultSubtitle: 'Prayers for Servants',
+                    rowSlot: 2,
+                    tooltip: 'Prayers for Sunday School and church servants before teaching or ministry.',
+                    iconSrc: 'img/tiles/servants.jpg?v=2',
+                    iconW: 320,
+                    iconH: 239,
+                    iconAlt: 'Icon of Christ the Good Samaritan tending the wounded traveler',
+                    iconFit: 'contain',
+                    iconStyle: 'icon-framed'
+                },
+                {
                     id: 'customize',
                     actionType: 'customize_modal',
                     presetId: 'customize',
@@ -337,20 +351,6 @@
                     iconW: 189,
                     iconH: 320,
                     iconAlt: 'Icon of Christ the Good Shepherd',
-                    iconFit: 'contain',
-                    iconStyle: 'icon-framed'
-                },
-                {
-                    id: 'servants',
-                    actionType: 'servants',
-                    defaultTitle: 'Servants',
-                    defaultSubtitle: 'Prayers for Servants',
-                    rowSlot: 1,
-                    tooltip: 'Prayers for Sunday School and church servants before teaching or ministry.',
-                    iconSrc: 'img/tiles/servants.jpg',
-                    iconW: 320,
-                    iconH: 210,
-                    iconAlt: 'Icon of St. John Chrysostom shepherding the faithful',
                     iconFit: 'contain',
                     iconStyle: 'icon-framed'
                 }
@@ -385,10 +385,10 @@
                     defaultTitle: 'Vespers',
                     defaultSubtitle: 'Evening Lectionary',
                     tooltip: 'Evening Vespers Psalm (Misbak) and Gospel readings from the official EOTC lectionary.',
-                    iconSrc: 'img/tiles/vespers-readings.jpg',
-                    iconW: 320,
-                    iconH: 292,
-                    iconAlt: 'Illuminated manuscript of evening prayer with uplifted hands',
+                    iconSrc: 'img/tiles/vespers-readings.jpg?v=2',
+                    iconW: 223,
+                    iconH: 320,
+                    iconAlt: 'Illuminated manuscript of Our Lady Mary and Christ beside the golden lampstand',
                     iconFit: 'contain',
                     iconStyle: 'icon-framed'
                 },
@@ -413,10 +413,10 @@
                     defaultTitle: 'Night Hours',
                     defaultSubtitle: "Se'atat Readings",
                     tooltip: 'Weekly rotating scripture readings for Night Hours (Se\'atat), not the chanted hymns.',
-                    iconSrc: 'img/tiles/night-hours.jpg',
-                    iconW: 288,
-                    iconH: 320,
-                    iconAlt: 'Icon of Our Lady Mary blessing St. Ephrem',
+                    iconSrc: 'img/tiles/night-hours.jpg?v=2',
+                    iconW: 320,
+                    iconH: 292,
+                    iconAlt: 'Illuminated manuscript of saints in night prayer with uplifted hands',
                     iconFit: 'contain',
                     iconStyle: 'icon-framed'
                 },
@@ -2104,8 +2104,88 @@
         wrap.classList.toggle('can-scroll-right', scrollable && scroller.scrollLeft < maxScroll - 4);
     }
 
+    function ensureHomeHubFloatingTooltip() {
+        if (typeof document === 'undefined' || !document.body) return null;
+        let tip = document.getElementById('home-hub-floating-tooltip');
+        if (!tip) {
+            tip = document.createElement('div');
+            tip.id = 'home-hub-floating-tooltip';
+            tip.className = 'home-hub-floating-tooltip';
+            tip.setAttribute('role', 'tooltip');
+            tip.setAttribute('aria-hidden', 'true');
+            document.body.appendChild(tip);
+        }
+        return tip;
+    }
+
+    function hideHomeHubFloatingTooltip() {
+        if (typeof document === 'undefined') return;
+        const tip = document.getElementById('home-hub-floating-tooltip');
+        if (tip) {
+            tip.classList.remove('is-visible');
+            tip.setAttribute('aria-hidden', 'true');
+        }
+    }
+
+    function canShowHoverTooltip() {
+        if (typeof window === 'undefined') return false;
+        if (typeof window.matchMedia !== 'function') return true;
+        const coarseTouch = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
+        return !coarseTouch;
+    }
+
+    function showHomeHubFloatingTooltip(tileBtn, text) {
+        if (!tileBtn || !text || !canShowHoverTooltip()) return;
+        const tip = ensureHomeHubFloatingTooltip();
+        if (!tip) return;
+
+        tip.textContent = text;
+        tip.dataset.placement = 'top';
+        tip.classList.remove('is-visible');
+        tip.style.left = '0px';
+        tip.style.top = '-9999px';
+        tip.style.display = 'block';
+
+        const iconTarget = tileBtn.querySelector('.home-hub-tile-icon-wrap') || tileBtn;
+        const iconRect = iconTarget.getBoundingClientRect();
+        const tileRect = tileBtn.getBoundingClientRect();
+        const tipRect = tip.getBoundingClientRect();
+        const tipW = tipRect.width || 220;
+        const tipH = tipRect.height || 44;
+        const vw = (typeof window !== 'undefined' && window.innerWidth) ? window.innerWidth : 1280;
+        const vh = (typeof window !== 'undefined' && window.innerHeight) ? window.innerHeight : 900;
+        const pad = 12;
+
+        const centerX = iconRect.left + (iconRect.width / 2);
+        let left = Math.round(centerX - (tipW / 2));
+        left = Math.max(pad, Math.min(vw - tipW - pad, left));
+
+        const headerEl = document.getElementById('app-header');
+        const headerBottom = (headerEl && !headerEl.classList.contains('header-hidden'))
+            ? Math.max(0, headerEl.getBoundingClientRect().bottom)
+            : 0;
+
+        let top = Math.round(iconRect.top - tipH - 10);
+        let placement = 'top';
+        if (top < headerBottom + 6 && (tileRect.bottom + tipH + 10) <= vh - 8) {
+            top = Math.round(tileRect.bottom + 8);
+            placement = 'bottom';
+        } else if (top < 6) {
+            top = 6;
+        }
+
+        const arrowX = Math.max(14, Math.min(tipW - 14, Math.round(centerX - left)));
+        tip.dataset.placement = placement;
+        tip.style.left = `${left}px`;
+        tip.style.top = `${top}px`;
+        tip.style.setProperty('--tip-arrow-x', `${arrowX}px`);
+        tip.setAttribute('aria-hidden', 'false');
+        tip.classList.add('is-visible');
+    }
+
     function bindHomeHubEvents(container) {
         if (!container) return;
+        hideHomeHubFloatingTooltip();
 
         // Mark tile images as loaded cleanly so placeholders never flash a red dot
         container.querySelectorAll('.home-hub-tile-img').forEach(img => {
@@ -2123,6 +2203,7 @@
             infoBtn.addEventListener('click', (e) => {
                 e.preventDefault();
                 e.stopPropagation();
+                hideHomeHubFloatingTooltip();
                 const kind = infoBtn.getAttribute('data-section-info');
                 if (kind === 'learn') {
                     openChurchSchoolsInfoModal();
@@ -2138,11 +2219,15 @@
             const scroller = wrap.querySelector('.home-hub-shelf-scroller');
             if (!scroller) return;
             updateShelfScrollState(wrap);
-            scroller.addEventListener('scroll', () => updateShelfScrollState(wrap), { passive: true });
+            scroller.addEventListener('scroll', () => {
+                hideHomeHubFloatingTooltip();
+                updateShelfScrollState(wrap);
+            }, { passive: true });
             wrap.querySelectorAll('.home-hub-shelf-arrow').forEach(arrow => {
                 arrow.addEventListener('click', (e) => {
                     e.preventDefault();
                     e.stopPropagation();
+                    hideHomeHubFloatingTooltip();
                     const dir = Number(arrow.getAttribute('data-shelf-dir') || 1);
                     const delta = Math.max(200, Math.round(scroller.clientWidth * 0.72));
                     if (typeof scroller.scrollBy === 'function') {
@@ -2160,14 +2245,26 @@
             if (!window._momShelfResizeBound) {
                 window._momShelfResizeBound = true;
                 window.addEventListener('resize', () => {
+                    hideHomeHubFloatingTooltip();
                     document.querySelectorAll('.home-hub-shelf-wrap').forEach(updateShelfScrollState);
                 });
+                window.addEventListener('scroll', () => {
+                    hideHomeHubFloatingTooltip();
+                }, { passive: true });
             }
         }
 
         const allTiles = HOME_HUB_SECTIONS.flatMap(sec => sec.tiles);
         container.querySelectorAll('[data-hub-tile]').forEach(btn => {
+            const tooltipText = btn.querySelector('.home-hub-tile-tooltip')?.textContent?.trim() || '';
+            if (tooltipText) {
+                btn.addEventListener('mouseenter', () => showHomeHubFloatingTooltip(btn, tooltipText));
+                btn.addEventListener('mouseleave', () => hideHomeHubFloatingTooltip());
+                btn.addEventListener('focusin', () => showHomeHubFloatingTooltip(btn, tooltipText));
+                btn.addEventListener('focusout', () => hideHomeHubFloatingTooltip());
+            }
             btn.addEventListener('click', () => {
+                hideHomeHubFloatingTooltip();
                 const tileId = btn.getAttribute('data-hub-tile');
                 const tile = allTiles.find(t => t.id === tileId);
                 if (!tile) return;
@@ -4598,6 +4695,7 @@
 
         const nextActive = typeof forceState === 'boolean' ? forceState : !state.isActive;
         state.isActive = nextActive;
+        hideHomeHubFloatingTooltip();
 
         if (state.isActive) {
             if (!options.keepViewMode) {

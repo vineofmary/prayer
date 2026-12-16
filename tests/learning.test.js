@@ -586,18 +586,18 @@ describe('Learning & Games Module, Interlinear Ge\'ez, and Header/Sidebar Reorga
       expect(readingsSection.querySelector('.home-hub-section-title').textContent.trim()).toBe('Read');
       expect(readingsSection.querySelector('.home-hub-section-ethiopic').textContent.trim()).toBe('ምንባባት');
 
-      // Pray section uses a 2-row horizontal shelf so Liturgy stays visible immediately alongside Row 1
+      // Pray section uses a 2-row horizontal shelf with Servants second-to-last (right before Customize)
       const prayRows = Array.from(praySection.querySelectorAll('.home-hub-shelf-two-row-grid .home-hub-shelf-row'));
       expect(prayRows).toHaveLength(2);
       expect(Array.from(prayRows[0].querySelectorAll('[data-hub-tile]')).map(el => el.getAttribute('data-hub-tile'))).toEqual([
         'daily_prayer',
         'praise_of_mary',
-        'yaredawi_psalter',
-        'servants'
+        'yaredawi_psalter'
       ]);
       expect(Array.from(prayRows[1].querySelectorAll('[data-hub-tile]')).map(el => el.getAttribute('data-hub-tile'))).toEqual([
         'current_liturgy',
         'prayer_night',
+        'servants',
         'customize'
       ]);
 
@@ -606,9 +606,9 @@ describe('Learning & Games Module, Interlinear Ge\'ez, and Header/Sidebar Reorga
         'Daily',
         'Theotokia',
         'Psalms',
-        'Servants',
         'Liturgy',
         'Prayer Night',
+        'Servants',
         'Customize'
       ]);
       // All Home Hub tiles render cleanly without subtitles (details appear after clicking)
@@ -734,12 +734,12 @@ describe('Learning & Games Module, Interlinear Ge\'ez, and Header/Sidebar Reorga
         ['yaredawi_psalter', 'img/tiles/king-david.jpg'],
         ['current_liturgy', 'img/tiles/mystery-of-communion.jpg'],
         ['prayer_night', 'img/tiles/st-michael.jpg'],
+        ['servants', 'img/tiles/servants.jpg?v=2'],
         ['customize', 'img/tiles/good-shepherd.jpg'],
-        ['servants', 'img/tiles/servants.jpg'],
         ['liturgy_readings', 'img/tiles/jesus-the-teacher.jpg'],
-        ['vespers_readings', 'img/tiles/vespers-readings.jpg'],
+        ['vespers_readings', 'img/tiles/vespers-readings.jpg?v=2'],
         ['daily_scriptures', 'img/tiles/daily-bible.jpg'],
-        ['night_hours', 'img/tiles/night-hours.jpg'],
+        ['night_hours', 'img/tiles/night-hours.jpg?v=2'],
         ['miracles_of_mary', 'img/tiles/miracles.jpg'],
         ['qine', 'img/tiles/qine.jpg'],
         ['map', 'img/tiles/map.jpg'],
@@ -755,13 +755,26 @@ describe('Learning & Games Module, Interlinear Ge\'ez, and Header/Sidebar Reorga
         expect(imgEl.classList.contains('home-hub-tile-img--icon-framed')).toBe(true);
       }
 
-      // Verify borderless icon-first tile CSS styling, centered Learn subsection titles, and uniform #b22713 border with transparent bg
+      // Hovering any tile renders the floating tooltip portal directly on document.body (never clipped by horizontal shelves or section headers)
+      const qineBtn = learningView.querySelector('[data-hub-tile="qine"]');
+      qineBtn.dispatchEvent(new Event('mouseenter'));
+      const floatingTip = document.getElementById('home-hub-floating-tooltip');
+      expect(floatingTip).not.toBeNull();
+      expect(floatingTip.parentElement).toBe(document.body);
+      expect(floatingTip.classList.contains('is-visible')).toBe(true);
+      expect(floatingTip.textContent).toContain('Wax & Gold');
+      qineBtn.dispatchEvent(new Event('mouseleave'));
+      expect(floatingTip.classList.contains('is-visible')).toBe(false);
+
+      // Verify borderless icon-first tile CSS styling, centered Learn subsection titles, portal tooltip CSS, and uniform #b22713 border with transparent bg
       const cssContent = fs.readFileSync(path.resolve(process.cwd(), 'public/css/style.css'), 'utf8');
       expect(cssContent).toContain('.home-hub-tile {\n');
       expect(cssContent).toContain('border: none;\n    background: transparent;');
       expect(cssContent).toContain('.home-hub-tile-img--icon-framed {\n');
       expect(cssContent).toContain('border: 3.5px solid #b22713;');
       expect(cssContent).toContain('background-color: transparent;');
+      expect(cssContent).toContain('.home-hub-floating-tooltip {\n');
+      expect(cssContent).toContain('z-index: 99999;');
       expect(cssContent).toMatch(/\.home-hub-subsection-header\s*\{[^}]*justify-content:\s*center;/);
 
       // /home URL routing detection & URL state lt='home'
