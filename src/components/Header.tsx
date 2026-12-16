@@ -24,6 +24,7 @@ export const Header: React.FC = () => {
                 </button>
               </h1>
             </div>
+            <div id="header-season-mobile-line" className="header-season-mobile-line" hidden aria-label="Liturgical Season"></div>
             <div id="liturgical-calendar-bar" className="liturgical-calendar-bar" aria-label="Liturgical Hour and Ethiopian Calendar">
               {/* Populated dynamically by script.js */}
             </div>

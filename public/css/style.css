@@ -3722,8 +3722,71 @@ body.presentation-mode-slides .hareg-ornament {
     font-weight: 600;
 }
 
+.header-season-mobile-line,
 .header-feast-mobile-line {
     display: none;
+}
+
+.cal-season-current-card {
+    margin-bottom: 0.25rem;
+}
+
+.cal-season-current-eyebrow {
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    opacity: 0.78;
+}
+
+.cal-season-current-heading {
+    font-size: 1.05rem;
+    color: var(--accent-color);
+    margin-top: 0.16rem;
+    line-height: 1.3;
+}
+
+.cal-season-current-sub {
+    font-size: 0.86rem;
+    opacity: 0.9;
+    margin-top: 0.22rem;
+}
+
+.cal-season-current-detail {
+    font-size: 0.84rem;
+    opacity: 0.86;
+    margin-top: 0.2rem;
+}
+
+.cal-season-current-note {
+    font-size: 0.82rem;
+    font-style: italic;
+    opacity: 0.85;
+    margin-top: 0.22rem;
+}
+
+.cal-season-status-pill {
+    display: inline-flex;
+    align-items: center;
+    margin-top: 0.45rem;
+    padding: 0.16rem 0.56rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    border: 1px solid var(--accent-color);
+    background-color: rgba(212, 175, 55, 0.14);
+    color: var(--accent-color);
+}
+
+.cal-season-subweeks {
+    margin: 0.42rem 0 0 0;
+    padding-left: 1.15rem;
+    font-size: 0.83rem;
+    line-height: 1.48;
+    opacity: 0.9;
+}
+
+.cal-season-subweeks li + li {
+    margin-top: 0.14rem;
 }
 
 .calendar-chip-link,
@@ -4843,7 +4906,13 @@ body.targuma-mode-active .worshipper-nudge-banner {
 }
 
 @media (max-width: 899px) {
+    :root {
+        --header-height: 76px;
+    }
+
     header {
+        padding-top: max(0.28rem, env(safe-area-inset-top, 0px));
+        padding-bottom: 0.28rem;
         padding-left: max(0.65rem, env(safe-area-inset-left, 0px));
         padding-right: max(0.65rem, env(safe-area-inset-right, 0px));
     }
@@ -4872,6 +4941,28 @@ body.targuma-mode-active .worshipper-nudge-banner {
         padding: 0.04rem 0.25rem;
     }
 
+    .header-season-mobile-line:not([hidden]) {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        max-width: 100%;
+        margin-top: 0.06rem;
+        line-height: 1.2;
+        white-space: nowrap;
+        overflow-x: auto;
+        scrollbar-width: none;
+    }
+
+    .header-season-mobile-line::-webkit-scrollbar {
+        display: none;
+    }
+
+    .cal-season-mobile-btn {
+        font-size: 0.75rem;
+        padding: 0.08rem 0.14rem 0.08rem 0.04rem;
+        white-space: nowrap;
+    }
+
     .liturgical-calendar-bar {
         justify-content: flex-start;
         flex-wrap: nowrap;
@@ -4880,12 +4971,12 @@ body.targuma-mode-active .worshipper-nudge-banner {
         scrollbar-width: none;
         font-size: 0.75rem;
         gap: 0.08rem;
-        margin-top: 0.12rem;
+        margin-top: 0.04rem;
         max-width: 100%;
     }
 
     .liturgical-calendar-bar .calendar-chip-link {
-        padding: 0.14rem 0.12rem;
+        padding: 0.12rem 0.12rem;
     }
 
     .liturgical-calendar-bar .cal-datetime-override-btn {
@@ -4904,6 +4995,8 @@ body.targuma-mode-active .worshipper-nudge-banner {
         display: none;
     }
 
+    .cal-season-desktop,
+    .cal-season-desktop-sep,
     .cal-year-mercy-label,
     .cal-western-date,
     .cal-western-date-sep,

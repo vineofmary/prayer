@@ -960,6 +960,327 @@ function getEotcKidaseProfilesForDate(ethYear, ethMonth, ethDay, explicitWeekday
     return profiles;
 }
 
+// ============================================================================
+// Ethiopian Orthodox Liturgical Year Seasons & Weekly Cycle Resolver
+// ============================================================================
+
+const EOTC_LITURGICAL_SEASONS_GUIDE = [
+    {
+        id: 'yohannes',
+        nameEn: 'Season of New Year (Yohannes)',
+        nameGeez: 'ዘመነ ዮሐንስ',
+        dateRange: 'Meskerem 1 – 16',
+        summary: 'Opens the Ethiopian liturgical year with prayers of thanksgiving, renewal, and the commemoration of St. John the Baptist and the blessing of the crown of the year.'
+    },
+    {
+        id: 'meskel',
+        nameEn: 'Season of the Cross (Meskel)',
+        nameGeez: 'ዘመነ መስቀል',
+        dateRange: 'Meskerem 17 – 25',
+        summary: 'Celebrates the finding and exaltation of the True Cross of Our Lord Jesus Christ, the banner of salvation and peace for the Church.'
+    },
+    {
+        id: 'tsige',
+        nameEn: 'Season of Flowers (Tsige)',
+        nameGeez: 'ዘመነ ጽጌ',
+        dateRange: 'Meskerem 26 – Hidar 5',
+        summary: 'Six weeks honoring the Flight of Our Lady Mary, the Child Jesus, and St. Joseph into Egypt with the hymns of Mahlete Tsige, culminating in the Feast of Qusquam (Hidar 6).'
+    },
+    {
+        id: 'astemhiro_prophets',
+        nameEn: 'Supplication & Fast of the Prophets',
+        nameGeez: 'ዘመነ አስተምህሮ ወጾመ ነቢያት',
+        dateRange: 'Hidar 6 – Eve of Advent (Fast begins Hidar 15)',
+        summary: 'Begins with hymns of supplication for God’s mercy (Astemhiro) and enters the 43-day Fast of the Prophets (Tsome Nebiyat) on Hidar 15, awaiting the promised Messiah.'
+    },
+    {
+        id: 'advent',
+        nameEn: 'Advent — Preaching, Light & Shepherd',
+        nameGeez: 'ዘመነ ስብከት',
+        dateRange: '3 Sundays before Nativity (Genna)',
+        summary: 'The three culminating Sundays of the Fast of the Prophets leading directly to the Nativity of Christ.',
+        subWeeks: [
+            'Preaching (Sibket / ስብከት) — The prophets proclaim the coming Savior',
+            'Light (Birhan / ብርሃን) — Christ the True Light shining in darkness',
+            'Shepherd (Nolawi / ኖላዊ) — Christ the Good Shepherd gathering His flock'
+        ]
+    },
+    {
+        id: 'nativity_epiphany',
+        nameEn: 'Season of Nativity & Epiphany',
+        nameGeez: 'ዘመነ ልደት ወአስተርእዮ',
+        dateRange: 'Tahsas 29 (Genna) – Eve of Great Lent',
+        summary: 'Celebrates the Nativity of Our Lord (Genna), His Theophany and Baptism in the Jordan (Timket, Tir 11), the Wedding at Cana (Tir 12), and includes the 3-day Fast of Nineveh two weeks before Great Lent.'
+    },
+    {
+        id: 'great_lent',
+        nameEn: 'Great Lent (Abiy Tsom) & Holy Week',
+        nameGeez: 'ዐቢይ ጾም ወሰሞነ ሕማማት',
+        dateRange: 'Movable · 55 Days (Bahire Hasab)',
+        summary: 'Eight named Sundays from St. Yared’s Tsome Diggua guiding the faithful through fasting, repentance, and the Passion of Our Lord.',
+        subWeeks: [
+            'Week 1: He Who Descended (Zewerede / ዘወረደ)',
+            'Week 2: Holiness (Qidist / ቅድስት)',
+            'Week 3: The Temple (Mukurab / ምኩራብ)',
+            'Week 4: The Paralytic (Metsagu / መጻጉዕ)',
+            'Week 5: Mount of Olives (Debre Zeit / ደብረ ዘይት)',
+            'Week 6: The Good Servant (Gebre Her / ገብረ ኄር)',
+            'Week 7: Nicodemus (Niqodimos / ኒቆዲሞስ)',
+            'Week 8: Palm Sunday (Hosanna / ሆሣዕና) & Holy Week (Semone Himamat / ሰሞነ ሕማማት)'
+        ]
+    },
+    {
+        id: 'resurrection',
+        nameEn: 'Season of the Resurrection (Pascha)',
+        nameGeez: 'ዘመነ ትንሣኤ',
+        dateRange: 'Movable · 50 Fast-Free Days (Easter to Pentecost)',
+        summary: 'Fifty joyful, fast-free days celebrating Christ’s victory over death—from Bright Week (Tinsae) and Thomas Sunday (Dagim Tinsae) through Ascension (Erget, Day 40) to Pentecost (Paraclete, Day 50).'
+    },
+    {
+        id: 'apostles',
+        nameEn: 'Fast of the Apostles (After Pentecost)',
+        nameGeez: 'ጾመ ሐዋርያት',
+        dateRange: 'Monday after Pentecost – Hamle 4',
+        summary: 'Following the descent of the Holy Spirit at Pentecost, the Church keeps the Fast of the Apostles in honor of their Gospel mission, concluding on the Feast of Sts. Peter and Paul (Hamle 5).'
+    },
+    {
+        id: 'kiremt',
+        nameEn: 'Rainy Season (Kiremt), Assumption Fast & Pagumen',
+        nameGeez: 'ዘመነ ክረምት ወጾመ ፍልሰታ',
+        dateRange: 'Sene 25 – Pagumen 5/6',
+        summary: 'Hymns of blessing for the rains, earth, and harvest (Zemene Kiremt), crowned by the 15-day Fast of the Assumption of St. Mary (Filseta, Nehasse 1–15), the Transfiguration (Debre Tabor, Nehasse 13), and the 13th month of watchfulness (Pagumen).'
+    }
+];
+
+function _formatOrdinalEn(n) {
+    const num = Math.max(1, parseInt(n, 10) || 1);
+    const mod100 = num % 100;
+    if (mod100 >= 11 && mod100 <= 13) return `${num}th`;
+    const mod10 = num % 10;
+    if (mod10 === 1) return `${num}st`;
+    if (mod10 === 2) return `${num}nd`;
+    if (mod10 === 3) return `${num}rd`;
+    return `${num}th`;
+}
+
+function _sundayAnchoredSeasonWeek(targetJdn, startJdn) {
+    const startDate = jdnToEthiopian(startJdn);
+    const startWd = ethiopianWeekdayIndex(startDate); // 0=Sun..6=Sat
+    const week1AnchorSunJdn = startJdn - startWd;
+    return Math.max(1, Math.floor((targetJdn - week1AnchorSunJdn) / 7) + 1);
+}
+
+/**
+ * Resolve the current Ethiopian Orthodox liturgical season & week label
+ * (English-first with Ge'ez in parentheses) for any Ethiopian calendar date.
+ */
+function getEotcLiturgicalSeasonInfo(ethYear, ethMonth, ethDay) {
+    const y = Number(ethYear);
+    const m = Number(ethMonth);
+    const d = Number(ethDay);
+    const targetJdn = ethiopianToJdn(y, m, d);
+    const bh = computeEotcBahireHasab(y);
+    const fastingStatus = getEotcFastingStatus(y, m, d);
+
+    // Genna falls on Tahsas 28 in Zemene Yohannes (the year after a Luke leap year)
+    const gennaDay = isEthiopianLeapYear(y - 1) ? 28 : 29;
+    const gennaJdn = ethiopianToJdn(y, 4, gennaDay);
+
+    // Find the 3 Advent Sundays immediately preceding Genna
+    let lastSunBeforeGennaJdn = gennaJdn - 1;
+    while (ethiopianWeekdayIndex(jdnToEthiopian(lastSunBeforeGennaJdn)) !== 0) {
+        lastSunBeforeGennaJdn -= 1;
+    }
+    const nolawiStartJdn = lastSunBeforeGennaJdn;
+    const birhanStartJdn = lastSunBeforeGennaJdn - 7;
+    const sibketStartJdn = lastSunBeforeGennaJdn - 14;
+
+    const ninevehJdn = bh ? bh.ninevehJdn : null;
+    const abiyTsomJdn = ninevehJdn !== null ? ninevehJdn + 14 : null;
+    const zeweredeSunJdn = abiyTsomJdn !== null ? abiyTsomJdn - 1 : null;
+    const tinsaeJdn = ninevehJdn !== null ? ninevehJdn + 69 : null;
+    const paracleteJdn = ninevehJdn !== null ? ninevehJdn + 118 : null;
+    const hawariyatStartJdn = ninevehJdn !== null ? ninevehJdn + 119 : null;
+    const hamle4Jdn = ethiopianToJdn(y, 11, 4);
+    const kiremtStartJdn = ethiopianToJdn(y, 10, 25);
+
+    const findGuide = (id) => EOTC_LITURGICAL_SEASONS_GUIDE.find(s => s.id === id) || EOTC_LITURGICAL_SEASONS_GUIDE[0];
+
+    let seasonId = 'yohannes';
+    let headerLabel = '';
+    let weekNumber = null;
+    let weekDetail = '';
+    let secondaryNote = '';
+
+    if (m === 1 && d <= 16) {
+        seasonId = 'yohannes';
+        weekNumber = _sundayAnchoredSeasonWeek(targetJdn, ethiopianToJdn(y, 1, 1));
+        headerLabel = `New Year (Yohannes) · ${_formatOrdinalEn(weekNumber)} Week`;
+        weekDetail = `${_formatOrdinalEn(weekNumber)} Week of the New Year (Zemene Yohannes)`;
+    } else if (m === 1 && d >= 17 && d <= 25) {
+        seasonId = 'meskel';
+        weekNumber = 1;
+        headerLabel = 'Season of the Cross (Meskel)';
+        weekDetail = 'Feast & Octave of the True Cross (Zemene Meskel)';
+    } else if ((m === 1 && d >= 26) || m === 2 || (m === 3 && d <= 5)) {
+        seasonId = 'tsige';
+        weekNumber = _sundayAnchoredSeasonWeek(targetJdn, ethiopianToJdn(y, 1, 26));
+        headerLabel = `Season of Flowers (Tsige) · ${_formatOrdinalEn(weekNumber)} Week`;
+        weekDetail = `${_formatOrdinalEn(weekNumber)} Week of the Season of Flowers (Zemene Tsige)`;
+    } else if (targetJdn >= ethiopianToJdn(y, 3, 6) && targetJdn < sibketStartJdn) {
+        seasonId = 'astemhiro_prophets';
+        const fastStartJdn = ethiopianToJdn(y, 3, 15);
+        if (targetJdn < fastStartJdn) {
+            weekNumber = _sundayAnchoredSeasonWeek(targetJdn, ethiopianToJdn(y, 3, 6));
+            headerLabel = `Supplication (Astemhiro) · ${_formatOrdinalEn(weekNumber)} Week`;
+            weekDetail = `${_formatOrdinalEn(weekNumber)} Week of Supplication (Zemene Astemhiro)`;
+        } else {
+            weekNumber = _sundayAnchoredSeasonWeek(targetJdn, fastStartJdn);
+            headerLabel = `Fast of the Prophets · ${_formatOrdinalEn(weekNumber)} Week`;
+            weekDetail = `${_formatOrdinalEn(weekNumber)} Week of the Fast of the Prophets (Tsome Nebiyat · Astemhiro)`;
+        }
+    } else if (targetJdn >= sibketStartJdn && targetJdn < gennaJdn) {
+        seasonId = 'advent';
+        if (targetJdn < birhanStartJdn) {
+            weekNumber = 1;
+            headerLabel = 'Advent · Preaching (Sibket)';
+            weekDetail = '1st Week of Advent — Preaching of the Prophets (Sibket / ስብከት)';
+        } else if (targetJdn < nolawiStartJdn) {
+            weekNumber = 2;
+            headerLabel = 'Advent · Light (Birhan)';
+            weekDetail = '2nd Week of Advent — Christ the True Light (Birhan / ብርሃን)';
+        } else {
+            weekNumber = 3;
+            headerLabel = 'Advent · Shepherd (Nolawi)';
+            weekDetail = '3rd Week of Advent — The Good Shepherd (Nolawi / ኖላዊ)';
+        }
+    } else if (zeweredeSunJdn !== null && targetJdn >= gennaJdn && targetJdn < zeweredeSunJdn) {
+        seasonId = 'nativity_epiphany';
+        const timketJdn = ethiopianToJdn(y, 5, 11);
+        if (ninevehJdn !== null && targetJdn >= ninevehJdn && targetJdn <= ninevehJdn + 2) {
+            const ninDay = targetJdn - ninevehJdn + 1;
+            weekNumber = 1;
+            headerLabel = 'Fast of Nineveh (Nenewe)';
+            weekDetail = `Day ${ninDay} of 3 — Fast of Nineveh (Tsome Nenewe / ጾመ ነነዌ)`;
+        } else if (targetJdn < timketJdn) {
+            weekNumber = _sundayAnchoredSeasonWeek(targetJdn, gennaJdn);
+            headerLabel = 'Season of Nativity (Genna)';
+            weekDetail = 'Season of the Nativity of Christ (Zemene Lidet / ዘመነ ልደት)';
+        } else {
+            weekNumber = _sundayAnchoredSeasonWeek(targetJdn, timketJdn);
+            headerLabel = `Epiphany (Astir'iyo) · ${_formatOrdinalEn(weekNumber)} Week`;
+            weekDetail = `${_formatOrdinalEn(weekNumber)} Week of Epiphany / Theophany (Zemene Astir'iyo)`;
+        }
+    } else if (zeweredeSunJdn !== null && tinsaeJdn !== null && targetJdn >= zeweredeSunJdn && targetJdn < tinsaeJdn) {
+        seasonId = 'great_lent';
+        const lentOff = targetJdn - abiyTsomJdn; // -1 (Zewerede Sun) .. 54 (Holy Saturday)
+        if (lentOff <= 5) {
+            weekNumber = 1;
+            headerLabel = 'Great Lent · He Who Descended (Zewerede)';
+            weekDetail = 'Week 1 of 8 — He Who Descended (Zewerede / ዘወረደ)';
+        } else if (lentOff <= 12) {
+            weekNumber = 2;
+            headerLabel = 'Great Lent · Holiness (Qidist)';
+            weekDetail = 'Week 2 of 8 — Holiness (Qidist / ቅድስት)';
+        } else if (lentOff <= 19) {
+            weekNumber = 3;
+            headerLabel = 'Great Lent · Temple (Mukurab)';
+            weekDetail = 'Week 3 of 8 — The Temple (Mukurab / ምኩራብ)';
+        } else if (lentOff <= 26) {
+            weekNumber = 4;
+            headerLabel = 'Great Lent · Paralytic (Metsagu)';
+            weekDetail = 'Week 4 of 8 — The Paralytic (Metsagu / መጻጉዕ)';
+        } else if (lentOff <= 33) {
+            weekNumber = 5;
+            headerLabel = 'Great Lent · Mt. of Olives (Debre Zeit)';
+            weekDetail = 'Week 5 of 8 — Mount of Olives / Mid-Lent (Debre Zeit / ደብረ ዘይት)';
+        } else if (lentOff <= 40) {
+            weekNumber = 6;
+            headerLabel = 'Great Lent · Good Servant (Gebre Her)';
+            weekDetail = 'Week 6 of 8 — The Good Servant (Gebre Her / ገብረ ኄር)';
+        } else if (lentOff <= 47) {
+            weekNumber = 7;
+            headerLabel = 'Great Lent · Nicodemus (Niqodimos)';
+            weekDetail = 'Week 7 of 8 — Nicodemus (Niqodimos / ኒቆዲሞስ)';
+        } else if (lentOff === 48) {
+            weekNumber = 8;
+            headerLabel = 'Great Lent · Palm Sunday (Hosanna)';
+            weekDetail = 'Week 8 of 8 — Palm Sunday (Hosanna / ሆሣዕና)';
+        } else {
+            weekNumber = 8;
+            headerLabel = 'Holy Week (Semone Himamat)';
+            weekDetail = 'Holy Week of the Saving Passion (Semone Himamat / ሰሞነ ሕማማት)';
+        }
+    } else if (tinsaeJdn !== null && paracleteJdn !== null && targetJdn >= tinsaeJdn && targetJdn <= paracleteJdn) {
+        seasonId = 'resurrection';
+        const paschaOff = targetJdn - tinsaeJdn; // 0 (Easter) .. 49 (Pentecost)
+        if (paschaOff === 49) {
+            weekNumber = 8;
+            headerLabel = 'Pentecost (Paraclete)';
+            weekDetail = 'Feast of Pentecost — Descent of the Holy Spirit (Paraclete / ጰራቅሊጦስ)';
+        } else if (paschaOff <= 6) {
+            weekNumber = 1;
+            headerLabel = 'Resurrection · Bright Week (Tinsae)';
+            weekDetail = '1st Week of the Resurrection — Bright Week (Tinsae / ትንሣኤ)';
+        } else if (paschaOff <= 13) {
+            weekNumber = 2;
+            headerLabel = 'Resurrection · 2nd Week (Thomas)';
+            weekDetail = '2nd Week of the Resurrection — Thomas Sunday (Dagim Tinsae / ዳግም ትንሣኤ)';
+        } else if (paschaOff >= 39 && paschaOff <= 41) {
+            weekNumber = 6;
+            headerLabel = 'Ascension (Erget) · 6th Week';
+            weekDetail = '6th Week of the Resurrection — Feast of the Ascension (Erget / ዕርገት)';
+        } else {
+            weekNumber = Math.floor(paschaOff / 7) + 1;
+            headerLabel = `Resurrection (Pascha) · ${_formatOrdinalEn(weekNumber)} Week`;
+            weekDetail = `${_formatOrdinalEn(weekNumber)} Week of the 50 Days of Resurrection (Zemene Tinsae)`;
+        }
+    } else if (hawariyatStartJdn !== null && targetJdn >= hawariyatStartJdn && targetJdn <= hamle4Jdn) {
+        seasonId = 'apostles';
+        weekNumber = _sundayAnchoredSeasonWeek(targetJdn, hawariyatStartJdn);
+        headerLabel = `Fast of the Apostles · ${_formatOrdinalEn(weekNumber)} Week`;
+        weekDetail = `${_formatOrdinalEn(weekNumber)} Week of the Fast of the Apostles (Tsome Hawariyat)`;
+        if (targetJdn >= kiremtStartJdn) {
+            secondaryNote = 'The Rainy Season (Zemene Kiremt) also begins on Sene 25 alongside the Fast of the Apostles.';
+        }
+    } else {
+        seasonId = 'kiremt';
+        if (m === 13) {
+            weekNumber = 1;
+            headerLabel = '13th Month (Pagumen)';
+            weekDetail = 'Pagumen (ጳጉሜን) — The 13th month of watchfulness and preparation for the New Year';
+        } else if (m === 12 && d >= 1 && d <= 15) {
+            weekNumber = _sundayAnchoredSeasonWeek(targetJdn, ethiopianToJdn(y, 12, 1));
+            headerLabel = `Assumption Fast (Filseta) · ${_formatOrdinalEn(weekNumber)} Week`;
+            weekDetail = `${_formatOrdinalEn(weekNumber)} Week of the Fast of the Assumption of St. Mary (Tsome Filseta)`;
+            if (d === 13) {
+                secondaryNote = 'Today is the Great Feast of the Transfiguration (Debre Tabor / Buhe).';
+            }
+        } else {
+            weekNumber = _sundayAnchoredSeasonWeek(targetJdn, kiremtStartJdn);
+            headerLabel = `Rainy Season (Kiremt) · ${_formatOrdinalEn(weekNumber)} Week`;
+            weekDetail = `${_formatOrdinalEn(weekNumber)} Week of the Rainy Season (Zemene Kiremt)`;
+            if (m === 12 && d >= 16 && d <= 22) {
+                secondaryNote = 'Feast week of the Assumption of Our Lady St. Mary (Filseta, Nehasse 16).';
+            }
+        }
+    }
+
+    const guide = findGuide(seasonId);
+    return {
+        seasonId,
+        headerLabel,
+        weekNumber,
+        weekDetail,
+        secondaryNote,
+        seasonNameEn: guide.nameEn,
+        seasonNameGeez: guide.nameGeez,
+        dateRange: guide.dateRange,
+        summary: guide.summary,
+        fastingStatus
+    };
+}
+
 if (typeof window !== 'undefined') {
     window.EOTC_BAHIRE_HASAB_CONFIG = EOTC_BAHIRE_HASAB_CONFIG;
     window.EOTC_FEASTS_REGISTRY = EOTC_FEASTS_REGISTRY;
@@ -967,6 +1288,7 @@ if (typeof window !== 'undefined') {
     window.EOTC_GITSAWE_2014_DAILY = EOTC_GITSAWE_2014_DAILY;
     window.EOTC_GITSAWE_2014_SUNDAYS = EOTC_GITSAWE_2014_SUNDAYS;
     window.EOTC_GITSAWE_2014_FASTS = EOTC_GITSAWE_2014_FASTS;
+    window.EOTC_LITURGICAL_SEASONS_GUIDE = EOTC_LITURGICAL_SEASONS_GUIDE;
     window.isEthiopianLeapYear = isEthiopianLeapYear;
     window.computeEotcBahireHasab = computeEotcBahireHasab;
     window.getEotc2014FeastsForDate = getEotc2014FeastsForDate;
@@ -975,6 +1297,7 @@ if (typeof window !== 'undefined') {
     window.getEotc2014SundayMatches = getEotc2014SundayMatches;
     window.getEotc2014DailyEntry = getEotc2014DailyEntry;
     window.getEotcKidaseProfilesForDate = getEotcKidaseProfilesForDate;
+    window.getEotcLiturgicalSeasonInfo = getEotcLiturgicalSeasonInfo;
 }
 
 if (typeof module !== 'undefined' && module.exports) {
@@ -985,6 +1308,7 @@ if (typeof module !== 'undefined' && module.exports) {
         EOTC_GITSAWE_2014_DAILY,
         EOTC_GITSAWE_2014_SUNDAYS,
         EOTC_GITSAWE_2014_FASTS,
+        EOTC_LITURGICAL_SEASONS_GUIDE,
         isEthiopianLeapYear,
         computeEotcBahireHasab,
         getEotc2014FeastsForDate,
@@ -992,6 +1316,7 @@ if (typeof module !== 'undefined' && module.exports) {
         getEotcFastingStatus,
         getEotc2014SundayMatches,
         getEotc2014DailyEntry,
-        getEotcKidaseProfilesForDate
+        getEotcKidaseProfilesForDate,
+        getEotcLiturgicalSeasonInfo
     };
 }

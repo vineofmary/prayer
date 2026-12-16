@@ -72,7 +72,7 @@ let header, leftSidebar, rightSidebar, mainContent, sidebarToggle, prayersPanelT
     globalEnglishTranslationSelect, globalAmharicTranslationSelect, globalGeezTranslationSelect,
     bibleTranslationsInfoBtn, bibleTranslationsInfoModal, closeBibleTranslationsInfoModal,
     expandCollapseAllButton, expandCollapseAllLabel, prayerFloatingControls, bottomNavBar,
-    headerSubtitleAttribution, liturgicalCalendarBar, headerFeastMobileLine, calendarInfoModal, closeCalendarInfoModal,
+    headerSubtitleAttribution, liturgicalCalendarBar, headerSeasonMobileLine, headerFeastMobileLine, calendarInfoModal, closeCalendarInfoModal,
     calendarInfoTitle, calendarInfoBody, showHaregOrnamentToggle, showTrinitarianInvocationToggle, showPrepPsalmsToggle,
     searchScopeSelect, searchResultsDrawer, miracleVoiceDetectBtn, miracleVoiceStatus, miracleVoiceSuggestions,
     feedbackButton, helpModal, feedbackModal, ephremStoryModal, ephremStoryInfoBtn, closeEphremModal,
@@ -187,6 +187,7 @@ function bindDOMElements() {
     bottomNavBar = document.getElementById('bottom-nav-bar');
     headerSubtitleAttribution = document.getElementById('header-subtitle-attribution');
     liturgicalCalendarBar = document.getElementById('liturgical-calendar-bar');
+    headerSeasonMobileLine = document.getElementById('header-season-mobile-line');
     headerFeastMobileLine = document.getElementById('header-feast-mobile-line');
     calendarInfoModal = document.getElementById('calendar-info-modal');
     closeCalendarInfoModal = document.getElementById('close-calendar-info-modal');
@@ -8422,12 +8423,26 @@ function getLiturgicalHourInfo(dateObj = getEffectiveDate()) {
     };
 }
 
+function getActiveLiturgicalSeasonInfo(ethDateObj = null) {
+    const eth = ethDateObj || computeEthiopianDate(getEffectiveDate());
+    const resolver = (typeof window !== 'undefined' && typeof window.getEotcLiturgicalSeasonInfo === 'function')
+        ? window.getEotcLiturgicalSeasonInfo
+        : (typeof getEotcLiturgicalSeasonInfo === 'function' ? getEotcLiturgicalSeasonInfo : null);
+    if (!resolver || !eth) return null;
+    try {
+        return resolver(eth.ethYear, eth.ethMonth, eth.ethDay);
+    } catch (e) {
+        return null;
+    }
+}
+
 function renderLiturgicalCalendarBar() {
     if (!liturgicalCalendarBar) return;
     const now = getEffectiveDate();
     const eth = computeEthiopianDate(now);
     const hrInfo = getLiturgicalHourInfo(now);
     const isOverridden = Boolean(customDateTimeOverride);
+    const seasonInfo = getActiveLiturgicalSeasonInfo(eth);
 
     const westernDays = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
     const westernMonths = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -8441,13 +8456,18 @@ function renderLiturgicalCalendarBar() {
         : 'Override date & time for liturgical prayers and lectionary';
     const feastInfo = getActiveEotcFeastLookup(eth.ethMonth, eth.ethDay);
     const feastDisplayStr = feastInfo ? `${feastInfo.english} | ${feastInfo.geez}` : '';
+    const desktopSeasonHtml = (seasonInfo && seasonInfo.headerLabel)
+        ? `
+        <button type="button" class="calendar-chip-link cal-season-desktop" data-cal-action="season" title="Click to learn about the Ethiopian Orthodox liturgical seasons">${seasonInfo.headerLabel}</button>
+        <span class="cal-dot cal-season-desktop-sep">•</span>`
+        : '';
     const desktopFeastHtml = feastDisplayStr
         ? `
         <span class="cal-dot cal-feast-desktop-sep">•</span>
         <span class="cal-feast-desktop" title="${feastDisplayStr}">${feastDisplayStr}</span>`
         : '';
 
-    liturgicalCalendarBar.innerHTML = `
+    liturgicalCalendarBar.innerHTML = `${desktopSeasonHtml}
         <button type="button" class="calendar-chip-link" data-cal-action="hour" title="Click to view the mystery of this Liturgical Hour and pray its Psalms">${hrInfo.hourLabel}</button>
         <span class="cal-dot">•</span>
         <button type="button" class="calendar-chip-link" data-cal-action="month" title="Click to learn about the Ethiopian Calendar months">${eth.monthName}</button>
@@ -8457,6 +8477,33 @@ function renderLiturgicalCalendarBar() {
         <span class="cal-dot cal-western-date-sep">•</span>
         <span class="cal-western-date">${wDayName}, ${wMonthName} ${wDayNum}, ${wYear}</span>${desktopFeastHtml}
     `;
+
+    let mobileSeasonEl = document.getElementById('header-season-mobile-line') || headerSeasonMobileLine;
+    if (!mobileSeasonEl && liturgicalCalendarBar.parentElement) {
+        mobileSeasonEl = document.createElement('div');
+        mobileSeasonEl.id = 'header-season-mobile-line';
+        mobileSeasonEl.className = 'header-season-mobile-line';
+        mobileSeasonEl.setAttribute('aria-label', 'Liturgical Season');
+        liturgicalCalendarBar.insertAdjacentElement('beforebegin', mobileSeasonEl);
+        headerSeasonMobileLine = mobileSeasonEl;
+    }
+    if (mobileSeasonEl) {
+        if (seasonInfo && seasonInfo.headerLabel) {
+            mobileSeasonEl.innerHTML = `<button type="button" class="calendar-chip-link cal-season-mobile-btn" data-cal-action="season" title="Click to learn about the Ethiopian Orthodox liturgical seasons">${seasonInfo.headerLabel}</button>`;
+            mobileSeasonEl.hidden = false;
+            const mobileSeasonBtn = mobileSeasonEl.querySelector('.cal-season-mobile-btn');
+            if (mobileSeasonBtn) {
+                mobileSeasonBtn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    openCalendarInfoModal('season');
+                });
+            }
+        } else {
+            mobileSeasonEl.innerHTML = '';
+            mobileSeasonEl.hidden = true;
+        }
+    }
 
     let mobileFeastEl = document.getElementById('header-feast-mobile-line') || headerFeastMobileLine;
     if (!mobileFeastEl && liturgicalCalendarBar.parentElement) {
@@ -8630,6 +8677,7 @@ function openCalendarInfoModal(actionType, modalOptions = {}) {
             if (scansDrawer && !scansDrawer.hidden) {
                 renderScanPage(resolveScanPageForMonth(candEth.ethMonth));
             }
+            const candSeason = getActiveLiturgicalSeasonInfo(candEth);
             const wazemaBadge = candEth.isWazemaEvening
                 ? `<span class="cal-dt-wazema-pill">ዋዜማ • After 6:00 PM → Next Liturgical Day</span>`
                 : '';
@@ -8638,6 +8686,7 @@ function openCalendarInfoModal(actionType, modalOptions = {}) {
                     <strong>${candDay} (${candEth.dayOfWeekGeez}) — ${candEth.monthName} ${candEth.ethDay}, ${candEth.ethYear} ዓ.ም.</strong>
                     <span style="font-size: 0.8rem; opacity: 0.85;">${candHr.hourLabel}</span>
                 </div>
+                ${candSeason && candSeason.headerLabel ? `<div style="margin-top: 0.2rem; font-size: 0.82rem; color: var(--accent-color); font-weight: 600;">${candSeason.headerLabel}</div>` : ''}
                 ${wazemaBadge ? `<div style="margin-top: 0.28rem;">${wazemaBadge}</div>` : ''}
             `;
         };
@@ -8868,6 +8917,72 @@ function openCalendarInfoModal(actionType, modalOptions = {}) {
         }
 
         renderScanPage(initialScanPage);
+        openModal(calendarInfoModal);
+        return;
+    }
+
+    if (actionType === 'season') {
+        const seasonInfo = getActiveLiturgicalSeasonInfo(eth);
+        const guideList = (typeof window !== 'undefined' && Array.isArray(window.EOTC_LITURGICAL_SEASONS_GUIDE))
+            ? window.EOTC_LITURGICAL_SEASONS_GUIDE
+            : (typeof EOTC_LITURGICAL_SEASONS_GUIDE !== 'undefined' && Array.isArray(EOTC_LITURGICAL_SEASONS_GUIDE) ? EOTC_LITURGICAL_SEASONS_GUIDE : []);
+
+        calendarInfoTitle.innerHTML = `Liturgical Seasons of the Year | ዘመናተ ዓመት`;
+
+        let activeFastBadgeHtml = '';
+        if (seasonInfo && seasonInfo.fastingStatus) {
+            const fs = seasonInfo.fastingStatus;
+            if (fs.isFastFreeSeason && fs.fastFreeReason) {
+                activeFastBadgeHtml = `<div class="cal-season-status-pill cal-season-status-pill--feast">Fast-Free Season · ${fs.fastFreeReason}</div>`;
+            } else if (fs.primaryFast && fs.primaryFast.nameEn) {
+                const dayProg = (fs.primaryFast.dayNumber && fs.primaryFast.totalDays)
+                    ? ` · Day ${fs.primaryFast.dayNumber} of ${fs.primaryFast.totalDays}`
+                    : '';
+                activeFastBadgeHtml = `<div class="cal-season-status-pill cal-season-status-pill--fast">Fasting: ${fs.primaryFast.nameEn}${dayProg}</div>`;
+            }
+        }
+
+        const currentHighlightHtml = seasonInfo ? `
+            <div class="cal-hour-card active-hour-card cal-season-current-card">
+                <div class="cal-season-current-eyebrow">Current Liturgical Week · ${eth.monthName} ${eth.ethDay}, ${eth.ethYear} ዓ.ም.</div>
+                <div class="cal-season-current-heading">
+                    <strong>${seasonInfo.headerLabel}</strong>
+                </div>
+                <div class="cal-season-current-sub">
+                    ${seasonInfo.seasonNameEn} <span class="ethiopic-label">(${seasonInfo.seasonNameGeez})</span> · ${seasonInfo.dateRange}
+                </div>
+                ${seasonInfo.weekDetail ? `<div class="cal-season-current-detail">${seasonInfo.weekDetail}</div>` : ''}
+                ${seasonInfo.secondaryNote ? `<div class="cal-season-current-note">${seasonInfo.secondaryNote}</div>` : ''}
+                ${activeFastBadgeHtml}
+            </div>
+        ` : '';
+
+        const seasonsListHtml = guideList.map((sec, idx) => {
+            const isCurrent = Boolean(seasonInfo && seasonInfo.seasonId === sec.id);
+            const subWeeksHtml = Array.isArray(sec.subWeeks) && sec.subWeeks.length > 0
+                ? `<ul class="cal-season-subweeks">${sec.subWeeks.map(w => `<li>${w}</li>`).join('')}</ul>`
+                : '';
+            return `
+                <div class="cal-hour-card ${isCurrent ? 'active-hour-card' : ''}">
+                    <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; flex-wrap: wrap;">
+                        <strong>${idx + 1}. ${sec.nameEn}</strong>
+                        <span class="ethiopic-label" style="font-size: 0.82rem; opacity: 0.82;">${sec.nameGeez}</span>
+                    </div>
+                    <div style="font-size: 0.78rem; color: var(--accent-color); font-weight: 600; margin-top: 0.15rem;">${sec.dateRange}</div>
+                    <p style="margin: 0.35rem 0 0 0; font-size: 0.88rem; line-height: 1.48;">${sec.summary}</p>
+                    ${subWeeksHtml}
+                </div>
+            `;
+        }).join('');
+
+        calendarInfoBody.innerHTML = `
+            ${currentHighlightHtml}
+            <p style="font-size: 0.9rem; line-height: 1.52; margin: 0.75rem 0;">
+                Rooted in St. Yared’s <em>Diggua</em> and <em>Tsome Diggua</em> and the Patriarchate <em>Gitsawe</em> lectionary, the Ethiopian Orthodox liturgical year moves through fixed and movable seasons (calculated by <em>Bahire Hasab</em>). Each liturgical week runs from <strong>Sunday (<em>Ehud</em>) through Saturday</strong>, centering worship, fasting, and Scripture readings on the mysteries of Christ and His saints.
+            </p>
+            <div class="cal-hours-list">${seasonsListHtml}</div>
+        `;
+
         openModal(calendarInfoModal);
         return;
     }
@@ -21078,6 +21193,7 @@ const appCoreExports = {
     filterTypicalPsalms,
     openTypicalPsalmsModal,
     renderTypicalPsalmsModal,
+    getActiveLiturgicalSeasonInfo,
     renderLiturgicalCalendarBar,
     openCalendarInfoModal,
     openHierarchyPortraitLightbox,
