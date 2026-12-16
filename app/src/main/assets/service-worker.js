@@ -1,9 +1,9 @@
-const CACHE_NAME = 'divine-liturgy-cache-v102';
+const CACHE_NAME = 'divine-liturgy-cache-v103';
 const urlsToCache = [
   './',
   './index.html',
   './manifest.json',
-  './css/style.css?v=76',
+  './css/style.css?v=77',
   './js/icons.js?v=10',
   './js/prayers.js?v=11',
   './js/songs.js?v=10',

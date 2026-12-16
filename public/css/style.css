@@ -12323,9 +12323,10 @@ body[class*="-dark"] .home-hub-floating-tooltip[data-placement="bottom"]::after 
 }
 
 .home-hub-tile-title {
-    font-size: 0.94rem;
+    font-size: 1.15rem;
     font-weight: 700;
-    line-height: 1.24;
+    line-height: 1.22;
+    letter-spacing: 0.005em;
     color: var(--text-color);
 }
 
@@ -12870,7 +12871,8 @@ body[class*="-dark"] .home-hub-floating-tooltip[data-placement="bottom"]::after 
     }
 
     .home-hub-tile-title {
-        font-size: 0.84rem;
+        font-size: 1.02rem;
+        line-height: 1.18;
     }
 
     .home-hub-tile-subtitle {
@@ -13723,9 +13725,9 @@ body.dark-theme .fidel-word-letter-tile {
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-    padding: 0.07rem 0.36rem;
+    padding: 0.09rem 0.4rem;
     border-radius: 999px;
-    font-size: 0.59rem;
+    font-size: 0.64rem;
     font-weight: 800;
     letter-spacing: 0.03em;
     line-height: 1.2;
@@ -14208,16 +14210,21 @@ body.dark-theme .fidel-word-letter-tile {
     }
 
     .home-hub-tile-title-row {
-        gap: 0.2rem;
+        gap: 0.22rem;
     }
 
     .home-hub-tile-title-row .home-hub-tile-title {
-        font-size: 0.8rem;
+        font-size: 1.02rem;
+        line-height: 1.18;
+    }
+
+    .home-hub-tile-title-row:has(.home-hub-tile-badges) .home-hub-tile-title {
+        font-size: 0.92rem;
     }
 
     .home-hub-tile-stamp {
-        font-size: 0.52rem;
-        padding: 0.05rem 0.26rem;
+        font-size: 0.54rem;
+        padding: 0.06rem 0.28rem;
         letter-spacing: 0.015em;
     }
 

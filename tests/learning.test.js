@@ -789,6 +789,8 @@ describe('Learning & Games Module, Interlinear Ge\'ez, and Header/Sidebar Reorga
       expect(cssContent).toContain('z-index: 99999;');
       expect(cssContent).toMatch(/\.home-hub-tile-title-row\s*\{[^}]*flex-wrap:\s*nowrap;/);
       expect(cssContent).toMatch(/\.home-hub-subsection-header\s*\{[^}]*justify-content:\s*center;/);
+      expect(cssContent).toMatch(/\.home-hub-tile-title\s*\{[^}]*font-size:\s*1\.15rem;/);
+      expect(cssContent).toMatch(/\.home-hub-tile-title-row \.home-hub-tile-title\s*\{[^}]*font-size:\s*1\.02rem;/);
       expect(cssContent).toMatch(/body\.presentation-mode-slides \.prayer-actions\s*\{[^}]*gap:\s*0\.55rem;/);
       expect(cssContent).toMatch(/\.liturgical-calendar-bar\s*\{[^}]*font-size:\s*0\.75rem;/);
 
