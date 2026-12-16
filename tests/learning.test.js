@@ -582,8 +582,10 @@ describe('Learning & Games Module, Interlinear Ge\'ez, and Header/Sidebar Reorga
       expect(readingsSection).not.toBeNull();
       expect(learnSection).not.toBeNull();
 
-      // Read section displays Read | ምንባባት
-      expect(readingsSection.querySelector('.home-hub-section-title').textContent.trim()).toBe('Read');
+      // Prayers section displays Prayers | ጸሎታት and Readings section displays Readings | ምንባባት
+      expect(praySection.querySelector('.home-hub-section-title').textContent.trim()).toBe('Prayers');
+      expect(praySection.querySelector('.home-hub-section-ethiopic').textContent.trim()).toBe('ጸሎታት');
+      expect(readingsSection.querySelector('.home-hub-section-title').textContent.trim()).toBe('Readings');
       expect(readingsSection.querySelector('.home-hub-section-ethiopic').textContent.trim()).toBe('ምንባባት');
 
       // Pray section uses a 2-row horizontal shelf ranked top-left -> top-right -> bottom-left -> bottom-right -> top-row overflow
@@ -614,7 +616,7 @@ describe('Learning & Games Module, Interlinear Ge\'ez, and Header/Sidebar Reorga
       // All Home Hub tiles render cleanly without subtitles (details appear after clicking)
       expect(learningView.querySelectorAll('.home-hub-tile-subtitle')).toHaveLength(0);
 
-      // Read section uses a 1-row horizontal shelf; Miracles renamed from Miracles of Mary with BETA stamp
+      // Readings section uses a 1-row horizontal shelf; Miracles renamed from Miracles of Mary with BETA stamp
       expect(readingsSection.querySelector('.home-hub-shelf-scroller--one-row')).not.toBeNull();
       const readingsTiles = Array.from(readingsSection.querySelectorAll('[data-hub-tile]'));
       expect(readingsTiles.map(el => el.getAttribute('data-hub-tile'))).toEqual([
@@ -652,7 +654,7 @@ describe('Learning & Games Module, Interlinear Ge\'ez, and Header/Sidebar Reorga
         expect(subEl.querySelector('.home-hub-shelf-scroller--one-row')).not.toBeNull();
       });
 
-      // Verify exact tiles per school subsection (including new Qine tile in Poetry)
+      // Verify exact tiles per school subsection (including Qine tile in Poetry)
       const tileIdsInSub = (idx) => Array.from(schoolSubsections[idx].querySelectorAll('[data-hub-tile]')).map(el => el.getAttribute('data-hub-tile'));
       expect(tileIdsInSub(0)).toEqual(['jeopardy', 'prophecy']);
       expect(tileIdsInSub(1)).toEqual(['grammar', 'qine']);
@@ -670,32 +672,36 @@ describe('Learning & Games Module, Interlinear Ge\'ez, and Header/Sidebar Reorga
         .map(btn => btn.getAttribute('data-hub-tile'));
       expect(betaStampedTiles).toEqual(['miracles_of_mary', 'notations', 'alphabet']);
 
-      // Cute "Game" stamp placed ONLY on the 4 plushy-church game tiles
+      // Cute "Game" stamp placed ONLY on the 4 game tiles
       const gameStampedTiles = Array.from(learningView.querySelectorAll('[data-hub-tile]'))
         .filter(btn => btn.querySelector('.home-hub-tile-stamp--game'))
         .map(btn => btn.getAttribute('data-hub-tile'));
       expect(gameStampedTiles).toEqual(['jeopardy', 'prophecy', 'matchy', 'trivia']);
 
-      // All three sections (Pray, Read, Learn) expose circular (i) info buttons that open their respective guides
+      // All three sections (Prayers, Readings, Learn) expose circular (?) help buttons that open their respective guides
       const prayInfoBtn = praySection.querySelector('#pray-section-info-btn');
       const readInfoBtn = readingsSection.querySelector('#read-section-info-btn');
       const learnInfoBtn = learnSection.querySelector('#learn-schools-info-btn');
       expect(prayInfoBtn).not.toBeNull();
       expect(readInfoBtn).not.toBeNull();
       expect(learnInfoBtn).not.toBeNull();
+      expect(prayInfoBtn.textContent.trim()).toBe('?');
+      expect(readInfoBtn.textContent.trim()).toBe('?');
+      expect(learnInfoBtn.textContent.trim()).toBe('?');
 
       prayInfoBtn.click();
       let briefModal = document.getElementById('home-section-info-modal');
       expect(briefModal).not.toBeNull();
       expect(briefModal.style.display).toBe('flex');
-      expect(briefModal.textContent).toContain('Pray');
+      expect(briefModal.textContent).toContain('Prayers');
+      expect(briefModal.textContent).toContain('ጸሎታት');
       expect(briefModal.textContent).toContain('Servants');
       briefModal.querySelector('#done-home-section-info-modal').click();
       expect(briefModal.style.display).toBe('none');
 
       readInfoBtn.click();
       expect(briefModal.style.display).toBe('flex');
-      expect(briefModal.textContent).toContain('Read');
+      expect(briefModal.textContent).toContain('Readings');
       expect(briefModal.textContent).toContain('ምንባባት');
       briefModal.querySelector('#done-home-section-info-modal').click();
       expect(briefModal.style.display).toBe('none');
@@ -729,26 +735,32 @@ describe('Learning & Games Module, Interlinear Ge\'ez, and Header/Sidebar Reorga
         }
       }
 
-      // Verify framed manuscript icons keep uniform #b22713 border and transparent background (no red-dot collapse while loading)
+      // Verify all 20 painted manuscript icons keep uniform #b22713 border and transparent background (no red-dot collapse while loading)
       const expectedFramedIcons = [
-        ['yaredawi_psalter', 'img/tiles/king-david.jpg'],
+        ['yaredawi_psalter', 'img/tiles/king-david.jpg?v=2'],
         ['current_liturgy', 'img/tiles/mystery-of-communion.jpg'],
         ['prayer_night', 'img/tiles/st-michael.jpg'],
-        ['servants', 'img/tiles/servants.jpg?v=2'],
+        ['servants', 'img/tiles/servants.jpg?v=3'],
         ['customize', 'img/tiles/good-shepherd.jpg'],
         ['liturgy_readings', 'img/tiles/jesus-the-teacher.jpg'],
         ['vespers_readings', 'img/tiles/vespers-readings.jpg?v=3'],
         ['daily_scriptures', 'img/tiles/daily-bible.jpg'],
         ['night_hours', 'img/tiles/night-hours.jpg?v=2'],
         ['miracles_of_mary', 'img/tiles/miracles.jpg'],
+        ['jeopardy', 'img/tiles/jeopardy.jpg'],
+        ['prophecy', 'img/tiles/prophecy.jpg'],
+        ['grammar', 'img/tiles/grammar.jpg'],
         ['qine', 'img/tiles/qine.jpg'],
-        ['map', 'img/tiles/map.jpg'],
+        ['notations', 'img/tiles/notations.jpg'],
         ['basics', 'img/tiles/basics.jpg'],
-        ['etiquette', 'img/tiles/etiquette.jpg']
+        ['map', 'img/tiles/map.jpg?v=2'],
+        ['etiquette', 'img/tiles/etiquette.jpg?v=2'],
+        ['matchy', 'img/tiles/matchy.jpg'],
+        ['alphabet', 'img/tiles/alphabet.jpg']
       ];
       expect(learningView.querySelector('[data-hub-tile="daily_prayer"] img').getAttribute('src')).toBe('img/tiles/silus-kidus.webp');
       expect(learningView.querySelector('[data-hub-tile="praise_of_mary"] img').getAttribute('src')).toBe('img/tiles/theotokia.webp');
-      expect(learningView.querySelector('[data-hub-tile="alphabet"] img').getAttribute('src')).toBe('img/tiles/fidel-alphabet.svg');
+      expect(learningView.querySelector('[data-hub-tile="trivia"] img').getAttribute('src')).toBe('img/tiles/oakland-church.webp');
       for (const [tileId, expectedSrc] of expectedFramedIcons) {
         const imgEl = learningView.querySelector(`[data-hub-tile="${tileId}"] img`);
         expect(imgEl.getAttribute('src')).toBe(expectedSrc);
@@ -766,7 +778,7 @@ describe('Learning & Games Module, Interlinear Ge\'ez, and Header/Sidebar Reorga
       qineBtn.dispatchEvent(new Event('mouseleave'));
       expect(floatingTip.classList.contains('is-visible')).toBe(false);
 
-      // Verify borderless icon-first tile CSS styling, centered Learn subsection titles, inline nowrap badge row, portal tooltip CSS, and uniform #b22713 border with transparent bg
+      // Verify borderless icon-first tile CSS styling, centered Learn subsection titles, inline nowrap badge row, portal tooltip CSS, enlarged Slides footer actions, and larger mobile calendar font
       const cssContent = fs.readFileSync(path.resolve(process.cwd(), 'public/css/style.css'), 'utf8');
       expect(cssContent).toContain('.home-hub-tile {\n');
       expect(cssContent).toContain('border: none;\n    background: transparent;');
@@ -777,6 +789,8 @@ describe('Learning & Games Module, Interlinear Ge\'ez, and Header/Sidebar Reorga
       expect(cssContent).toContain('z-index: 99999;');
       expect(cssContent).toMatch(/\.home-hub-tile-title-row\s*\{[^}]*flex-wrap:\s*nowrap;/);
       expect(cssContent).toMatch(/\.home-hub-subsection-header\s*\{[^}]*justify-content:\s*center;/);
+      expect(cssContent).toMatch(/body\.presentation-mode-slides \.prayer-actions\s*\{[^}]*gap:\s*0\.55rem;/);
+      expect(cssContent).toMatch(/\.liturgical-calendar-bar\s*\{[^}]*font-size:\s*0\.75rem;/);
 
       // /home URL routing detection & URL state lt='home'
       expect(learning.isHomeUrlRoute({ pathname: '/home', hash: '', search: '' })).toBe(true);

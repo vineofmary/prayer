@@ -95,7 +95,7 @@
             id: 'learn',
             label: 'Home & Learning',
             duration: '20s',
-            summary: 'Quick prayers, Read & 5 Church Schools',
+            summary: 'Quick prayers, Readings & 5 Church Schools',
             requiredTab: 'learn',
             steps: [
                 {
@@ -106,7 +106,7 @@
                 },
                 {
                     selector: '#home-hub-readings-section',
-                    title: 'Read Scriptures & Miracles',
+                    title: 'Readings & Miracles',
                     body: 'Open Liturgy, Vespers, Daily Bible, Night Hours, or Miracles readings.',
                     sidebar: 'close'
                 },

@@ -48,12 +48,12 @@
                     defaultSubtitle: '5 Church Schools',
                     stamp: 'Game',
                     tooltip: 'Classroom Jeopardy spanning all five traditional Ethiopian Orthodox Church schools.',
-                    iconSrc: 'img/tiles/oakland-church.webp',
-                    iconW: 306,
-                    iconH: 178,
-                    iconAlt: 'Classroom Jeopardy emblem',
+                    iconSrc: 'img/tiles/jeopardy.jpg',
+                    iconW: 302,
+                    iconH: 320,
+                    iconAlt: 'Illuminated manuscript of Christ teaching His disciples on the Mount of Olives',
                     iconFit: 'contain',
-                    iconStyle: 'clean'
+                    iconStyle: 'icon-framed'
                 },
                 {
                     id: 'prophecy',
@@ -64,12 +64,12 @@
                     defaultSubtitle: 'Messianic Prophecies',
                     stamp: 'Game',
                     tooltip: 'Guess which prophet foretold each Messianic prophecy with Church Fathers\' commentary.',
-                    iconSrc: 'img/tiles/oakland-church.webp',
-                    iconW: 306,
-                    iconH: 178,
-                    iconAlt: 'Messianic Prophecies game emblem',
+                    iconSrc: 'img/tiles/prophecy.jpg',
+                    iconW: 280,
+                    iconH: 320,
+                    iconAlt: 'Illuminated manuscript of the Prophet Isaiah holding the scroll of Isaiah 7:14',
                     iconFit: 'contain',
-                    iconStyle: 'clean'
+                    iconStyle: 'icon-framed'
                 }
             ]
         },
@@ -85,12 +85,12 @@
                     defaultTitle: 'Grammar',
                     defaultSubtitle: "Ge'ez Interlinear",
                     tooltip: 'Word-by-word Ge\'ez interlinear breakdown with roots, prefixes, and liturgy concordance.',
-                    iconSrc: 'img/tiles/mary-blesses-ephraim.webp',
-                    iconW: 303,
-                    iconH: 320,
-                    iconAlt: 'St. Ephrem blessed by Our Lady Mary',
+                    iconSrc: 'img/tiles/grammar.jpg',
+                    iconW: 320,
+                    iconH: 225,
+                    iconAlt: 'Illuminated manuscript of St. Yared meditating beneath the tree while learning perseverance',
                     iconFit: 'contain',
-                    iconStyle: 'clean'
+                    iconStyle: 'icon-framed'
                 },
                 {
                     id: 'qine',
@@ -122,12 +122,12 @@
                     defaultSubtitle: 'St. Yared Zaima',
                     betaBadge: true,
                     tooltip: 'Reference guide to St. Yared’s Zaima musical notation marks.',
-                    iconSrc: 'img/tiles/hareg-notations.webp',
-                    iconW: 320,
-                    iconH: 245,
-                    iconAlt: '15th-century Gunda Gunde Hareg manuscript frame',
+                    iconSrc: 'img/tiles/notations.jpg',
+                    iconW: 308,
+                    iconH: 320,
+                    iconAlt: 'Illuminated manuscript of St. Yared chanting with sistrum and meqwamiya before King Gebre Mesqel',
                     iconFit: 'contain',
-                    iconStyle: 'clean'
+                    iconStyle: 'icon-framed'
                 }
             ]
         },
@@ -159,10 +159,10 @@
                     defaultTitle: 'Map',
                     defaultSubtitle: '11-Station Liturgy',
                     tooltip: 'Visual 11-station walkthrough of the Ethiopian Orthodox Divine Liturgy.',
-                    iconSrc: 'img/tiles/map.jpg',
+                    iconSrc: 'img/tiles/map.jpg?v=2',
                     iconW: 320,
-                    iconH: 276,
-                    iconAlt: 'Illuminated manuscript of Our Lord teaching His disciples',
+                    iconH: 279,
+                    iconAlt: 'Illuminated manuscript of the faithful journeying to the Church of Our Lady Mary',
                     iconFit: 'contain',
                     iconStyle: 'icon-framed'
                 },
@@ -174,10 +174,10 @@
                     defaultTitle: 'Etiquette',
                     defaultSubtitle: 'Sanctuary & Posture',
                     tooltip: 'Sanctuary posture, liturgical customs, and Holy Communion preparation guide.',
-                    iconSrc: 'img/tiles/etiquette.jpg',
-                    iconW: 201,
-                    iconH: 320,
-                    iconAlt: 'Ethiopian Orthodox manuscript icon',
+                    iconSrc: 'img/tiles/etiquette.jpg?v=2',
+                    iconW: 320,
+                    iconH: 312,
+                    iconAlt: 'Illuminated manuscript of a crowned church elder instructing a disciple from Scripture',
                     iconFit: 'contain',
                     iconStyle: 'icon-framed'
                 },
@@ -190,12 +190,12 @@
                     defaultSubtitle: 'Liturgical Matcher',
                     stamp: 'Game',
                     tooltip: 'Match Ge\'ez liturgical phrases and responses with their English meanings.',
-                    iconSrc: 'img/tiles/oakland-church.webp',
-                    iconW: 306,
-                    iconH: 178,
-                    iconAlt: 'Matchy liturgical vocabulary game emblem',
+                    iconSrc: 'img/tiles/matchy.jpg',
+                    iconW: 320,
+                    iconH: 186,
+                    iconAlt: 'Illuminated manuscript of Our Lady Mary teaching the faithful',
                     iconFit: 'contain',
-                    iconStyle: 'clean'
+                    iconStyle: 'icon-framed'
                 }
             ]
         },
@@ -212,12 +212,12 @@
                     defaultSubtitle: 'Fidel & First Prayers',
                     betaBadge: true,
                     tooltip: 'Classroom Ge\'ez Fidel poster, Abugida, Ethiopic numbers, and first prayers for kids.',
-                    iconSrc: 'img/tiles/fidel-alphabet.svg',
-                    iconW: 320,
+                    iconSrc: 'img/tiles/alphabet.jpg',
+                    iconW: 247,
                     iconH: 320,
-                    iconAlt: 'Illuminated Ge\'ez Fidel alphabet tablet (ሀ ሁ ሂ ሃ ሄ ህ ሆ)',
+                    iconAlt: 'Illuminated manuscript of St. John the Dwarf reading Scripture beneath a tree',
                     iconFit: 'contain',
-                    iconStyle: 'clean'
+                    iconStyle: 'icon-framed'
                 },
                 {
                     id: 'trivia',
@@ -242,8 +242,8 @@
     const HOME_HUB_SECTIONS = [
         {
             id: 'pray',
-            title: 'Pray',
-            ethiopic: 'ጸሎት',
+            title: 'Prayers',
+            ethiopic: 'ጸሎታት',
             layout: 'shelf-two-row',
             hasInfoModal: true,
             infoModalType: 'pray',
@@ -302,10 +302,10 @@
                     defaultSubtitle: 'Yaredawi Psalter',
                     rowSlot: 2,
                     tooltip: 'Pick traditional Psalm combinations or build your own Psalms of David set.',
-                    iconSrc: 'img/tiles/king-david.jpg',
-                    iconW: 255,
+                    iconSrc: 'img/tiles/king-david.jpg?v=2',
+                    iconW: 267,
                     iconH: 320,
-                    iconAlt: 'Icon of King David playing the begena harp',
+                    iconAlt: 'Illuminated manuscript of King David playing the begena harp',
                     iconFit: 'contain',
                     iconStyle: 'icon-framed'
                 },
@@ -332,10 +332,10 @@
                     defaultSubtitle: 'Prayers for Servants',
                     rowSlot: 2,
                     tooltip: 'Prayers for Sunday School and church servants before teaching or ministry.',
-                    iconSrc: 'img/tiles/servants.jpg?v=2',
+                    iconSrc: 'img/tiles/servants.jpg?v=3',
                     iconW: 320,
-                    iconH: 239,
-                    iconAlt: 'Icon of Christ the Good Samaritan tending the wounded traveler',
+                    iconH: 294,
+                    iconAlt: 'Illuminated manuscript of Jesus Christ washing the feet of His disciples',
                     iconFit: 'contain',
                     iconStyle: 'icon-framed'
                 },
@@ -358,7 +358,7 @@
         },
         {
             id: 'readings',
-            title: 'Read',
+            title: 'Readings',
             ethiopic: 'ምንባባት',
             layout: 'shelf-one-row',
             hasInfoModal: true,
@@ -1742,8 +1742,8 @@
 
     const BRIEF_SECTION_INFO = {
         pray: {
-            title: 'Pray',
-            ethiopic: 'ጸሎት',
+            title: 'Prayers',
+            ethiopic: 'ጸሎታት',
             intro: 'One-tap prayer presets that open directly into your parallel prayer book — ready for personal devotion, parish worship, or group prayer nights.',
             bullets: [
                 { label: 'Daily, Theotokia & Psalms', text: 'Core daily prayers (Zezewetir), the day\'s Praise of Mary (Widasé Maryam), and traditional Psalm combinations.' },
@@ -1752,7 +1752,7 @@
             ]
         },
         read: {
-            title: 'Read',
+            title: 'Readings',
             ethiopic: 'ምንባባት',
             intro: 'Jump straight to Scripture passages and Miracles without loading the full prayer order.',
             bullets: [
@@ -2051,11 +2051,11 @@
             let infoBtnHtml = '';
             if (section.hasInfoModal) {
                 if (section.infoModalType === 'learn') {
-                    infoBtnHtml = `<button type="button" id="learn-schools-info-btn" class="home-hub-section-info-btn" data-section-info="learn" title="About the Five Traditional EOTC Church Schools" aria-label="About the Five Traditional EOTC Church Schools">i</button>`;
+                    infoBtnHtml = `<button type="button" id="learn-schools-info-btn" class="home-hub-section-info-btn" data-section-info="learn" title="About the Five Traditional EOTC Church Schools" aria-label="About the Five Traditional EOTC Church Schools">?</button>`;
                 } else if (section.infoModalType === 'pray') {
-                    infoBtnHtml = `<button type="button" id="pray-section-info-btn" class="home-hub-section-info-btn" data-section-info="pray" title="About Pray presets" aria-label="About Pray presets">i</button>`;
+                    infoBtnHtml = `<button type="button" id="pray-section-info-btn" class="home-hub-section-info-btn" data-section-info="pray" title="About Prayers presets" aria-label="About Prayers presets">?</button>`;
                 } else if (section.infoModalType === 'read') {
-                    infoBtnHtml = `<button type="button" id="read-section-info-btn" class="home-hub-section-info-btn" data-section-info="read" title="About Read scriptures and miracles" aria-label="About Read scriptures and miracles">i</button>`;
+                    infoBtnHtml = `<button type="button" id="read-section-info-btn" class="home-hub-section-info-btn" data-section-info="read" title="About Readings and miracles" aria-label="About Readings and miracles">?</button>`;
                 }
             }
 
