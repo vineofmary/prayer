@@ -1,4 +1,4 @@
-const CACHE_NAME = 'divine-liturgy-cache-v103';
+const CACHE_NAME = 'divine-liturgy-cache-v104';
 const urlsToCache = [
   './',
   './index.html',
@@ -8,7 +8,7 @@ const urlsToCache = [
   './js/prayers.js?v=11',
   './js/songs.js?v=10',
   './js/servants.js?v=10',
-  './js/kidase.js?v=12',
+  './js/kidase.js?v=13',
   './js/teklil.js?v=2',
   './js/typical_psalms.js?v=4',
   './js/eotc_lectionary.js?v=6',
@@ -26,7 +26,7 @@ const urlsToCache = [
   './js/liturgy_guide_data.js?v=4',
   './js/liturgy_tracker.js?v=3',
   './js/liturgy_acoustic_worker.js',
-  './js/script.js?v=83',
+  './js/script.js?v=84',
   './img/tiles/silus-kidus.webp',
   './img/tiles/theotokia.webp',
   './img/tiles/king-david.jpg?v=2',

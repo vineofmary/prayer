@@ -17,8 +17,8 @@ describe('UI Cleanup, Relocated Notes & Historical Prefaces', () => {
     app = loadApp();
   });
 
-  it('keeps script.js, style.css, and service-worker.js synchronized between public/ and app/src/main/assets/', () => {
-    for (const rel of ['js/script.js', 'css/style.css', 'service-worker.js']) {
+  it('keeps script.js, kidase.js, style.css, and service-worker.js synchronized between public/ and app/src/main/assets/', () => {
+    for (const rel of ['js/script.js', 'js/kidase.js', 'css/style.css', 'service-worker.js']) {
       const pubFile = path.resolve(process.cwd(), 'public', rel);
       const assetFile = path.resolve(process.cwd(), 'app/src/main/assets', rel);
       expect(fs.readFileSync(pubFile, 'utf8')).toBe(fs.readFileSync(assetFile, 'utf8'));
@@ -69,6 +69,9 @@ describe('UI Cleanup, Relocated Notes & Historical Prefaces', () => {
     );
     expect(translationsText).toContain('Spanish (Puerto Rico) Translation:');
     expect(translationsText).toContain('Debre Besrat Kidus Gebriel Iglesia Ortodoxa Tewahedo de Etiopía');
+    expect(translationsText).toContain('French Translation:');
+    expect(translationsText).toContain('Kidase Hawariat (French)');
+    expect(translationsText).toContain('ethiopianorthodox.org');
     expect(translationsText).toContain('German Translation:');
     expect(translationsText).toContain('Medhane Alem');
     expect(translationsText).toContain(

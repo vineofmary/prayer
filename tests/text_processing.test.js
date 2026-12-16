@@ -200,8 +200,13 @@ describe('Text Processing & Liturgical Formatting', () => {
     });
   });
 
-  describe('Official German & 1959 Marcos Daoud Arabic Support', () => {
-    it('registers German and Arabic in the main official language list without auto-translation flags', () => {
+  describe('Official French, German & 1959 Marcos Daoud Arabic Support', () => {
+    it('registers French, German, and Arabic in the main official language list without auto-translation flags', () => {
+      expect(app.LANGUAGE_REGISTRY.french).toEqual({
+        name: 'Français (French)',
+        category: 'main',
+        isAuto: false
+      });
       expect(app.LANGUAGE_REGISTRY.german).toEqual({
         name: 'Deutsch (German)',
         category: 'main',
@@ -214,7 +219,7 @@ describe('Text Processing & Liturgical Formatting', () => {
       });
     });
 
-    it('localizes custom hierarchy & country placeholders in German and Arabic and collapses duplicate honorifics', () => {
+    it('localizes custom hierarchy & country placeholders in French, German, and Arabic and collapses duplicate honorifics', () => {
       const prev = app.getCustomNames();
       try {
         app.setCustomNames({
@@ -253,6 +258,17 @@ describe('Text Processing & Liturgical Formatting', () => {
         );
         expect(arCountry).toContain('إثيوبيا وإريتريا وأمريكا');
 
+        const frHierarchyAndCountry = app.formatPrayerText(
+          'Prêtre: Souviens-toi de notre patriarche Abba {{PATRIARCH NAME}}, de notre archevêque {{BISHOP NAME}} et de notre pays, {{COUNTRY}}.',
+          'french',
+          '',
+          false
+        );
+        expect(frHierarchyAndCountry).toContain('Abba Mathias Ier');
+        expect(frHierarchyAndCountry).not.toContain('Abba Abba');
+        expect(frHierarchyAndCountry).toContain('Abba Théophile');
+        expect(frHierarchyAndCountry).toContain('Éthiopie, Érythrée et Amérique');
+
         const deHierarchyAndCountry = app.formatPrayerText(
           'Priester: Gedenke unseres Patriarchen Abba {{PATRIARCH NAME}}, unseres Erzbischofs {{BISHOP NAME}} und unseres Landes {{COUNTRY}}.',
           'german',
@@ -268,10 +284,19 @@ describe('Text Processing & Liturgical Formatting', () => {
       }
     });
 
-    it('formats German and Arabic speaker labels, conjunctions, chant stanzas, and Gospel/Epistle authors', () => {
+    it('formats French, German, and Arabic speaker labels, conjunctions, chant stanzas, and Gospel/Epistle authors', () => {
       const prevOpts = app.getDisplayOptions();
       try {
         app.setDisplayOptions({ showSpeakerLabels: true });
+
+        const frFormatted = app.formatPrayerText(
+          'Diacre assistant: Tenez-vous debout pour la prière.\nPrêtre assistant: La paix soit avec vous tous.',
+          'french',
+          '',
+          false
+        );
+        expect(frFormatted).toContain('<span class="speaker-label">Diacre assistant:</span>');
+        expect(frFormatted).toContain('<span class="speaker-label">Prêtre assistant:</span>');
 
         const deFormatted = app.formatPrayerText(
           'Diakon oder Priester: Betet.\nAssistierender Priester: Friede sei mit euch allen.',
@@ -294,13 +319,17 @@ describe('Text Processing & Liturgical Formatting', () => {
         app.setDisplayOptions(prevOpts);
       }
 
+      expect(app.isChantStanza({ french: 'Fidèles: Amen.' })).toBe(true);
+      expect(app.isChantStanza({ french: '፨ Diacre (Fidèles répètent): Seigneur aie pitié de nous.' })).toBe(true);
       expect(app.isChantStanza({ german: 'Volk: Amen.' })).toBe(true);
       expect(app.isChantStanza({ arabic: 'الشعب: آمين.' })).toBe(true);
       expect(app.isChantStanza({ german: '፨ Diakon (Volk wiederholt): Kyrie eleison.' })).toBe(true);
       expect(app.isChantStanza({ arabic: '፨ الشماس (ويردد الشعب): يا رب ارحم.' })).toBe(true);
 
+      expect(app.getGospelAuthor('french', 'gospel')).toBeTruthy();
       expect(app.getGospelAuthor('german', 'gospel')).toBeTruthy();
       expect(app.getGospelAuthor('arabic', 'gospel')).toBeTruthy();
+      expect(app.getUniversalEpistleAuthor('french')).toBeTruthy();
       expect(app.getUniversalEpistleAuthor('german')).toBeTruthy();
       expect(app.getUniversalEpistleAuthor('arabic')).toBeTruthy();
     });

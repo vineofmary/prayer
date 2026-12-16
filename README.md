@@ -78,6 +78,7 @@ The liturgical texts are sourced from several authoritative editions (listed bel
 * **Tigrinya:** [*“መጽሐፈ ቅዳሴ። በግዕዝ ምስ ምልክቱን በትግርኛን (Metshafe Kidasie beGe'ez, mis milktun beTigrignan)”*](https://drive.google.com/file/d/1MNPhpbj7eUrj7I0-mXXVcja42sF7RbYt/view?usp=drive_link) published by ኤርትራ ኦርቶዶክስ ተዋሕዶ ሲኖዶስ (Eritrean Orthodox Tewahdo Synod) (Asmera, Eritrea, 1993).
 * **Arabic & English Translations:** [*“The Liturgy of the Ethiopian Church”*](https://drive.google.com/file/d/1HkR7LD-G517w_5jLuypm9eJl0zNNvZm2/view?usp=drive_link) by Fr. Marcos Daoud and H.E. Blatta Marsie Hazen, published by The Egyptian Book Press (Cairo, Egypt, 1959).
 * **Spanish (Puerto Rico) Translation:** *“Liturgia de la Iglesia Ortodoxa Tewahedo de Etiopía En Español”* compiled and translated by the faithful of **Debre Besrat Kidus Gebriel Iglesia Ortodoxa Tewahedo de Etiopía** (Utuado, Puerto Rico — Archdiocese of the Caribbean and Latin America, under the pastoral leadership of His Eminence Archbishop Abuna Thaddaeus), primarily from the English edition of Fr. Marcos Daoud and H.E. Blatta Marsie Hazen.
+* **French Translation:** *“Kidase Hawariat (French)”* (Order of the Liturgy & Anaphora of the Apostles), sourced from [ethiopianorthodox.org](https://www.ethiopianorthodox.org/).
 * **German Translation:** *“Kidasse Hawariyat Deutsch”* (Order of the Liturgy & Anaphora of the Apostles, 2010), prepared by the Ethiopian Orthodox Tewahedo Church **Medhane Alem** community in Germany.
 * **Miracles of Mary Data & Translations:** [Princeton Ethiopian, Eritrean, and Egyptian Miracles of Mary (PEMM) Project](https://pemm.princeton.edu/) (Data via [Zenodo](https://zenodo.org/record/8247393)).
 
@@ -154,7 +155,7 @@ We are actively seeking authoritative translations in **Afaan Oromoo** and aspir
 * **Expanded Content:**
   * Complete the harmonized English translations for the remaining days of the *Praise of Mary* (*Weddase Maryam*), *The Gate of Light* (*Anqetse Birhan*), and *The Angels Praise Mary* (*Yewediswa Melaekt*).
   * Expand the Divine Liturgy module to include all 14 Anaphoras (such as St. John Chrysostom, St. Dioscorus, St. Cyril, etc.) with full multi-lingual coverage.
-  * Add authoritative translations in **Afaan Oromoo** and review unofficial translations in **Spanish, French, Arabic, Greek, Hebrew, Syriac, and Armenian**.
+  * Add authoritative translations in **Afaan Oromoo** and review unofficial translations in **Spanish, Greek, Hebrew, Syriac, and Armenian**.
   * Implement a dedicated side-by-side full-Bible reader for browsing all 89 books of the broader EOTC canon.
 * **Audio & Media:**
   * Add traditional Ethiopian harp (*Begena* / *Krar*) background accompaniment and audio recordings for liturgical chants and pronunciation.

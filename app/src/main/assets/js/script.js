@@ -1148,7 +1148,7 @@ const LANGUAGE_REGISTRY = {
     'tigrinya_phonetic': { name: 'Tigrinya Phonetic', category: 'main', isAuto: false },
     'spanish_pr': { name: 'Español - Puerto Rico (Spanish)', category: 'main', isAuto: false },
     'spanish': { name: 'Español - General (Spanish)*', category: 'main', isAuto: true },
-    'french': { name: 'Français (French)*', category: 'main', isAuto: true },
+    'french': { name: 'Français (French)', category: 'main', isAuto: false },
     'german': { name: 'Deutsch (German)', category: 'main', isAuto: false },
     'arabic': { name: 'العربية (Arabic)', category: 'main', isAuto: false },
     'coptic': { name: 'ϯⲙⲉⲧⲣⲉⲙⲛ̀ⲭⲏⲙⲓ (Coptic)', category: 'main', isAuto: false },
@@ -2263,7 +2263,7 @@ const speakerKeywords = {
     tigrinya_phonetic: ["kahn nfḳ", "nfḳ kahn", "nfḳe dīyaḳon", "nfḳ dīyaḳon", "dīyaḳon nfḳ", "n.dīyaḳon", "n. dīyaḳon", "līḳe p̣ap̣as", "līḳe papas", "p̣ap̣as", "papas", "kahnat", "kahn", "kahin", "dīyaḳon", "dīyakon", "diyakon", "ḥizb", "hizb", "ḥzbī", "ḥzb", "hzb", "kwlukhum", "kulukhum", "kwlomu", "kwlom", "merahi", "meraḥī", "nebabi", "nebabī", "Asst. Priest", "Asst Priest", "Subdeacon", "Priest", "Deacon", "People", "All", "ALL", "Leader"],
     spanish: ["Sacerdote Asistente y Pueblo", "Asistente. Sacerdote", "Asistente. Diácono", "Diácono o Sacerdote", "Sacerdote o Diácono", "Sacerdotes auxiliares", "Sacerdote Asistente", "Sacerdote asistente", "Sacerdote auxiliar", "Sacerdote Celebrante", "Sacerdote celebrante", "Diácono Asistente", "Diácono asistente", "Diácono auxiliar", "Asistente del diácono", "Obispo/Patriarca", "Clérigos", "Clero", "Sacerdotes", "Sacerdote", "Diácono", "Pueblo", "Subdiácono", "Todos", "TODOS", "Líder", "Gente", "Lector", "Novio", "Novia"],
     spanish_pr: ["Sacerdote Asistente y Pueblo", "Asistente. Sacerdote", "Asistente. Diácono", "Diácono o Sacerdote", "Sacerdote o Diácono", "Sacerdotes auxiliares", "Sacerdote Asistente", "Sacerdote asistente", "Sacerdote auxiliar", "Sacerdote Celebrante", "Sacerdote celebrante", "Diácono Asistente", "Diácono asistente", "Diácono auxiliar", "Asistente del diácono", "Obispo/Patriarca", "Clérigos", "Clero", "Sacerdotes", "Sacerdote", "Diácono", "Pueblo", "Subdiácono", "Todos", "TODOS", "Líder", "Gente", "Lector", "Novio", "Novia"],
-    french: ["Prêtre", "Diacre", "Peuple", "Sous-diacre", "Tous", "Leader", "Lecteur", "Marié", "Mariée"],
+    french: ["Diacre ou Prêtre", "Prêtre ou Diacre", "Prêtre assistant", "Prêtres assistants", "Assistant Prêtre", "Diacre assistant", "Sous-diacre", "Évêque", "Archevêque", "Patriarche", "Clergé", "Prêtres", "Prêtre", "Diacre", "Fidèles", "Peuple", "Assemblée", "Tous", "TOUS", "Leader", "Lecteur", "Marié", "Mariée"],
     german: ["Diakon oder Priester", "Priester oder Diakon", "Assistierender Priester", "Assistierende Priester", "Ass. Priester", "Hilfspriester", "Assistierender Diakon", "Ass. Diakon", "Subdiakon", "Bischof oder Patriarch", "Erzbischof", "Bischof", "Klerus", "Priester", "Diakon", "Volk", "Alle", "ALLE", "Leiter", "Leser", "Bräutigam", "Braut"],
     arabic: ["الشماس أو الكاهن", "الكاهن أو الشماس", "الأسقف أو البطريرك", "الكهنة المساعدون", "الكاهن المساعد", "الشماس المساعد", "رئيس الأساقفة", "البطريرك", "المطران", "الأسقف", "الإكليروس", "الكهنة", "الكاهن", "الشماس", "الشعب", "الجميع", "القارئ", "الرب", "الناس", "العريس", "العروس"],
     greek: ["Ιερέας", "Διάκονος", "Λαός", "Λαοί", "Όλοι", "Αναγνώστης"],
@@ -9330,6 +9330,7 @@ const DEFAULT_CUSTOM_NAME_LOCALIZATIONS = {
             geez_phonetic: 'abba matyas ḳedamawī',
             amharic_phonetic: 'abba matyas ḳedamawī',
             tigrinya_phonetic: 'abba matyas ḳedamawī',
+            french: 'Abba Mathias Ier',
             german: 'Abba Mathias I.',
             arabic: 'أنبا متياس الأول',
             english: 'Abba Mathias I'
@@ -9344,6 +9345,7 @@ const DEFAULT_CUSTOM_NAME_LOCALIZATIONS = {
             geez_phonetic: 'abba téwoflos',
             amharic_phonetic: 'abba téwoflos',
             tigrinya_phonetic: 'abba téwoflos',
+            french: 'Abba Théophile',
             german: 'Abba Theophilus',
             arabic: 'أنبا ثاؤفيلس',
             english: 'Abba Theophilus'
@@ -9358,6 +9360,7 @@ const DEFAULT_CUSTOM_NAME_LOCALIZATIONS = {
             geez_phonetic: "ītyop̣ya we'értra we'amérīka",
             amharic_phonetic: "ītyop̣ya, 'értrana 'amérīka",
             tigrinya_phonetic: "ītyop̣yan 'értran 'amérīkan",
+            french: 'Éthiopie, Érythrée et Amérique',
             german: 'Äthiopien, Eritrea und Amerika',
             arabic: 'إثيوبيا وإريتريا وأمريكا'
         }
@@ -9674,9 +9677,9 @@ function hasActualContent(text, langKey) {
 function isChantStanza(prayer) {
     if (!prayer) return false;
 
-    const PEOPLE_LABEL_REGEX = /^(?:፨\s*)?(?:People|ALL|All|Volk|Alle|الشعب|الجميع|Pueblo|Todos|Gente|ሕዝብ|ኵሎሙ|ሁሉም|ኩሉኹም|ኵሉኹም|Ḥizb|Hizb|Kwllomu|Kullomu|Kwlomu|Hizbi|Ḥizbi|(?:Priest|Asst\.\s*Priest|Deacon|Subdeacon|Leader|Reader|Bridegroom|Bride|Priester|Assistierender\s*Priester|Diakon|Subdiakon|Leiter|Leser|الكاهن|الكاهن\s*المساعد|الشماس|القارئ|ካህን|ካህን\s*ንፍቅ|ዲያቆን|ንፍቀ\s*ዲያቆን|መሪሕ|መሪ|መራሒ|አንባቢ|ነባቢ|ሙሽራው|ሙሽራዋ|መርዓዊ|መርዓት|Sacerdote|Diácono|Subdiácono|Líder|Lector|Novio|Novia|Merīḥ|Meriḥ|Merih|Kahn|Kahin|Diyakon|Dīyakon|Meraḥi|Meraḥī)\s*\([^)]*(?:People|repeat|wiederholt|ويردد|ከማሁ|ከምኡ|ይበሉ|መልሰው|repite|kemahu|kem'u)[^)]*\))(?:\s*\([^)]*\))?[:፡።፤፣]/i;
+    const PEOPLE_LABEL_REGEX = /^(?:፨\s*)?(?:People|ALL|All|Fidèles|Peuple|Tous|TOUS|Volk|Alle|الشعب|الجميع|Pueblo|Todos|Gente|ሕዝብ|ኵሎሙ|ሁሉም|ኩሉኹም|ኵሉኹም|Ḥizb|Hizb|Kwllomu|Kullomu|Kwlomu|Hizbi|Ḥizbi|(?:Priest|Asst\.\s*Priest|Deacon|Subdeacon|Leader|Reader|Bridegroom|Bride|Prêtre|Prêtre\s+assistant|Diacre|Diacre\s+assistant|Sous-diacre|Priester|Assistierender\s*Priester|Diakon|Subdiakon|Leiter|Leser|الكاهن|الكاهن\s*المساعد|الشماس|القارئ|ካህን|ካህን\s*ንፍቅ|ዲያቆን|ንፍቀ\s*ዲያቆን|መሪሕ|መሪ|መራሒ|አንባቢ|ነባቢ|ሙሽራው|ሙሽራዋ|መርዓዊ|መርዓት|Sacerdote|Diácono|Subdiácono|Líder|Lector|Novio|Novia|Merīḥ|Meriḥ|Merih|Kahn|Kahin|Diyakon|Dīyakon|Meraḥi|Meraḥī)\s*\([^)]*(?:People|repeat|Fidèles|répètent|répète|wiederholt|ويردد|ከማሁ|ከምኡ|ይበሉ|መልሰው|repite|kemahu|kem'u)[^)]*\))(?:\s*\([^)]*\))?[:፡።፤፣]/i;
 
-    for (const langKey of ['english', 'geez_script', 'amharic_script', 'tigrinya_script', 'german', 'arabic', 'spanish', 'spanish_pr', 'geez_phonetic']) {
+    for (const langKey of ['english', 'geez_script', 'amharic_script', 'tigrinya_script', 'french', 'german', 'arabic', 'spanish', 'spanish_pr', 'geez_phonetic']) {
         if (prayer[langKey]) {
             const lines = prayer[langKey].split(/(?:<br\s*\/?>|\n)+/);
             for (let line of lines) {
@@ -9951,7 +9954,7 @@ function createPrayerCardElement(prayer, prayerIndex, isKidase = false) {
         let isOfficial;
         if (prayer[`${langKey}_is_official`] !== undefined) {
             isOfficial = prayer[`${langKey}_is_official`];
-        } else if (langKey === 'spanish' || langKey === 'french') {
+        } else if (langKey === 'spanish') {
             isOfficial = !isKidaseCard;
         } else {
             isOfficial = !langCfg.isAuto;
@@ -9967,8 +9970,8 @@ function createPrayerCardElement(prayer, prayerIndex, isKidase = false) {
 
         langHeader.textContent = labelText;
 
-        // Force header visibility for Spanish and French in Kidase prayers regardless of setting
-        const isForcedKidaseLabel = isKidaseCard && (langKey === 'spanish' || langKey === 'french');
+        // Force header visibility for Spanish in Kidase prayers regardless of setting
+        const isForcedKidaseLabel = isKidaseCard && langKey === 'spanish';
         if (!displayOptions.showLanguageLabels && !isForcedKidaseLabel) langHeader.classList.add('hidden');
 
         const langText = document.createElement('p');
@@ -10782,7 +10785,7 @@ function renderSelectedKidase(addSectionTitleCallback, options = {}) {
         
         // Deep clone the chunk and swap morning placeholders for evening placeholders
         const eveningGospelChunk = JSON.parse(JSON.stringify(morningGospelChunk)).map(p => {
-            const keys = ['english', 'geez_script', 'amharic_script', 'tigrinya_script', 'german', 'arabic', 'spanish', 'spanish_pr'];
+            const keys = ['english', 'geez_script', 'amharic_script', 'tigrinya_script', 'french', 'german', 'arabic', 'spanish', 'spanish_pr'];
             keys.forEach(k => {
                 if (p[k]) {
                     p[k] = p[k].replace('{{MORNING PSALMS READING}}', '{{EVENING PSALMS READING}}');
@@ -11125,7 +11128,7 @@ function renderSelectedKidase(addSectionTitleCallback, options = {}) {
 
             // Replace Teklil placeholders if they exist
             if (showTeklil) {
-                const keys = ['english', 'geez_script', 'amharic_script', 'tigrinya_script', 'german', 'arabic', 'spanish', 'spanish_pr'];
+                const keys = ['english', 'geez_script', 'amharic_script', 'tigrinya_script', 'french', 'german', 'arabic', 'spanish', 'spanish_pr'];
                 const groom = bridegroomName.trim() || "Bridegroom";
                 const bride = brideName.trim() || "Bride";
                 keys.forEach(k => {
