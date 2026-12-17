@@ -52,6 +52,9 @@ describe('SEO Deep-Linking, Direct Prayer Navigation & AI/Agent Corpus Generatio
       expect(app.resolveDeepLinkSlug('qidase-chrysostom')?.slug).toBe('anaphora-of-st-john-chrysostom');
       expect(app.resolveDeepLinkSlug('qidase-yohannes-afewerq')?.slug).toBe('anaphora-of-st-john-chrysostom');
       expect(app.resolveDeepLinkSlug('anaphora-of-st-john-chrysostom')?.cardId).toBe('Chrysostom-1');
+      expect(app.resolveDeepLinkSlug('qidase-cyril')?.slug).toBe('anaphora-of-st-cyril');
+      expect(app.resolveDeepLinkSlug('qidase-qerlos')?.slug).toBe('anaphora-of-st-cyril');
+      expect(app.resolveDeepLinkSlug('anaphora-of-st-cyril')?.cardId).toBe('St.Cyril-1');
       expect(app.resolveDeepLinkSlug('/nicene-creed.html')?.slug).toBe('nicene-creed');
     });
 

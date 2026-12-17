@@ -180,7 +180,7 @@ describe('Canonical 1938 AD EOTC Annual Lectionary (All 13 Months / 366 Days)', 
       expect(window.getEotcLectionaryEntry(12, 22).evening).toContain('Hebrews 12');
     });
 
-    it('maps Anaphora 2 (Our Lord) to "lord", Anaphora 4 (St. Mary) to "mary", Anaphora 5 (The 300) to "the300", Anaphora 6 (St. Athanasius) to "athanasius", Anaphora 7 (St. Basil) to "basil", Anaphora 8 (St. Gregory of Nyssa) to "gregory", Anaphora 9 (St. Epiphanius) to "epiphanius", Anaphora 10 (St. John Chrysostom) to "chrysostom", Anaphora 12 (St. Jacob of Serug) to "jacob", and defaults unbundled Anaphoras to "apostles"', () => {
+    it('maps Anaphora 2 (Our Lord) to "lord", Anaphora 4 (St. Mary) to "mary", Anaphora 5 (The 300) to "the300", Anaphora 6 (St. Athanasius) to "athanasius", Anaphora 7 (St. Basil) to "basil", Anaphora 8 (St. Gregory of Nyssa) to "gregory", Anaphora 9 (St. Epiphanius) to "epiphanius", Anaphora 10 (St. John Chrysostom) to "chrysostom", Anaphora 11 (St. Cyril) to "cyril", Anaphora 12 (St. Jacob of Serug) to "jacob", and defaults unbundled Anaphoras to "apostles"', () => {
       expect(window.resolveAppAnaphoraKey(2)).toBe('lord');
       expect(window.resolveAppAnaphoraKey(4)).toBe('mary');
       expect(window.resolveAppAnaphoraKey(5)).toBe('the300');
@@ -189,10 +189,11 @@ describe('Canonical 1938 AD EOTC Annual Lectionary (All 13 Months / 366 Days)', 
       expect(window.resolveAppAnaphoraKey(8)).toBe('gregory');
       expect(window.resolveAppAnaphoraKey(9)).toBe('epiphanius');
       expect(window.resolveAppAnaphoraKey(10)).toBe('chrysostom');
+      expect(window.resolveAppAnaphoraKey(11)).toBe('cyril');
       expect(window.resolveAppAnaphoraKey(12)).toBe('jacob');
       expect(window.resolveAppAnaphoraKey(1)).toBe('apostles');
       expect(window.resolveAppAnaphoraKey(null)).toBe('apostles');
-      for (const id of [3, 11, 13, 14]) {
+      for (const id of [3, 13, 14]) {
         expect(window.resolveAppAnaphoraKey(id)).toBe('apostles');
       }
       // Feast of St. Michael the Archangel (Megabit 12 = 7/12) and Meskerem 3 (1/3) appoint Anaphora 12 (St. Jacob of Serug)
@@ -226,6 +227,10 @@ describe('Canonical 1938 AD EOTC Annual Lectionary (All 13 Months / 366 Days)', 
       expect(window.getEotcLectionaryEntry(1, 17).qidase.anaphora).toBe(10);
       expect(window.resolveAppAnaphoraKey(window.getEotcLectionaryEntry(1, 17).qidase.anaphora)).toBe('chrysostom');
       expect(window.getEotcLectionaryEntry(9, 27).qidase.anaphora).toBe(10);
+      // Hamle 3 (11/3, Feast of St. Cyril) & Meskerem 12 (1/12) appoint Anaphora 11 (St. Cyril)
+      expect(window.getEotcLectionaryEntry(11, 3).qidase.anaphora).toBe(11);
+      expect(window.resolveAppAnaphoraKey(window.getEotcLectionaryEntry(11, 3).qidase.anaphora)).toBe('cyril');
+      expect(window.getEotcLectionaryEntry(1, 12).qidase.anaphora).toBe(11);
     });
   });
 

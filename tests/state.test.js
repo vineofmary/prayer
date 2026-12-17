@@ -58,6 +58,7 @@ describe('State Serialization & Unicode URL Encoding', () => {
       expect(app.slugifyTitle('Anaphora of St. Gregory of Nyssa | ቅዳሴ ጎርጎርዮስ ዘኑሲስ')).toBe('g1');
       expect(app.slugifyTitle('Anaphora of St. Epiphanius | ቅዳሴ ኤጲፋንዮስ')).toBe('ep');
       expect(app.slugifyTitle('Anaphora of St. John Chrysostom | ቅዳሴ ዮሐንስ አፈ ወርቅ')).toBe('ch');
+      expect(app.slugifyTitle('Anaphora of St. Cyril | ቅዳሴ ቄርሎስ')).toBe('cy');
       expect(app.slugifyTitle('Sunday | ዘእሁድ')).toBe('d_sun');
     });
 
@@ -114,6 +115,7 @@ describe('State Serialization & Unicode URL Encoding', () => {
       expect(cs['<i>Ḳidasé</i> — Liturgy | ቅዳሴ::→ Anaphora of St. Gregory of Nyssa | ቅዳሴ ጎርጎርዮስ ዘኑሲስ']).toBe(true);
       expect(cs['<i>Ḳidasé</i> — Liturgy | ቅዳሴ::→ Anaphora of St. Epiphanius | ቅዳሴ ኤጲፋንዮስ']).toBe(true);
       expect(cs['<i>Ḳidasé</i> — Liturgy | ቅዳሴ::→ Anaphora of St. John Chrysostom | ቅዳሴ ዮሐንስ አፈ ወርቅ']).toBe(true);
+      expect(cs['<i>Ḳidasé</i> — Liturgy | ቅዳሴ::→ Anaphora of St. Cyril | ቅዳሴ ቄርሎስ']).toBe(true);
     });
 
     it('preserves Pray tab collapsed state when switching from Liturgy to Pray and when re-clicking Pray or Liturgy', () => {

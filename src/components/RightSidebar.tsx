@@ -264,6 +264,7 @@ export const RightSidebar: React.FC = () => {
               <option value="gregory">St. Gregory of Nyssa | ጎርጎርዮስ ዘኑሲስ</option>
               <option value="epiphanius">St. Epiphanius | ኤጲፋንዮስ</option>
               <option value="chrysostom">St. John Chrysostom | ዮሐንስ አፈ ወርቅ</option>
+              <option value="cyril">St. Cyril | ቄርሎስ</option>
               <option value="jacob">Jacob of Serug | ያዕቆብ ዘሥሩግ</option>
             </select>
 

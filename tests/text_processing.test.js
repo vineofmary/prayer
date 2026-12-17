@@ -351,9 +351,9 @@ describe('Text Processing & Liturgical Formatting', () => {
       expect(kidaseSrc).toContain('grant them rest and relief from His wrath (judgement).');
       expect(kidaseSrc).toContain('provoking to wrath (judgement) our Lord Jesus Christ,');
 
-      // All 10 Melk’aKwirban-18 occurrences (Apostles, St.Mary, St.Jacob, Lord, The300, St.Athanasius, St.Basil, St.Gregory, St.Epiphanius, Chrysostom) use consolidated Priest (People repeat)
+      // All 11 Melk’aKwirban-18 occurrences (Apostles, St.Mary, St.Jacob, Lord, The300, St.Athanasius, St.Basil, St.Gregory, St.Epiphanius, Chrysostom, St.Cyril) use consolidated Priest (People repeat)
       const melkaMatches = kidaseSrc.match(/"stanza": "Melk’aKwirban-18",\n\s*"english": "፨ Priest \(People repeat\): O Lord, have compassion on us, Christ\. \(3x\)\\n፨ Priest \(People repeat\): For the sake of Mary, have compassion on us, Christ\. \(3x\)"/g) || [];
-      expect(melkaMatches.length).toBe(10);
+      expect(melkaMatches.length).toBe(11);
 
       // Verify Anaphora of Our Lord Jesus Christ dataset presence, speaker labels, phonetics, and strict No-AI-Translation rule
       const vm = await import('node:vm');
@@ -558,6 +558,44 @@ describe('Text Processing & Liturgical Formatting', () => {
         expect(phon).not.toMatch(/[\u1200-\u135A\u1369-\u137C]/);
         if (c.chapter === 'Chrysostom' && !c.stanza.startsWith('Melk') && c.stanza !== 'End') {
           for (const lang of ['spanish', 'french', 'german', 'greek', 'hebrew', 'malayalam']) {
+            expect(c[lang]).toBe('');
+          }
+        }
+      }
+
+      // Verify Anaphora of St. Cyril (ቅዳሴ ቄርሎስ) dataset presence, 5 languages, placeholders, phonetics, and strict No-AI-Translation rule
+      const cyCards = ctx.window.kidaseData.cyril;
+      expect(Array.isArray(cyCards)).toBe(true);
+      expect(cyCards.length).toBeGreaterThan(270);
+      const cySt1 = cyCards.find(c => c.chapter === 'St.Cyril' && c.stanza === '1');
+      expect(cySt1).toBeDefined();
+      expect(cySt1.geez_script).toContain('ቅዱስ ቄርሎስ');
+      expect(cySt1.geez_script).toContain('{{PATRIARCH NAME}}');
+      expect(cySt1.amharic_script).toContain('{{BISHOP NAME}}');
+      expect(cySt1.tigrinya_script).toContain('{{COUNTRY}}');
+      expect(cySt1.english).toContain('{{PATRIARCH NAME}}');
+      expect(cySt1.arabic).toContain('{{BISHOP NAME}}');
+      const cySt70 = cyCards.find(c => c.chapter === 'St.Cyril' && c.stanza === '70');
+      expect(cySt70).toBeDefined();
+      expect(cySt70.geez_script).toContain('ሜሎስ ሰይፈ እሳት');
+      expect(cySt70.geez_script).toContain('ይረድ ወይምጻእ');
+      const cySt88 = cyCards.find(c => c.chapter === 'St.Cyril' && c.stanza === '88');
+      expect(cySt88).toBeDefined();
+      expect(cySt88.tigrinya_script).toBe(''); // Genuinely omitted in EriOTC (strict No-AI-Translation rule)
+      expect(cySt88.tigrinya_phonetic).toBe('');
+      const cySt94 = cyCards.find(c => c.chapter === 'St.Cyril' && c.stanza === '94');
+      expect(cySt94).toBeDefined();
+      expect(cySt94.amharic_script).toContain('ባለመቀላቀልም'); // Fixes Tensae 2010 print typo
+      const cySt107 = cyCards.find(c => c.chapter === 'St.Cyril' && c.stanza === '107');
+      expect(cySt107).toBeDefined();
+      expect(cySt107.geez_script).toContain('እግዚኦ መሐረነ ክርስቶስ');
+      // Unavailable languages on Cyril-specific cards must remain empty (strict No-AI-Translation rule)
+      for (const c of cyCards) {
+        const phon = `${c.geez_phonetic || ''} ${c.amharic_phonetic || ''} ${c.tigrinya_phonetic || ''}`;
+        expect(phon).not.toMatch(/räre/i);
+        expect(phon).not.toMatch(/[\u1200-\u135A\u1369-\u137C]/);
+        if (c.chapter === 'St.Cyril' && !c.stanza.startsWith('Melk') && c.stanza !== 'End') {
+          for (const lang of ['spanish', 'spanish_pr', 'french', 'german', 'greek', 'hebrew', 'malayalam']) {
             expect(c[lang]).toBe('');
           }
         }

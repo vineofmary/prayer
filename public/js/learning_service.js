@@ -924,9 +924,11 @@
                                     ? 'The Anaphora of St. Epiphanius (ቅዳሴ ኤጲፋንዮስ)'
                                     : (snapshot && snapshot.selectedAnaphora === 'chrysostom'
                                         ? 'The Anaphora of St. John Chrysostom (ቅዳሴ ዮሐንስ አፈ ወርቅ)'
-                                        : (snapshot && snapshot.selectedAnaphora === 'jacob'
-                                            ? 'The Anaphora of St. Jacob of Serug (ቅዳሴ ያዕቆብ ዘሥሩግ)'
-                                            : 'The Anaphora of the Apostles (ቅዳሴ ሐዋርያት)'))))))));
+                                        : (snapshot && snapshot.selectedAnaphora === 'cyril'
+                                            ? 'The Anaphora of St. Cyril (ቅዳሴ ቄርሎስ)'
+                                            : (snapshot && snapshot.selectedAnaphora === 'jacob'
+                                                ? 'The Anaphora of St. Jacob of Serug (ቅዳሴ ያዕቆብ ዘሥሩግ)'
+                                                : 'The Anaphora of the Apostles (ቅዳሴ ሐዋርያት)')))))))));
         const actsRef = refs.acts || 'Acts 10:3-9';
         if (variant === 0) {
             const synthAnswer = 'Read by the Assistant Priest (' + actsRef + ') • Selected Anaphora: ' + anaphoraName;
@@ -976,9 +978,11 @@
                                         ? 'St. Epiphanius, Bishop of Salamis in Cyprus (for ' + anaphoraName + ')'
                                         : (snapshot && snapshot.selectedAnaphora === 'chrysostom'
                                             ? 'St. John Chrysostom, Archbishop of Constantinople (for ' + anaphoraName + ')'
-                                            : (snapshot && snapshot.selectedAnaphora === 'jacob'
-                                                ? 'St. Jacob (James) of Serug (for ' + anaphoraName + ')'
-                                                : 'The Holy Apostles (for ' + anaphoraName + ')'))))))));
+                                            : (snapshot && snapshot.selectedAnaphora === 'cyril'
+                                                ? 'St. Cyril, Patriarch of Alexandria (for ' + anaphoraName + ')'
+                                                : (snapshot && snapshot.selectedAnaphora === 'jacob'
+                                                    ? 'St. Jacob (James) of Serug (for ' + anaphoraName + ')'
+                                                    : 'The Holy Apostles (for ' + anaphoraName + ')')))))))));
             clues.push({
                 id: 'dyn_synthesis_v2_' + actsRef.replace(/\s+/g, '_') + '_' + (snapshot ? snapshot.selectedAnaphora : 'apostles'),
                 points: 500,
