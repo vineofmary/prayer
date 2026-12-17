@@ -351,9 +351,9 @@ describe('Text Processing & Liturgical Formatting', () => {
       expect(kidaseSrc).toContain('grant them rest and relief from His wrath (judgement).');
       expect(kidaseSrc).toContain('provoking to wrath (judgement) our Lord Jesus Christ,');
 
-      // All 6 Melk’aKwirban-18 occurrences (Apostles, St.Mary, St.Jacob, Lord, The300, St.Athanasius) use consolidated Priest (People repeat)
+      // All 7 Melk’aKwirban-18 occurrences (Apostles, St.Mary, St.Jacob, Lord, The300, St.Athanasius, St.Basil) use consolidated Priest (People repeat)
       const melkaMatches = kidaseSrc.match(/"stanza": "Melk’aKwirban-18",\n\s*"english": "፨ Priest \(People repeat\): O Lord, have compassion on us, Christ\. \(3x\)\\n፨ Priest \(People repeat\): For the sake of Mary, have compassion on us, Christ\. \(3x\)"/g) || [];
-      expect(melkaMatches.length).toBe(6);
+      expect(melkaMatches.length).toBe(7);
 
       // Verify Anaphora of Our Lord Jesus Christ dataset presence, speaker labels, phonetics, and strict No-AI-Translation rule
       const vm = await import('node:vm');
@@ -424,6 +424,39 @@ describe('Text Processing & Liturgical Formatting', () => {
         expect(phon).not.toMatch(/räre/i);
         expect(phon).not.toMatch(/[\u1200-\u135A\u1369-\u137C]/);
         if (c.chapter === 'St.Athanasius' && !c.stanza.startsWith('Melk') && c.stanza !== 'End') {
+          for (const lang of ['spanish', 'spanish_pr', 'french', 'german', 'greek', 'hebrew', 'malayalam']) {
+            expect(c[lang]).toBe('');
+          }
+        }
+      }
+
+      // Verify Anaphora of St. Basil (ቅዳሴ ባስልዮስ) dataset presence, placeholders, phonetics, and strict No-AI-Translation rule
+      const basilCards = ctx.window.kidaseData.basil;
+      expect(Array.isArray(basilCards)).toBe(true);
+      expect(basilCards.length).toBeGreaterThan(280);
+      const basilSt1 = basilCards.find(c => c.chapter === 'St.Basil' && c.stanza === '1');
+      expect(basilSt1).toBeDefined();
+      expect(basilSt1.geez_script).toContain('ዘቅዱስ ባስልዮስ');
+      expect(basilSt1.tigrinya_script).toContain('{{COUNTRY}}');
+      expect(basilSt1.arabic).toContain('الكاهن:');
+      const basilSt48 = basilCards.find(c => c.chapter === 'St.Basil' && c.stanza === '48');
+      expect(basilSt48).toBeDefined();
+      expect(basilSt48.geez_script).toContain('{{PATRIARCH NAME}}');
+      expect(basilSt48.amharic_script).toContain('{{BISHOP NAME}}');
+      expect(basilSt48.english).toContain('{{PATRIARCH NAME}}');
+      expect(basilSt48.arabic).toContain('{{BISHOP NAME}}');
+      const basilSt64 = basilCards.find(c => c.chapter === 'St.Basil' && c.stanza === '64');
+      expect(basilSt64).toBeDefined();
+      expect(basilSt64.english).toContain('{{COUNTRY}}');
+      const basilSt132 = basilCards.find(c => c.chapter === 'St.Basil' && c.stanza === '132');
+      expect(basilSt132).toBeDefined();
+      expect(basilSt132.geez_script).toContain('እግዚኦ መሐረነ ክርስቶስ');
+      // Unavailable languages on St.Basil-specific cards must remain empty (no AI translation)
+      for (const c of basilCards) {
+        const phon = `${c.geez_phonetic || ''} ${c.amharic_phonetic || ''} ${c.tigrinya_phonetic || ''}`;
+        expect(phon).not.toMatch(/räre/i);
+        expect(phon).not.toMatch(/[\u1200-\u135A\u1369-\u137C]/);
+        if (c.chapter === 'St.Basil' && !c.stanza.startsWith('Melk') && c.stanza !== 'End') {
           for (const lang of ['spanish', 'spanish_pr', 'french', 'german', 'greek', 'hebrew', 'malayalam']) {
             expect(c[lang]).toBe('');
           }

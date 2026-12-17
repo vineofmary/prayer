@@ -735,7 +735,7 @@
         if (t.includes('theotokia') || t.includes('praises of mary') || t.includes('ውዳሴ ማርያም') || t.includes('gate of light') || t.includes('አንቀጸ ብርሃን') || t.includes('angels praise')) {
             return 'theotokia';
         }
-        if (t.includes('anaphora') || t.includes('ቅዳሴ ሐዋርያት') || t.includes('ቅዳሴ እግዚእ') || t.includes('ቅዳሴ ማርያም') || t.includes('ቅዳሴ ሠለስቱ ምእት') || t.includes('ቅዳሴ አትናቴዎስ') || t.includes('ቅዳሴ ያዕቆብ') || t.includes('አኰቴተ ቍርባን') || t.includes('melk') || t.includes('miracle') || /^apostles-|^lord-|^st\.mary-|^mary-|^the300-(?!([1-9]|10)$)|^st\.athanasius-|^athanasius-|^st\.jacob-|^jacob-/i.test(cid)) {
+        if (t.includes('anaphora') || t.includes('ቅዳሴ ሐዋርያት') || t.includes('ቅዳሴ እግዚእ') || t.includes('ቅዳሴ ማርያም') || t.includes('ቅዳሴ ሠለስቱ ምእት') || t.includes('ቅዳሴ አትናቴዎስ') || t.includes('ቅዳሴ ባስልዮስ') || t.includes('ቅዳሴ ያዕቆብ') || t.includes('አኰቴተ ቍርባን') || t.includes('melk') || t.includes('miracle') || /^apostles-|^lord-|^st\.mary-|^mary-|^the300-(?!([1-9]|10)$)|^st\.athanasius-|^athanasius-|^st\.basil-|^basil-|^st\.jacob-|^jacob-/i.test(cid)) {
             return 'anaphora';
         }
         if (t.includes('pre-liturgy psalms') || t.includes('ቅድመ ቅዳሴ')) {
@@ -1012,9 +1012,10 @@
             mary: 'Anaphora of Mary | ቅዳሴ ማርያም',
             the300: 'Anaphora of the 300 | ቅዳሴ ሠለስቱ ምእት',
             athanasius: 'Anaphora of St. Athanasius | ቅዳሴ አትናቴዎስ',
+            basil: 'Anaphora of St. Basil | ቅዳሴ ባስልዮስ',
             jacob: 'Anaphora of St. Jacob of Serug | ቅዳሴ ያዕቆብ ዘሥሩግ'
         };
-        const unselectedKeys = ['apostles', 'lord', 'mary', 'jacob', 'the300', 'athanasius'].filter(k => k !== selectedAnaphora && Array.isArray(kidaseDataset[k]));
+        const unselectedKeys = ['apostles', 'lord', 'mary', 'jacob', 'the300', 'athanasius', 'basil'].filter(k => k !== selectedAnaphora && Array.isArray(kidaseDataset[k]));
 
         // Index distinctive opening stanzas of unselected Anaphoras (excluding shared generic responses)
         unselectedKeys.forEach(otherKey => {
@@ -2810,7 +2811,9 @@
                                 ? 'The300-11'
                                 : (decision.anaphoraKey === 'athanasius'
                                     ? 'St.Athanasius-1'
-                                    : (decision.anaphoraKey === 'jacob' ? 'St.Jacob-1' : 'Apostles-1'))));
+                                    : (decision.anaphoraKey === 'basil'
+                                        ? 'St.Basil-1'
+                                        : (decision.anaphoraKey === 'jacob' ? 'St.Jacob-1' : 'Apostles-1')))));
                     jumpToCardIdInSlides(decision.cardId || defaultCardId);
                 }, 80);
                 return;

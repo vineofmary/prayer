@@ -350,6 +350,42 @@ describe('Kidase Audio Auto-Navigation, Sanctuary Interlude & Dual Red-Dot Track
       expect(step.anaphoraKey).toBe('athanasius');
     });
 
+    it('detects Anaphora of St. Basil when Apostles is selected and triggers a 3s Co-Pilot prompt', () => {
+      const apostlesSlides = (kidaseDataObj.apostles || []).slice(0, 10);
+      const graph = tracker.buildLiturgicalSlideGraph(apostlesSlides);
+      const shadowBranches = tracker.buildShadowLiturgicalBranches(kidaseDataObj, {
+        selectedAnaphora: 'apostles',
+        selectedKidaseDay: 'saturday'
+      });
+      expect(shadowBranches.unselectedAnaphora.some(b => b.anaphoraKey === 'basil')).toBe(true);
+
+      // Feed distinctive opening stanza of Anaphora of St. Basil (St.Basil-7)
+      const basilStanza7 = kidaseDataObj.basil.find(p => p.chapter === 'St.Basil' && p.stanza === '7');
+      expect(basilStanza7).toBeDefined();
+      const basilObs = tracker.createObservationProfile(`${basilStanza7.geez_script} ${basilStanza7.amharic_script || ''}`);
+
+      const step = tracker.evaluateLiturgicalStep({
+        obsProfile: basilObs,
+        rms: 0.06,
+        phoneDensity: 0.5,
+        windowDurationMs: 500,
+        currentSlideIdx: 0,
+        graph,
+        shadowBranches,
+        trackerState: {
+          ...tracker.state,
+          autonomyMode: 'copilot',
+          anaphoraSwitchMode: 'prompt_3s',
+          unmatchedVoicedMs: 0,
+          suppressedTargets: new Map()
+        }
+      });
+
+      expect(step.action).toBe('prompt_copilot');
+      expect(step.branchType).toBe('anaphora');
+      expect(step.anaphoraKey).toBe('basil');
+    });
+
     it('falls back to Anaphora of the Apostles congregation chants when recovering from an unbundled Anaphora interlude', () => {
       const orderSample = (kidaseDataObj.order || []).slice(0, 12);
       const graph = tracker.buildLiturgicalSlideGraph(orderSample);
