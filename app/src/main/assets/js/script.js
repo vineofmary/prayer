@@ -1248,7 +1248,7 @@ function resolveAppAnaphoraHelper(anaphoraNum) {
     if (typeof resolveAppAnaphoraKey === 'function') {
         return resolveAppAnaphoraKey(anaphoraNum);
     }
-    return anaphoraNum === 2 ? 'lord' : (anaphoraNum === 4 ? 'mary' : (anaphoraNum === 5 ? 'the300' : (anaphoraNum === 6 ? 'athanasius' : (anaphoraNum === 7 ? 'basil' : (anaphoraNum === 12 ? 'jacob' : 'apostles')))));
+    return anaphoraNum === 2 ? 'lord' : (anaphoraNum === 4 ? 'mary' : (anaphoraNum === 5 ? 'the300' : (anaphoraNum === 6 ? 'athanasius' : (anaphoraNum === 7 ? 'basil' : (anaphoraNum === 8 ? 'gregory' : (anaphoraNum === 12 ? 'jacob' : 'apostles'))))));
 }
 
 function getActiveKidaseProfilesForDate(dateObj = getEffectiveDate()) {
@@ -3018,6 +3018,17 @@ const DEEP_LINK_CATALOG = {
         sectionMatch: 'Anaphora of St. Basil',
         state: { isKidaseModeActive: true, showAnaphora: true, selectedAnaphora: 'basil' }
     },
+    'anaphora-of-st-gregory-of-nyssa': {
+        slug: 'anaphora-of-st-gregory-of-nyssa',
+        title: "Anaphora of St. Gregory of Nyssa — Qidase Gorgoryos (ቅዳሴ ጎርጎርዮስ ዘኑሲስ)",
+        pillLabel: "Anaphora of St. Gregory of Nyssa (ቅዳሴ ጎርጎርዮስ ዘኑሲስ)",
+        description: "Follow the Eucharistic Anaphora of St. Gregory, Bishop of Nyssa (Qidase Gorgoryos zeNusis) in Ge'ez, Amharic, Tigrinya, English, Arabic, Spanish (PR), German, and phonetics.",
+        tab: 'liturgy',
+        cardId: 'St.Gregory-1',
+        fallbackCardIds: ['St.Gregory-'],
+        sectionMatch: 'Anaphora of St. Gregory of Nyssa',
+        state: { isKidaseModeActive: true, showAnaphora: true, selectedAnaphora: 'gregory' }
+    },
     'anaphora-of-st-jacob-of-serug': {
         slug: 'anaphora-of-st-jacob-of-serug',
         title: "Anaphora of St. Jacob of Serug — Qidase Ya'iqob (ቅዳሴ ያዕቆብ ዘሥሩግ)",
@@ -3107,6 +3118,10 @@ const DEEP_LINK_ALIASES = {
     'qidase-basil': 'anaphora-of-st-basil',
     'qidase-basliyos': 'anaphora-of-st-basil',
     'basil-anaphora': 'anaphora-of-st-basil',
+    'qidase-gregory': 'anaphora-of-st-gregory-of-nyssa',
+    'qidase-gorgoryos': 'anaphora-of-st-gregory-of-nyssa',
+    'gregory-anaphora': 'anaphora-of-st-gregory-of-nyssa',
+    'gregory-of-nyssa': 'anaphora-of-st-gregory-of-nyssa',
     'qidase-yaiqob': 'anaphora-of-st-jacob-of-serug',
     'jacob-of-serug': 'anaphora-of-st-jacob-of-serug',
     'wedding': 'teklil',
@@ -3500,6 +3515,11 @@ function inferStateOverridesForCardId(cardId, explicitTab, explicitDay, explicit
         overrides.isKidaseModeActive = true;
         overrides.showAnaphora = true;
         overrides.selectedAnaphora = 'basil';
+    } else if (cardId.startsWith('St.Gregory-')) {
+        overrides.tab = 'liturgy';
+        overrides.isKidaseModeActive = true;
+        overrides.showAnaphora = true;
+        overrides.selectedAnaphora = 'gregory';
     } else if (cardId.startsWith('St.Jacob-')) {
         overrides.tab = 'liturgy';
         overrides.isKidaseModeActive = true;
@@ -3903,6 +3923,9 @@ function getFocusedPrayerItemsForTarget(target) {
             case 'anaphora-of-st-basil':
                 items = (typeof kidaseData !== 'undefined' && kidaseData && Array.isArray(kidaseData.basil)) ? kidaseData.basil : [];
                 break;
+            case 'anaphora-of-st-gregory-of-nyssa':
+                items = (typeof kidaseData !== 'undefined' && kidaseData && Array.isArray(kidaseData.gregory)) ? kidaseData.gregory : [];
+                break;
             case 'anaphora-of-st-jacob-of-serug':
                 items = (typeof kidaseData !== 'undefined' && kidaseData && Array.isArray(kidaseData.jacob)) ? kidaseData.jacob : [];
                 break;
@@ -3940,6 +3963,7 @@ function getFocusedPrayerItemsForTarget(target) {
             (typeof kidaseData !== 'undefined' && kidaseData && Array.isArray(kidaseData.the300)) ? kidaseData.the300 : [],
             (typeof kidaseData !== 'undefined' && kidaseData && Array.isArray(kidaseData.athanasius)) ? kidaseData.athanasius : [],
             (typeof kidaseData !== 'undefined' && kidaseData && Array.isArray(kidaseData.basil)) ? kidaseData.basil : [],
+            (typeof kidaseData !== 'undefined' && kidaseData && Array.isArray(kidaseData.gregory)) ? kidaseData.gregory : [],
             (typeof kidaseData !== 'undefined' && kidaseData && Array.isArray(kidaseData.jacob)) ? kidaseData.jacob : [],
             (typeof teklilData !== 'undefined' && teklilData && Array.isArray(teklilData.prayers)) ? teklilData.prayers : [],
             (typeof songs !== 'undefined' && Array.isArray(songs)) ? songs : []
@@ -4199,6 +4223,8 @@ const SECTION_SLUGS = {
     "→ Anaphora of St. Athanasius | ቅዳሴ አትናቴዎስ": "ath",
     "Anaphora of St. Basil | ቅዳሴ ባስልዮስ": "bl",
     "→ Anaphora of St. Basil | ቅዳሴ ባስልዮስ": "bl",
+    "Anaphora of St. Gregory of Nyssa | ቅዳሴ ጎርጎርዮስ ዘኑሲስ": "g1",
+    "→ Anaphora of St. Gregory of Nyssa | ቅዳሴ ጎርጎርዮስ ዘኑሲስ": "g1",
     "Anaphora of St. Jacob of Serug | ቅዳሴ ያዕቆብ ዘሥሩግ": "aj",
     "→ Anaphora of St. Jacob of Serug | ቅዳሴ ያዕቆብ ዘሥሩግ": "aj",
     "Daily Scripture Readings": "dr",
@@ -4758,6 +4784,7 @@ function getLiturgyTabDefaultProfile() {
             "<i>Ḳidasé</i> — Liturgy | ቅዳሴ::→ Anaphora of the 300 | ቅዳሴ ሠለስቱ ምእት": true,
             "<i>Ḳidasé</i> — Liturgy | ቅዳሴ::→ Anaphora of St. Athanasius | ቅዳሴ አትናቴዎስ": true,
             "<i>Ḳidasé</i> — Liturgy | ቅዳሴ::→ Anaphora of St. Basil | ቅዳሴ ባስልዮስ": true,
+            "<i>Ḳidasé</i> — Liturgy | ቅዳሴ::→ Anaphora of St. Gregory of Nyssa | ቅዳሴ ጎርጎርዮስ ዘኑሲስ": true,
             "<i>Ḳidasé</i> — Liturgy | ቅዳሴ::→ Anaphora of St. Jacob of Serug | ቅዳሴ ያዕቆብ ዘሥሩግ": true,
             "→ Order of the Liturgy | ሥርዓተ ቅዳሴ": true,
             "→ Anaphora of the Apostles | ቅዳሴ ሐዋርያት": true,
@@ -4766,6 +4793,7 @@ function getLiturgyTabDefaultProfile() {
             "→ Anaphora of the 300 | ቅዳሴ ሠለስቱ ምእት": true,
             "→ Anaphora of St. Athanasius | ቅዳሴ አትናቴዎስ": true,
             "→ Anaphora of St. Basil | ቅዳሴ ባስልዮስ": true,
+            "→ Anaphora of St. Gregory of Nyssa | ቅዳሴ ጎርጎርዮስ ዘኑሲስ": true,
             "→ Anaphora of St. Jacob of Serug | ቅዳሴ ያዕቆብ ዘሥሩግ": true
         }
     };
@@ -5173,6 +5201,7 @@ function openHomeCustomizeModal() {
             <option value="the300" ${selectedAnaphora === 'the300' ? 'selected' : ''}>Anaphora of the 300</option>
             <option value="athanasius" ${selectedAnaphora === 'athanasius' ? 'selected' : ''}>Anaphora of St. Athanasius</option>
             <option value="basil" ${selectedAnaphora === 'basil' ? 'selected' : ''}>Anaphora of St. Basil</option>
+            <option value="gregory" ${selectedAnaphora === 'gregory' ? 'selected' : ''}>Anaphora of St. Gregory of Nyssa</option>
             <option value="jacob" ${selectedAnaphora === 'jacob' ? 'selected' : ''}>Anaphora of St. Jacob of Serug</option>
         `;
     }
@@ -9670,7 +9699,7 @@ function getPrayerLabel(prayer, isKidase = false) {
         return prayer.reference || '';
     }
     // Detect Kidase prayers (Liturgy)
-    const kidaseChapters = ['Kidan', 'order', 'Apostles', 'Lord', 'St.Mary', 'St.Athanasius', 'St.Basil', 'St.Jacob', 'Chrysostom', 'The300', 'lord', 'mary', 'athanasius', 'basil', 'jacob', 'apostles'];
+    const kidaseChapters = ['Kidan', 'order', 'Apostles', 'Lord', 'St.Mary', 'St.Athanasius', 'St.Basil', 'St.Gregory', 'St.Jacob', 'Chrysostom', 'The300', 'lord', 'mary', 'athanasius', 'basil', 'gregory', 'jacob', 'apostles'];
     const chapter = prayer.chapter || '';
     const isNumericChapter = /^\d+$/.test(chapter);
     const isKidaseChapter = isKidase || isNumericChapter || kidaseChapters.some(c => c.toLowerCase() === chapter.toLowerCase());
@@ -9689,6 +9718,8 @@ function getPrayerLabel(prayer, isKidase = false) {
             chapterPrefix = 'St.Athanasius';
         } else if (chapter.toLowerCase() === 'st.basil' || chapter.toLowerCase() === 'basil') {
             chapterPrefix = 'St.Basil';
+        } else if (chapter.toLowerCase() === 'st.gregory' || chapter.toLowerCase() === 'gregory') {
+            chapterPrefix = 'St.Gregory';
         } else if (chapter.toLowerCase() === 'st.jacob' || chapter.toLowerCase() === 'jacob') {
             chapterPrefix = 'Jacob';
         } else if (chapter.toLowerCase() === 'apostles') {
@@ -9893,7 +9924,7 @@ function filterGeezPhoneticForPeople(phoneticText, prayer) {
 function createPrayerCardElement(prayer, prayerIndex, isKidase = false) {
     const searchQuery = searchInput.value;
 
-    const kidaseChapters = ['Kidan', 'order', 'Apostles', 'Lord', 'St.Mary', 'St.Athanasius', 'St.Basil', 'St.Jacob', 'Chrysostom', 'The300', 'lord', 'mary', 'athanasius', 'basil', 'jacob', 'apostles'];
+    const kidaseChapters = ['Kidan', 'order', 'Apostles', 'Lord', 'St.Mary', 'St.Athanasius', 'St.Basil', 'St.Gregory', 'St.Jacob', 'Chrysostom', 'The300', 'lord', 'mary', 'athanasius', 'basil', 'gregory', 'jacob', 'apostles'];
     const chapterStr = prayer.chapter || '';
     const isNumericChapter = /^\d+$/.test(chapterStr);
     const isKidaseCard = isKidase || isNumericChapter || kidaseChapters.some(c => c.toLowerCase() === chapterStr.toLowerCase());
@@ -10214,7 +10245,7 @@ function createPrayerCardElement(prayer, prayerIndex, isKidase = false) {
     infoPanelContent.classList.add('info-panel-content');
 
     let infoHTML = "";
-    const isKidaseChapter = /^\d+$/.test(prayer.chapter) || ['Kidan', 'order', 'Apostles', 'Lord', 'St.Mary', 'St.Athanasius', 'St.Basil', 'St.Jacob', 'Chrysostom', 'The300', 'lord', 'mary', 'athanasius', 'basil', 'jacob', 'apostles'].some(c => c.toLowerCase() === (prayer.chapter || '').toLowerCase());
+    const isKidaseChapter = /^\d+$/.test(prayer.chapter) || ['Kidan', 'order', 'Apostles', 'Lord', 'St.Mary', 'St.Athanasius', 'St.Basil', 'St.Gregory', 'St.Jacob', 'Chrysostom', 'The300', 'lord', 'mary', 'athanasius', 'basil', 'gregory', 'jacob', 'apostles'].some(c => c.toLowerCase() === (prayer.chapter || '').toLowerCase());
     const isKidasePrayer = isKidase || (isKidaseChapter && prayer.chapter && prayer.stanza);
 
     if (!isKidasePrayer || prayer._isMiracle) {
@@ -11146,6 +11177,7 @@ function renderSelectedKidase(addSectionTitleCallback, options = {}) {
             'the300': { name: '→ Anaphora of the 300 | ቅዳሴ ሠለስቱ ምእት', data: kidaseData.the300 },
             'athanasius': { name: '→ Anaphora of St. Athanasius | ቅዳሴ አትናቴዎስ', data: kidaseData.athanasius },
             'basil': { name: '→ Anaphora of St. Basil | ቅዳሴ ባስልዮስ', data: kidaseData.basil },
+            'gregory': { name: '→ Anaphora of St. Gregory of Nyssa | ቅዳሴ ጎርጎርዮስ ዘኑሲስ', data: kidaseData.gregory },
             'jacob': { name: '→ Anaphora of St. Jacob of Serug | ቅዳሴ ያዕቆብ ዘሥሩግ', data: kidaseData.jacob }
         };
 
@@ -11914,7 +11946,9 @@ function getActivePrayerViewPresetSummary() {
                         ? 'Anaphora of St. Athanasius'
                         : (def.selectedAnaphora === 'basil'
                             ? 'Anaphora of St. Basil'
-                            : (def.selectedAnaphora === 'jacob' ? 'Anaphora of St. Jacob of Serug' : 'Anaphora of the Apostles')))));
+                            : (def.selectedAnaphora === 'gregory'
+                                ? 'Anaphora of St. Gregory of Nyssa'
+                                : (def.selectedAnaphora === 'jacob' ? 'Anaphora of St. Jacob of Serug' : 'Anaphora of the Apostles'))))));
         return `Preset for Liturgy: Daily Prayer, Vespers, Songs of the Prophets, Se\u2019atat Readings, Pre-Liturgy Psalms, Matins, Order of the Liturgy, ${anaphoraLabel}`;
     }
 
@@ -13781,7 +13815,7 @@ function fallbackCopyTextToClipboard(text, toastMessage = undefined) {
 function buildPrayerShareText(prayer, cardId) {
     let textToCopy = ``;
     textToCopy += `፨ ${getPrayerLabel(prayer)} ፨\n\n`;
-    const kidaseChapters = ['Kidan', 'order', 'Apostles', 'Lord', 'St.Mary', 'St.Athanasius', 'St.Basil', 'St.Jacob', 'Chrysostom', 'The300', 'lord', 'mary', 'athanasius', 'basil', 'jacob', 'apostles'];
+    const kidaseChapters = ['Kidan', 'order', 'Apostles', 'Lord', 'St.Mary', 'St.Athanasius', 'St.Basil', 'St.Gregory', 'St.Jacob', 'Chrysostom', 'The300', 'lord', 'mary', 'athanasius', 'basil', 'gregory', 'jacob', 'apostles'];
     const chapterStr = prayer.chapter || '';
     const isNumericChapter = /^\d+$/.test(chapterStr);
     const isKidaseCard = isNumericChapter || kidaseChapters.some(c => c.toLowerCase() === chapterStr.toLowerCase());
@@ -19958,6 +19992,7 @@ async function initApp() {
             if (val === 'the300') return 'The300';
             if (val === 'athanasius') return 'St.Athanasius';
             if (val === 'basil') return 'St.Basil';
+            if (val === 'gregory') return 'St.Gregory';
             if (val === 'jacob') return 'St.Jacob';
             return 'Apostles';
         }
@@ -20274,6 +20309,7 @@ async function initApp() {
                     if (kidaseData.the300) updateAllMatches(kidaseData.the300, criteria);
                     if (kidaseData.athanasius) updateAllMatches(kidaseData.athanasius, criteria);
                     if (kidaseData.basil) updateAllMatches(kidaseData.basil, criteria);
+                    if (kidaseData.gregory) updateAllMatches(kidaseData.gregory, criteria);
                     if (kidaseData.jacob) updateAllMatches(kidaseData.jacob, criteria);
                 }
                 

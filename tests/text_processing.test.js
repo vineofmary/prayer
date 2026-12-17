@@ -351,9 +351,9 @@ describe('Text Processing & Liturgical Formatting', () => {
       expect(kidaseSrc).toContain('grant them rest and relief from His wrath (judgement).');
       expect(kidaseSrc).toContain('provoking to wrath (judgement) our Lord Jesus Christ,');
 
-      // All 7 Melk’aKwirban-18 occurrences (Apostles, St.Mary, St.Jacob, Lord, The300, St.Athanasius, St.Basil) use consolidated Priest (People repeat)
+      // All 8 Melk’aKwirban-18 occurrences (Apostles, St.Mary, St.Jacob, Lord, The300, St.Athanasius, St.Basil, St.Gregory) use consolidated Priest (People repeat)
       const melkaMatches = kidaseSrc.match(/"stanza": "Melk’aKwirban-18",\n\s*"english": "፨ Priest \(People repeat\): O Lord, have compassion on us, Christ\. \(3x\)\\n፨ Priest \(People repeat\): For the sake of Mary, have compassion on us, Christ\. \(3x\)"/g) || [];
-      expect(melkaMatches.length).toBe(7);
+      expect(melkaMatches.length).toBe(8);
 
       // Verify Anaphora of Our Lord Jesus Christ dataset presence, speaker labels, phonetics, and strict No-AI-Translation rule
       const vm = await import('node:vm');
@@ -459,6 +459,42 @@ describe('Text Processing & Liturgical Formatting', () => {
         if (c.chapter === 'St.Basil' && !c.stanza.startsWith('Melk') && c.stanza !== 'End') {
           for (const lang of ['spanish', 'spanish_pr', 'french', 'german', 'greek', 'hebrew', 'malayalam']) {
             expect(c[lang]).toBe('');
+          }
+        }
+      }
+
+      // Verify Anaphora of St. Gregory of Nyssa (ቅዳሴ ጎርጎርዮስ ዘኑሲስ) dataset presence, 7 languages, placeholders, phonetics, and strict No-AI-Translation rule
+      const gregoryCards = ctx.window.kidaseData.gregory;
+      expect(Array.isArray(gregoryCards)).toBe(true);
+      expect(gregoryCards.length).toBeGreaterThan(240);
+      const gregorySt2 = gregoryCards.find(c => c.chapter === 'St.Gregory' && c.stanza === '2');
+      expect(gregorySt2).toBeDefined();
+      expect(gregorySt2.geez_script).toContain('ዘቅዱስ ጎርጎርዮስ');
+      expect(gregorySt2.english).toContain('{{COUNTRY}}');
+      expect(gregorySt2.spanish_pr).toContain('{{COUNTRY}}');
+      expect(gregorySt2.german).toContain('{{COUNTRY}}');
+      const gregorySt53 = gregoryCards.find(c => c.chapter === 'St.Gregory' && c.stanza === '53');
+      expect(gregorySt53).toBeDefined();
+      expect(gregorySt53.geez_script).toContain('{{PATRIARCH NAME}}');
+      expect(gregorySt53.amharic_script).toContain('{{BISHOP NAME}}');
+      expect(gregorySt53.english).toContain('{{PATRIARCH NAME}}');
+      expect(gregorySt53.arabic).toContain('{{BISHOP NAME}}');
+      expect(gregorySt53.spanish_pr).toContain('{{PATRIARCH NAME}}');
+      expect(gregorySt53.german).toContain('{{BISHOP NAME}}');
+      const gregorySt95 = gregoryCards.find(c => c.chapter === 'St.Gregory' && c.stanza === '95');
+      expect(gregorySt95).toBeDefined();
+      expect(gregorySt95.geez_script).toContain('እግዚኦ መሐረነ ክርስቶስ');
+      // Unavailable languages on St.Gregory-specific cards must remain empty (and german === '' on §§105-107)
+      for (const c of gregoryCards) {
+        const phon = `${c.geez_phonetic || ''} ${c.amharic_phonetic || ''} ${c.tigrinya_phonetic || ''}`;
+        expect(phon).not.toMatch(/räre/i);
+        expect(phon).not.toMatch(/[\u1200-\u135A\u1369-\u137C]/);
+        if (c.chapter === 'St.Gregory' && !c.stanza.startsWith('Melk') && c.stanza !== 'End') {
+          for (const lang of ['spanish', 'french', 'greek', 'hebrew', 'malayalam']) {
+            expect(c[lang]).toBe('');
+          }
+          if (['105', '106', '107'].includes(c.stanza)) {
+            expect(c.german).toBe('');
           }
         }
       }
