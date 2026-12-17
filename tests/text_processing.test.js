@@ -351,9 +351,9 @@ describe('Text Processing & Liturgical Formatting', () => {
       expect(kidaseSrc).toContain('grant them rest and relief from His wrath (judgement).');
       expect(kidaseSrc).toContain('provoking to wrath (judgement) our Lord Jesus Christ,');
 
-      // All 5 Melk’aKwirban-18 occurrences (Apostles, St.Mary, St.Jacob, Lord, The300) use consolidated Priest (People repeat)
+      // All 6 Melk’aKwirban-18 occurrences (Apostles, St.Mary, St.Jacob, Lord, The300, St.Athanasius) use consolidated Priest (People repeat)
       const melkaMatches = kidaseSrc.match(/"stanza": "Melk’aKwirban-18",\n\s*"english": "፨ Priest \(People repeat\): O Lord, have compassion on us, Christ\. \(3x\)\\n፨ Priest \(People repeat\): For the sake of Mary, have compassion on us, Christ\. \(3x\)"/g) || [];
-      expect(melkaMatches.length).toBe(5);
+      expect(melkaMatches.length).toBe(6);
 
       // Verify Anaphora of Our Lord Jesus Christ dataset presence, speaker labels, phonetics, and strict No-AI-Translation rule
       const vm = await import('node:vm');
@@ -398,6 +398,32 @@ describe('Text Processing & Liturgical Formatting', () => {
         expect(phon).not.toMatch(/räre/i);
         expect(phon).not.toMatch(/[\u1200-\u135A\u1369-\u137C]/);
         if (c.chapter === 'The300' && !c.stanza.startsWith('Melk') && c.stanza !== 'End') {
+          for (const lang of ['spanish', 'spanish_pr', 'french', 'german', 'greek', 'hebrew', 'malayalam']) {
+            expect(c[lang]).toBe('');
+          }
+        }
+      }
+
+      // Verify Anaphora of St. Athanasius (ቅዳሴ አትናቴዎስ) dataset presence, placeholders, phonetics, and strict No-AI-Translation rule
+      const athCards = ctx.window.kidaseData.athanasius;
+      expect(Array.isArray(athCards)).toBe(true);
+      expect(athCards.length).toBeGreaterThan(330);
+      const athSt1 = athCards.find(c => c.chapter === 'St.Athanasius' && c.stanza === '1');
+      expect(athSt1).toBeDefined();
+      expect(athSt1.geez_script).toContain('ዘቅዱስ አትናቴዎስ');
+      expect(athSt1.amharic_script).toContain('{{PATRIARCH NAME}}');
+      expect(athSt1.tigrinya_script).toContain('{{COUNTRY}}');
+      expect(athSt1.arabic).toContain('الكاهن:');
+      expect(athSt1.english).toContain('{{BISHOP NAME}}');
+      const athSt165 = athCards.find(c => c.chapter === 'St.Athanasius' && c.stanza === '165');
+      expect(athSt165).toBeDefined();
+      expect(athSt165.geez_script).toContain('እግዚኦ መሐረነ ክርስቶስ');
+      // Unavailable languages on St.Athanasius-specific cards must remain empty (no AI translation)
+      for (const c of athCards) {
+        const phon = `${c.geez_phonetic || ''} ${c.amharic_phonetic || ''} ${c.tigrinya_phonetic || ''}`;
+        expect(phon).not.toMatch(/räre/i);
+        expect(phon).not.toMatch(/[\u1200-\u135A\u1369-\u137C]/);
+        if (c.chapter === 'St.Athanasius' && !c.stanza.startsWith('Melk') && c.stanza !== 'End') {
           for (const lang of ['spanish', 'spanish_pr', 'french', 'german', 'greek', 'hebrew', 'malayalam']) {
             expect(c[lang]).toBe('');
           }

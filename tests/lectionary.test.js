@@ -176,14 +176,15 @@ describe('Canonical 1938 AD EOTC Annual Lectionary (All 13 Months / 366 Days)', 
       expect(window.getEotcLectionaryEntry(12, 22).evening).toContain('Hebrews 12');
     });
 
-    it('maps Anaphora 2 (Our Lord) to "lord", Anaphora 4 (St. Mary) to "mary", Anaphora 5 (The 300) to "the300", Anaphora 12 (St. Jacob of Serug) to "jacob", and defaults unbundled Anaphoras to "apostles"', () => {
+    it('maps Anaphora 2 (Our Lord) to "lord", Anaphora 4 (St. Mary) to "mary", Anaphora 5 (The 300) to "the300", Anaphora 6 (St. Athanasius) to "athanasius", Anaphora 12 (St. Jacob of Serug) to "jacob", and defaults unbundled Anaphoras to "apostles"', () => {
       expect(window.resolveAppAnaphoraKey(2)).toBe('lord');
       expect(window.resolveAppAnaphoraKey(4)).toBe('mary');
       expect(window.resolveAppAnaphoraKey(5)).toBe('the300');
+      expect(window.resolveAppAnaphoraKey(6)).toBe('athanasius');
       expect(window.resolveAppAnaphoraKey(12)).toBe('jacob');
       expect(window.resolveAppAnaphoraKey(1)).toBe('apostles');
       expect(window.resolveAppAnaphoraKey(null)).toBe('apostles');
-      for (const id of [3, 6, 7, 8, 9, 10, 11, 13, 14]) {
+      for (const id of [3, 7, 8, 9, 10, 11, 13, 14]) {
         expect(window.resolveAppAnaphoraKey(id)).toBe('apostles');
       }
       // Feast of St. Michael the Archangel (Megabit 12 = 7/12) and Meskerem 3 (1/3) appoint Anaphora 12 (St. Jacob of Serug)
@@ -197,6 +198,10 @@ describe('Canonical 1938 AD EOTC Annual Lectionary (All 13 Months / 366 Days)', 
       expect(window.getEotcLectionaryEntry(3, 8).qidase.anaphora).toBe(5);
       expect(window.resolveAppAnaphoraKey(window.getEotcLectionaryEntry(3, 8).qidase.anaphora)).toBe('the300');
       expect(window.getEotcLectionaryEntry(1, 21).qidase.anaphora).toBe(5);
+      // Ginbot 7 (9/7, St. Athanasius) & Hamle 15 (11/15) appoint Anaphora 6 (St. Athanasius)
+      expect(window.getEotcLectionaryEntry(9, 7).qidase.anaphora).toBe(6);
+      expect(window.resolveAppAnaphoraKey(window.getEotcLectionaryEntry(9, 7).qidase.anaphora)).toBe('athanasius');
+      expect(window.getEotcLectionaryEntry(11, 15).qidase.anaphora).toBe(6);
     });
   });
 

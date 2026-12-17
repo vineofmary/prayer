@@ -914,9 +914,11 @@
                 ? 'The Anaphora of Our Lord Jesus Christ (ቅዳሴ እግዚእ)'
                 : (snapshot && snapshot.selectedAnaphora === 'the300'
                     ? 'The Anaphora of the 300 (ቅዳሴ ሠለስቱ ምእት)'
-                    : (snapshot && snapshot.selectedAnaphora === 'jacob'
-                        ? 'The Anaphora of St. Jacob of Serug (ቅዳሴ ያዕቆብ ዘሥሩግ)'
-                        : 'The Anaphora of the Apostles (ቅዳሴ ሐዋርያት)')));
+                    : (snapshot && snapshot.selectedAnaphora === 'athanasius'
+                        ? 'The Anaphora of St. Athanasius (ቅዳሴ አትናቴዎስ)'
+                        : (snapshot && snapshot.selectedAnaphora === 'jacob'
+                            ? 'The Anaphora of St. Jacob of Serug (ቅዳሴ ያዕቆብ ዘሥሩግ)'
+                            : 'The Anaphora of the Apostles (ቅዳሴ ሐዋርያት)'))));
         const actsRef = refs.acts || 'Acts 10:3-9';
         if (variant === 0) {
             const synthAnswer = 'Read by the Assistant Priest (' + actsRef + ') • Selected Anaphora: ' + anaphoraName;
@@ -956,9 +958,11 @@
                     ? 'Our Lord Jesus Christ in the Book of the Covenant / Metshafe Kidan (for ' + anaphoraName + ')'
                     : (snapshot && snapshot.selectedAnaphora === 'the300'
                         ? 'The 318 Orthodox Fathers of the Council of Nicaea (for ' + anaphoraName + ')'
-                        : (snapshot && snapshot.selectedAnaphora === 'jacob'
-                            ? 'St. Jacob (James) of Serug (for ' + anaphoraName + ')'
-                            : 'The Holy Apostles (for ' + anaphoraName + ')')));
+                        : (snapshot && snapshot.selectedAnaphora === 'athanasius'
+                            ? 'St. Athanasius the Apostolic, Patriarch of Alexandria (for ' + anaphoraName + ')'
+                            : (snapshot && snapshot.selectedAnaphora === 'jacob'
+                                ? 'St. Jacob (James) of Serug (for ' + anaphoraName + ')'
+                                : 'The Holy Apostles (for ' + anaphoraName + ')'))));
             clues.push({
                 id: 'dyn_synthesis_v2_' + actsRef.replace(/\s+/g, '_') + '_' + (snapshot ? snapshot.selectedAnaphora : 'apostles'),
                 points: 500,

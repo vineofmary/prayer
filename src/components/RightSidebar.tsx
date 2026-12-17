@@ -259,6 +259,7 @@ export const RightSidebar: React.FC = () => {
               <option value="lord">Our Lord | እግዚእ</option>
               <option value="mary">Mary | ማርያም</option>
               <option value="the300">The 300 | ሠለስቱ ምእት</option>
+              <option value="athanasius">St. Athanasius | አትናቴዎስ</option>
               <option value="jacob">Jacob of Serug | ያዕቆብ ዘሥሩግ</option>
             </select>
 
