@@ -57,8 +57,12 @@ describe('Canonical 1938 AD EOTC Annual Lectionary (All 13 Months / 366 Days)', 
     await window.WeahaduBibleService.init();
   });
 
-  afterEach(() => {
+  afterEach(async () => {
     app.clearCustomDateTimeOverride({ render: false });
+    const pd = document.getElementById('prayer-display');
+    if (pd) pd.innerHTML = '';
+    // Yield one macrotask so V8 runs ClearKeptObjects() and releases happy-dom WeakRef NodeList caches between tests
+    await new Promise(resolve => setImmediate(resolve));
   });
 
   function ethToGregDate(ethY, ethM, ethD, { forWazemaEvening = false, hours = 8, minutes = 0 } = {}) {
@@ -176,7 +180,7 @@ describe('Canonical 1938 AD EOTC Annual Lectionary (All 13 Months / 366 Days)', 
       expect(window.getEotcLectionaryEntry(12, 22).evening).toContain('Hebrews 12');
     });
 
-    it('maps Anaphora 2 (Our Lord) to "lord", Anaphora 4 (St. Mary) to "mary", Anaphora 5 (The 300) to "the300", Anaphora 6 (St. Athanasius) to "athanasius", Anaphora 7 (St. Basil) to "basil", Anaphora 8 (St. Gregory of Nyssa) to "gregory", Anaphora 9 (St. Epiphanius) to "epiphanius", Anaphora 12 (St. Jacob of Serug) to "jacob", and defaults unbundled Anaphoras to "apostles"', () => {
+    it('maps Anaphora 2 (Our Lord) to "lord", Anaphora 4 (St. Mary) to "mary", Anaphora 5 (The 300) to "the300", Anaphora 6 (St. Athanasius) to "athanasius", Anaphora 7 (St. Basil) to "basil", Anaphora 8 (St. Gregory of Nyssa) to "gregory", Anaphora 9 (St. Epiphanius) to "epiphanius", Anaphora 10 (St. John Chrysostom) to "chrysostom", Anaphora 12 (St. Jacob of Serug) to "jacob", and defaults unbundled Anaphoras to "apostles"', () => {
       expect(window.resolveAppAnaphoraKey(2)).toBe('lord');
       expect(window.resolveAppAnaphoraKey(4)).toBe('mary');
       expect(window.resolveAppAnaphoraKey(5)).toBe('the300');
@@ -184,10 +188,11 @@ describe('Canonical 1938 AD EOTC Annual Lectionary (All 13 Months / 366 Days)', 
       expect(window.resolveAppAnaphoraKey(7)).toBe('basil');
       expect(window.resolveAppAnaphoraKey(8)).toBe('gregory');
       expect(window.resolveAppAnaphoraKey(9)).toBe('epiphanius');
+      expect(window.resolveAppAnaphoraKey(10)).toBe('chrysostom');
       expect(window.resolveAppAnaphoraKey(12)).toBe('jacob');
       expect(window.resolveAppAnaphoraKey(1)).toBe('apostles');
       expect(window.resolveAppAnaphoraKey(null)).toBe('apostles');
-      for (const id of [3, 10, 11, 13, 14]) {
+      for (const id of [3, 11, 13, 14]) {
         expect(window.resolveAppAnaphoraKey(id)).toBe('apostles');
       }
       // Feast of St. Michael the Archangel (Megabit 12 = 7/12) and Meskerem 3 (1/3) appoint Anaphora 12 (St. Jacob of Serug)
@@ -217,6 +222,10 @@ describe('Canonical 1938 AD EOTC Annual Lectionary (All 13 Months / 366 Days)', 
       expect(window.getEotcLectionaryEntry(9, 17).qidase.anaphora).toBe(9);
       expect(window.resolveAppAnaphoraKey(window.getEotcLectionaryEntry(9, 17).qidase.anaphora)).toBe('epiphanius');
       expect(window.getEotcLectionaryEntry(5, 11).qidase.anaphora).toBe(9);
+      // Meskerem 17 (1/17, Feast of Meskel) & Ginbot 27 (9/27) appoint Anaphora 10 (St. John Chrysostom)
+      expect(window.getEotcLectionaryEntry(1, 17).qidase.anaphora).toBe(10);
+      expect(window.resolveAppAnaphoraKey(window.getEotcLectionaryEntry(1, 17).qidase.anaphora)).toBe('chrysostom');
+      expect(window.getEotcLectionaryEntry(9, 27).qidase.anaphora).toBe(10);
     });
   });
 
@@ -244,7 +253,7 @@ describe('Canonical 1938 AD EOTC Annual Lectionary (All 13 Months / 366 Days)', 
       expect(snap.kidaseLectionaryRefs.pauline).toBe('1 Corinthians 3:10-18');
       expect(snap.kidaseLectionaryRefs.gospel).toBe('John 9:1-12');
 
-      // Saturday, Sep 26, 2026 at 6:01 PM -> Sunday (Meskerem 17 = 1/17 Meskel!, A-10 -> defaults to 'apostles')
+      // Saturday, Sep 26, 2026 at 6:01 PM -> Sunday (Meskerem 17 = 1/17 Meskel!, A-10 -> 'chrysostom')
       const satAfter6pm = new Date(2026, 8, 26, 18, 1, 0);
       app.setCustomDateTimeOverride(satAfter6pm);
 
@@ -257,7 +266,7 @@ describe('Canonical 1938 AD EOTC Annual Lectionary (All 13 Months / 366 Days)', 
       expect(litDay.getDay()).toBe(0); // Sunday!
 
       snap = app.getActiveLectionaryReadingsSnapshot();
-      expect(snap.selectedAnaphora).toBe('apostles'); // 1/17 is A-10 -> defaults to 'apostles'
+      expect(snap.selectedAnaphora).toBe('chrysostom'); // 1/17 is A-10 (Anaphora of St. John Chrysostom -> 'chrysostom')
       expect(snap.kidaseLectionaryRefs.morningPsalm).toBe('Psalms 60:4-5'); // 2014 Matins Ps 59:4-5 LXX
       expect(snap.kidaseLectionaryRefs.morningGospel).toBe('John 3:14-22');
       expect(snap.kidaseLectionaryRefs.pauline).toBe('1 Timothy 5:9-16');
@@ -899,7 +908,7 @@ describe('Canonical 1938 AD EOTC Annual Lectionary (All 13 Months / 366 Days)', 
     });
 
     it('keeps 1938 continuous Bible Reading Plan on Pray tab while serving 2013/14 Gitsawe + Scroll & Slides toggles on Liturgy tab', async () => {
-      loadBrowserScriptIntoWindow('app/src/main/assets/js/kidase.js');
+      if (!window.kidaseData) loadBrowserScriptIntoWindow('app/src/main/assets/js/kidase.js');
       await window.WeahaduBibleService.fetchBook('en-kjv', 'Matthew');
       await window.WeahaduBibleService.fetchBook('en-kjv', 'John');
       await window.WeahaduBibleService.fetchBook('en-kjv', '1 Timothy');
@@ -984,7 +993,7 @@ describe('Canonical 1938 AD EOTC Annual Lectionary (All 13 Months / 366 Days)', 
     }, 60000);
 
     it('renders inline liturgical date control in opening Bible card footers (Scroll & Slides, single-profile & multi-profile, plus Daily Readings) and keeps slide anchor on date change', async () => {
-      loadBrowserScriptIntoWindow('app/src/main/assets/js/kidase.js');
+      if (!window.kidaseData) loadBrowserScriptIntoWindow('app/src/main/assets/js/kidase.js');
       for (const b of ['Matthew', 'Mark', 'Luke', 'John', 'Psalms', 'Genesis', 'Acts', 'Romans', '1 Timothy', '2 Corinthians']) {
         await window.WeahaduBibleService.fetchBook('en-kjv', b);
       }

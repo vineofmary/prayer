@@ -21,7 +21,8 @@
  *     Anaphora 6 (St. Athanasius -> 'athanasius'),
  *     Anaphora 7 (St. Basil -> 'basil'),
  *     Anaphora 8 (St. Gregory of Nyssa -> 'gregory'),
- *     Anaphora 9 (St. Epiphanius -> 'epiphanius'), and
+ *     Anaphora 9 (St. Epiphanius -> 'epiphanius'),
+ *     Anaphora 10 (St. John Chrysostom -> 'chrysostom'), and
  *     Anaphora 12 (St. Jacob of Serug -> 'jacob');
  *     other appointed Anaphoras temporarily default to 'apostles' until their texts are added.
  */
@@ -36,7 +37,7 @@ const EOTC_ANAPHORAS = {
     7:  { id: 7,  appKey: 'basil',      english: 'Anaphora of St. Basil', geez: 'ቅዳሴ ባስልዮስ' },
     8:  { id: 8,  appKey: 'gregory',    english: 'Anaphora of St. Gregory of Nyssa', geez: 'ቅዳሴ ጎርጎርዮስ ዘኑሲስ' },
     9:  { id: 9,  appKey: 'epiphanius', english: 'Anaphora of St. Epiphanius', geez: 'ቅዳሴ ኤጲፋንዮስ' },
-    10: { id: 10, appKey: 'apostles', english: 'Anaphora of St. John Chrysostom', geez: 'ቅዳሴ ዮሐንስ አፈ ወርቅ' },
+    10: { id: 10, appKey: 'chrysostom', english: 'Anaphora of St. John Chrysostom', geez: 'ቅዳሴ ዮሐንስ አፈ ወርቅ' },
     11: { id: 11, appKey: 'apostles', english: 'Anaphora of St. Cyril', geez: 'ቅዳሴ ቄርሎስ' },
     12: { id: 12, appKey: 'jacob',    english: 'Anaphora of St. Jacob of Serug', geez: 'ቅዳሴ ያዕቆብ ዘሥሩግ' },
     13: { id: 13, appKey: 'apostles', english: 'Anaphora of St. Dioscorus', geez: 'ቅዳሴ ዲዮስቆሮስ' },

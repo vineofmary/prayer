@@ -1248,7 +1248,7 @@ function resolveAppAnaphoraHelper(anaphoraNum) {
     if (typeof resolveAppAnaphoraKey === 'function') {
         return resolveAppAnaphoraKey(anaphoraNum);
     }
-    return anaphoraNum === 2 ? 'lord' : (anaphoraNum === 4 ? 'mary' : (anaphoraNum === 5 ? 'the300' : (anaphoraNum === 6 ? 'athanasius' : (anaphoraNum === 7 ? 'basil' : (anaphoraNum === 8 ? 'gregory' : (anaphoraNum === 9 ? 'epiphanius' : (anaphoraNum === 12 ? 'jacob' : 'apostles')))))));
+    return anaphoraNum === 2 ? 'lord' : (anaphoraNum === 4 ? 'mary' : (anaphoraNum === 5 ? 'the300' : (anaphoraNum === 6 ? 'athanasius' : (anaphoraNum === 7 ? 'basil' : (anaphoraNum === 8 ? 'gregory' : (anaphoraNum === 9 ? 'epiphanius' : (anaphoraNum === 10 ? 'chrysostom' : (anaphoraNum === 12 ? 'jacob' : 'apostles'))))))));
 }
 
 function getActiveKidaseProfilesForDate(dateObj = getEffectiveDate()) {
@@ -3040,6 +3040,17 @@ const DEEP_LINK_CATALOG = {
         sectionMatch: 'Anaphora of St. Epiphanius',
         state: { isKidaseModeActive: true, showAnaphora: true, selectedAnaphora: 'epiphanius' }
     },
+    'anaphora-of-st-john-chrysostom': {
+        slug: 'anaphora-of-st-john-chrysostom',
+        title: "Anaphora of St. John Chrysostom — Qidase Yohannes Afe Werq (ቅዳሴ ዮሐንስ አፈ ወርቅ)",
+        pillLabel: "Anaphora of St. John Chrysostom (ቅዳሴ ዮሐንስ አፈ ወርቅ)",
+        description: "Follow the Eucharistic Anaphora of St. John Chrysostom, Archbishop of Constantinople (Qidase Yohannes Afe Werq) in Ge'ez, Amharic, Tigrinya, English, Arabic, Spanish (PR), and phonetics.",
+        tab: 'liturgy',
+        cardId: 'Chrysostom-1',
+        fallbackCardIds: ['Chrysostom-'],
+        sectionMatch: 'Anaphora of St. John Chrysostom',
+        state: { isKidaseModeActive: true, showAnaphora: true, selectedAnaphora: 'chrysostom' }
+    },
     'anaphora-of-st-jacob-of-serug': {
         slug: 'anaphora-of-st-jacob-of-serug',
         title: "Anaphora of St. Jacob of Serug — Qidase Ya'iqob (ቅዳሴ ያዕቆብ ዘሥሩግ)",
@@ -3136,6 +3147,10 @@ const DEEP_LINK_ALIASES = {
     'qidase-epiphanius': 'anaphora-of-st-epiphanius',
     'qidase-epifanyos': 'anaphora-of-st-epiphanius',
     'epiphanius-anaphora': 'anaphora-of-st-epiphanius',
+    'qidase-chrysostom': 'anaphora-of-st-john-chrysostom',
+    'qidase-yohannes-afewerq': 'anaphora-of-st-john-chrysostom',
+    'qidase-afewerq': 'anaphora-of-st-john-chrysostom',
+    'chrysostom-anaphora': 'anaphora-of-st-john-chrysostom',
     'qidase-yaiqob': 'anaphora-of-st-jacob-of-serug',
     'jacob-of-serug': 'anaphora-of-st-jacob-of-serug',
     'wedding': 'teklil',
@@ -3539,6 +3554,11 @@ function inferStateOverridesForCardId(cardId, explicitTab, explicitDay, explicit
         overrides.isKidaseModeActive = true;
         overrides.showAnaphora = true;
         overrides.selectedAnaphora = 'epiphanius';
+    } else if (cardId.startsWith('Chrysostom-') && (explicitAnaphora === 'chrysostom' || !/^Chrysostom-(64|66|67)$/.test(cardId))) {
+        overrides.tab = 'liturgy';
+        overrides.isKidaseModeActive = true;
+        overrides.showAnaphora = true;
+        overrides.selectedAnaphora = 'chrysostom';
     } else if (cardId.startsWith('St.Jacob-')) {
         overrides.tab = 'liturgy';
         overrides.isKidaseModeActive = true;
@@ -3948,6 +3968,9 @@ function getFocusedPrayerItemsForTarget(target) {
             case 'anaphora-of-st-epiphanius':
                 items = (typeof kidaseData !== 'undefined' && kidaseData && Array.isArray(kidaseData.epiphanius)) ? kidaseData.epiphanius : [];
                 break;
+            case 'anaphora-of-st-john-chrysostom':
+                items = (typeof kidaseData !== 'undefined' && kidaseData && Array.isArray(kidaseData.chrysostom)) ? kidaseData.chrysostom : [];
+                break;
             case 'anaphora-of-st-jacob-of-serug':
                 items = (typeof kidaseData !== 'undefined' && kidaseData && Array.isArray(kidaseData.jacob)) ? kidaseData.jacob : [];
                 break;
@@ -3987,6 +4010,7 @@ function getFocusedPrayerItemsForTarget(target) {
             (typeof kidaseData !== 'undefined' && kidaseData && Array.isArray(kidaseData.basil)) ? kidaseData.basil : [],
             (typeof kidaseData !== 'undefined' && kidaseData && Array.isArray(kidaseData.gregory)) ? kidaseData.gregory : [],
             (typeof kidaseData !== 'undefined' && kidaseData && Array.isArray(kidaseData.epiphanius)) ? kidaseData.epiphanius : [],
+            (typeof kidaseData !== 'undefined' && kidaseData && Array.isArray(kidaseData.chrysostom)) ? kidaseData.chrysostom : [],
             (typeof kidaseData !== 'undefined' && kidaseData && Array.isArray(kidaseData.jacob)) ? kidaseData.jacob : [],
             (typeof teklilData !== 'undefined' && teklilData && Array.isArray(teklilData.prayers)) ? teklilData.prayers : [],
             (typeof songs !== 'undefined' && Array.isArray(songs)) ? songs : []
@@ -4250,6 +4274,8 @@ const SECTION_SLUGS = {
     "→ Anaphora of St. Gregory of Nyssa | ቅዳሴ ጎርጎርዮስ ዘኑሲስ": "g1",
     "Anaphora of St. Epiphanius | ቅዳሴ ኤጲፋንዮስ": "ep",
     "→ Anaphora of St. Epiphanius | ቅዳሴ ኤጲፋንዮስ": "ep",
+    "Anaphora of St. John Chrysostom | ቅዳሴ ዮሐንስ አፈ ወርቅ": "ch",
+    "→ Anaphora of St. John Chrysostom | ቅዳሴ ዮሐንስ አፈ ወርቅ": "ch",
     "Anaphora of St. Jacob of Serug | ቅዳሴ ያዕቆብ ዘሥሩግ": "aj",
     "→ Anaphora of St. Jacob of Serug | ቅዳሴ ያዕቆብ ዘሥሩግ": "aj",
     "Daily Scripture Readings": "dr",
@@ -4811,6 +4837,7 @@ function getLiturgyTabDefaultProfile() {
             "<i>Ḳidasé</i> — Liturgy | ቅዳሴ::→ Anaphora of St. Basil | ቅዳሴ ባስልዮስ": true,
             "<i>Ḳidasé</i> — Liturgy | ቅዳሴ::→ Anaphora of St. Gregory of Nyssa | ቅዳሴ ጎርጎርዮስ ዘኑሲስ": true,
             "<i>Ḳidasé</i> — Liturgy | ቅዳሴ::→ Anaphora of St. Epiphanius | ቅዳሴ ኤጲፋንዮስ": true,
+            "<i>Ḳidasé</i> — Liturgy | ቅዳሴ::→ Anaphora of St. John Chrysostom | ቅዳሴ ዮሐንስ አፈ ወርቅ": true,
             "<i>Ḳidasé</i> — Liturgy | ቅዳሴ::→ Anaphora of St. Jacob of Serug | ቅዳሴ ያዕቆብ ዘሥሩግ": true,
             "→ Order of the Liturgy | ሥርዓተ ቅዳሴ": true,
             "→ Anaphora of the Apostles | ቅዳሴ ሐዋርያት": true,
@@ -4821,6 +4848,7 @@ function getLiturgyTabDefaultProfile() {
             "→ Anaphora of St. Basil | ቅዳሴ ባስልዮስ": true,
             "→ Anaphora of St. Gregory of Nyssa | ቅዳሴ ጎርጎርዮስ ዘኑሲስ": true,
             "→ Anaphora of St. Epiphanius | ቅዳሴ ኤጲፋንዮስ": true,
+            "→ Anaphora of St. John Chrysostom | ቅዳሴ ዮሐንስ አፈ ወርቅ": true,
             "→ Anaphora of St. Jacob of Serug | ቅዳሴ ያዕቆብ ዘሥሩግ": true
         }
     };
@@ -5230,6 +5258,7 @@ function openHomeCustomizeModal() {
             <option value="basil" ${selectedAnaphora === 'basil' ? 'selected' : ''}>Anaphora of St. Basil</option>
             <option value="gregory" ${selectedAnaphora === 'gregory' ? 'selected' : ''}>Anaphora of St. Gregory of Nyssa</option>
             <option value="epiphanius" ${selectedAnaphora === 'epiphanius' ? 'selected' : ''}>Anaphora of St. Epiphanius</option>
+            <option value="chrysostom" ${selectedAnaphora === 'chrysostom' ? 'selected' : ''}>Anaphora of St. John Chrysostom</option>
             <option value="jacob" ${selectedAnaphora === 'jacob' ? 'selected' : ''}>Anaphora of St. Jacob of Serug</option>
         `;
     }
@@ -9750,6 +9779,8 @@ function getPrayerLabel(prayer, isKidase = false) {
             chapterPrefix = 'St.Gregory';
         } else if (chapter.toLowerCase() === 'st.epiphanius' || chapter.toLowerCase() === 'epiphanius') {
             chapterPrefix = 'St.Epiphanius';
+        } else if (chapter.toLowerCase() === 'chrysostom') {
+            chapterPrefix = 'Chrysostom';
         } else if (chapter.toLowerCase() === 'st.jacob' || chapter.toLowerCase() === 'jacob') {
             chapterPrefix = 'Jacob';
         } else if (chapter.toLowerCase() === 'apostles') {
@@ -11209,6 +11240,7 @@ function renderSelectedKidase(addSectionTitleCallback, options = {}) {
             'basil': { name: '→ Anaphora of St. Basil | ቅዳሴ ባስልዮስ', data: kidaseData.basil },
             'gregory': { name: '→ Anaphora of St. Gregory of Nyssa | ቅዳሴ ጎርጎርዮስ ዘኑሲስ', data: kidaseData.gregory },
             'epiphanius': { name: '→ Anaphora of St. Epiphanius | ቅዳሴ ኤጲፋንዮስ', data: kidaseData.epiphanius },
+            'chrysostom': { name: '→ Anaphora of St. John Chrysostom | ቅዳሴ ዮሐንስ አፈ ወርቅ', data: kidaseData.chrysostom },
             'jacob': { name: '→ Anaphora of St. Jacob of Serug | ቅዳሴ ያዕቆብ ዘሥሩግ', data: kidaseData.jacob }
         };
 
@@ -11981,7 +12013,9 @@ function getActivePrayerViewPresetSummary() {
                                 ? 'Anaphora of St. Gregory of Nyssa'
                                 : (def.selectedAnaphora === 'epiphanius'
                                     ? 'Anaphora of St. Epiphanius'
-                                    : (def.selectedAnaphora === 'jacob' ? 'Anaphora of St. Jacob of Serug' : 'Anaphora of the Apostles')))))));
+                                    : (def.selectedAnaphora === 'chrysostom'
+                                        ? 'Anaphora of St. John Chrysostom'
+                                        : (def.selectedAnaphora === 'jacob' ? 'Anaphora of St. Jacob of Serug' : 'Anaphora of the Apostles'))))))));
         return `Preset for Liturgy: Daily Prayer, Vespers, Songs of the Prophets, Se\u2019atat Readings, Pre-Liturgy Psalms, Matins, Order of the Liturgy, ${anaphoraLabel}`;
     }
 
@@ -20027,6 +20061,7 @@ async function initApp() {
             if (val === 'basil') return 'St.Basil';
             if (val === 'gregory') return 'St.Gregory';
             if (val === 'epiphanius') return 'St.Epiphanius';
+            if (val === 'chrysostom') return 'Chrysostom';
             if (val === 'jacob') return 'St.Jacob';
             return 'Apostles';
         }
@@ -20345,6 +20380,7 @@ async function initApp() {
                     if (kidaseData.basil) updateAllMatches(kidaseData.basil, criteria);
                     if (kidaseData.gregory) updateAllMatches(kidaseData.gregory, criteria);
                     if (kidaseData.epiphanius) updateAllMatches(kidaseData.epiphanius, criteria);
+                    if (kidaseData.chrysostom) updateAllMatches(kidaseData.chrysostom, criteria);
                     if (kidaseData.jacob) updateAllMatches(kidaseData.jacob, criteria);
                 }
                 

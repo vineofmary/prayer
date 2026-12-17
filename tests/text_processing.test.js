@@ -351,9 +351,9 @@ describe('Text Processing & Liturgical Formatting', () => {
       expect(kidaseSrc).toContain('grant them rest and relief from His wrath (judgement).');
       expect(kidaseSrc).toContain('provoking to wrath (judgement) our Lord Jesus Christ,');
 
-      // All 9 Melk’aKwirban-18 occurrences (Apostles, St.Mary, St.Jacob, Lord, The300, St.Athanasius, St.Basil, St.Gregory, St.Epiphanius) use consolidated Priest (People repeat)
+      // All 10 Melk’aKwirban-18 occurrences (Apostles, St.Mary, St.Jacob, Lord, The300, St.Athanasius, St.Basil, St.Gregory, St.Epiphanius, Chrysostom) use consolidated Priest (People repeat)
       const melkaMatches = kidaseSrc.match(/"stanza": "Melk’aKwirban-18",\n\s*"english": "፨ Priest \(People repeat\): O Lord, have compassion on us, Christ\. \(3x\)\\n፨ Priest \(People repeat\): For the sake of Mary, have compassion on us, Christ\. \(3x\)"/g) || [];
-      expect(melkaMatches.length).toBe(9);
+      expect(melkaMatches.length).toBe(10);
 
       // Verify Anaphora of Our Lord Jesus Christ dataset presence, speaker labels, phonetics, and strict No-AI-Translation rule
       const vm = await import('node:vm');
@@ -524,6 +524,40 @@ describe('Text Processing & Liturgical Formatting', () => {
         expect(phon).not.toMatch(/[\u1200-\u135A\u1369-\u137C]/);
         if (c.chapter === 'St.Epiphanius' && !c.stanza.startsWith('Melk') && c.stanza !== 'End') {
           for (const lang of ['spanish', 'spanish_pr', 'french', 'german', 'greek', 'hebrew', 'malayalam']) {
+            expect(c[lang]).toBe('');
+          }
+        }
+      }
+
+      // Verify Anaphora of St. John Chrysostom (ቅዳሴ ዮሐንስ አፈ ወርቅ) dataset presence, 6 languages, placeholders, phonetics, and strict No-AI-Translation rule
+      const chCards = ctx.window.kidaseData.chrysostom;
+      expect(Array.isArray(chCards)).toBe(true);
+      expect(chCards.length).toBeGreaterThan(270);
+      const chSt1 = chCards.find(c => c.chapter === 'Chrysostom' && c.stanza === '1');
+      expect(chSt1).toBeDefined();
+      expect(chSt1.geez_script).toContain('ዮሐንስ አፈ ወርቅ');
+      expect(chSt1.geez_script).toContain('{{PATRIARCH NAME}}');
+      expect(chSt1.amharic_script).toContain('{{BISHOP NAME}}');
+      expect(chSt1.tigrinya_script).toContain('{{COUNTRY}}');
+      expect(chSt1.english).toContain('{{PATRIARCH NAME}}');
+      expect(chSt1.arabic).toContain('{{BISHOP NAME}}');
+      expect(chSt1.spanish_pr).toContain('{{PATRIARCH NAME}}');
+      const chSt88Mercy = chCards.find(c => c.chapter === 'Chrysostom' && c.stanza === '88' && c.english.includes('According to Your mercy'));
+      expect(chSt88Mercy).toBeDefined();
+      expect(chSt88Mercy.spanish_pr).toBe(''); // Omitted in Puerto Rico Spanish PDF (strict No-AI-Translation rule)
+      const chSt89 = chCards.find(c => c.chapter === 'Chrysostom' && c.stanza === '89');
+      expect(chSt89).toBeDefined();
+      expect(chSt89.geez_script).toContain('ዝኬ ውእቱ ሣህሉ ለእግዚአብሔር ዘፈነወ ወልዶ ዋሕደ ዘያዐትት ኃጢአተ ዓለም');
+      const chSt100 = chCards.find(c => c.chapter === 'Chrysostom' && c.stanza === '100');
+      expect(chSt100).toBeDefined();
+      expect(chSt100.geez_script).toContain('እግዚኦ መሐረነ ክርስቶስ');
+      // Unavailable languages on Chrysostom-specific cards must remain empty (strict No-AI-Translation rule)
+      for (const c of chCards) {
+        const phon = `${c.geez_phonetic || ''} ${c.amharic_phonetic || ''} ${c.tigrinya_phonetic || ''}`;
+        expect(phon).not.toMatch(/räre/i);
+        expect(phon).not.toMatch(/[\u1200-\u135A\u1369-\u137C]/);
+        if (c.chapter === 'Chrysostom' && !c.stanza.startsWith('Melk') && c.stanza !== 'End') {
+          for (const lang of ['spanish', 'french', 'german', 'greek', 'hebrew', 'malayalam']) {
             expect(c[lang]).toBe('');
           }
         }

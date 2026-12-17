@@ -458,6 +458,42 @@ describe('Kidase Audio Auto-Navigation, Sanctuary Interlude & Dual Red-Dot Track
       expect(step.anaphoraKey).toBe('epiphanius');
     });
 
+    it('detects Anaphora of St. John Chrysostom when Apostles is selected and triggers a 3s Co-Pilot prompt', () => {
+      const apostlesSlides = (kidaseDataObj.apostles || []).slice(0, 10);
+      const graph = tracker.buildLiturgicalSlideGraph(apostlesSlides);
+      const shadowBranches = tracker.buildShadowLiturgicalBranches(kidaseDataObj, {
+        selectedAnaphora: 'apostles',
+        selectedKidaseDay: 'saturday'
+      });
+      expect(shadowBranches.unselectedAnaphora.some(b => b.anaphoraKey === 'chrysostom')).toBe(true);
+
+      // Feed distinctive opening stanza of Anaphora of St. John Chrysostom (Chrysostom-5)
+      const chStanza5 = kidaseDataObj.chrysostom.find(p => p.chapter === 'Chrysostom' && p.stanza === '5');
+      expect(chStanza5).toBeDefined();
+      const chObs = tracker.createObservationProfile(`${chStanza5.geez_script} ${chStanza5.amharic_script || ''}`);
+
+      const step = tracker.evaluateLiturgicalStep({
+        obsProfile: chObs,
+        rms: 0.06,
+        phoneDensity: 0.5,
+        windowDurationMs: 500,
+        currentSlideIdx: 0,
+        graph,
+        shadowBranches,
+        trackerState: {
+          ...tracker.state,
+          autonomyMode: 'copilot',
+          anaphoraSwitchMode: 'prompt_3s',
+          unmatchedVoicedMs: 0,
+          suppressedTargets: new Map()
+        }
+      });
+
+      expect(step.action).toBe('prompt_copilot');
+      expect(step.branchType).toBe('anaphora');
+      expect(step.anaphoraKey).toBe('chrysostom');
+    });
+
     it('falls back to Anaphora of the Apostles congregation chants when recovering from an unbundled Anaphora interlude', () => {
       const orderSample = (kidaseDataObj.order || []).slice(0, 12);
       const graph = tracker.buildLiturgicalSlideGraph(orderSample);

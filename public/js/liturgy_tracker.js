@@ -735,7 +735,7 @@
         if (t.includes('theotokia') || t.includes('praises of mary') || t.includes('ውዳሴ ማርያም') || t.includes('gate of light') || t.includes('አንቀጸ ብርሃን') || t.includes('angels praise')) {
             return 'theotokia';
         }
-        if (t.includes('anaphora') || t.includes('ቅዳሴ ሐዋርያት') || t.includes('ቅዳሴ እግዚእ') || t.includes('ቅዳሴ ማርያም') || t.includes('ቅዳሴ ሠለስቱ ምእት') || t.includes('ቅዳሴ አትናቴዎስ') || t.includes('ቅዳሴ ባስልዮስ') || t.includes('ቅዳሴ ጎርጎርዮስ') || t.includes('ቅዳሴ ኤጲፋንዮስ') || t.includes('ቅዳሴ ያዕቆብ') || t.includes('አኰቴተ ቍርባን') || t.includes('melk') || t.includes('miracle') || /^apostles-|^lord-|^st\.mary-|^mary-|^the300-(?!([1-9]|10)$)|^st\.athanasius-|^athanasius-|^st\.basil-|^basil-|^st\.gregory-|^gregory-|^st\.epiphanius-|^epiphanius-|^st\.jacob-|^jacob-/i.test(cid)) {
+        if (t.includes('anaphora') || t.includes('ቅዳሴ ሐዋርያት') || t.includes('ቅዳሴ እግዚእ') || t.includes('ቅዳሴ ማርያም') || t.includes('ቅዳሴ ሠለስቱ ምእት') || t.includes('ቅዳሴ አትናቴዎስ') || t.includes('ቅዳሴ ባስልዮስ') || t.includes('ቅዳሴ ጎርጎርዮስ') || t.includes('ቅዳሴ ኤጲፋንዮስ') || t.includes('ቅዳሴ ዮሐንስ አፈ ወርቅ') || t.includes('ቅዳሴ ዮሐንስ አፈወርቅ') || t.includes('ቅዳሴ ያዕቆብ') || t.includes('አኰቴተ ቍርባን') || t.includes('melk') || t.includes('miracle') || /^apostles-|^lord-|^st\.mary-|^mary-|^the300-(?!([1-9]|10)$)|^st\.athanasius-|^athanasius-|^st\.basil-|^basil-|^st\.gregory-|^gregory-|^st\.epiphanius-|^epiphanius-|^chrysostom-(?!(64|66|67)$)|^st\.jacob-|^jacob-/i.test(cid)) {
             return 'anaphora';
         }
         if (t.includes('pre-liturgy psalms') || t.includes('ቅድመ ቅዳሴ')) {
@@ -747,7 +747,7 @@
         if (/^(?:1|2)-/.test(cid) && !/^2-7[345]$/.test(cid)) {
             return 'prep';
         }
-        if (t.includes('order of the liturgy') || t.includes('ሥርዓተ ቅዳሴ') || /^(?:2|3|4|the300)-/i.test(cid)) {
+        if (t.includes('order of the liturgy') || t.includes('ሥርዓተ ቅዳሴ') || /^(?:2|3|4|the300|chrysostom)-/i.test(cid)) {
             return 'liturgy_word';
         }
         return 'liturgy_word';
@@ -1015,9 +1015,10 @@
             basil: 'Anaphora of St. Basil | ቅዳሴ ባስልዮስ',
             gregory: 'Anaphora of St. Gregory of Nyssa | ቅዳሴ ጎርጎርዮስ ዘኑሲስ',
             epiphanius: 'Anaphora of St. Epiphanius | ቅዳሴ ኤጲፋንዮስ',
+            chrysostom: 'Anaphora of St. John Chrysostom | ቅዳሴ ዮሐንስ አፈ ወርቅ',
             jacob: 'Anaphora of St. Jacob of Serug | ቅዳሴ ያዕቆብ ዘሥሩግ'
         };
-        const unselectedKeys = ['apostles', 'lord', 'mary', 'jacob', 'the300', 'athanasius', 'basil', 'gregory', 'epiphanius'].filter(k => k !== selectedAnaphora && Array.isArray(kidaseDataset[k]));
+        const unselectedKeys = ['apostles', 'lord', 'mary', 'jacob', 'the300', 'athanasius', 'basil', 'gregory', 'epiphanius', 'chrysostom'].filter(k => k !== selectedAnaphora && Array.isArray(kidaseDataset[k]));
 
         // Index distinctive opening stanzas of unselected Anaphoras (excluding shared generic responses)
         unselectedKeys.forEach(otherKey => {
@@ -2819,7 +2820,9 @@
                                             ? 'St.Gregory-1'
                                             : (decision.anaphoraKey === 'epiphanius'
                                                 ? 'St.Epiphanius-1'
-                                                : (decision.anaphoraKey === 'jacob' ? 'St.Jacob-1' : 'Apostles-1')))))));
+                                                : (decision.anaphoraKey === 'chrysostom'
+                                                    ? 'Chrysostom-1'
+                                                    : (decision.anaphoraKey === 'jacob' ? 'St.Jacob-1' : 'Apostles-1'))))))));
                     jumpToCardIdInSlides(decision.cardId || defaultCardId);
                 }, 80);
                 return;
