@@ -107,7 +107,7 @@
             phonetic: 'Akwetéte Ḳwrban',
             summary: 'After we lift up our hearts to the LORD OUR GOD, we exchange chants focused on CHRIST’s institution of the LORD’s Supper (Matt. 26:26-30). Then we invoke the HOLY SPIRIT to descend upon us.',
             scripture: 'Matthew 26:26–30; 1 Corinthians 11:23–26',
-            cardCandidates: ['Apostles-1', 'Lord-1', 'St.Mary-1', 'The300-11', 'St.Athanasius-1', 'St.Basil-1', 'St.Gregory-1', 'St.Jacob-1', 'Apostles-26'],
+            cardCandidates: ['Apostles-1', 'Lord-1', 'St.Mary-1', 'The300-11', 'St.Athanasius-1', 'St.Basil-1', 'St.Gregory-1', 'St.Epiphanius-1', 'St.Jacob-1', 'Apostles-26'],
             geezMatch: 'አኰቴተ ቍርባን'
         },
         {
@@ -117,7 +117,7 @@
             phonetic: 'Tselote Nisiḥa',
             summary: 'After prayers of repentance by the priest, the clergy and congregation solemnly chant 41 times: “O LORD CHRIST, have compassion upon us.”',
             scripture: 'Matthew 9:36; Luke 18:13',
-            cardCandidates: ['Apostles-93', 'Apostles-82', 'St.Mary-118', 'St.Jacob-80', 'Lord-79', 'The300-140', 'St.Athanasius-165', 'St.Basil-132', 'St.Gregory-95'],
+            cardCandidates: ['Apostles-93', 'Apostles-82', 'St.Mary-118', 'St.Jacob-80', 'Lord-79', 'The300-140', 'St.Athanasius-165', 'St.Basil-132', 'St.Gregory-95', 'St.Epiphanius-105'],
             geezMatch: 'እግዚኦ መሐረነ ክርስቶስ'
         },
         {

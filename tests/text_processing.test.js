@@ -351,9 +351,9 @@ describe('Text Processing & Liturgical Formatting', () => {
       expect(kidaseSrc).toContain('grant them rest and relief from His wrath (judgement).');
       expect(kidaseSrc).toContain('provoking to wrath (judgement) our Lord Jesus Christ,');
 
-      // All 8 Melk’aKwirban-18 occurrences (Apostles, St.Mary, St.Jacob, Lord, The300, St.Athanasius, St.Basil, St.Gregory) use consolidated Priest (People repeat)
+      // All 9 Melk’aKwirban-18 occurrences (Apostles, St.Mary, St.Jacob, Lord, The300, St.Athanasius, St.Basil, St.Gregory, St.Epiphanius) use consolidated Priest (People repeat)
       const melkaMatches = kidaseSrc.match(/"stanza": "Melk’aKwirban-18",\n\s*"english": "፨ Priest \(People repeat\): O Lord, have compassion on us, Christ\. \(3x\)\\n፨ Priest \(People repeat\): For the sake of Mary, have compassion on us, Christ\. \(3x\)"/g) || [];
-      expect(melkaMatches.length).toBe(8);
+      expect(melkaMatches.length).toBe(9);
 
       // Verify Anaphora of Our Lord Jesus Christ dataset presence, speaker labels, phonetics, and strict No-AI-Translation rule
       const vm = await import('node:vm');
@@ -495,6 +495,36 @@ describe('Text Processing & Liturgical Formatting', () => {
           }
           if (['105', '106', '107'].includes(c.stanza)) {
             expect(c.german).toBe('');
+          }
+        }
+      }
+
+      // Verify Anaphora of St. Epiphanius (ቅዳሴ ኤጲፋንዮስ) dataset presence, 5 languages, placeholders, phonetics, and strict No-AI-Translation rule
+      const epCards = ctx.window.kidaseData.epiphanius;
+      expect(Array.isArray(epCards)).toBe(true);
+      expect(epCards.length).toBeGreaterThan(270);
+      const epSt1 = epCards.find(c => c.chapter === 'St.Epiphanius' && c.stanza === '1');
+      expect(epSt1).toBeDefined();
+      expect(epSt1.geez_script).toContain('ዘቅዱስ ኤጲፋንዮስ');
+      expect(epSt1.geez_script).toContain('{{PATRIARCH NAME}}');
+      expect(epSt1.amharic_script).toContain('{{BISHOP NAME}}');
+      expect(epSt1.tigrinya_script).toContain('{{COUNTRY}}');
+      expect(epSt1.english).toContain('{{PATRIARCH NAME}}');
+      expect(epSt1.arabic).toContain('{{BISHOP NAME}}');
+      const epSt105 = epCards.find(c => c.chapter === 'St.Epiphanius' && c.stanza === '105');
+      expect(epSt105).toBeDefined();
+      expect(epSt105.geez_script).toContain('እግዚኦ መሐረነ ክርስቶስ');
+      const epSt115 = epCards.find(c => c.chapter === 'St.Epiphanius' && c.stanza === '115');
+      expect(epSt115).toBeDefined();
+      expect(epSt115.english).toContain('O Master, because You have hid');
+      // Unavailable languages on St.Epiphanius-specific cards must remain empty (strict No-AI-Translation rule)
+      for (const c of epCards) {
+        const phon = `${c.geez_phonetic || ''} ${c.amharic_phonetic || ''} ${c.tigrinya_phonetic || ''}`;
+        expect(phon).not.toMatch(/räre/i);
+        expect(phon).not.toMatch(/[\u1200-\u135A\u1369-\u137C]/);
+        if (c.chapter === 'St.Epiphanius' && !c.stanza.startsWith('Melk') && c.stanza !== 'End') {
+          for (const lang of ['spanish', 'spanish_pr', 'french', 'german', 'greek', 'hebrew', 'malayalam']) {
+            expect(c[lang]).toBe('');
           }
         }
       }
