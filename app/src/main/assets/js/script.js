@@ -3066,7 +3066,7 @@ const DEEP_LINK_CATALOG = {
         slug: 'anaphora-of-st-jacob-of-serug',
         title: "Anaphora of St. Jacob of Serug — Qidase Ya'iqob (ቅዳሴ ያዕቆብ ዘሥሩግ)",
         pillLabel: "Anaphora of St. Jacob of Serug (ቅዳሴ ያዕቆብ)",
-        description: "Follow the Eucharistic Anaphora of Saint Jacob of Serug in the Ge'ez Rite Ethiopian & Eritrean Orthodox Liturgy across parallel languages.",
+        description: "Follow the Eucharistic Anaphora of Saint Jacob of Serug (Qidase Ya'iqob ze-Serug) in Ge'ez, Amharic, Tigrinya, English, and Arabic with phonetics.",
         tab: 'liturgy',
         cardId: 'St.Jacob-1',
         fallbackCardIds: ['St.Jacob-'],
@@ -3166,8 +3166,10 @@ const DEEP_LINK_ALIASES = {
     'qidase-qerlos': 'anaphora-of-st-cyril',
     'qidase-kerlos': 'anaphora-of-st-cyril',
     'cyril-anaphora': 'anaphora-of-st-cyril',
+    'qidase-jacob': 'anaphora-of-st-jacob-of-serug',
     'qidase-yaiqob': 'anaphora-of-st-jacob-of-serug',
     'jacob-of-serug': 'anaphora-of-st-jacob-of-serug',
+    'jacob-anaphora': 'anaphora-of-st-jacob-of-serug',
     'wedding': 'teklil',
     'matrimony': 'teklil',
     'holy-matrimony': 'teklil',
@@ -9801,17 +9803,17 @@ function getPrayerLabel(prayer, isKidase = false) {
         } else if (chapter.toLowerCase() === 'the300') {
             chapterPrefix = 'The300';
         } else if (chapter.toLowerCase() === 'st.athanasius' || chapter.toLowerCase() === 'athanasius') {
-            chapterPrefix = 'St.Athanasius';
+            chapterPrefix = 'Athanasius';
         } else if (chapter.toLowerCase() === 'st.basil' || chapter.toLowerCase() === 'basil') {
-            chapterPrefix = 'St.Basil';
+            chapterPrefix = 'Basil';
         } else if (chapter.toLowerCase() === 'st.gregory' || chapter.toLowerCase() === 'gregory') {
-            chapterPrefix = 'St.Gregory';
+            chapterPrefix = 'Gregory';
         } else if (chapter.toLowerCase() === 'st.epiphanius' || chapter.toLowerCase() === 'epiphanius') {
-            chapterPrefix = 'St.Epiphanius';
+            chapterPrefix = 'Epiphanius';
         } else if (chapter.toLowerCase() === 'chrysostom') {
             chapterPrefix = 'Chrysostom';
         } else if (chapter.toLowerCase() === 'st.cyril' || chapter.toLowerCase() === 'cyril') {
-            chapterPrefix = 'St.Cyril';
+            chapterPrefix = 'Cyril';
         } else if (chapter.toLowerCase() === 'st.jacob' || chapter.toLowerCase() === 'jacob') {
             chapterPrefix = 'Jacob';
         } else if (chapter.toLowerCase() === 'apostles') {
@@ -21608,7 +21610,8 @@ const appCoreExports = {
         selectedPsalmVerseRanges: selectedPsalmVerseRanges ? JSON.parse(JSON.stringify(selectedPsalmVerseRanges)) : {},
         selectedProphetSongs: Array.isArray(selectedProphetSongs) ? [...selectedProphetSongs] : []
     }),
-    shouldDefaultToHomeHub
+    shouldDefaultToHomeHub,
+    getPrayerLabel
 };
 
 if (typeof window !== 'undefined') {

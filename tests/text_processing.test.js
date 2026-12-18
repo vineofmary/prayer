@@ -601,6 +601,64 @@ describe('Text Processing & Liturgical Formatting', () => {
         }
       }
 
+      // Verify Anaphora of St. Jacob of Serug (ቅዳሴ ያዕቆብ ዘሥሩግ) audited dataset, 5 languages, placeholders, phonetics, and strict No-AI-Translation rule
+      const jaCards = ctx.window.kidaseData.jacob;
+      expect(Array.isArray(jaCards)).toBe(true);
+      expect(jaCards.length).toBe(296);
+      expect(jaCards[0].arabic).toContain('قداس القديس يعقوب السروجي');
+      expect(jaCards[0].instruction).toContain('Pagumen');
+      const jaSt1 = jaCards.find(c => c.chapter === 'St.Jacob' && c.stanza === '1');
+      expect(jaSt1).toBeDefined();
+      expect(jaSt1.geez_script).toContain('ዘቅዱስ ያዕቆብ ኤጲስቆጶስ ዘሥሩግ');
+      expect(jaSt1.geez_script).toContain('{{PATRIARCH NAME}}');
+      const jaSt4 = jaCards.find(c => c.chapter === 'St.Jacob' && c.stanza === '4');
+      expect(jaSt4.geez_script).toContain('ወንስእሎ');
+      const jaSt20 = jaCards.find(c => c.chapter === 'St.Jacob' && c.stanza === '20');
+      expect(jaSt20.english).toContain('sent by Your Father');
+      expect(jaSt20.arabic).toContain('من قبل أبيك');
+      const jaSt22 = jaCards.find(c => c.chapter === 'St.Jacob' && c.stanza === '22');
+      expect(jaSt22.amharic_script).toContain('ተጠመቅህ');
+      const jaSt24 = jaCards.find(c => c.chapter === 'St.Jacob' && c.stanza === '24');
+      expect(jaSt24.arabic).toContain('من حنان');
+      expect(jaSt24.arabic).not.toContain('حنانيا');
+      const jaSt53 = jaCards.find(c => c.chapter === 'St.Jacob' && c.stanza === '53');
+      expect(jaSt53.english).toContain('gate of light');
+      expect(jaSt53.english).toContain('[pointing]');
+      expect(jaSt53.geez_script).toContain('[እማሬ]');
+      expect(jaSt53.tigrinya_script).toContain('[ምልክታ]');
+      expect(jaSt53.arabic).toContain('[مشيراً]');
+      const jaSt104 = jaCards.find(c => c.chapter === 'St.Jacob' && c.stanza === '104');
+      expect(jaSt104.tigrinya_script).toContain('ጐይታናን ኣምላኽናን');
+      const jaSt108 = jaCards.find(c => c.chapter === 'St.Jacob' && c.stanza === '108');
+      expect(jaSt108.english).toContain('guide them that they may reach them');
+      const jaEndBanner = jaCards[278];
+      expect(jaEndBanner.tigrinya_script).toContain('ተፈጸመ ቅዳሴ ያዕቆብ ዘሥሩግ');
+      expect(jaEndBanner.arabic).toContain('تمّ قداس القديس يعقوب السروجي');
+      const sharedDialogueStanzas = new Set(['2', '14', '41', '52', '56', '61', '70', '79', '80', '81']);
+      for (const c of jaCards) {
+        const phon = `${c.geez_phonetic || ''} ${c.amharic_phonetic || ''} ${c.tigrinya_phonetic || ''}`;
+        expect(phon).not.toMatch(/räre/i);
+        expect(phon).not.toMatch(/[\u1200-\u135A\u1369-\u137C]/);
+        if (c.chapter === 'St.Jacob' && !c.stanza.startsWith('Melk') && c.stanza !== 'End') {
+          const emptyLangs = sharedDialogueStanzas.has(c.stanza)
+            ? ['spanish', 'spanish_pr', 'greek', 'hebrew', 'malayalam']
+            : ['spanish', 'spanish_pr', 'french', 'german', 'greek', 'hebrew', 'malayalam'];
+          for (const lang of emptyLangs) {
+            expect(c[lang]).toBe('');
+          }
+        }
+      }
+
+      // Verify minimal Anaphora card display prefixes (no "St." prefix) across all Anaphoras
+      expect(app.getPrayerLabel({ chapter: 'St.Mary', stanza: '1' }, true)).toBe('Mary-1');
+      expect(app.getPrayerLabel({ chapter: 'St.Athanasius', stanza: '1' }, true)).toBe('Athanasius-1');
+      expect(app.getPrayerLabel({ chapter: 'St.Basil', stanza: '1' }, true)).toBe('Basil-1');
+      expect(app.getPrayerLabel({ chapter: 'St.Gregory', stanza: '1' }, true)).toBe('Gregory-1');
+      expect(app.getPrayerLabel({ chapter: 'St.Epiphanius', stanza: '1' }, true)).toBe('Epiphanius-1');
+      expect(app.getPrayerLabel({ chapter: 'Chrysostom', stanza: '1' }, true)).toBe('Chrysostom-1');
+      expect(app.getPrayerLabel({ chapter: 'St.Cyril', stanza: '1' }, true)).toBe('Cyril-1');
+      expect(app.getPrayerLabel({ chapter: 'St.Jacob', stanza: '1' }, true)).toBe('Jacob-1');
+
       // Verify chant recognition & Ge'ez phonetic filtering work seamlessly on the consolidated card
       const melkaCard = {
         english: '፨ Priest (People repeat): O Lord, have compassion on us, Christ. (3x)\n፨ Priest (People repeat): For the sake of Mary, have compassion on us, Christ. (3x)',
