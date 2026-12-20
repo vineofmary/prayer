@@ -793,6 +793,69 @@ describe('Learning & Games Module, Interlinear Ge\'ez, and Header/Sidebar Reorga
       expect(cssContent).toMatch(/\.home-hub-tile-title-row \.home-hub-tile-title\s*\{[^}]*font-size:\s*1\.02rem;/);
       expect(cssContent).toMatch(/body\.presentation-mode-slides \.prayer-actions\s*\{[^}]*gap:\s*0\.55rem;/);
       expect(cssContent).toMatch(/\.liturgical-calendar-bar\s*\{[^}]*font-size:\s*0\.75rem;/);
+      // Question mark icons in section headers are upright (not italicized), and narrow-screen mobile header text is centered
+      expect(cssContent).toMatch(/\.home-hub-section-info-btn\s*\{[^}]*font-style:\s*normal;/);
+      expect(cssContent).toMatch(/\.header-title-block\s*\{[^}]*align-items:\s*center;[^}]*text-align:\s*center;/);
+      expect(cssContent).toContain('@keyframes homeHubTitlePrimaryFade');
+      expect(cssContent).toContain('@keyframes homeHubTitleAltFade');
+
+      // Learn section starts collapsed by default with a clear Expand/Hide pill toggle button
+      expect(learnSection.classList.contains('home-hub-section--collapsible')).toBe(true);
+      expect(learnSection.classList.contains('is-collapsed')).toBe(true);
+      const learnToggleBtn = learnSection.querySelector('#home-hub-learn-toggle-btn');
+      const learnBody = learnSection.querySelector('#home-hub-learn-body');
+      expect(learnToggleBtn).not.toBeNull();
+      expect(learnToggleBtn.getAttribute('aria-expanded')).toBe('false');
+      expect(learnToggleBtn.textContent).toContain('Expand');
+      expect(learnBody?.getAttribute('aria-hidden')).toBe('true');
+
+      // Clicking (?) info button inside Learn header opens the schools modal WITHOUT expanding Learn
+      learnInfoBtn.click();
+      expect(learnSection.classList.contains('is-collapsed')).toBe(true);
+      learning.closeChurchSchoolsInfoModal();
+
+      // Clicking Expand expands Learn; clicking again collapses it
+      learnToggleBtn.click();
+      expect(learnSection.classList.contains('is-collapsed')).toBe(false);
+      expect(learnToggleBtn.getAttribute('aria-expanded')).toBe('true');
+      expect(learnToggleBtn.textContent).toContain('Hide');
+      expect(learnBody?.hasAttribute('aria-hidden')).toBe(false);
+      learnToggleBtn.click();
+      expect(learnSection.classList.contains('is-collapsed')).toBe(true);
+      expect(learnToggleBtn.getAttribute('aria-expanded')).toBe('false');
+
+      // Verify exact phonetic Ge'ez auto-toggling altTitle configuration on Prayers & Readings tiles (and none on others)
+      const altTitlesByTileId = {};
+      learningView.querySelectorAll('[data-hub-tile]').forEach(btn => {
+        const id = btn.getAttribute('data-hub-tile');
+        const altEl = btn.querySelector('.home-hub-tile-title-alt');
+        if (altEl) altTitlesByTileId[id] = altEl.textContent.trim();
+      });
+      expect(altTitlesByTileId).toEqual({
+        current_liturgy: 'Ḳidasé',
+        daily_prayer: 'Zezewetr',
+        praise_of_mary: 'Widasé Maryam',
+        yaredawi_psalter: 'Mezmure Dawit',
+        prayer_night: 'Tselote Serk',
+        liturgy_readings: 'ZeḲidasé',
+        vespers_readings: 'ZeSerk',
+        night_hours: 'ZeSe’atat',
+        miracles_of_mary: 'ZeTe’amirat'
+      });
+
+      // Prayer Night modal title displays "Prayer Night • ጸሎተ ሠርክ" (not ጸሎተ ሌሊት)
+      const prayerNightTile = praySection.querySelector('[data-hub-tile="prayer_night"]');
+      prayerNightTile.click();
+      const pnTitle = document.getElementById('home-psalm-picker-title');
+      expect(pnTitle?.textContent).toContain('Prayer Night');
+      expect(pnTitle?.textContent).toContain('ጸሎተ ሠርክ');
+      expect(pnTitle?.textContent).not.toContain('ጸሎተ ሌሊት');
+      document.getElementById('home-psalm-picker-close')?.click();
+
+      // Evening wording used instead of Sunset in Home preset metadata (after 5 PM)
+      const eveningFri = new Date(2026, 11, 11, 18, 30, 0);
+      expect(app.getHomePresetMetadata(eveningFri).daily_scriptures.subtitle).toContain('Evening');
+      expect(app.getHomePresetMetadata(eveningFri).daily_scriptures.subtitle).not.toContain('Sunset');
 
       // /home URL routing detection & URL state lt='home'
       expect(learning.isHomeUrlRoute({ pathname: '/home', hash: '', search: '' })).toBe(true);

@@ -13,6 +13,15 @@ export const LeftSidebar: React.FC = () => {
           >
             <span aria-hidden="true">?</span> Tour Settings
           </button>
+          <button
+            type="button"
+            id="left-sidebar-slides-close-btn"
+            className="slides-sidebar-close-btn"
+            title="Return to Slides"
+            aria-label="Close Settings Panel and return to Slides"
+          >
+            &times; Done
+          </button>
         </div>
         <div className="setting-group">
           <div id="tour-select-languages-heading" className="title-with-info" style={{ marginBottom: '1rem' }}>

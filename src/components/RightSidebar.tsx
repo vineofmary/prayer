@@ -13,6 +13,15 @@ export const RightSidebar: React.FC = () => {
           >
             <span aria-hidden="true">?</span> Tour Prayers
           </button>
+          <button
+            type="button"
+            id="right-sidebar-slides-close-btn"
+            className="slides-sidebar-close-btn"
+            title="Return to Slides"
+            aria-label="Close Prayers Panel and return to Slides"
+          >
+            &times; Done
+          </button>
         </div>
         <div id="kidase-gated-section" className="setting-group">
           <h3 id="tour-add-prayers-heading">Add Prayers</h3>
@@ -22,7 +31,7 @@ export const RightSidebar: React.FC = () => {
           </label>
 
           <label style={{ display: 'block', marginBottom: '0.5rem' }}>
-            <input type="checkbox" id="show-vespers" /> <span>Sunset Prayer | ጸሎተ ሠርክ</span>
+            <input type="checkbox" id="show-vespers" /> <span>Evening Prayer | ጸሎተ ሠርክ</span>
           </label>
           <div
             id="vespers-psalm-gospel-settings"
@@ -234,7 +243,7 @@ export const RightSidebar: React.FC = () => {
               <option value="none">None | አልቦ</option>
               <option value="morning">Dawn | ዘነግህ</option>
               <option value="midnight">Midnight | ዘመንፈቀ ሌሊት</option>
-              <option value="afternoon">Sunset | ዘሠርክ</option>
+              <option value="afternoon">Evening | ዘሠርክ</option>
             </select>
           </div>
 

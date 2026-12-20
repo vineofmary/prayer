@@ -292,7 +292,7 @@
                 {
                     selector: '#covenant-prayer-selector',
                     title: 'TIME OF ḲIDASÉ',
-                    body: 'Match the Covenant Prayer (Kidan) to dawn, midnight, or sunset.',
+                    body: 'Match the Covenant Prayer (Kidan) to dawn, midnight, or evening.',
                     sidebar: 'right',
                     revealContainer: '#kidase-settings'
                 },

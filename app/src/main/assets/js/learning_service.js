@@ -253,6 +253,7 @@
                     actionType: 'preset',
                     presetId: 'current_liturgy',
                     defaultTitle: 'Liturgy',
+                    altTitle: 'Ḳidasé',
                     defaultSubtitle: 'Divine Liturgy',
                     rowSlot: 1,
                     tooltip: 'Full Divine Liturgy (Ḳidasé) with today’s appointed lectionary readings and Anaphora.',
@@ -268,6 +269,7 @@
                     actionType: 'preset',
                     presetId: 'daily_prayer',
                     defaultTitle: 'Daily',
+                    altTitle: 'Zezewetr',
                     defaultSubtitle: 'Zezewetir Tselot',
                     rowSlot: 1,
                     tooltip: 'Daily prayers (Zezewetir Tselot) — Our Father, Hail Mary, and Nicene Creed.',
@@ -283,6 +285,7 @@
                     actionType: 'preset',
                     presetId: 'praise_of_mary',
                     defaultTitle: 'Theotokia',
+                    altTitle: 'Widasé Maryam',
                     defaultSubtitle: 'Widasé Maryam',
                     rowSlot: 1,
                     tooltip: 'Today’s Praise of Mary (Widasé Maryam) and the Angels Praise Mary.',
@@ -299,6 +302,7 @@
                     pickerMode: 'psalms',
                     presetId: 'yaredawi_psalter',
                     defaultTitle: 'Psalms',
+                    altTitle: 'Mezmure Dawit',
                     defaultSubtitle: 'Yaredawi Psalter',
                     rowSlot: 2,
                     tooltip: 'Pick traditional Psalm combinations or build your own Psalms of David set.',
@@ -315,6 +319,7 @@
                     pickerMode: 'prayer_night',
                     presetId: 'prayer_night',
                     defaultTitle: 'Prayer Night',
+                    altTitle: 'Tselote Serk',
                     defaultSubtitle: 'Saturday • Oakland DMKM',
                     rowSlot: 2,
                     tooltip: 'Prayers for our weekly English service at Oakland St. Michael Ethiopian Orthodox Church.',
@@ -369,6 +374,7 @@
                     actionType: 'preset',
                     presetId: 'liturgy_readings',
                     defaultTitle: 'Liturgy',
+                    altTitle: 'ZeḲidasé',
                     defaultSubtitle: 'Official Lectionary',
                     tooltip: 'Today’s Matins and Divine Liturgy Bible readings from the official EOTC lectionary.',
                     iconSrc: 'img/tiles/jesus-the-teacher.jpg',
@@ -383,6 +389,7 @@
                     actionType: 'preset',
                     presetId: 'vespers_readings',
                     defaultTitle: 'Vespers',
+                    altTitle: 'ZeSerk',
                     defaultSubtitle: 'Evening Lectionary',
                     tooltip: 'Evening Vespers Psalm (Misbak) and Gospel readings from the official EOTC lectionary.',
                     iconSrc: 'img/tiles/vespers-readings.jpg?v=3',
@@ -397,7 +404,7 @@
                     actionType: 'preset',
                     presetId: 'daily_scriptures',
                     defaultTitle: 'Daily Bible',
-                    defaultSubtitle: 'Morning / Sunset',
+                    defaultSubtitle: 'Morning / Evening',
                     tooltip: 'Morning & evening Bible reading plan from the 1938 EOTC Prayer Book.',
                     iconSrc: 'img/tiles/daily-bible.jpg',
                     iconW: 320,
@@ -411,6 +418,7 @@
                     actionType: 'preset',
                     presetId: 'night_hours',
                     defaultTitle: 'Night Hours',
+                    altTitle: 'ZeSe’atat',
                     defaultSubtitle: "Se'atat Readings",
                     tooltip: 'Weekly rotating scripture readings for Night Hours (Se\'atat), not the chanted hymns.',
                     iconSrc: 'img/tiles/night-hours.jpg?v=2',
@@ -425,6 +433,7 @@
                     actionType: 'preset',
                     presetId: 'miracles_of_mary',
                     defaultTitle: 'Miracles',
+                    altTitle: 'ZeTe’amirat',
                     defaultSubtitle: "Te'amire Maryam",
                     betaBadge: true,
                     tooltip: 'Read stories from the Miracles of Mary (Te\'amire Maryam) with English translations.',
@@ -441,6 +450,8 @@
             id: 'learn',
             title: 'Learn',
             ethiopic: 'ትምህርት',
+            collapsible: true,
+            defaultCollapsed: true,
             hasInfoModal: true,
             infoModalType: 'learn',
             subsections: LEARN_SCHOOL_SUBSECTIONS,
@@ -459,6 +470,7 @@
     const state = {
         isActive: false,
         viewMode: 'home', // 'home' | 'games' | 'geez' | 'alphabet'
+        learnSectionExpanded: false,
         activeTab: 'jeopardy', // 'jeopardy' | 'blitz' | 'prophecies' | 'matcher' | 'interlinear'
         selectedClassId: 'st_michael', // 'st_kirkos' | 'st_arsema' | 'st_john' | 'st_michael'
         tvProjectionMode: false,
@@ -993,7 +1005,7 @@
                     anaphoraAuthor + ' — begins after the Nicene Creed & Kiss of Peace',
                     'King Solomon — begins before the Pauline Epistle (' + paulineRef + ')',
                     'Prophet Isaiah — read instead of Acts (' + actsRef + ')',
-                    'St. Ephrem — prayed only at Sunset'
+                    'St. Ephrem — prayed only in the Evening'
                 ],
                 insight: 'After the Readings (' + paulineRef + ', ' + universalRef + ', ' + actsRef + ', ' + psalmRef + ', ' + gospelRef + '), Creed, and Kiss of Peace, the church enters ' + anaphoraName + '.'
             });
@@ -2025,6 +2037,13 @@
             badges.push(`<span class="home-hub-tile-stamp home-hub-tile-stamp--beta" title="This feature is actively being refined">BETA</span>`);
         }
         const badgesHtml = badges.length > 0 ? `<span class="home-hub-tile-badges">${badges.join('')}</span>` : '';
+        const altTitleText = (tile.altTitle && String(tile.altTitle).trim()) ? String(tile.altTitle).trim() : '';
+        const titleMarkup = altTitleText
+            ? `<span class="home-hub-tile-title-swap" data-alt-title="${escapeHtml(altTitleText)}">
+                    <span class="home-hub-tile-title home-hub-tile-title--primary">${escapeHtml(titleText)}</span>
+                    <span class="home-hub-tile-title-alt" aria-hidden="true">${escapeHtml(altTitleText)}</span>
+               </span>`
+            : `<span class="home-hub-tile-title">${escapeHtml(titleText)}</span>`;
 
         return `
             <button type="button" class="home-hub-tile" data-hub-tile="${escapeHtml(tile.id)}" data-hub-action="${escapeHtml(tile.actionType)}"${tooltipAttr}>
@@ -2034,7 +2053,7 @@
                 </span>
                 <span class="home-hub-tile-copy">
                     <span class="home-hub-tile-title-row">
-                        <span class="home-hub-tile-title">${escapeHtml(titleText)}</span>
+                        ${titleMarkup}
                         ${badgesHtml}
                     </span>
                 </span>
@@ -2106,14 +2125,36 @@
                 bodyHtml = renderHomeHubShelfHtml(section.id, section.tiles, section.layout || 'shelf-one-row', dynamicMeta);
             }
 
+            const isCollapsible = Boolean(section.collapsible);
+            const isExpanded = !isCollapsible || Boolean(state.learnSectionExpanded);
+            const sectionClasses = [
+                'home-hub-section',
+                isCollapsible ? 'home-hub-section--collapsible' : '',
+                (isCollapsible && !isExpanded) ? 'is-collapsed' : ''
+            ].filter(Boolean).join(' ');
+            const headerClasses = [
+                'home-hub-section-header',
+                isCollapsible ? 'home-hub-section-header--collapsible' : ''
+            ].filter(Boolean).join(' ');
+            const bodyId = `home-hub-${escapeHtml(section.id)}-body`;
+            const toggleBtnHtml = isCollapsible
+                ? `<button type="button" id="home-hub-${escapeHtml(section.id)}-toggle-btn" class="home-hub-section-toggle-btn" data-section-toggle="${escapeHtml(section.id)}" aria-expanded="${isExpanded ? 'true' : 'false'}" aria-controls="${bodyId}">
+                        <span class="home-hub-section-toggle-label">${isExpanded ? 'Hide' : 'Expand'}</span>
+                        <svg class="home-hub-section-toggle-chevron" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                   </button>`
+                : '';
+
             return `
-                <section id="home-hub-${escapeHtml(section.id)}-section" class="home-hub-section" aria-labelledby="home-hub-heading-${escapeHtml(section.id)}">
-                    <div class="home-hub-section-header">
+                <section id="home-hub-${escapeHtml(section.id)}-section" class="${sectionClasses}" aria-labelledby="home-hub-heading-${escapeHtml(section.id)}">
+                    <div class="${headerClasses}"${isCollapsible ? ` data-collapsible-header="${escapeHtml(section.id)}"` : ''}>
                         <h2 id="home-hub-heading-${escapeHtml(section.id)}" class="home-hub-section-title">${escapeHtml(section.title)}</h2>
                         <span class="home-hub-section-ethiopic ethiopic-label">${escapeHtml(section.ethiopic)}</span>
                         ${infoBtnHtml}
+                        ${toggleBtnHtml}
                     </div>
-                    ${bodyHtml}
+                    <div id="${bodyId}" class="home-hub-section-body"${isCollapsible && !isExpanded ? ' aria-hidden="true"' : ''}>
+                        ${bodyHtml}
+                    </div>
                 </section>
             `;
         }).join('');
@@ -2123,6 +2164,45 @@
                 ${sectionsHtml}
             </div>
         `;
+    }
+
+    function setLearnSectionExpanded(expanded) {
+        const nextExpanded = Boolean(expanded);
+        state.learnSectionExpanded = nextExpanded;
+        if (typeof document === 'undefined') return nextExpanded;
+        const sectionEl = document.getElementById('home-hub-learn-section');
+        if (!sectionEl) return nextExpanded;
+        sectionEl.classList.toggle('is-collapsed', !nextExpanded);
+        const bodyEl = document.getElementById('home-hub-learn-body');
+        if (bodyEl) {
+            if (nextExpanded) {
+                bodyEl.removeAttribute('aria-hidden');
+            } else {
+                bodyEl.setAttribute('aria-hidden', 'true');
+            }
+        }
+        const toggleBtn = document.getElementById('home-hub-learn-toggle-btn');
+        if (toggleBtn) {
+            toggleBtn.setAttribute('aria-expanded', nextExpanded ? 'true' : 'false');
+            const labelEl = toggleBtn.querySelector('.home-hub-section-toggle-label');
+            if (labelEl) labelEl.textContent = nextExpanded ? 'Hide' : 'Expand';
+        }
+        if (nextExpanded) {
+            const refreshShelves = () => {
+                sectionEl.querySelectorAll('.home-hub-shelf-wrap').forEach(updateShelfScrollState);
+            };
+            refreshShelves();
+            if (typeof window !== 'undefined' && typeof window.requestAnimationFrame === 'function') {
+                window.requestAnimationFrame(refreshShelves);
+            }
+        } else {
+            hideHomeHubFloatingTooltip();
+        }
+        return nextExpanded;
+    }
+
+    function toggleLearnSection() {
+        return setLearnSectionExpanded(!state.learnSectionExpanded);
     }
 
     function updateShelfScrollState(wrap) {
@@ -2230,7 +2310,7 @@
             }
         });
 
-        // Section (i) info buttons (Pray, Read, Learn)
+        // Section (?) info buttons (Prayers, Readings, Learn)
         container.querySelectorAll('.home-hub-section-info-btn').forEach(infoBtn => {
             infoBtn.addEventListener('click', (e) => {
                 e.preventDefault();
@@ -2242,6 +2322,15 @@
                 } else if (kind === 'pray' || kind === 'read') {
                     openHomeSectionInfoModal(kind);
                 }
+            });
+        });
+
+        // Collapsible Learn section toggle (button & header bar)
+        container.querySelectorAll('[data-collapsible-header="learn"]').forEach(headerEl => {
+            headerEl.addEventListener('click', (e) => {
+                if (e.target && e.target.closest && e.target.closest('.home-hub-section-info-btn')) return;
+                e.preventDefault();
+                toggleLearnSection();
             });
         });
 
@@ -4899,6 +4988,8 @@
         toggleLearningMode,
         openHomeHub,
         openLearnSubView,
+        setLearnSectionExpanded,
+        toggleLearnSection,
         openChurchSchoolsInfoModal,
         closeChurchSchoolsInfoModal,
         openHomeSectionInfoModal,

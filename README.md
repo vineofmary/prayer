@@ -99,12 +99,12 @@ We are actively seeking authoritative translations in **Afaan Oromoo** and aspir
 
 * **Daily Prayer (`ዘዘወትር ጸሎት`):** Foundational daily prayers of the Ethiopian Orthodox Tewahedo Church with customizable intercessory names.
 * **Daily Lectionary (`ምንባባት ዘለለዕለቱ`):** Complete 1938 AD EOTC daily lectionary (*Katameros*) with Morning, Evening, and Divine Liturgy Scripture appointments, festal reading-set selectors, and original 1938 page scan inspection.
-* **Sunset / Vespers (`ጸሎተ ሠርክ`) & Morning / Matins (`ጸሎተ ነግህ`):** Configurable with Evening and Morning Psalm (*Misbak*) and Gospel lectionary pickers.
+* **Evening / Vespers (`ጸሎተ ሠርክ`) & Morning / Matins (`ጸሎተ ነግህ`):** Configurable with Evening and Morning Psalm (*Misbak*) and Gospel lectionary pickers.
 * **_Tselote Se’atat_ Readings (`ምንባባተ ሰዓታት`):** Appointed daily Scripture readings for the Prayer of the Hours according to the certified tradition of *Debre Abay Abune Samuel Ze-Waldiba* Monastery.
 * **Pre-Liturgy Psalms (`መዝሙር ዘዳዊት ዘቅድመ ቅዳሴ`):** Appointed preparatory Psalms recited before the Divine Liturgy (LXX Psalms 24, 60, 101, 102, 129, 130).
 * **Crowning / Holy Matrimony (`ሥርዓተ ተክሊል`):** Matrimonial service with dynamic insertion of the Bridegroom's and Bride's baptismal names.
 * **Order of the Liturgy (`ሥርዓተ ቅዳሴ`) & Eucharistic Prayer (`አኰቴተ ቍርባን`):**
-  * **Liturgical Customizations:** Select the Day of *Kidasé* (Sunday/Major Feasts, Saturday/First Sabbath, or Weekday Mon–Fri), Time of the Covenant Prayer (*Kidan* at Dawn, Midnight, or Sunset), Quiet Prayers (`ጸሎት በልኁሳስ`), Holy Fifty Days (`እምትንሣኤ እስከ በዓለ ፶`), and Ge'ez Phonetics for Chants.
+  * **Liturgical Customizations:** Select the Day of *Kidasé* (Sunday/Major Feasts, Saturday/First Sabbath, or Weekday Mon–Fri), Time of the Covenant Prayer (*Kidan* at Dawn, Midnight, or Evening), Quiet Prayers (`ጸሎት በልኁሳስ`), Holy Fifty Days (`እምትንሣኤ እስከ በዓለ ፶`), and Ge'ez Phonetics for Chants.
   * **Interactive Lectionary Pickers:** Select the Pauline Epistle, Universal Epistle (with dynamic author attribution), Acts of the Apostles, Liturgy Psalm (*Misbak*, with a searchable *Typical Liturgy Psalm Chants* modal), and Liturgy Gospel—accessible from both the Right Sidebar and inline on Liturgy cards.
   * **Anaphoras & _Melk'a_:** Includes the Anaphora of the Apostles (`ዘሐዋርያት`) and the Anaphora of Our Lady Mary (`ዘእግዝእትነ ማርያም`), integrated with *Melk'a Qurban* (`መልክአ ቍርባን`).
   * **Miracles of Mary (`ተአምረ ማርያም`):** Browse, search, filter, or **identify by voice** stories from the PEMM dataset to insert after the Anaphora or at Matins.

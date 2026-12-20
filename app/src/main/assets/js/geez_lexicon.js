@@ -1552,7 +1552,7 @@
                 options: [
                     'The divine and human natures united in Christ (revealed at the Wedding at Cana)',
                     'The two stone tablets of Sinai only',
-                    'Morning and sunset hours',
+                    'Morning and evening hours',
                     'The sun and the moon'
                 ],
                 insight: 'Named after John 2 (the Wedding at Cana), Gubae Qana uses its 2-bet structure to meditate on Christ\'s divine-human mystery.'
@@ -2130,7 +2130,7 @@
                     'The Sign of the Cross (Daily Prayer opening)',
                     'The Nicene Creed (ጸሎተ ሃይማኖት)',
                     'The Praise of Mary (ውዳሴ ማርያም)',
-                    'Sunset Prayer (ጸሎተ ሠርክ)'
+                    'Evening Prayer (ጸሎተ ሠርክ)'
                 ],
                 insight: '"I seal my face and all of myself with the sign of the Cross."'
             },

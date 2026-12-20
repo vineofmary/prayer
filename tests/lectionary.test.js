@@ -487,11 +487,14 @@ describe('Canonical 1938 AD EOTC Annual Lectionary (All 13 Months / 366 Days)', 
       app.stepDailyLectionaryDayOffset(0, { reset: true, render: false });
       app.setDailyLectionaryPeriod(null, { render: false });
 
-      // 4. Updated colon/comma format without middle dot in formatLocalizedReadingLabel
-      expect(app.formatLocalizedReadingLabel('Deuteronomy 18:13-22', 'Sunset', 'ዘሠርክ')).toBe('Sunset: Deuteronomy 18:13-22 | ዘሠርክ፥ ዘዳግም ፲፰፥፲፫-፳፪');
+      // 4. Updated colon/comma format without middle dot in formatLocalizedReadingLabel (Sunset normalized to Evening)
+      expect(app.formatLocalizedReadingLabel('Deuteronomy 18:13-22', 'Sunset', 'ዘሠርክ')).toBe('Evening: Deuteronomy 18:13-22 | ዘሠርክ፥ ዘዳግም ፲፰፥፲፫-፳፪');
+      expect(app.formatLocalizedReadingLabel('Deuteronomy 18:13-22', 'Evening', 'ዘሠርክ')).toBe('Evening: Deuteronomy 18:13-22 | ዘሠርክ፥ ዘዳግም ፲፰፥፲፫-፳፪');
       expect(app.formatLocalizedReadingLabel('Deuteronomy 18:1-12', 'Morning', 'ዘነግህ')).toBe('Morning: Deuteronomy 18:1-12 | ዘነግህ፥ ዘዳግም ፲፰፥፩-፲፪');
-      expect(app.formatLocalizedReadingLabel('Tobit 1', 'Sunset', 'ዘሠርክ')).toBe('Sunset: Tobit 1 | ዘሠርክ፥ ጦቢት ፩');
+      expect(app.formatLocalizedReadingLabel('Tobit 1', 'Sunset', 'ዘሠርክ')).toBe('Evening: Tobit 1 | ዘሠርክ፥ ጦቢት ፩');
       expect(app.formatLocalizedReadingLabel('Judith 16', 'Morning', 'ዘነግህ')).toBe('Morning: Judith 16 | ዘነግህ፥ ዮዲት ፲፮');
+      const eveningBtn = hidar3Calls[0].meta.customElement.querySelector('.daily-readings-period-btn[data-period="sunset"]');
+      expect(eveningBtn?.textContent).toBe('Evening');
     });
 
     it('renders updated Liturgical Date & Time modal without preset pills/badge and with collapsible 1938 AD scan viewer + feedback link', () => {

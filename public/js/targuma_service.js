@@ -2535,7 +2535,7 @@
         exitBtn.addEventListener('click', () => {
             closeSessionSummaryModal();
             closeCostSupportModal();
-            toggleTargumaMode(false);
+            toggleTargumaMode(false, { restoreSlides: true });
         });
 
         if (infoBtn && infoModal) {
@@ -2870,7 +2870,7 @@
     }
 
     // --- Toggle Targuma Mode On / Off ---
-    function toggleTargumaMode(forceState) {
+    function toggleTargumaMode(forceState, options = {}) {
         loadTargumaSettings();
         const container = ensureTargumaDOM();
         if (!container) return;
@@ -2887,7 +2887,13 @@
             window.toggleLearningMode(false);
         }
 
-        if (state.isActive && typeof displayOptions !== 'undefined' && displayOptions.presentationMode === 'slides') {
+        const isCurrentlySlides = document.body.classList.contains('presentation-mode-slides') ||
+            (typeof displayOptions !== 'undefined' && displayOptions.presentationMode === 'slides');
+
+        if (state.isActive && isCurrentlySlides) {
+            if (!window._momReturnToSlidesFromTarguma) {
+                window._momReturnToSlidesFromTarguma = { active: true };
+            }
             if (typeof window.togglePresentationMode === 'function') {
                 window.togglePresentationMode();
             }
@@ -2926,6 +2932,17 @@
             stopLocalListening(false);
             disconnectFirestoreRoom();
             setToolbarMinimized(false);
+            const savedSlidesTarget = window._momReturnToSlidesFromTarguma;
+            window._momReturnToSlidesFromTarguma = null;
+            if (
+                options && options.restoreSlides &&
+                savedSlidesTarget && savedSlidesTarget.active &&
+                !document.body.classList.contains('learning-mode-active') &&
+                typeof window.togglePresentationMode === 'function' &&
+                !document.body.classList.contains('presentation-mode-slides')
+            ) {
+                window.togglePresentationMode(savedSlidesTarget.target || undefined);
+            }
         } else {
             window.scrollTo(0, 0);
             syncTargumaInputsFromState();

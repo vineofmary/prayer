@@ -96,7 +96,7 @@ describe('State Serialization & Unicode URL Encoding', () => {
 
       // All top-level and nested sections collapsed by default
       expect(cs['Daily Prayer | ዘዘወትር ጸሎት']).toBe(true);
-      expect(cs['<i>Vespers</i> — Sunset Prayer | ጸሎተ ሠርክ']).toBe(true);
+      expect(cs['<i>Vespers</i> — Evening Prayer | ጸሎተ ሠርክ']).toBe(true);
       expect(cs['Songs of the Prophets | መኃልየ ነቢያት']).toBe(true);
       expect(cs["<i>Se'atat</i> Readings | ምንባባተ ሰዓታት"]).toBe(true);
       expect(cs['Pre-Liturgy Psalms | መዝሙር ዘዳዊት ዘቅድመ ቅዳሴ']).toBe(true);
@@ -141,7 +141,7 @@ describe('State Serialization & Unicode URL Encoding', () => {
       expect(snap.showMatins).toBe(true);
       expect(snap.showSeatatReadings).toBe(true);
       expect(snap.collapsedSections['Daily Prayer | ዘዘወትር ጸሎት']).toBe(true);
-      expect(snap.collapsedSections['<i>Vespers</i> — Sunset Prayer | ጸሎተ ሠርክ']).toBe(true);
+      expect(snap.collapsedSections['<i>Vespers</i> — Evening Prayer | ጸሎተ ሠርክ']).toBe(true);
       expect(snap.collapsedSections['<i>Matins</i> — Morning Prayer | ጸሎተ ነግህ']).toBe(true);
       expect(snap.collapsedSections['<i>Ḳidasé</i> — Liturgy | ቅዳሴ']).toBe(true);
 
@@ -293,8 +293,8 @@ describe('State Serialization & Unicode URL Encoding', () => {
 
       const beforeLiturgyHdr = getHeader('Before Liturgy | ዘቅድመ ቅዳሴ');
       const dailyHdr = getHeader('Before Liturgy | ዘቅድመ ቅዳሴ::Daily Prayer | ዘዘወትር ጸሎት');
-      const vespersHdr = getHeader('Before Liturgy | ዘቅድመ ቅዳሴ::<i>Vespers</i> — Sunset Prayer | ጸሎተ ሠርክ');
-      const vespersGospelHdr = getHeader('Before Liturgy | ዘቅድመ ቅዳሴ::<i>Vespers</i> — Sunset Prayer | ጸሎተ ሠርክ::→ Prayer of the Gospel | ጸሎተ ወንጌል');
+      const vespersHdr = getHeader('Before Liturgy | ዘቅድመ ቅዳሴ::<i>Vespers</i> — Evening Prayer | ጸሎተ ሠርክ');
+      const vespersGospelHdr = getHeader('Before Liturgy | ዘቅድመ ቅዳሴ::<i>Vespers</i> — Evening Prayer | ጸሎተ ሠርክ::→ Prayer of the Gospel | ጸሎተ ወንጌል');
       const prophetsHdr = getHeader('Before Liturgy | ዘቅድመ ቅዳሴ::Songs of the Prophets | መኃልየ ነቢያት');
       const seatatHdr = getHeader("Before Liturgy | ዘቅድመ ቅዳሴ::<i>Se'atat</i> Readings | ምንባባተ ሰዓታት");
       const matinsHdr = getHeader('<i>Matins</i> — Morning Prayer | ጸሎተ ነግህ');
@@ -325,7 +325,7 @@ describe('State Serialization & Unicode URL Encoding', () => {
         'Before Liturgy | ዘቅድመ ቅዳሴ',
         'Before Liturgy | ዘቅድመ ቅዳሴ::Daily Prayer | ዘዘወትር ጸሎት',
         'Before Liturgy | ዘቅድመ ቅዳሴ::Songs of the Prophets | መኃልየ ነቢያት',
-        'Before Liturgy | ዘቅድመ ቅዳሴ::<i>Vespers</i> — Sunset Prayer | ጸሎተ ሠርክ',
+        'Before Liturgy | ዘቅድመ ቅዳሴ::<i>Vespers</i> — Evening Prayer | ጸሎተ ሠርክ',
         "Before Liturgy | ዘቅድመ ቅዳሴ::<i>Se'atat</i> Readings | ምንባባተ ሰዓታት",
         '<i>Matins</i> — Morning Prayer | ጸሎተ ነግህ',
         '<i>Ḳidasé</i> — Liturgy | ቅዳሴ'
