@@ -1,9 +1,9 @@
-const CACHE_NAME = 'divine-liturgy-cache-v105';
+const CACHE_NAME = 'divine-liturgy-cache-v106';
 const urlsToCache = [
   './',
   './index.html',
   './manifest.json',
-  './css/style.css?v=78',
+  './css/style.css?v=79',
   './js/icons.js?v=10',
   './js/prayers.js?v=11',
   './js/songs.js?v=10',
@@ -20,7 +20,7 @@ const urlsToCache = [
   './js/tutorial_service.js?v=9',
   './js/targuma_service.js?v=10',
   './js/geez_lexicon.js?v=6',
-  './js/learning_service.js?v=28',
+  './js/learning_service.js?v=29',
   './js/zema_acoustic_model_data.js?v=2',
   './js/zaima_notation_data.js?v=2',
   './js/liturgy_guide_data.js?v=4',

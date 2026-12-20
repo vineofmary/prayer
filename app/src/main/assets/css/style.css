@@ -12914,36 +12914,6 @@ body[class*="-dark"] .home-hub-floating-tooltip[data-placement="bottom"]::after 
 /* ============================================================================
    HOME HUB — 5 TRADITIONAL EOTC CHURCH SCHOOL SUBSECTIONS & INFO MODAL
    ============================================================================ */
-.home-hub-section-info-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    align-self: center;
-    width: 22px;
-    height: 22px;
-    border-radius: 999px;
-    border: 1.4px solid var(--border-color);
-    background-color: var(--card-background);
-    color: var(--text-color);
-    font-family: inherit;
-    font-style: normal;
-    font-size: 0.78rem;
-    font-weight: 700;
-    line-height: 1;
-    cursor: pointer;
-    padding: 0;
-    opacity: 0.8;
-    transition: border-color 0.15s ease, color 0.15s ease, opacity 0.15s ease, transform 0.15s ease;
-}
-
-.home-hub-section-info-btn:hover,
-.home-hub-section-info-btn:focus-visible {
-    border-color: var(--accent-color);
-    color: var(--accent-color);
-    opacity: 1;
-    transform: scale(1.06);
-}
-
 .home-hub-subsection {
     display: flex;
     flex-direction: column;

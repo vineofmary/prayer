@@ -245,8 +245,6 @@
             title: 'Prayers',
             ethiopic: 'ጸሎታት',
             layout: 'shelf-two-row',
-            hasInfoModal: true,
-            infoModalType: 'pray',
             tiles: [
                 {
                     id: 'current_liturgy',
@@ -366,8 +364,6 @@
             title: 'Readings',
             ethiopic: 'ምንባባት',
             layout: 'shelf-one-row',
-            hasInfoModal: true,
-            infoModalType: 'read',
             tiles: [
                 {
                     id: 'liturgy_readings',
@@ -452,8 +448,6 @@
             ethiopic: 'ትምህርት',
             collapsible: true,
             defaultCollapsed: true,
-            hasInfoModal: true,
-            infoModalType: 'learn',
             subsections: LEARN_SCHOOL_SUBSECTIONS,
             tiles: LEARN_SCHOOL_SUBSECTIONS.flatMap(sub => sub.tiles)
         }
@@ -2099,17 +2093,6 @@
             : {};
 
         const sectionsHtml = HOME_HUB_SECTIONS.map(section => {
-            let infoBtnHtml = '';
-            if (section.hasInfoModal) {
-                if (section.infoModalType === 'learn') {
-                    infoBtnHtml = `<button type="button" id="learn-schools-info-btn" class="home-hub-section-info-btn" data-section-info="learn" title="About the Five Traditional EOTC Church Schools" aria-label="About the Five Traditional EOTC Church Schools">?</button>`;
-                } else if (section.infoModalType === 'pray') {
-                    infoBtnHtml = `<button type="button" id="pray-section-info-btn" class="home-hub-section-info-btn" data-section-info="pray" title="About Prayers presets" aria-label="About Prayers presets">?</button>`;
-                } else if (section.infoModalType === 'read') {
-                    infoBtnHtml = `<button type="button" id="read-section-info-btn" class="home-hub-section-info-btn" data-section-info="read" title="About Readings and miracles" aria-label="About Readings and miracles">?</button>`;
-                }
-            }
-
             let bodyHtml = '';
             if (Array.isArray(section.subsections) && section.subsections.length > 0) {
                 bodyHtml = section.subsections.map(sub => `
@@ -2149,7 +2132,6 @@
                     <div class="${headerClasses}"${isCollapsible ? ` data-collapsible-header="${escapeHtml(section.id)}"` : ''}>
                         <h2 id="home-hub-heading-${escapeHtml(section.id)}" class="home-hub-section-title">${escapeHtml(section.title)}</h2>
                         <span class="home-hub-section-ethiopic ethiopic-label">${escapeHtml(section.ethiopic)}</span>
-                        ${infoBtnHtml}
                         ${toggleBtnHtml}
                     </div>
                     <div id="${bodyId}" class="home-hub-section-body"${isCollapsible && !isExpanded ? ' aria-hidden="true"' : ''}>
@@ -2310,25 +2292,9 @@
             }
         });
 
-        // Section (?) info buttons (Prayers, Readings, Learn)
-        container.querySelectorAll('.home-hub-section-info-btn').forEach(infoBtn => {
-            infoBtn.addEventListener('click', (e) => {
-                e.preventDefault();
-                e.stopPropagation();
-                hideHomeHubFloatingTooltip();
-                const kind = infoBtn.getAttribute('data-section-info');
-                if (kind === 'learn') {
-                    openChurchSchoolsInfoModal();
-                } else if (kind === 'pray' || kind === 'read') {
-                    openHomeSectionInfoModal(kind);
-                }
-            });
-        });
-
         // Collapsible Learn section toggle (button & header bar)
         container.querySelectorAll('[data-collapsible-header="learn"]').forEach(headerEl => {
             headerEl.addEventListener('click', (e) => {
-                if (e.target && e.target.closest && e.target.closest('.home-hub-section-info-btn')) return;
                 e.preventDefault();
                 toggleLearnSection();
             });

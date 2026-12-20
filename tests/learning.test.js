@@ -678,18 +678,14 @@ describe('Learning & Games Module, Interlinear Ge\'ez, and Header/Sidebar Reorga
         .map(btn => btn.getAttribute('data-hub-tile'));
       expect(gameStampedTiles).toEqual(['jeopardy', 'prophecy', 'matchy', 'trivia']);
 
-      // All three sections (Prayers, Readings, Learn) expose circular (?) help buttons that open their respective guides
-      const prayInfoBtn = praySection.querySelector('#pray-section-info-btn');
-      const readInfoBtn = readingsSection.querySelector('#read-section-info-btn');
-      const learnInfoBtn = learnSection.querySelector('#learn-schools-info-btn');
-      expect(prayInfoBtn).not.toBeNull();
-      expect(readInfoBtn).not.toBeNull();
-      expect(learnInfoBtn).not.toBeNull();
-      expect(prayInfoBtn.textContent.trim()).toBe('?');
-      expect(readInfoBtn.textContent.trim()).toBe('?');
-      expect(learnInfoBtn.textContent.trim()).toBe('?');
+      // Homepage section headers do NOT display (?) question mark icons (keeps headers clean and unambiguous)
+      expect(praySection.querySelector('#pray-section-info-btn')).toBeNull();
+      expect(readingsSection.querySelector('#read-section-info-btn')).toBeNull();
+      expect(learnSection.querySelector('#learn-schools-info-btn')).toBeNull();
+      expect(learningView.querySelectorAll('.home-hub-section-info-btn').length).toBe(0);
 
-      prayInfoBtn.click();
+      // Underlying section/schools info modal APIs remain intact if invoked programmatically
+      learning.openHomeSectionInfoModal('pray');
       let briefModal = document.getElementById('home-section-info-modal');
       expect(briefModal).not.toBeNull();
       expect(briefModal.style.display).toBe('flex');
@@ -699,14 +695,14 @@ describe('Learning & Games Module, Interlinear Ge\'ez, and Header/Sidebar Reorga
       briefModal.querySelector('#done-home-section-info-modal').click();
       expect(briefModal.style.display).toBe('none');
 
-      readInfoBtn.click();
+      learning.openHomeSectionInfoModal('read');
       expect(briefModal.style.display).toBe('flex');
       expect(briefModal.textContent).toContain('Readings');
       expect(briefModal.textContent).toContain('ምንባባት');
       briefModal.querySelector('#done-home-section-info-modal').click();
       expect(briefModal.style.display).toBe('none');
 
-      learnInfoBtn.click();
+      learning.openChurchSchoolsInfoModal();
       const schoolsModal = document.getElementById('eotc-schools-info-modal');
       expect(schoolsModal).not.toBeNull();
       expect(schoolsModal.style.display).toBe('flex');
@@ -793,8 +789,8 @@ describe('Learning & Games Module, Interlinear Ge\'ez, and Header/Sidebar Reorga
       expect(cssContent).toMatch(/\.home-hub-tile-title-row \.home-hub-tile-title\s*\{[^}]*font-size:\s*1\.02rem;/);
       expect(cssContent).toMatch(/body\.presentation-mode-slides \.prayer-actions\s*\{[^}]*gap:\s*0\.55rem;/);
       expect(cssContent).toMatch(/\.liturgical-calendar-bar\s*\{[^}]*font-size:\s*0\.75rem;/);
-      // Question mark icons in section headers are upright (not italicized), and narrow-screen mobile header text is centered
-      expect(cssContent).toMatch(/\.home-hub-section-info-btn\s*\{[^}]*font-style:\s*normal;/);
+      // Homepage section info button CSS is removed, and narrow-screen mobile header text is centered
+      expect(cssContent).not.toContain('.home-hub-section-info-btn');
       expect(cssContent).toMatch(/\.header-title-block\s*\{[^}]*align-items:\s*center;[^}]*text-align:\s*center;/);
       expect(cssContent).toContain('@keyframes homeHubTitlePrimaryFade');
       expect(cssContent).toContain('@keyframes homeHubTitleAltFade');
@@ -808,11 +804,6 @@ describe('Learning & Games Module, Interlinear Ge\'ez, and Header/Sidebar Reorga
       expect(learnToggleBtn.getAttribute('aria-expanded')).toBe('false');
       expect(learnToggleBtn.textContent).toContain('Expand');
       expect(learnBody?.getAttribute('aria-hidden')).toBe('true');
-
-      // Clicking (?) info button inside Learn header opens the schools modal WITHOUT expanding Learn
-      learnInfoBtn.click();
-      expect(learnSection.classList.contains('is-collapsed')).toBe(true);
-      learning.closeChurchSchoolsInfoModal();
 
       // Clicking Expand expands Learn; clicking again collapses it
       learnToggleBtn.click();
