@@ -458,6 +458,42 @@ describe('Kidase Audio Auto-Navigation, Sanctuary Interlude & Dual Red-Dot Track
       expect(step.anaphoraKey).toBe('epiphanius');
     });
 
+    it('detects Anaphora of St. Dioscorus when Apostles is selected and triggers a 3s Co-Pilot prompt', () => {
+      const apostlesSlides = (kidaseDataObj.apostles || []).slice(0, 10);
+      const graph = tracker.buildLiturgicalSlideGraph(apostlesSlides);
+      const shadowBranches = tracker.buildShadowLiturgicalBranches(kidaseDataObj, {
+        selectedAnaphora: 'apostles',
+        selectedKidaseDay: 'saturday'
+      });
+      expect(shadowBranches.unselectedAnaphora.some(b => b.anaphoraKey === 'dioscorus')).toBe(true);
+
+      // Feed distinctive opening stanza of Anaphora of St. Dioscorus (Dioscorus-3)
+      const dioStanza3 = kidaseDataObj.dioscorus.find(p => p.chapter === 'Dioscorus' && p.stanza === '3');
+      expect(dioStanza3).toBeDefined();
+      const dioObs = tracker.createObservationProfile(`${dioStanza3.geez_script} ${dioStanza3.amharic_script || ''}`);
+
+      const step = tracker.evaluateLiturgicalStep({
+        obsProfile: dioObs,
+        rms: 0.06,
+        phoneDensity: 0.5,
+        windowDurationMs: 500,
+        currentSlideIdx: 0,
+        graph,
+        shadowBranches,
+        trackerState: {
+          ...tracker.state,
+          autonomyMode: 'copilot',
+          anaphoraSwitchMode: 'prompt_3s',
+          unmatchedVoicedMs: 0,
+          suppressedTargets: new Map()
+        }
+      });
+
+      expect(step.action).toBe('prompt_copilot');
+      expect(step.branchType).toBe('anaphora');
+      expect(step.anaphoraKey).toBe('dioscorus');
+    });
+
     it('detects Anaphora of St. John Chrysostom when Apostles is selected and triggers a 3s Co-Pilot prompt', () => {
       const apostlesSlides = (kidaseDataObj.apostles || []).slice(0, 10);
       const graph = tracker.buildLiturgicalSlideGraph(apostlesSlides);

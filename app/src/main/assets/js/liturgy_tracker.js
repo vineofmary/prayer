@@ -735,7 +735,7 @@
         if (t.includes('theotokia') || t.includes('praises of mary') || t.includes('ውዳሴ ማርያም') || t.includes('gate of light') || t.includes('አንቀጸ ብርሃን') || t.includes('angels praise')) {
             return 'theotokia';
         }
-        if (t.includes('anaphora') || t.includes('ቅዳሴ ሐዋርያት') || t.includes('ቅዳሴ እግዚእ') || t.includes('ቅዳሴ ማርያም') || t.includes('ቅዳሴ ሠለስቱ ምእት') || t.includes('ቅዳሴ አትናቴዎስ') || t.includes('ቅዳሴ ባስልዮስ') || t.includes('ቅዳሴ ጎርጎርዮስ') || t.includes('ቅዳሴ ኤጲፋንዮስ') || t.includes('ቅዳሴ ዮሐንስ አፈ ወርቅ') || t.includes('ቅዳሴ ዮሐንስ አፈወርቅ') || t.includes('ቅዳሴ ቄርሎስ') || t.includes('ቅዳሴ ያዕቆብ') || t.includes('አኰቴተ ቍርባን') || t.includes('melk') || t.includes('miracle') || /^apostles-|^lord-|^st\.mary-|^mary-|^the300-(?!([1-9]|10)$)|^st\.athanasius-|^athanasius-|^st\.basil-|^basil-|^st\.gregory-|^gregory-|^st\.epiphanius-|^epiphanius-|^chrysostom-(?!(64|66|67)$)|^st\.cyril-|^cyril-|^st\.jacob-|^jacob-/i.test(cid)) {
+        if (t.includes('anaphora') || t.includes('ቅዳሴ ሐዋርያት') || t.includes('ቅዳሴ እግዚእ') || t.includes('ቅዳሴ ማርያም') || t.includes('ቅዳሴ ሠለስቱ ምእት') || t.includes('ቅዳሴ አትናቴዎስ') || t.includes('ቅዳሴ ባስልዮስ') || t.includes('ቅዳሴ ጎርጎርዮስ') || t.includes('ቅዳሴ ኤጲፋንዮስ') || t.includes('ቅዳሴ ዮሐንስ አፈ ወርቅ') || t.includes('ቅዳሴ ዮሐንስ አፈወርቅ') || t.includes('ቅዳሴ ቄርሎስ') || t.includes('ቅዳሴ ያዕቆብ') || t.includes('ቅዳሴ ዲዮስቆሮስ') || t.includes('አኰቴተ ቍርባን') || t.includes('melk') || t.includes('miracle') || /^apostles-|^lord-|^st\.mary-|^mary-|^the300-(?!([1-9]|10)$)|^st\.athanasius-|^athanasius-|^st\.basil-|^basil-|^st\.gregory-|^gregory-|^st\.epiphanius-|^epiphanius-|^chrysostom-(?!(64|66|67)$)|^st\.cyril-|^cyril-|^st\.jacob-|^jacob-|^st\.dioscorus-|^dioscorus-/i.test(cid)) {
             return 'anaphora';
         }
         if (t.includes('pre-liturgy psalms') || t.includes('ቅድመ ቅዳሴ')) {
@@ -1017,9 +1017,10 @@
             epiphanius: 'Anaphora of St. Epiphanius | ቅዳሴ ኤጲፋንዮስ',
             chrysostom: 'Anaphora of St. John Chrysostom | ቅዳሴ ዮሐንስ አፈ ወርቅ',
             cyril: 'Anaphora of St. Cyril | ቅዳሴ ቄርሎስ',
-            jacob: 'Anaphora of St. Jacob of Serug | ቅዳሴ ያዕቆብ ዘሥሩግ'
+            jacob: 'Anaphora of St. Jacob of Serug | ቅዳሴ ያዕቆብ ዘሥሩግ',
+            dioscorus: 'Anaphora of St. Dioscorus | ቅዳሴ ዲዮስቆሮስ'
         };
-        const unselectedKeys = ['apostles', 'lord', 'mary', 'jacob', 'the300', 'athanasius', 'basil', 'gregory', 'epiphanius', 'chrysostom', 'cyril'].filter(k => k !== selectedAnaphora && Array.isArray(kidaseDataset[k]));
+        const unselectedKeys = ['apostles', 'lord', 'mary', 'jacob', 'the300', 'athanasius', 'basil', 'gregory', 'epiphanius', 'chrysostom', 'cyril', 'dioscorus'].filter(k => k !== selectedAnaphora && Array.isArray(kidaseDataset[k]));
 
         // Index distinctive opening stanzas of unselected Anaphoras (excluding shared generic responses)
         unselectedKeys.forEach(otherKey => {
@@ -2825,7 +2826,9 @@
                                                     ? 'Chrysostom-1'
                                                     : (decision.anaphoraKey === 'cyril'
                                                         ? 'St.Cyril-1'
-                                                        : (decision.anaphoraKey === 'jacob' ? 'St.Jacob-1' : 'Apostles-1')))))))));
+                                                        : (decision.anaphoraKey === 'jacob'
+                                                            ? 'St.Jacob-1'
+                                                            : (decision.anaphoraKey === 'dioscorus' ? 'Dioscorus-1' : 'Apostles-1'))))))))));
                     jumpToCardIdInSlides(decision.cardId || defaultCardId);
                 }, 80);
                 return;

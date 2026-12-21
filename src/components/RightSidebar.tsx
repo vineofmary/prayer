@@ -275,6 +275,7 @@ export const RightSidebar: React.FC = () => {
               <option value="chrysostom">St. John Chrysostom | ዮሐንስ አፈ ወርቅ</option>
               <option value="cyril">St. Cyril | ቄርሎስ</option>
               <option value="jacob">Jacob of Serug | ያዕቆብ ዘሥሩግ</option>
+              <option value="dioscorus">St. Dioscorus | ዲዮስቆሮስ</option>
             </select>
 
             <h4 id="melka-title-btn" className="settings-subtitle clickable-reading-title" style={{ marginTop: '0.75rem', cursor: 'pointer' }}>
