@@ -1108,6 +1108,8 @@ function getEotcLiturgicalSeasonInfo(ethYear, ethMonth, ethDay) {
 
     let seasonId = 'yohannes';
     let headerLabel = '';
+    let headerLabelEn = '';
+    let headerLabelGeez = '';
     let weekNumber = null;
     let weekDetail = '';
     let secondaryNote = '';
@@ -1115,43 +1117,63 @@ function getEotcLiturgicalSeasonInfo(ethYear, ethMonth, ethDay) {
     if (m === 1 && d <= 16) {
         seasonId = 'yohannes';
         weekNumber = _sundayAnchoredSeasonWeek(targetJdn, ethiopianToJdn(y, 1, 1));
-        headerLabel = `New Year (Yohannes) · ${_formatOrdinalEn(weekNumber)} Week`;
-        weekDetail = `${_formatOrdinalEn(weekNumber)} Week of the New Year (Zemene Yohannes)`;
+        const wk = `${_formatOrdinalEn(weekNumber)} Week`;
+        headerLabel = `New Year (Yohannes) · ${wk}`;
+        headerLabelEn = `New Year · ${wk}`;
+        headerLabelGeez = `Zemene Yohannes · ${wk}`;
+        weekDetail = `${wk} of the New Year (Zemene Yohannes)`;
     } else if (m === 1 && d >= 17 && d <= 25) {
         seasonId = 'meskel';
         weekNumber = 1;
         headerLabel = 'Season of the Cross (Meskel)';
+        headerLabelEn = 'Season of the Cross';
+        headerLabelGeez = 'Zemene Meskel';
         weekDetail = 'Feast & Octave of the True Cross (Zemene Meskel)';
     } else if ((m === 1 && d >= 26) || m === 2 || (m === 3 && d <= 5)) {
         seasonId = 'tsige';
         weekNumber = _sundayAnchoredSeasonWeek(targetJdn, ethiopianToJdn(y, 1, 26));
-        headerLabel = `Season of Flowers (Tsige) · ${_formatOrdinalEn(weekNumber)} Week`;
-        weekDetail = `${_formatOrdinalEn(weekNumber)} Week of the Season of Flowers (Zemene Tsige)`;
+        const wk = `${_formatOrdinalEn(weekNumber)} Week`;
+        headerLabel = `Season of Flowers (Tsige) · ${wk}`;
+        headerLabelEn = `Season of Flowers · ${wk}`;
+        headerLabelGeez = `Zemene Tsige · ${wk}`;
+        weekDetail = `${wk} of the Season of Flowers (Zemene Tsige)`;
     } else if (targetJdn >= ethiopianToJdn(y, 3, 6) && targetJdn < sibketStartJdn) {
         seasonId = 'astemhiro_prophets';
         const fastStartJdn = ethiopianToJdn(y, 3, 15);
         if (targetJdn < fastStartJdn) {
             weekNumber = _sundayAnchoredSeasonWeek(targetJdn, ethiopianToJdn(y, 3, 6));
-            headerLabel = `Supplication (Astemhiro) · ${_formatOrdinalEn(weekNumber)} Week`;
-            weekDetail = `${_formatOrdinalEn(weekNumber)} Week of Supplication (Zemene Astemhiro)`;
+            const wk = `${_formatOrdinalEn(weekNumber)} Week`;
+            headerLabel = `Supplication (Astemhiro) · ${wk}`;
+            headerLabelEn = `Supplication · ${wk}`;
+            headerLabelGeez = `Zemene Astemhiro · ${wk}`;
+            weekDetail = `${wk} of Supplication (Zemene Astemhiro)`;
         } else {
             weekNumber = _sundayAnchoredSeasonWeek(targetJdn, fastStartJdn);
-            headerLabel = `Fast of the Prophets · ${_formatOrdinalEn(weekNumber)} Week`;
-            weekDetail = `${_formatOrdinalEn(weekNumber)} Week of the Fast of the Prophets (Tsome Nebiyat · Astemhiro)`;
+            const wk = `${_formatOrdinalEn(weekNumber)} Week`;
+            headerLabel = `Fast of the Prophets · ${wk}`;
+            headerLabelEn = `Fast of the Prophets · ${wk}`;
+            headerLabelGeez = `Tsome Nebiyat · ${wk}`;
+            weekDetail = `${wk} of the Fast of the Prophets (Tsome Nebiyat · Astemhiro)`;
         }
     } else if (targetJdn >= sibketStartJdn && targetJdn < gennaJdn) {
         seasonId = 'advent';
         if (targetJdn < birhanStartJdn) {
             weekNumber = 1;
             headerLabel = 'Advent · Preaching (Sibket)';
+            headerLabelEn = 'Advent · Preaching';
+            headerLabelGeez = 'Zemene Sibket';
             weekDetail = '1st Week of Advent — Preaching of the Prophets (Sibket / ስብከት)';
         } else if (targetJdn < nolawiStartJdn) {
             weekNumber = 2;
             headerLabel = 'Advent · Light (Birhan)';
+            headerLabelEn = 'Advent · Light';
+            headerLabelGeez = 'Zemene Birhan';
             weekDetail = '2nd Week of Advent — Christ the True Light (Birhan / ብርሃን)';
         } else {
             weekNumber = 3;
             headerLabel = 'Advent · Shepherd (Nolawi)';
+            headerLabelEn = 'Advent · Shepherd';
+            headerLabelGeez = 'Zemene Nolawi';
             weekDetail = '3rd Week of Advent — The Good Shepherd (Nolawi / ኖላዊ)';
         }
     } else if (zeweredeSunJdn !== null && targetJdn >= gennaJdn && targetJdn < zeweredeSunJdn) {
@@ -1161,15 +1183,22 @@ function getEotcLiturgicalSeasonInfo(ethYear, ethMonth, ethDay) {
             const ninDay = targetJdn - ninevehJdn + 1;
             weekNumber = 1;
             headerLabel = 'Fast of Nineveh (Nenewe)';
+            headerLabelEn = 'Fast of Nineveh';
+            headerLabelGeez = 'Tsome Nenewe';
             weekDetail = `Day ${ninDay} of 3 — Fast of Nineveh (Tsome Nenewe / ጾመ ነነዌ)`;
         } else if (targetJdn < timketJdn) {
             weekNumber = _sundayAnchoredSeasonWeek(targetJdn, gennaJdn);
             headerLabel = 'Season of Nativity (Genna)';
+            headerLabelEn = 'Season of Nativity';
+            headerLabelGeez = 'Zemene Lidet';
             weekDetail = 'Season of the Nativity of Christ (Zemene Lidet / ዘመነ ልደት)';
         } else {
             weekNumber = _sundayAnchoredSeasonWeek(targetJdn, timketJdn);
-            headerLabel = `Epiphany (Astir'iyo) · ${_formatOrdinalEn(weekNumber)} Week`;
-            weekDetail = `${_formatOrdinalEn(weekNumber)} Week of Epiphany / Theophany (Zemene Astir'iyo)`;
+            const wk = `${_formatOrdinalEn(weekNumber)} Week`;
+            headerLabel = `Epiphany (Astir'iyo) · ${wk}`;
+            headerLabelEn = `Epiphany · ${wk}`;
+            headerLabelGeez = `Zemene Astir’iyo · ${wk}`;
+            weekDetail = `${wk} of Epiphany / Theophany (Zemene Astir'iyo)`;
         }
     } else if (zeweredeSunJdn !== null && tinsaeJdn !== null && targetJdn >= zeweredeSunJdn && targetJdn < tinsaeJdn) {
         seasonId = 'great_lent';
@@ -1177,38 +1206,56 @@ function getEotcLiturgicalSeasonInfo(ethYear, ethMonth, ethDay) {
         if (lentOff <= 5) {
             weekNumber = 1;
             headerLabel = 'Great Lent · He Who Descended (Zewerede)';
+            headerLabelEn = 'Great Lent · He Who Descended';
+            headerLabelGeez = 'Abiy Tsom · Zewerede';
             weekDetail = 'Week 1 of 8 — He Who Descended (Zewerede / ዘወረደ)';
         } else if (lentOff <= 12) {
             weekNumber = 2;
             headerLabel = 'Great Lent · Holiness (Qidist)';
+            headerLabelEn = 'Great Lent · Holiness';
+            headerLabelGeez = 'Abiy Tsom · Qidist';
             weekDetail = 'Week 2 of 8 — Holiness (Qidist / ቅድስት)';
         } else if (lentOff <= 19) {
             weekNumber = 3;
             headerLabel = 'Great Lent · Temple (Mukurab)';
+            headerLabelEn = 'Great Lent · Temple';
+            headerLabelGeez = 'Abiy Tsom · Mukurab';
             weekDetail = 'Week 3 of 8 — The Temple (Mukurab / ምኩራብ)';
         } else if (lentOff <= 26) {
             weekNumber = 4;
             headerLabel = 'Great Lent · Paralytic (Metsagu)';
+            headerLabelEn = 'Great Lent · Paralytic';
+            headerLabelGeez = 'Abiy Tsom · Metsagu';
             weekDetail = 'Week 4 of 8 — The Paralytic (Metsagu / መጻጉዕ)';
         } else if (lentOff <= 33) {
             weekNumber = 5;
             headerLabel = 'Great Lent · Mt. of Olives (Debre Zeit)';
+            headerLabelEn = 'Great Lent · Mt. of Olives';
+            headerLabelGeez = 'Abiy Tsom · Debre Zeit';
             weekDetail = 'Week 5 of 8 — Mount of Olives / Mid-Lent (Debre Zeit / ደብረ ዘይት)';
         } else if (lentOff <= 40) {
             weekNumber = 6;
             headerLabel = 'Great Lent · Good Servant (Gebre Her)';
+            headerLabelEn = 'Great Lent · Good Servant';
+            headerLabelGeez = 'Abiy Tsom · Gebre Her';
             weekDetail = 'Week 6 of 8 — The Good Servant (Gebre Her / ገብረ ኄር)';
         } else if (lentOff <= 47) {
             weekNumber = 7;
             headerLabel = 'Great Lent · Nicodemus (Niqodimos)';
+            headerLabelEn = 'Great Lent · Nicodemus';
+            headerLabelGeez = 'Abiy Tsom · Niqodimos';
             weekDetail = 'Week 7 of 8 — Nicodemus (Niqodimos / ኒቆዲሞስ)';
         } else if (lentOff === 48) {
             weekNumber = 8;
             headerLabel = 'Great Lent · Palm Sunday (Hosanna)';
+            headerLabelEn = 'Great Lent · Palm Sunday';
+            headerLabelGeez = 'Abiy Tsom · Hosanna';
             weekDetail = 'Week 8 of 8 — Palm Sunday (Hosanna / ሆሣዕና)';
         } else {
             weekNumber = 8;
             headerLabel = 'Holy Week (Semone Himamat)';
+            headerLabelEn = 'Holy Week';
+            headerLabelGeez = 'Semone Himamat';
             weekDetail = 'Holy Week of the Saving Passion (Semone Himamat / ሰሞነ ሕማማት)';
         }
     } else if (tinsaeJdn !== null && paracleteJdn !== null && targetJdn >= tinsaeJdn && targetJdn <= paracleteJdn) {
@@ -1217,29 +1264,43 @@ function getEotcLiturgicalSeasonInfo(ethYear, ethMonth, ethDay) {
         if (paschaOff === 49) {
             weekNumber = 8;
             headerLabel = 'Pentecost (Paraclete)';
+            headerLabelEn = 'Pentecost';
+            headerLabelGeez = 'Peraklitos';
             weekDetail = 'Feast of Pentecost — Descent of the Holy Spirit (Paraclete / ጰራቅሊጦስ)';
         } else if (paschaOff <= 6) {
             weekNumber = 1;
             headerLabel = 'Resurrection · Bright Week (Tinsae)';
+            headerLabelEn = 'Resurrection · Bright Week';
+            headerLabelGeez = 'Zemene Tinsae';
             weekDetail = '1st Week of the Resurrection — Bright Week (Tinsae / ትንሣኤ)';
         } else if (paschaOff <= 13) {
             weekNumber = 2;
             headerLabel = 'Resurrection · 2nd Week (Thomas)';
+            headerLabelEn = 'Resurrection · 2nd Week';
+            headerLabelGeez = 'Dagim Tinsae';
             weekDetail = '2nd Week of the Resurrection — Thomas Sunday (Dagim Tinsae / ዳግም ትንሣኤ)';
         } else if (paschaOff >= 39 && paschaOff <= 41) {
             weekNumber = 6;
             headerLabel = 'Ascension (Erget) · 6th Week';
+            headerLabelEn = 'Ascension · 6th Week';
+            headerLabelGeez = 'Zemene Erget · 6th Week';
             weekDetail = '6th Week of the Resurrection — Feast of the Ascension (Erget / ዕርገት)';
         } else {
             weekNumber = Math.floor(paschaOff / 7) + 1;
-            headerLabel = `Resurrection (Pascha) · ${_formatOrdinalEn(weekNumber)} Week`;
-            weekDetail = `${_formatOrdinalEn(weekNumber)} Week of the 50 Days of Resurrection (Zemene Tinsae)`;
+            const wk = `${_formatOrdinalEn(weekNumber)} Week`;
+            headerLabel = `Resurrection (Pascha) · ${wk}`;
+            headerLabelEn = `Resurrection · ${wk}`;
+            headerLabelGeez = `Zemene Tinsae · ${wk}`;
+            weekDetail = `${wk} of the 50 Days of Resurrection (Zemene Tinsae)`;
         }
     } else if (hawariyatStartJdn !== null && targetJdn >= hawariyatStartJdn && targetJdn <= hamle4Jdn) {
         seasonId = 'apostles';
         weekNumber = _sundayAnchoredSeasonWeek(targetJdn, hawariyatStartJdn);
-        headerLabel = `Fast of the Apostles · ${_formatOrdinalEn(weekNumber)} Week`;
-        weekDetail = `${_formatOrdinalEn(weekNumber)} Week of the Fast of the Apostles (Tsome Hawariyat)`;
+        const wk = `${_formatOrdinalEn(weekNumber)} Week`;
+        headerLabel = `Fast of the Apostles · ${wk}`;
+        headerLabelEn = `Fast of the Apostles · ${wk}`;
+        headerLabelGeez = `Tsome Hawariyat · ${wk}`;
+        weekDetail = `${wk} of the Fast of the Apostles (Tsome Hawariyat)`;
         if (targetJdn >= kiremtStartJdn) {
             secondaryNote = 'The Rainy Season (Zemene Kiremt) also begins on Sene 25 alongside the Fast of the Apostles.';
         }
@@ -1248,18 +1309,26 @@ function getEotcLiturgicalSeasonInfo(ethYear, ethMonth, ethDay) {
         if (m === 13) {
             weekNumber = 1;
             headerLabel = '13th Month (Pagumen)';
+            headerLabelEn = '13th Month';
+            headerLabelGeez = 'Pagumen';
             weekDetail = 'Pagumen (ጳጉሜን) — The 13th month of watchfulness and preparation for the New Year';
         } else if (m === 12 && d >= 1 && d <= 15) {
             weekNumber = _sundayAnchoredSeasonWeek(targetJdn, ethiopianToJdn(y, 12, 1));
-            headerLabel = `Assumption Fast (Filseta) · ${_formatOrdinalEn(weekNumber)} Week`;
-            weekDetail = `${_formatOrdinalEn(weekNumber)} Week of the Fast of the Assumption of St. Mary (Tsome Filseta)`;
+            const wk = `${_formatOrdinalEn(weekNumber)} Week`;
+            headerLabel = `Assumption Fast (Filseta) · ${wk}`;
+            headerLabelEn = `Assumption Fast · ${wk}`;
+            headerLabelGeez = `Tsome Filseta · ${wk}`;
+            weekDetail = `${wk} of the Fast of the Assumption of St. Mary (Tsome Filseta)`;
             if (d === 13) {
                 secondaryNote = 'Today is the Great Feast of the Transfiguration (Debre Tabor / Buhe).';
             }
         } else {
             weekNumber = _sundayAnchoredSeasonWeek(targetJdn, kiremtStartJdn);
-            headerLabel = `Rainy Season (Kiremt) · ${_formatOrdinalEn(weekNumber)} Week`;
-            weekDetail = `${_formatOrdinalEn(weekNumber)} Week of the Rainy Season (Zemene Kiremt)`;
+            const wk = `${_formatOrdinalEn(weekNumber)} Week`;
+            headerLabel = `Rainy Season (Kiremt) · ${wk}`;
+            headerLabelEn = `Rainy Season · ${wk}`;
+            headerLabelGeez = `Zemene Kiremt · ${wk}`;
+            weekDetail = `${wk} of the Rainy Season (Zemene Kiremt)`;
             if (m === 12 && d >= 16 && d <= 22) {
                 secondaryNote = 'Feast week of the Assumption of Our Lady St. Mary (Filseta, Nehasse 16).';
             }
@@ -1270,6 +1339,8 @@ function getEotcLiturgicalSeasonInfo(ethYear, ethMonth, ethDay) {
     return {
         seasonId,
         headerLabel,
+        headerLabelEn,
+        headerLabelGeez,
         weekNumber,
         weekDetail,
         secondaryNote,

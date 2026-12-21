@@ -143,10 +143,22 @@ describe('Ge\'ez Numerals & Date Conversion', () => {
       expect(window.getEotcLiturgicalSeasonInfo(2019, 11, 5).headerLabel).toContain('Rainy Season (Kiremt)');
       expect(window.getEotcLiturgicalSeasonInfo(2019, 12, 1).headerLabel).toBe('Assumption Fast (Filseta) · 1st Week');
       expect(window.getEotcLiturgicalSeasonInfo(2019, 13, 1).headerLabel).toBe('13th Month (Pagumen)');
+
+      // Clean English & phonetic Ge'ez crossfade pairs for header season line
+      const sibket = window.getEotcLiturgicalSeasonInfo(2019, 4, 11);
+      expect(sibket.headerLabelEn).toBe('Advent · Preaching');
+      expect(sibket.headerLabelGeez).toBe('Zemene Sibket');
+      expect(window.getEotcLiturgicalSeasonInfo(2019, 4, 18).headerLabelGeez).toBe('Zemene Birhan');
+      expect(window.getEotcLiturgicalSeasonInfo(2019, 4, 25).headerLabelGeez).toBe('Zemene Nolawi');
+      expect(window.getEotcLiturgicalSeasonInfo(2019, 1, 26).headerLabelEn).toBe('Season of Flowers · 1st Week');
+      expect(window.getEotcLiturgicalSeasonInfo(2019, 1, 26).headerLabelGeez).toBe('Zemene Tsige · 1st Week');
+      expect(window.getEotcLiturgicalSeasonInfo(2019, 7, 26).headerLabelEn).toBe('Great Lent · Mt. of Olives');
+      expect(window.getEotcLiturgicalSeasonInfo(2019, 7, 26).headerLabelGeez).toBe('Abiy Tsom · Debre Zeit');
+      expect(window.getEotcLiturgicalSeasonInfo(2019, 8, 24).headerLabelGeez).toBe('Zemene Tinsae');
     });
 
-    it('renders clickable season chip first in desktop calendar bar and on Option 2 mobile row, and opens the Seasons modal', () => {
-      // Pin to Sunday Dec 20, 2026 (Tahsas 11, 2019 -> Advent · Preaching (Sibket))
+    it('renders clickable Church Season chip with smooth English / phonetic Ge\'ez crossfade on desktop and mobile, and opens the Seasons modal', () => {
+      // Pin to Sunday Dec 20, 2026 (Tahsas 11, 2019 -> Advent · Preaching / Zemene Sibket)
       app.setCustomDateTimeOverride(new Date(2026, 11, 20, 10, 0, 0), { render: false });
       app.renderLiturgicalCalendarBar();
 
@@ -155,17 +167,21 @@ describe('Ge\'ez Numerals & Date Conversion', () => {
       expect(calBar).not.toBeNull();
       expect(mobileSeasonRow).not.toBeNull();
 
-      // Desktop: season button is the VERY FIRST button inside #liturgical-calendar-bar
+      // Desktop: season button is the VERY FIRST button inside #liturgical-calendar-bar with "Church Season:" prefix & EN/Ge'ez swap spans
       const desktopChips = Array.from(calBar.querySelectorAll('.calendar-chip-link'));
       expect(desktopChips[0].getAttribute('data-cal-action')).toBe('season');
-      expect(desktopChips[0].textContent.trim()).toBe('Advent · Preaching (Sibket)');
+      expect(desktopChips[0].querySelector('.cal-season-prefix')?.textContent.trim()).toBe('Church Season:');
+      expect(desktopChips[0].querySelector('.cal-season-label--primary')?.textContent.trim()).toBe('Advent · Preaching');
+      expect(desktopChips[0].querySelector('.cal-season-label--alt')?.textContent.trim()).toBe('Zemene Sibket');
 
-      // Mobile Option 2: dedicated row sits directly before #liturgical-calendar-bar
+      // Mobile Option 2: dedicated row sits directly before #liturgical-calendar-bar with matching prefix & EN/Ge'ez swap spans
       expect(mobileSeasonRow.hidden).toBe(false);
       expect(mobileSeasonRow.nextElementSibling).toBe(calBar);
       const mobileBtn = mobileSeasonRow.querySelector('.cal-season-mobile-btn');
       expect(mobileBtn).not.toBeNull();
-      expect(mobileBtn.textContent.trim()).toBe('Advent · Preaching (Sibket)');
+      expect(mobileBtn.querySelector('.cal-season-prefix')?.textContent.trim()).toBe('Church Season:');
+      expect(mobileBtn.querySelector('.cal-season-label--primary')?.textContent.trim()).toBe('Advent · Preaching');
+      expect(mobileBtn.querySelector('.cal-season-label--alt')?.textContent.trim()).toBe('Zemene Sibket');
 
       // Clicking mobile season chip opens the Liturgical Seasons modal with current highlight & all 10 seasons
       mobileBtn.click();
@@ -177,6 +193,14 @@ describe('Ge\'ez Numerals & Date Conversion', () => {
       expect(modalBody.textContent).toContain('Great Lent (Abiy Tsom) & Holy Week');
       expect(modalBody.textContent).toContain('Season of Flowers (Tsige)');
       expect(modalBody.querySelectorAll('.cal-hours-list .cal-hour-card')).toHaveLength(10);
+
+      // Dynamic header height sync sets --header-total-height from measured #app-header height
+      const headerEl = document.getElementById('app-header');
+      const origRect = headerEl.getBoundingClientRect;
+      headerEl.getBoundingClientRect = () => ({ height: 108, width: 390, top: 0, left: 0, right: 390, bottom: 108 });
+      expect(app.syncAppHeaderHeight()).toBe(108);
+      expect(document.documentElement.style.getPropertyValue('--header-total-height')).toBe('108px');
+      headerEl.getBoundingClientRect = origRect;
 
       app.clearCustomDateTimeOverride({ render: false });
     });

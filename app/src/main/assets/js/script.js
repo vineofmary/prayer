@@ -8691,9 +8691,19 @@ function renderLiturgicalCalendarBar() {
         : 'Override date & time for liturgical prayers and lectionary';
     const feastInfo = getActiveEotcFeastLookup(eth.ethMonth, eth.ethDay);
     const feastDisplayStr = feastInfo ? `${feastInfo.english} | ${feastInfo.geez}` : '';
-    const desktopSeasonHtml = (seasonInfo && seasonInfo.headerLabel)
+    const buildSeasonChipContentHtml = (info) => {
+        if (!info || !info.headerLabel) return '';
+        const primary = info.headerLabelEn || info.headerLabel;
+        const alt = info.headerLabelGeez || '';
+        const labelHtml = (alt && alt !== primary)
+            ? `<span class="cal-season-swap"><span class="cal-season-label cal-season-label--primary">${primary}</span><span class="cal-season-label cal-season-label--alt" aria-hidden="true">${alt}</span></span>`
+            : `<span class="cal-season-label">${primary}</span>`;
+        return `<span class="cal-season-prefix">Church Season:</span> ${labelHtml}`;
+    };
+    const seasonChipInnerHtml = buildSeasonChipContentHtml(seasonInfo);
+    const desktopSeasonHtml = seasonChipInnerHtml
         ? `
-        <button type="button" class="calendar-chip-link cal-season-desktop" data-cal-action="season" title="Click to learn about the Ethiopian Orthodox liturgical seasons">${seasonInfo.headerLabel}</button>
+        <button type="button" class="calendar-chip-link cal-season-desktop" data-cal-action="season" title="Click to learn about the Ethiopian Orthodox liturgical seasons" aria-label="Church Season: ${seasonInfo.headerLabel}">${seasonChipInnerHtml}</button>
         <span class="cal-dot cal-season-desktop-sep">•</span>`
         : '';
     const desktopFeastHtml = feastDisplayStr
@@ -8723,8 +8733,8 @@ function renderLiturgicalCalendarBar() {
         headerSeasonMobileLine = mobileSeasonEl;
     }
     if (mobileSeasonEl) {
-        if (seasonInfo && seasonInfo.headerLabel) {
-            mobileSeasonEl.innerHTML = `<button type="button" class="calendar-chip-link cal-season-mobile-btn" data-cal-action="season" title="Click to learn about the Ethiopian Orthodox liturgical seasons">${seasonInfo.headerLabel}</button>`;
+        if (seasonChipInnerHtml) {
+            mobileSeasonEl.innerHTML = `<button type="button" class="calendar-chip-link cal-season-mobile-btn" data-cal-action="season" title="Click to learn about the Ethiopian Orthodox liturgical seasons" aria-label="Church Season: ${seasonInfo.headerLabel}">${seasonChipInnerHtml}</button>`;
             mobileSeasonEl.hidden = false;
             const mobileSeasonBtn = mobileSeasonEl.querySelector('.cal-season-mobile-btn');
             if (mobileSeasonBtn) {
@@ -8750,12 +8760,17 @@ function renderLiturgicalCalendarBar() {
         headerFeastMobileLine = mobileFeastEl;
     }
     if (mobileFeastEl) {
-        if (feastDisplayStr) {
+        if (feastInfo && feastInfo.english && feastInfo.geez) {
+            mobileFeastEl.innerHTML = `<span class="header-feast-en">${feastInfo.english}</span><span class="header-feast-sep"> | </span><span class="header-feast-gez">${feastInfo.geez}</span>`;
+            mobileFeastEl.title = feastDisplayStr;
+            mobileFeastEl.hidden = false;
+        } else if (feastDisplayStr) {
             mobileFeastEl.textContent = feastDisplayStr;
             mobileFeastEl.title = feastDisplayStr;
             mobileFeastEl.hidden = false;
         } else {
             mobileFeastEl.textContent = '';
+            mobileFeastEl.classList.remove('is-wrapped');
             mobileFeastEl.removeAttribute('title');
             mobileFeastEl.hidden = true;
         }
@@ -8768,6 +8783,54 @@ function renderLiturgicalCalendarBar() {
             openCalendarInfoModal(btn.getAttribute('data-cal-action'));
         });
     });
+
+    syncAppHeaderHeight();
+    if (typeof window !== 'undefined' && typeof window.requestAnimationFrame === 'function') {
+        window.requestAnimationFrame(syncAppHeaderHeight);
+    }
+}
+
+let _headerHeightResizeObserver = null;
+
+function syncAppHeaderHeight() {
+    if (typeof document === 'undefined' || !document.documentElement) return 0;
+    const headerEl = document.getElementById('app-header') || document.querySelector('header');
+    if (!headerEl) return 0;
+    const mobileFeastEl = document.getElementById('header-feast-mobile-line');
+    if (mobileFeastEl && !mobileFeastEl.hidden) {
+        const enEl = mobileFeastEl.querySelector('.header-feast-en');
+        const sepEl = mobileFeastEl.querySelector('.header-feast-sep');
+        const gezEl = mobileFeastEl.querySelector('.header-feast-gez');
+        if (enEl && sepEl && gezEl && typeof enEl.getBoundingClientRect === 'function') {
+            mobileFeastEl.classList.remove('is-wrapped');
+            const enRect = enEl.getBoundingClientRect();
+            const gezRect = gezEl.getBoundingClientRect();
+            const wraps = (enRect.height > 0 && gezRect.height > 0 && Math.abs(enRect.top - gezRect.top) > 4)
+                || (mobileFeastEl.clientWidth > 0 && mobileFeastEl.scrollWidth > mobileFeastEl.clientWidth + 1);
+            mobileFeastEl.classList.toggle('is-wrapped', wraps);
+        }
+    }
+    const rectHeight = typeof headerEl.getBoundingClientRect === 'function' ? headerEl.getBoundingClientRect().height : 0;
+    const measured = Math.ceil(rectHeight || headerEl.offsetHeight || 0);
+    if (measured > 0) {
+        document.documentElement.style.setProperty('--header-total-height', `${measured}px`);
+    }
+    return measured;
+}
+
+function initAppHeaderHeightObserver() {
+    syncAppHeaderHeight();
+    if (typeof document === 'undefined') return;
+    const headerEl = document.getElementById('app-header') || document.querySelector('header');
+    if (headerEl && typeof ResizeObserver === 'function' && !_headerHeightResizeObserver) {
+        _headerHeightResizeObserver = new ResizeObserver(() => {
+            syncAppHeaderHeight();
+        });
+        _headerHeightResizeObserver.observe(headerEl);
+    }
+    if (document.fonts && document.fonts.ready && typeof document.fonts.ready.then === 'function') {
+        document.fonts.ready.then(() => syncAppHeaderHeight()).catch(() => {});
+    }
 }
 
 function openCalendarInfoModal(actionType, modalOptions = {}) {
@@ -20478,6 +20541,7 @@ async function initApp() {
     }
 
     renderLiturgicalCalendarBar();
+    initAppHeaderHeightObserver();
     setInterval(renderLiturgicalCalendarBar, 60000);
 
     // Only block initial paint on multi-MB Bible JSON when a deep link specifically targets a Psalm/Scripture route.
@@ -20557,6 +20621,7 @@ async function initApp() {
 
     window.addEventListener('resize', () => {
         checkAndEnforceLayoutRules();
+        syncAppHeaderHeight();
         if (displayOptions.presentationMode === 'slides') {
             adjustSlideFontSize();
         }
@@ -22059,6 +22124,7 @@ const appCoreExports = {
     renderTypicalPsalmsModal,
     getActiveLiturgicalSeasonInfo,
     renderLiturgicalCalendarBar,
+    syncAppHeaderHeight,
     openCalendarInfoModal,
     openHierarchyPortraitLightbox,
     closeHierarchyPortraitLightbox,

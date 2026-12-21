@@ -789,9 +789,15 @@ describe('Learning & Games Module, Interlinear Ge\'ez, and Header/Sidebar Reorga
       expect(cssContent).toMatch(/\.home-hub-tile-title-row \.home-hub-tile-title\s*\{[^}]*font-size:\s*1\.02rem;/);
       expect(cssContent).toMatch(/body\.presentation-mode-slides \.prayer-actions\s*\{[^}]*gap:\s*0\.55rem;/);
       expect(cssContent).toMatch(/\.liturgical-calendar-bar\s*\{[^}]*font-size:\s*0\.75rem;/);
-      // Homepage section info button CSS is removed, and narrow-screen mobile header text is centered
+      // Homepage section info button CSS is removed, and all 4 narrow-screen mobile header lines are centered with clean top breathing room
       expect(cssContent).not.toContain('.home-hub-section-info-btn');
       expect(cssContent).toMatch(/\.header-title-block\s*\{[^}]*align-items:\s*center;[^}]*text-align:\s*center;/);
+      expect(cssContent).toContain('.liturgical-calendar-bar::before');
+      expect(cssContent).toContain('.liturgical-calendar-bar::after');
+      expect(cssContent).toContain('.header-feast-mobile-line.is-wrapped .header-feast-sep');
+      expect(cssContent).toContain('.cal-season-swap > .cal-season-label--primary');
+      expect(cssContent).toContain('.cal-season-swap > .cal-season-label--alt');
+      expect(cssContent).toContain('var(--header-total-height');
       expect(cssContent).toContain('@keyframes homeHubTitlePrimaryFade');
       expect(cssContent).toContain('@keyframes homeHubTitleAltFade');
 

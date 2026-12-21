@@ -522,7 +522,7 @@ body {
     color: var(--text-color, #333);
     transition: background-color var(--transition-speed) ease, color var(--transition-speed) ease;
     overflow-x: hidden;
-    padding-top: calc(var(--header-height) + env(safe-area-inset-top, 0px)); /* Make space for fixed header + iOS notch */
+    padding-top: var(--header-total-height, calc(var(--header-height) + env(safe-area-inset-top, 0px))); /* Make space for fixed header + iOS notch */
 }
 
 .psalm-superscription {
@@ -728,10 +728,10 @@ header.search-active .header-nav-tab {
     z-index: 5;
     display: flex;
     flex-direction: column;
-    height: calc(100vh - var(--header-height));
-    height: calc(100dvh - var(--header-height) - env(safe-area-inset-top, 0px));
+    height: calc(100vh - var(--header-total-height, var(--header-height)));
+    height: calc(100dvh - var(--header-total-height, calc(var(--header-height) + env(safe-area-inset-top, 0px))));
     position: fixed;
-    top: calc(var(--header-height) + env(safe-area-inset-top, 0px));
+    top: var(--header-total-height, calc(var(--header-height) + env(safe-area-inset-top, 0px)));
 }
 
 body.header-is-hidden .sidebar,
@@ -999,7 +999,7 @@ input[type="range"], select {
     margin-top: 2.5rem;
     padding-bottom: 0.5rem;
     border-bottom: 2px solid var(--accent-color);
-    scroll-margin-top: calc(var(--header-height) + 1.5rem);
+    scroll-margin-top: calc(var(--header-total-height, var(--header-height)) + 1.5rem);
 }
 
 .section-title:not(.collapsible) {
@@ -1059,7 +1059,7 @@ input[type="range"], select {
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    scroll-margin-top: calc(var(--header-height) + 1rem);
+    scroll-margin-top: calc(var(--header-total-height, var(--header-height)) + 1rem);
 }
 
 .prayer-card-main-content {
@@ -2303,7 +2303,7 @@ body.presentation-mode-slides .prayer-content.layout-row .language-section {
         width: var(--sidebar-width);
         box-shadow: 0 0 10px rgba(0,0,0,0.2);
         transform: translateX(0);
-        padding-top: calc(var(--header-height) + env(safe-area-inset-top, 0px));
+        padding-top: var(--header-total-height, calc(var(--header-height) + env(safe-area-inset-top, 0px)));
         padding-bottom: env(safe-area-inset-bottom, 0px);
         box-sizing: border-box;
     }
@@ -2327,7 +2327,7 @@ body.presentation-mode-slides .prayer-content.layout-row .language-section {
         width: var(--sidebar-width);
         padding-left: 0;
         padding-right: 0;
-        padding-top: calc(var(--header-height) + env(safe-area-inset-top, 0px));
+        padding-top: var(--header-total-height, calc(var(--header-height) + env(safe-area-inset-top, 0px)));
         padding-bottom: env(safe-area-inset-bottom, 0px);
     }
     body.header-is-hidden .sidebar.sidebar-left.collapsed,
@@ -4907,12 +4907,12 @@ body.targuma-mode-active .worshipper-nudge-banner {
 
 @media (max-width: 899px) {
     :root {
-        --header-height: 76px;
+        --header-height: 96px;
     }
 
     header {
-        padding-top: max(0.28rem, env(safe-area-inset-top, 0px));
-        padding-bottom: 0.28rem;
+        padding-top: max(0.32rem, env(safe-area-inset-top, 0px));
+        padding-bottom: 0.48rem;
         padding-left: max(0.65rem, env(safe-area-inset-left, 0px));
         padding-right: max(0.65rem, env(safe-area-inset-right, 0px));
     }
@@ -4955,12 +4955,10 @@ body.targuma-mode-active .worshipper-nudge-banner {
         scrollbar-width: none;
     }
 
-    .header-season-mobile-line:not([hidden]) > :first-child {
-        margin-left: auto;
-    }
-
-    .header-season-mobile-line:not([hidden]) > :last-child {
-        margin-right: auto;
+    .header-season-mobile-line:not([hidden])::before,
+    .header-season-mobile-line:not([hidden])::after {
+        content: "";
+        flex: 1 0 0px;
     }
 
     .header-season-mobile-line::-webkit-scrollbar {
@@ -4986,12 +4984,11 @@ body.targuma-mode-active .worshipper-nudge-banner {
         max-width: 100%;
     }
 
-    .liturgical-calendar-bar > :first-child {
-        margin-left: auto;
-    }
-
-    .liturgical-calendar-bar > :last-child {
-        margin-right: auto;
+    /* Pseudo-element spacers center visible chips even when leading/trailing desktop-only nodes are display:none, while keeping left edge unclipped on overflow */
+    .liturgical-calendar-bar::before,
+    .liturgical-calendar-bar::after {
+        content: "";
+        flex: 1 0 0px;
     }
 
     .liturgical-calendar-bar .calendar-chip-link {
@@ -5026,21 +5023,27 @@ body.targuma-mode-active .worshipper-nudge-banner {
 
     .header-feast-mobile-line:not([hidden]) {
         display: block;
-        font-size: 0.73rem;
+        font-size: 0.72rem;
         font-weight: 600;
         color: var(--accent-color);
-        line-height: 1.25;
+        line-height: 1.28;
         margin-top: 0.08rem;
         width: 100%;
         max-width: 100%;
         text-align: center;
-        white-space: nowrap;
-        overflow-x: auto;
-        scrollbar-width: none;
+        white-space: normal;
+        overflow: visible;
+        overflow-wrap: break-word;
+        text-wrap: balance;
     }
 
-    .header-feast-mobile-line::-webkit-scrollbar {
+    .header-feast-mobile-line.is-wrapped .header-feast-sep {
         display: none;
+    }
+
+    .header-feast-mobile-line.is-wrapped .header-feast-en,
+    .header-feast-mobile-line.is-wrapped .header-feast-gez {
+        display: block;
     }
 
     .bottom-nav-bar {
@@ -5077,7 +5080,7 @@ body.targuma-mode-active .worshipper-nudge-banner {
 
     .prayer-floating-controls {
         margin-bottom: -1.7rem;
-        top: calc(var(--header-height) + env(safe-area-inset-top, 0px) + 0.35rem);
+        top: calc(var(--header-total-height, calc(var(--header-height) + env(safe-area-inset-top, 0px))) + 0.35rem);
     }
 }
 
@@ -12084,7 +12087,7 @@ body[class*="-dark"] .mom-tour-install-status {
     width: 100%;
     max-width: 860px;
     margin: 0 auto;
-    padding: 0.35rem 0.2rem 3.25rem;
+    padding: 0.65rem 0.2rem 3.25rem;
     display: flex;
     flex-direction: column;
     gap: 1.45rem;
@@ -12865,7 +12868,7 @@ body[class*="-dark"] .home-hub-floating-tooltip[data-placement="bottom"]::after 
 @media (max-width: 640px) {
     .home-hub-container {
         gap: 1.25rem;
-        padding: 0.2rem 0.1rem calc(5.25rem + env(safe-area-inset-bottom, 0px));
+        padding: 0.75rem 0.1rem calc(5.25rem + env(safe-area-inset-bottom, 0px));
     }
 
     .home-hub-grid {
@@ -14320,18 +14323,69 @@ body.dark-theme .fidel-word-letter-tile {
     text-align: center;
 }
 
-.home-hub-tile-title-swap > .home-hub-tile-title--primary {
+.home-hub-tile-title-swap > .home-hub-tile-title--primary,
+.cal-season-swap > .cal-season-label--primary {
     animation: homeHubTitlePrimaryFade 10s ease-in-out infinite;
 }
 
-.home-hub-tile-title-swap > .home-hub-tile-title-alt {
+.home-hub-tile-title-swap > .home-hub-tile-title-alt,
+.cal-season-swap > .cal-season-label--alt {
     animation: homeHubTitleAltFade 10s ease-in-out infinite;
+}
+
+.calendar-chip-link.cal-season-desktop,
+.calendar-chip-link.cal-season-mobile-btn {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.28rem;
+    border-bottom: none;
+    white-space: nowrap;
+}
+
+.cal-season-prefix {
+    color: var(--text-color);
+    font-weight: 600;
+    opacity: 0.85;
+}
+
+.cal-season-swap {
+    display: inline-grid;
+    align-items: baseline;
+    justify-items: start;
+}
+
+.cal-season-swap > .cal-season-label--primary,
+.cal-season-swap > .cal-season-label--alt {
+    grid-area: 1 / 1;
+    white-space: nowrap;
+    will-change: opacity, transform;
+}
+
+.cal-season-label {
+    color: var(--accent-color);
+    font-weight: 700;
+    border-bottom: 1px dotted var(--accent-color);
+    padding-bottom: 0.02rem;
+}
+
+.cal-season-label--alt {
+    font-style: italic;
+    opacity: 0;
+    pointer-events: none;
 }
 
 .home-hub-tile:hover .home-hub-tile-title--primary,
 .home-hub-tile:hover .home-hub-tile-title-alt,
 .home-hub-tile:focus-visible .home-hub-tile-title--primary,
-.home-hub-tile:focus-visible .home-hub-tile-title-alt {
+.home-hub-tile:focus-visible .home-hub-tile-title-alt,
+.cal-season-desktop:hover .cal-season-label--primary,
+.cal-season-desktop:hover .cal-season-label--alt,
+.cal-season-desktop:focus-visible .cal-season-label--primary,
+.cal-season-desktop:focus-visible .cal-season-label--alt,
+.cal-season-mobile-btn:hover .cal-season-label--primary,
+.cal-season-mobile-btn:hover .cal-season-label--alt,
+.cal-season-mobile-btn:focus-visible .cal-season-label--primary,
+.cal-season-mobile-btn:focus-visible .cal-season-label--alt {
     animation-play-state: paused;
 }
 
@@ -14366,12 +14420,14 @@ body.dark-theme .fidel-word-letter-tile {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .home-hub-tile-title-swap > .home-hub-tile-title--primary {
+    .home-hub-tile-title-swap > .home-hub-tile-title--primary,
+    .cal-season-swap > .cal-season-label--primary {
         animation: none;
         opacity: 1;
         transform: none;
     }
-    .home-hub-tile-title-swap > .home-hub-tile-title-alt {
+    .home-hub-tile-title-swap > .home-hub-tile-title-alt,
+    .cal-season-swap > .cal-season-label--alt {
         animation: none;
         opacity: 0;
         visibility: hidden;
