@@ -359,18 +359,33 @@ describe('Canonical 1938 AD EOTC Annual Lectionary (All 13 Months / 366 Days)', 
       expect(snap.kidaseLectionaryRefs.gospel).toBe('Luke 2:36-39');
     });
 
-    it('renders minimal icon-only clock button right of Year in #liturgical-calendar-bar', () => {
+    it('renders Church Date prefix, accurate liturgical hours (Dawn / 1st–12th Hour / Compline / Midnight), clock right of Hour, and English-only Feast Day prefix', () => {
+      // Verify exact Ethiopian / Biblical liturgical hour mapping (fixing +1 off-by-one bug)
+      expect(app.getLiturgicalHourInfo(new Date(2026, 11, 20, 6, 30, 0)).hourLabel).toBe('Dawn');
+      expect(app.getLiturgicalHourInfo(new Date(2026, 11, 20, 7, 15, 0)).hourLabel).toBe('1st Hour');
+      expect(app.getLiturgicalHourInfo(new Date(2026, 11, 20, 9, 0, 0)).hourLabel).toBe('3rd Hour');
+      expect(app.getLiturgicalHourInfo(new Date(2026, 11, 20, 12, 0, 0)).hourLabel).toBe('6th Hour');
+      expect(app.getLiturgicalHourInfo(new Date(2026, 11, 20, 15, 0, 0)).hourLabel).toBe('9th Hour');
+      expect(app.getLiturgicalHourInfo(new Date(2026, 11, 20, 17, 0, 0)).hourLabel).toBe('11th Hour');
+      expect(app.getLiturgicalHourInfo(new Date(2026, 11, 20, 18, 47, 0)).hourLabel).toBe('12th Hour');
+      expect(app.getLiturgicalHourInfo(new Date(2026, 11, 20, 19, 0, 0)).hourLabel).toBe('Compline');
+      expect(app.getLiturgicalHourInfo(new Date(2026, 11, 20, 23, 30, 0)).hourLabel).toBe('Compline');
+      expect(app.getLiturgicalHourInfo(new Date(2026, 11, 20, 0, 15, 0)).hourLabel).toBe('Midnight');
+      expect(app.getLiturgicalHourInfo(new Date(2026, 11, 20, 5, 45, 0)).hourLabel).toBe('Midnight');
+
       app.renderLiturgicalCalendarBar();
       const bar = document.getElementById('liturgical-calendar-bar');
       expect(bar).toBeTruthy();
 
-      const yearBtn = bar.querySelector('[data-cal-action="year"]');
+      const datePrefix = bar.querySelector('.cal-date-prefix');
+      const hourBtn = bar.querySelector('[data-cal-action="hour"]');
       const clockBtn = bar.querySelector('[data-cal-action="datetime"]');
-      expect(yearBtn).toBeTruthy();
+      expect(datePrefix?.textContent.trim()).toBe('Church Date:');
+      expect(hourBtn).toBeTruthy();
       expect(clockBtn).toBeTruthy();
       expect(clockBtn.textContent.trim()).toBe(''); // icon-only, no word text
       expect(clockBtn.querySelector('svg')).toBeTruthy();
-      expect(yearBtn.nextElementSibling).toBe(clockBtn);
+      expect(hourBtn.nextElementSibling).toBe(clockBtn);
       expect(clockBtn.classList.contains('is-overridden')).toBe(false);
 
       // Activate override -> adds .is-overridden state
@@ -386,15 +401,17 @@ describe('Canonical 1938 AD EOTC Annual Lectionary (All 13 Months / 366 Days)', 
       expect(mobileFeastOrd).toBeTruthy();
       expect(mobileFeastOrd.hidden).toBe(true);
 
-      // Feast day (Tikimt 29, 2019 ዓ.ም.) -> displays "Feast of God the Son | በዓለ ወልድ" in desktop & mobile header elements
+      // Feast day (Tikimt 29, 2019 ዓ.ም.) -> displays "Feast Day: Feast of God the Son" (English-only, no Ge'ez text) in desktop & mobile header elements
       const tikimt29 = ethToGregDate(2019, 2, 29, { forWazemaEvening: false, hours: 9, minutes: 0 });
       app.setCustomDateTimeOverride(tikimt29);
       const desktopFeastEl = bar.querySelector('.cal-feast-desktop');
       expect(desktopFeastEl).toBeTruthy();
-      expect(desktopFeastEl.textContent).toBe('Feast of God the Son | በዓለ ወልድ');
+      expect(desktopFeastEl.textContent.trim()).toBe('Feast Day: Feast of God the Son');
+      expect(desktopFeastEl.textContent).not.toContain('በዓለ ወልድ');
       const mobileFeastEl = document.getElementById('header-feast-mobile-line');
       expect(mobileFeastEl.hidden).toBe(false);
-      expect(mobileFeastEl.textContent).toBe('Feast of God the Son | በዓለ ወልድ');
+      expect(mobileFeastEl.textContent.trim()).toBe('Feast Day: Feast of God the Son');
+      expect(mobileFeastEl.textContent).not.toContain('በዓለ ወልድ');
     });
 
     it('renders Morning/Sunset Daily Readings with 5 PM auto-switch, pill toggle, day arrows, Ge\'ez year, Feast subtitle, and Se\'atat-style subsection titles', async () => {

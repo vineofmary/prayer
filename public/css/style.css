@@ -4913,8 +4913,13 @@ body.targuma-mode-active .worshipper-nudge-banner {
     header {
         padding-top: max(0.32rem, env(safe-area-inset-top, 0px));
         padding-bottom: 0.48rem;
-        padding-left: max(0.65rem, env(safe-area-inset-left, 0px));
-        padding-right: max(0.65rem, env(safe-area-inset-right, 0px));
+        padding-left: max(0.45rem, env(safe-area-inset-left, 0px));
+        padding-right: max(0.45rem, env(safe-area-inset-right, 0px));
+    }
+
+    .header-top-row,
+    .header-content {
+        gap: 0.35rem;
     }
 
     .header-nav-tab,
@@ -5023,7 +5028,7 @@ body.targuma-mode-active .worshipper-nudge-banner {
 
     .header-feast-mobile-line:not([hidden]) {
         display: block;
-        font-size: 0.72rem;
+        font-size: 0.73rem;
         font-weight: 600;
         color: var(--accent-color);
         line-height: 1.28;
@@ -5035,15 +5040,6 @@ body.targuma-mode-active .worshipper-nudge-banner {
         overflow: visible;
         overflow-wrap: break-word;
         text-wrap: balance;
-    }
-
-    .header-feast-mobile-line.is-wrapped .header-feast-sep {
-        display: none;
-    }
-
-    .header-feast-mobile-line.is-wrapped .header-feast-en,
-    .header-feast-mobile-line.is-wrapped .header-feast-gez {
-        display: block;
     }
 
     .bottom-nav-bar {
@@ -14342,10 +14338,17 @@ body.dark-theme .fidel-word-letter-tile {
     white-space: nowrap;
 }
 
-.cal-season-prefix {
+.cal-season-prefix,
+.cal-date-prefix,
+.cal-feast-prefix {
     color: var(--text-color);
     font-weight: 600;
     opacity: 0.85;
+    white-space: nowrap;
+}
+
+.cal-date-prefix {
+    margin-right: 0.14rem;
 }
 
 .cal-season-swap {

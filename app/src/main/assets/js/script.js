@@ -8615,12 +8615,25 @@ function getOrdinalSuffix(n) {
 
 function getLiturgicalHourInfo(dateObj = getEffectiveDate()) {
     const h = dateObj.getHours();
-    // Liturgical day hours: 6:00 AM is the start of the 1st Hour; 6:00 PM is the start of the 1st Night Watch
-    let hourNum = ((h - 6 + 24) % 12) + 1;
+    // True Ethiopian / Biblical liturgical hours:
+    // 6:00–6:59 AM = Dawn; 7:00 AM – 6:59 PM = 1st Hour .. 12th Hour (h - 6: 9 AM = 3rd, 12 PM = 6th, 3 PM = 9th, 5 PM = 11th, 6 PM = 12th)
+    // 7:00 PM – 11:59 PM = Compline (ጸሎተ ንዋም); 12:00 AM – 5:59 AM = Midnight (መንፈቀ ሌሊት)
+    let hourNum;
+    let hourLabel;
+    if (h === 6) {
+        hourNum = 1;
+        hourLabel = 'Dawn';
+    } else if (h >= 7 && h <= 18) {
+        hourNum = h - 6;
+        hourLabel = `${getOrdinalSuffix(hourNum)} Hour`;
+    } else if (h >= 19) {
+        hourNum = h - 18;
+        hourLabel = 'Compline';
+    } else {
+        hourNum = h + 6;
+        hourLabel = 'Midnight';
+    }
     const isDaytime = h >= 6 && h < 18;
-    const hourLabel = (h >= 0 && h < 6)
-        ? `Night Watch (${getOrdinalSuffix(hourNum)} Hr)`
-        : `${getOrdinalSuffix(hourNum)} Hour`;
 
     // Determine primary and adjacent canonical hours for "Pray Now" buttons
     let primaryCanonical = LITURGICAL_HOURS_GUIDE[0];
@@ -8690,7 +8703,8 @@ function renderLiturgicalCalendarBar() {
         ? `Custom liturgical date & time active (${formattedOverrideStr}) — click to adjust or reset`
         : 'Override date & time for liturgical prayers and lectionary';
     const feastInfo = getActiveEotcFeastLookup(eth.ethMonth, eth.ethDay);
-    const feastDisplayStr = feastInfo ? `${feastInfo.english} | ${feastInfo.geez}` : '';
+    const feastEnglishStr = feastInfo ? feastInfo.english : '';
+    const feastTooltipStr = feastInfo ? `${feastInfo.english} | ${feastInfo.geez}` : '';
     const buildSeasonChipContentHtml = (info) => {
         if (!info || !info.headerLabel) return '';
         const primary = info.headerLabelEn || info.headerLabel;
@@ -8706,18 +8720,19 @@ function renderLiturgicalCalendarBar() {
         <button type="button" class="calendar-chip-link cal-season-desktop" data-cal-action="season" title="Click to learn about the Ethiopian Orthodox liturgical seasons" aria-label="Church Season: ${seasonInfo.headerLabel}">${seasonChipInnerHtml}</button>
         <span class="cal-dot cal-season-desktop-sep">•</span>`
         : '';
-    const desktopFeastHtml = feastDisplayStr
+    const desktopFeastHtml = feastEnglishStr
         ? `
         <span class="cal-dot cal-feast-desktop-sep">•</span>
-        <span class="cal-feast-desktop" title="${feastDisplayStr}">${feastDisplayStr}</span>`
+        <span class="cal-feast-desktop" title="${feastTooltipStr}"><span class="cal-feast-prefix">Feast Day:</span> ${feastEnglishStr}</span>`
         : '';
 
     liturgicalCalendarBar.innerHTML = `${desktopSeasonHtml}
-        <button type="button" class="calendar-chip-link" data-cal-action="hour" title="Click to view the mystery of this Liturgical Hour and pray its Psalms">${hrInfo.hourLabel}</button>
-        <span class="cal-dot">•</span>
+        <span class="cal-date-prefix">Church Date:</span>
         <button type="button" class="calendar-chip-link" data-cal-action="month" title="Click to learn about the Ethiopian Calendar months">${eth.monthName}</button>
         <button type="button" class="calendar-chip-link" data-cal-action="feast" title="Click to view today's & monthly Feast Days (1–30)">${eth.ethDay}</button><span class="cal-sep">,</span>
         <button type="button" class="calendar-chip-link" data-cal-action="year" title="Click to learn about Year of Mercy (Amete Mihret)">${eth.ethYear}<span class="cal-year-mercy-label"> Year of Mercy</span></button>
+        <span class="cal-dot">•</span>
+        <button type="button" class="calendar-chip-link" data-cal-action="hour" title="Click to view the mystery of this Liturgical Hour and pray its Psalms">${hrInfo.hourLabel}</button>
         <button type="button" class="calendar-chip-link cal-datetime-override-btn${isOverridden ? ' is-overridden' : ''}" data-cal-action="datetime" aria-label="Override liturgical date and time" title="${clockTooltip}"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><polyline points="12 7 12 12 15.5 14"></polyline></svg></button>
         <span class="cal-dot cal-western-date-sep">•</span>
         <span class="cal-western-date">${wDayName}, ${wMonthName} ${wDayNum}, ${wYear}</span>${desktopFeastHtml}
@@ -8760,17 +8775,12 @@ function renderLiturgicalCalendarBar() {
         headerFeastMobileLine = mobileFeastEl;
     }
     if (mobileFeastEl) {
-        if (feastInfo && feastInfo.english && feastInfo.geez) {
-            mobileFeastEl.innerHTML = `<span class="header-feast-en">${feastInfo.english}</span><span class="header-feast-sep"> | </span><span class="header-feast-gez">${feastInfo.geez}</span>`;
-            mobileFeastEl.title = feastDisplayStr;
-            mobileFeastEl.hidden = false;
-        } else if (feastDisplayStr) {
-            mobileFeastEl.textContent = feastDisplayStr;
-            mobileFeastEl.title = feastDisplayStr;
+        if (feastEnglishStr) {
+            mobileFeastEl.innerHTML = `<span class="cal-feast-prefix">Feast Day:</span> <span class="cal-feast-name">${feastEnglishStr}</span>`;
+            mobileFeastEl.title = feastTooltipStr;
             mobileFeastEl.hidden = false;
         } else {
             mobileFeastEl.textContent = '';
-            mobileFeastEl.classList.remove('is-wrapped');
             mobileFeastEl.removeAttribute('title');
             mobileFeastEl.hidden = true;
         }
@@ -8796,20 +8806,6 @@ function syncAppHeaderHeight() {
     if (typeof document === 'undefined' || !document.documentElement) return 0;
     const headerEl = document.getElementById('app-header') || document.querySelector('header');
     if (!headerEl) return 0;
-    const mobileFeastEl = document.getElementById('header-feast-mobile-line');
-    if (mobileFeastEl && !mobileFeastEl.hidden) {
-        const enEl = mobileFeastEl.querySelector('.header-feast-en');
-        const sepEl = mobileFeastEl.querySelector('.header-feast-sep');
-        const gezEl = mobileFeastEl.querySelector('.header-feast-gez');
-        if (enEl && sepEl && gezEl && typeof enEl.getBoundingClientRect === 'function') {
-            mobileFeastEl.classList.remove('is-wrapped');
-            const enRect = enEl.getBoundingClientRect();
-            const gezRect = gezEl.getBoundingClientRect();
-            const wraps = (enRect.height > 0 && gezRect.height > 0 && Math.abs(enRect.top - gezRect.top) > 4)
-                || (mobileFeastEl.clientWidth > 0 && mobileFeastEl.scrollWidth > mobileFeastEl.clientWidth + 1);
-            mobileFeastEl.classList.toggle('is-wrapped', wraps);
-        }
-    }
     const rectHeight = typeof headerEl.getBoundingClientRect === 'function' ? headerEl.getBoundingClientRect().height : 0;
     const measured = Math.ceil(rectHeight || headerEl.offsetHeight || 0);
     if (measured > 0) {

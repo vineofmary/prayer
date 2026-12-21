@@ -794,7 +794,8 @@ describe('Learning & Games Module, Interlinear Ge\'ez, and Header/Sidebar Reorga
       expect(cssContent).toMatch(/\.header-title-block\s*\{[^}]*align-items:\s*center;[^}]*text-align:\s*center;/);
       expect(cssContent).toContain('.liturgical-calendar-bar::before');
       expect(cssContent).toContain('.liturgical-calendar-bar::after');
-      expect(cssContent).toContain('.header-feast-mobile-line.is-wrapped .header-feast-sep');
+      expect(cssContent).toContain('.cal-date-prefix');
+      expect(cssContent).toContain('.cal-feast-prefix');
       expect(cssContent).toContain('.cal-season-swap > .cal-season-label--primary');
       expect(cssContent).toContain('.cal-season-swap > .cal-season-label--alt');
       expect(cssContent).toContain('var(--header-total-height');
