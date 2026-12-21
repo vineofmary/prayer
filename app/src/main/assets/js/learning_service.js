@@ -936,7 +936,9 @@
                                                 ? 'The Anaphora of St. Jacob of Serug (ቅዳሴ ያዕቆብ ዘሥሩግ)'
                                                 : (snapshot && snapshot.selectedAnaphora === 'dioscorus'
                                                     ? 'The Anaphora of St. Dioscorus (ቅዳሴ ዲዮስቆሮስ)'
-                                                    : 'The Anaphora of the Apostles (ቅዳሴ ሐዋርያት)'))))))))));
+                                                    : (snapshot && snapshot.selectedAnaphora === 'gregory2'
+                                                        ? 'The Anaphora of St. Gregory of Neocaesarea (ቅዳሴ ጎርጎርዮስ ካልዕ)'
+                                                        : 'The Anaphora of the Apostles (ቅዳሴ ሐዋርያት)')))))))))));
         const actsRef = refs.acts || 'Acts 10:3-9';
         if (variant === 0) {
             const synthAnswer = 'Read by the Assistant Priest (' + actsRef + ') • Selected Anaphora: ' + anaphoraName;
@@ -992,7 +994,9 @@
                                                     ? 'St. Jacob (James) of Serug (for ' + anaphoraName + ')'
                                                     : (snapshot && snapshot.selectedAnaphora === 'dioscorus'
                                                         ? 'St. Dioscorus, Patriarch of Alexandria (for ' + anaphoraName + ')'
-                                                        : 'The Holy Apostles (for ' + anaphoraName + ')'))))))))));
+                                                        : (snapshot && snapshot.selectedAnaphora === 'gregory2'
+                                                            ? 'St. Gregory of Neocaesarea (Thaumaturgus) (for ' + anaphoraName + ')'
+                                                            : 'The Holy Apostles (for ' + anaphoraName + ')')))))))))));
             clues.push({
                 id: 'dyn_synthesis_v2_' + actsRef.replace(/\s+/g, '_') + '_' + (snapshot ? snapshot.selectedAnaphora : 'apostles'),
                 points: 500,

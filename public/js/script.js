@@ -1248,7 +1248,7 @@ function resolveAppAnaphoraHelper(anaphoraNum) {
     if (typeof resolveAppAnaphoraKey === 'function') {
         return resolveAppAnaphoraKey(anaphoraNum);
     }
-    return anaphoraNum === 2 ? 'lord' : (anaphoraNum === 4 ? 'mary' : (anaphoraNum === 5 ? 'the300' : (anaphoraNum === 6 ? 'athanasius' : (anaphoraNum === 7 ? 'basil' : (anaphoraNum === 8 ? 'gregory' : (anaphoraNum === 9 ? 'epiphanius' : (anaphoraNum === 10 ? 'chrysostom' : (anaphoraNum === 11 ? 'cyril' : (anaphoraNum === 12 ? 'jacob' : (anaphoraNum === 13 ? 'dioscorus' : 'apostles'))))))))));
+    return anaphoraNum === 2 ? 'lord' : (anaphoraNum === 4 ? 'mary' : (anaphoraNum === 5 ? 'the300' : (anaphoraNum === 6 ? 'athanasius' : (anaphoraNum === 7 ? 'basil' : (anaphoraNum === 8 ? 'gregory' : (anaphoraNum === 9 ? 'epiphanius' : (anaphoraNum === 10 ? 'chrysostom' : (anaphoraNum === 11 ? 'cyril' : (anaphoraNum === 12 ? 'jacob' : (anaphoraNum === 13 ? 'dioscorus' : (anaphoraNum === 14 ? 'gregory2' : 'apostles')))))))))));
 }
 
 function getActiveKidaseProfilesForDate(dateObj = getEffectiveDate()) {
@@ -3085,6 +3085,17 @@ const DEEP_LINK_CATALOG = {
         sectionMatch: 'Anaphora of St. Dioscorus',
         state: { isKidaseModeActive: true, showAnaphora: true, selectedAnaphora: 'dioscorus' }
     },
+    'anaphora-of-st-gregory-of-neocaesarea': {
+        slug: 'anaphora-of-st-gregory-of-neocaesarea',
+        title: "Anaphora of St. Gregory of Neocaesarea — Qidase Gorgoryos Kale (ቅዳሴ ጎርጎርዮስ ካልዕ)",
+        pillLabel: "Anaphora of St. Gregory of Neocaesarea (ቅዳሴ ጎርጎርዮስ ካልዕ)",
+        description: "Follow the Eucharistic Anaphora of St. Gregory of Neocaesarea / St. Gregory II (Qidase Gorgoryos Kale) in Ge'ez, Amharic, Tigrinya, English, Arabic, Spanish (PR), and phonetics.",
+        tab: 'liturgy',
+        cardId: 'Gregory2-1',
+        fallbackCardIds: ['Gregory2-'],
+        sectionMatch: 'Anaphora of St. Gregory of Neocaesarea',
+        state: { isKidaseModeActive: true, showAnaphora: true, selectedAnaphora: 'gregory2' }
+    },
     'teklil': {
         slug: 'teklil',
         title: "Holy Matrimony — Teklil Crowning Service (ሥርዓተ ተክሊል)",
@@ -3185,6 +3196,10 @@ const DEEP_LINK_ALIASES = {
     'qidase-dioscorus': 'anaphora-of-st-dioscorus',
     'qidase-diyosqoros': 'anaphora-of-st-dioscorus',
     'dioscorus-anaphora': 'anaphora-of-st-dioscorus',
+    'anaphora-of-st-gregory-ii': 'anaphora-of-st-gregory-of-neocaesarea',
+    'qidase-gregory2': 'anaphora-of-st-gregory-of-neocaesarea',
+    'qidase-gorgoryos-kale': 'anaphora-of-st-gregory-of-neocaesarea',
+    'gregory-ii-anaphora': 'anaphora-of-st-gregory-of-neocaesarea',
     'wedding': 'teklil',
     'matrimony': 'teklil',
     'holy-matrimony': 'teklil',
@@ -3606,6 +3621,11 @@ function inferStateOverridesForCardId(cardId, explicitTab, explicitDay, explicit
         overrides.isKidaseModeActive = true;
         overrides.showAnaphora = true;
         overrides.selectedAnaphora = 'dioscorus';
+    } else if (cardId.startsWith('Gregory2-')) {
+        overrides.tab = 'liturgy';
+        overrides.isKidaseModeActive = true;
+        overrides.showAnaphora = true;
+        overrides.selectedAnaphora = 'gregory2';
     } else if (cardId.startsWith('Apostles-')) {
         overrides.tab = 'liturgy';
         overrides.isKidaseModeActive = true;
@@ -4022,6 +4042,9 @@ function getFocusedPrayerItemsForTarget(target) {
             case 'anaphora-of-st-dioscorus':
                 items = (typeof kidaseData !== 'undefined' && kidaseData && Array.isArray(kidaseData.dioscorus)) ? kidaseData.dioscorus : [];
                 break;
+            case 'anaphora-of-st-gregory-of-neocaesarea':
+                items = (typeof kidaseData !== 'undefined' && kidaseData && Array.isArray(kidaseData.gregory2)) ? kidaseData.gregory2 : [];
+                break;
             case 'teklil':
                 items = (typeof teklilData !== 'undefined' && teklilData && Array.isArray(teklilData.prayers)) ? teklilData.prayers : [];
                 break;
@@ -4062,6 +4085,7 @@ function getFocusedPrayerItemsForTarget(target) {
             (typeof kidaseData !== 'undefined' && kidaseData && Array.isArray(kidaseData.cyril)) ? kidaseData.cyril : [],
             (typeof kidaseData !== 'undefined' && kidaseData && Array.isArray(kidaseData.jacob)) ? kidaseData.jacob : [],
             (typeof kidaseData !== 'undefined' && kidaseData && Array.isArray(kidaseData.dioscorus)) ? kidaseData.dioscorus : [],
+            (typeof kidaseData !== 'undefined' && kidaseData && Array.isArray(kidaseData.gregory2)) ? kidaseData.gregory2 : [],
             (typeof teklilData !== 'undefined' && teklilData && Array.isArray(teklilData.prayers)) ? teklilData.prayers : [],
             (typeof songs !== 'undefined' && Array.isArray(songs)) ? songs : []
         ];
@@ -4332,6 +4356,8 @@ const SECTION_SLUGS = {
     "→ Anaphora of St. Jacob of Serug | ቅዳሴ ያዕቆብ ዘሥሩግ": "aj",
     "Anaphora of St. Dioscorus | ቅዳሴ ዲዮስቆሮስ": "di",
     "→ Anaphora of St. Dioscorus | ቅዳሴ ዲዮስቆሮስ": "di",
+    "Anaphora of St. Gregory of Neocaesarea | ቅዳሴ ጎርጎርዮስ ካልዕ": "g2",
+    "→ Anaphora of St. Gregory of Neocaesarea | ቅዳሴ ጎርጎርዮስ ካልዕ": "g2",
     "Daily Scripture Readings": "dr",
     "Daily Readings | ምንባባት ዘለለዕለቱ": "dr",
     "Morning Readings | ምንባባት ዘነግህ": "dr",
@@ -4896,6 +4922,7 @@ function getLiturgyTabDefaultProfile() {
             "<i>Ḳidasé</i> — Liturgy | ቅዳሴ::→ Anaphora of St. Cyril | ቅዳሴ ቄርሎስ": true,
             "<i>Ḳidasé</i> — Liturgy | ቅዳሴ::→ Anaphora of St. Jacob of Serug | ቅዳሴ ያዕቆብ ዘሥሩግ": true,
             "<i>Ḳidasé</i> — Liturgy | ቅዳሴ::→ Anaphora of St. Dioscorus | ቅዳሴ ዲዮስቆሮስ": true,
+            "<i>Ḳidasé</i> — Liturgy | ቅዳሴ::→ Anaphora of St. Gregory of Neocaesarea | ቅዳሴ ጎርጎርዮስ ካልዕ": true,
             "→ Order of the Liturgy | ሥርዓተ ቅዳሴ": true,
             "→ Anaphora of the Apostles | ቅዳሴ ሐዋርያት": true,
             "→ Anaphora of Our Lord Jesus Christ | ቅዳሴ እግዚእ": true,
@@ -4908,7 +4935,8 @@ function getLiturgyTabDefaultProfile() {
             "→ Anaphora of St. John Chrysostom | ቅዳሴ ዮሐንስ አፈ ወርቅ": true,
             "→ Anaphora of St. Cyril | ቅዳሴ ቄርሎስ": true,
             "→ Anaphora of St. Jacob of Serug | ቅዳሴ ያዕቆብ ዘሥሩግ": true,
-            "→ Anaphora of St. Dioscorus | ቅዳሴ ዲዮስቆሮስ": true
+            "→ Anaphora of St. Dioscorus | ቅዳሴ ዲዮስቆሮስ": true,
+            "→ Anaphora of St. Gregory of Neocaesarea | ቅዳሴ ጎርጎርዮስ ካልዕ": true
         }
     };
 }
@@ -5321,6 +5349,7 @@ function openHomeCustomizeModal() {
             <option value="cyril" ${selectedAnaphora === 'cyril' ? 'selected' : ''}>Anaphora of St. Cyril</option>
             <option value="jacob" ${selectedAnaphora === 'jacob' ? 'selected' : ''}>Anaphora of St. Jacob of Serug</option>
             <option value="dioscorus" ${selectedAnaphora === 'dioscorus' ? 'selected' : ''}>Anaphora of St. Dioscorus</option>
+            <option value="gregory2" ${selectedAnaphora === 'gregory2' ? 'selected' : ''}>Anaphora of St. Gregory of Neocaesarea</option>
         `;
     }
 
@@ -9881,7 +9910,7 @@ function getPrayerLabel(prayer, isKidase = false) {
         return prayer.reference || '';
     }
     // Detect Kidase prayers (Liturgy)
-    const kidaseChapters = ['Kidan', 'order', 'Apostles', 'Lord', 'St.Mary', 'St.Athanasius', 'St.Basil', 'St.Gregory', 'St.Epiphanius', 'St.Cyril', 'St.Jacob', 'Chrysostom', 'Dioscorus', 'St.Dioscorus', 'The300', 'lord', 'mary', 'athanasius', 'basil', 'gregory', 'epiphanius', 'cyril', 'jacob', 'dioscorus', 'apostles'];
+    const kidaseChapters = ['Kidan', 'order', 'Apostles', 'Lord', 'St.Mary', 'St.Athanasius', 'St.Basil', 'St.Gregory', 'Gregory2', 'St.Epiphanius', 'St.Cyril', 'St.Jacob', 'Chrysostom', 'Dioscorus', 'St.Dioscorus', 'The300', 'lord', 'mary', 'athanasius', 'basil', 'gregory', 'gregory2', 'epiphanius', 'cyril', 'jacob', 'dioscorus', 'apostles'];
     const chapter = prayer.chapter || '';
     const isNumericChapter = /^\d+$/.test(chapter);
     const isKidaseChapter = isKidase || isNumericChapter || kidaseChapters.some(c => c.toLowerCase() === chapter.toLowerCase());
@@ -9912,6 +9941,8 @@ function getPrayerLabel(prayer, isKidase = false) {
             chapterPrefix = 'Jacob';
         } else if (chapter.toLowerCase() === 'st.dioscorus' || chapter.toLowerCase() === 'dioscorus') {
             chapterPrefix = 'Dioscorus';
+        } else if (chapter.toLowerCase() === 'gregory2') {
+            chapterPrefix = 'Gregory2';
         } else if (chapter.toLowerCase() === 'apostles') {
             chapterPrefix = 'Apostles';
         } else if (!chapter && isKidase) {
@@ -10114,7 +10145,7 @@ function filterGeezPhoneticForPeople(phoneticText, prayer) {
 function createPrayerCardElement(prayer, prayerIndex, isKidase = false) {
     const searchQuery = searchInput.value;
 
-    const kidaseChapters = ['Kidan', 'order', 'Apostles', 'Lord', 'St.Mary', 'St.Athanasius', 'St.Basil', 'St.Gregory', 'St.Epiphanius', 'St.Cyril', 'St.Jacob', 'Chrysostom', 'Dioscorus', 'St.Dioscorus', 'The300', 'lord', 'mary', 'athanasius', 'basil', 'gregory', 'epiphanius', 'cyril', 'jacob', 'dioscorus', 'apostles'];
+    const kidaseChapters = ['Kidan', 'order', 'Apostles', 'Lord', 'St.Mary', 'St.Athanasius', 'St.Basil', 'St.Gregory', 'Gregory2', 'St.Epiphanius', 'St.Cyril', 'St.Jacob', 'Chrysostom', 'Dioscorus', 'St.Dioscorus', 'The300', 'lord', 'mary', 'athanasius', 'basil', 'gregory', 'gregory2', 'epiphanius', 'cyril', 'jacob', 'dioscorus', 'apostles'];
     const chapterStr = prayer.chapter || '';
     const isNumericChapter = /^\d+$/.test(chapterStr);
     const isKidaseCard = isKidase || isNumericChapter || kidaseChapters.some(c => c.toLowerCase() === chapterStr.toLowerCase());
@@ -10445,7 +10476,7 @@ function createPrayerCardElement(prayer, prayerIndex, isKidase = false) {
     infoPanelContent.classList.add('info-panel-content');
 
     let infoHTML = "";
-    const isKidaseChapter = /^\d+$/.test(prayer.chapter) || ['Kidan', 'order', 'Apostles', 'Lord', 'St.Mary', 'St.Athanasius', 'St.Basil', 'St.Gregory', 'St.Epiphanius', 'St.Cyril', 'St.Jacob', 'Chrysostom', 'Dioscorus', 'St.Dioscorus', 'The300', 'lord', 'mary', 'athanasius', 'basil', 'gregory', 'epiphanius', 'cyril', 'jacob', 'dioscorus', 'apostles'].some(c => c.toLowerCase() === (prayer.chapter || '').toLowerCase());
+    const isKidaseChapter = /^\d+$/.test(prayer.chapter) || ['Kidan', 'order', 'Apostles', 'Lord', 'St.Mary', 'St.Athanasius', 'St.Basil', 'St.Gregory', 'Gregory2', 'St.Epiphanius', 'St.Cyril', 'St.Jacob', 'Chrysostom', 'Dioscorus', 'St.Dioscorus', 'The300', 'lord', 'mary', 'athanasius', 'basil', 'gregory', 'gregory2', 'epiphanius', 'cyril', 'jacob', 'dioscorus', 'apostles'].some(c => c.toLowerCase() === (prayer.chapter || '').toLowerCase());
     const isKidasePrayer = isKidase || (isKidaseChapter && prayer.chapter && prayer.stanza);
 
     if (!isKidasePrayer || prayer._isMiracle) {
@@ -11384,7 +11415,8 @@ function renderSelectedKidase(addSectionTitleCallback, options = {}) {
             'chrysostom': { name: '→ Anaphora of St. John Chrysostom | ቅዳሴ ዮሐንስ አፈ ወርቅ', data: kidaseData.chrysostom },
             'cyril': { name: '→ Anaphora of St. Cyril | ቅዳሴ ቄርሎስ', data: kidaseData.cyril },
             'jacob': { name: '→ Anaphora of St. Jacob of Serug | ቅዳሴ ያዕቆብ ዘሥሩግ', data: kidaseData.jacob },
-            'dioscorus': { name: '→ Anaphora of St. Dioscorus | ቅዳሴ ዲዮስቆሮስ', data: kidaseData.dioscorus }
+            'dioscorus': { name: '→ Anaphora of St. Dioscorus | ቅዳሴ ዲዮስቆሮስ', data: kidaseData.dioscorus },
+            'gregory2': { name: '→ Anaphora of St. Gregory of Neocaesarea | ቅዳሴ ጎርጎርዮስ ካልዕ', data: kidaseData.gregory2 }
         };
 
         const anaphora = anaphoraMap[selectedAnaphora];
@@ -12175,7 +12207,9 @@ function getActivePrayerViewPresetSummary() {
                                             ? 'Anaphora of St. Cyril'
                                             : (def.selectedAnaphora === 'jacob'
                                                 ? 'Anaphora of St. Jacob of Serug'
-                                                : (def.selectedAnaphora === 'dioscorus' ? 'Anaphora of St. Dioscorus' : 'Anaphora of the Apostles'))))))))));
+                                                : (def.selectedAnaphora === 'dioscorus'
+                                                    ? 'Anaphora of St. Dioscorus'
+                                                    : (def.selectedAnaphora === 'gregory2' ? 'Anaphora of St. Gregory of Neocaesarea' : 'Anaphora of the Apostles')))))))))));
         return `Preset for Liturgy: Daily Prayer, Vespers, Songs of the Prophets, Se\u2019atat Readings, Pre-Liturgy Psalms, Matins, Order of the Liturgy, ${anaphoraLabel}`;
     }
 
@@ -14069,7 +14103,7 @@ function fallbackCopyTextToClipboard(text, toastMessage = undefined) {
 function buildPrayerShareText(prayer, cardId) {
     let textToCopy = ``;
     textToCopy += `፨ ${getPrayerLabel(prayer)} ፨\n\n`;
-    const kidaseChapters = ['Kidan', 'order', 'Apostles', 'Lord', 'St.Mary', 'St.Athanasius', 'St.Basil', 'St.Gregory', 'St.Epiphanius', 'St.Cyril', 'St.Jacob', 'Chrysostom', 'Dioscorus', 'St.Dioscorus', 'The300', 'lord', 'mary', 'athanasius', 'basil', 'gregory', 'epiphanius', 'cyril', 'jacob', 'dioscorus', 'apostles'];
+    const kidaseChapters = ['Kidan', 'order', 'Apostles', 'Lord', 'St.Mary', 'St.Athanasius', 'St.Basil', 'St.Gregory', 'Gregory2', 'St.Epiphanius', 'St.Cyril', 'St.Jacob', 'Chrysostom', 'Dioscorus', 'St.Dioscorus', 'The300', 'lord', 'mary', 'athanasius', 'basil', 'gregory', 'gregory2', 'epiphanius', 'cyril', 'jacob', 'dioscorus', 'apostles'];
     const chapterStr = prayer.chapter || '';
     const isNumericChapter = /^\d+$/.test(chapterStr);
     const isKidaseCard = isNumericChapter || kidaseChapters.some(c => c.toLowerCase() === chapterStr.toLowerCase());
@@ -17573,6 +17607,7 @@ function getAnaphoraChapterForKey(anaphoraKey) {
     if (anaphoraKey === 'cyril') return 'St.Cyril';
     if (anaphoraKey === 'jacob') return 'St.Jacob';
     if (anaphoraKey === 'dioscorus') return 'Dioscorus';
+    if (anaphoraKey === 'gregory2') return 'Gregory2';
     return 'Apostles';
 }
 
@@ -17584,7 +17619,7 @@ function getAnaphoraStartCardId(anaphoraKey) {
 function isAnaphoraCardId(cardId) {
     const id = String(cardId || '');
     if (/^The300-([1-9]|10)$/i.test(id)) return false; // Pre-Anaphora exhortation insertions
-    return /^(Apostles|Lord|St\.Mary|The300|St\.Athanasius|St\.Basil|St\.Gregory|St\.Epiphanius|Chrysostom|St\.Cyril|St\.Jacob|St\.Dioscorus|Dioscorus)-/i.test(id);
+    return /^(Apostles|Lord|St\.Mary|The300|St\.Athanasius|St\.Basil|St\.Gregory|Gregory2|St\.Epiphanius|Chrysostom|St\.Cyril|St\.Jacob|St\.Dioscorus|Dioscorus)-/i.test(id);
 }
 
 function getAvailableAnaphoraOptions() {
@@ -17607,7 +17642,8 @@ function getAvailableAnaphoraOptions() {
         { value: 'chrysostom', label: 'St. John Chrysostom | ዮሐንስ አፈ ወርቅ' },
         { value: 'cyril', label: 'St. Cyril | ቄርሎስ' },
         { value: 'jacob', label: 'St. Jacob of Serug | ያዕቆብ ዘሥሩግ' },
-        { value: 'dioscorus', label: 'St. Dioscorus | ዲዮስቆሮስ' }
+        { value: 'dioscorus', label: 'St. Dioscorus | ዲዮስቆሮስ' },
+        { value: 'gregory2', label: 'St. Gregory of Neocaesarea | ጎርጎርዮስ ካልዕ' }
     ];
 }
 
@@ -20770,6 +20806,7 @@ async function initApp() {
             if (val === 'cyril') return 'St.Cyril';
             if (val === 'jacob') return 'St.Jacob';
             if (val === 'dioscorus') return 'Dioscorus';
+            if (val === 'gregory2') return 'Gregory2';
             return 'Apostles';
         }
 
@@ -21091,6 +21128,7 @@ async function initApp() {
                     if (kidaseData.cyril) updateAllMatches(kidaseData.cyril, criteria);
                     if (kidaseData.jacob) updateAllMatches(kidaseData.jacob, criteria);
                     if (kidaseData.dioscorus) updateAllMatches(kidaseData.dioscorus, criteria);
+                    if (kidaseData.gregory2) updateAllMatches(kidaseData.gregory2, criteria);
                 }
                 
                 // Sync Teklil data from Firestore

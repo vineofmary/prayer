@@ -351,9 +351,9 @@ describe('Text Processing & Liturgical Formatting', () => {
       expect(kidaseSrc).toContain('grant them rest and relief from His wrath (judgement).');
       expect(kidaseSrc).toContain('provoking to wrath (judgement) our Lord Jesus Christ,');
 
-      // All 12 Melk’aKwirban-18 occurrences (Apostles, St.Mary, St.Jacob, Lord, The300, St.Athanasius, St.Basil, St.Gregory, St.Epiphanius, Chrysostom, St.Cyril, Dioscorus) use consolidated Priest (People repeat)
+      // All 13 Melk’aKwirban-18 occurrences (Apostles, St.Mary, St.Jacob, Lord, The300, St.Athanasius, St.Basil, St.Gregory, St.Epiphanius, Chrysostom, St.Cyril, Dioscorus, Gregory2) use consolidated Priest (People repeat)
       const melkaMatches = kidaseSrc.match(/"stanza": "Melk’aKwirban-18",\n\s*"english": "፨ Priest \(People repeat\): O Lord, have compassion on us, Christ\. \(3x\)\\n፨ Priest \(People repeat\): For the sake of Mary, have compassion on us, Christ\. \(3x\)"/g) || [];
-      expect(melkaMatches.length).toBe(12);
+      expect(melkaMatches.length).toBe(13);
 
       // Verify Anaphora of Our Lord Jesus Christ dataset presence, speaker labels, phonetics, and strict No-AI-Translation rule
       const vm = await import('node:vm');
@@ -691,6 +691,47 @@ describe('Text Processing & Liturgical Formatting', () => {
         }
       }
 
+      // Verify Anaphora of St. Gregory of Neocaesarea / St. Gregory II (ቅዳሴ ጎርጎርዮስ ካልዕ) audited dataset, 6 languages, placeholders, phonetics, and strict No-AI-Translation rule
+      const greg2Cards = ctx.window.kidaseData.gregory2;
+      expect(Array.isArray(greg2Cards)).toBe(true);
+      expect(greg2Cards.length).toBe(239);
+      expect(greg2Cards[0].geez_script).toContain('ቅዳሴ ጎርጎርዮስ ካልዕ');
+      expect(greg2Cards[0].arabic).toContain('قداس القديس غريغوريوس الثاني');
+      expect(greg2Cards[0].spanish_pr).toContain('LA ANÁFORA DE SAN GREGORIO II');
+      expect(greg2Cards[0].french).toBe('');
+      const greg2St1 = greg2Cards.find(c => c.chapter === 'Gregory2' && c.stanza === '1');
+      expect(greg2St1).toBeDefined();
+      expect(greg2St1.geez_script).toContain('{{PATRIARCH NAME}}');
+      expect(greg2St1.geez_script).toContain('{{BISHOP NAME}}');
+      expect(greg2St1.geez_script).toContain('{{COUNTRY}}');
+      expect(greg2St1.amharic_script).toContain('{{BISHOP NAME}}');
+      expect(greg2St1.tigrinya_script).toContain('{{COUNTRY}}');
+      expect(greg2St1.english).toContain('{{PATRIARCH NAME}}');
+      expect(greg2St1.arabic).toContain('{{BISHOP NAME}}');
+      expect(greg2St1.spanish_pr).toContain('{{PATRIARCH NAME}}');
+      const greg2St6 = greg2Cards.find(c => c.chapter === 'Gregory2' && c.stanza === '6');
+      expect(greg2St6).toBeDefined();
+      expect(greg2St6.geez_script).toContain('ወ፰ቱ ግሩማን');
+      const greg2St55 = greg2Cards.find(c => c.chapter === 'Gregory2' && c.stanza === '55');
+      expect(greg2St55).toBeDefined();
+      expect(greg2St55.geez_script).toContain('ልደቶ ለክርስቶስ');
+      expect(greg2St55.english).toContain('birth of Christ');
+      const greg2St63 = greg2Cards.find(c => c.chapter === 'Gregory2' && c.stanza === '63');
+      expect(greg2St63).toBeDefined();
+      expect(greg2St63.geez_script).toContain('እግዚኦ መሐረነ ክርስቶስ');
+      expect(greg2St63.english).toContain('3 times in a loud chant');
+      expect(greg2St63.english).toContain('15 times in a low chant');
+      for (const c of greg2Cards) {
+        const phon = `${c.geez_phonetic || ''} ${c.amharic_phonetic || ''} ${c.tigrinya_phonetic || ''}`;
+        expect(phon).not.toMatch(/räre/i);
+        expect(phon).not.toMatch(/[\u1200-\u135A\u1369-\u137C]/);
+        if (c.chapter === 'Gregory2' && !c.stanza.startsWith('Melk') && c.stanza !== 'End') {
+          for (const lang of ['spanish', 'french', 'german', 'greek', 'hebrew', 'malayalam']) {
+            expect(c[lang]).toBe('');
+          }
+        }
+      }
+
       // Verify minimal Anaphora card display prefixes (no "St." prefix) across all Anaphoras
       expect(app.getPrayerLabel({ chapter: 'St.Mary', stanza: '1' }, true)).toBe('Mary-1');
       expect(app.getPrayerLabel({ chapter: 'St.Athanasius', stanza: '1' }, true)).toBe('Athanasius-1');
@@ -701,6 +742,7 @@ describe('Text Processing & Liturgical Formatting', () => {
       expect(app.getPrayerLabel({ chapter: 'St.Cyril', stanza: '1' }, true)).toBe('Cyril-1');
       expect(app.getPrayerLabel({ chapter: 'St.Jacob', stanza: '1' }, true)).toBe('Jacob-1');
       expect(app.getPrayerLabel({ chapter: 'Dioscorus', stanza: '1' }, true)).toBe('Dioscorus-1');
+      expect(app.getPrayerLabel({ chapter: 'Gregory2', stanza: '1' }, true)).toBe('Gregory2-1');
 
       // Verify chant recognition & Ge'ez phonetic filtering work seamlessly on the consolidated card
       const melkaCard = {

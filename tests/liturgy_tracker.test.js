@@ -494,6 +494,42 @@ describe('Kidase Audio Auto-Navigation, Sanctuary Interlude & Dual Red-Dot Track
       expect(step.anaphoraKey).toBe('dioscorus');
     });
 
+    it('detects Anaphora of St. Gregory of Neocaesarea when Apostles is selected and triggers a 3s Co-Pilot prompt', () => {
+      const apostlesSlides = (kidaseDataObj.apostles || []).slice(0, 10);
+      const graph = tracker.buildLiturgicalSlideGraph(apostlesSlides);
+      const shadowBranches = tracker.buildShadowLiturgicalBranches(kidaseDataObj, {
+        selectedAnaphora: 'apostles',
+        selectedKidaseDay: 'saturday'
+      });
+      expect(shadowBranches.unselectedAnaphora.some(b => b.anaphoraKey === 'gregory2')).toBe(true);
+
+      // Feed distinctive stanza of Anaphora of St. Gregory of Neocaesarea (Gregory2-6)
+      const greg2Stanza6 = kidaseDataObj.gregory2.find(p => p.chapter === 'Gregory2' && p.stanza === '6');
+      expect(greg2Stanza6).toBeDefined();
+      const greg2Obs = tracker.createObservationProfile(`${greg2Stanza6.geez_script} ${greg2Stanza6.amharic_script || ''}`);
+
+      const step = tracker.evaluateLiturgicalStep({
+        obsProfile: greg2Obs,
+        rms: 0.06,
+        phoneDensity: 0.5,
+        windowDurationMs: 500,
+        currentSlideIdx: 0,
+        graph,
+        shadowBranches,
+        trackerState: {
+          ...tracker.state,
+          autonomyMode: 'copilot',
+          anaphoraSwitchMode: 'prompt_3s',
+          unmatchedVoicedMs: 0,
+          suppressedTargets: new Map()
+        }
+      });
+
+      expect(step.action).toBe('prompt_copilot');
+      expect(step.branchType).toBe('anaphora');
+      expect(step.anaphoraKey).toBe('gregory2');
+    });
+
     it('detects Anaphora of St. John Chrysostom when Apostles is selected and triggers a 3s Co-Pilot prompt', () => {
       const apostlesSlides = (kidaseDataObj.apostles || []).slice(0, 10);
       const graph = tracker.buildLiturgicalSlideGraph(apostlesSlides);
