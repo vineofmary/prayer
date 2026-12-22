@@ -4631,7 +4631,7 @@ async function createShortLinkUrl() {
     const isLocalOrWebView = window.location.hostname === 'appassets.androidplatform.net' || window.location.protocol === 'file:';
     const baseUrl = isLocalOrWebView
         ? `${CANONICAL_SITE_ORIGIN}/`
-        : `${window.location.origin}${window.location.pathname}`;
+        : `${window.location.origin}/`;
 
     try {
         const docRef = await db.collection('short_links').add({
@@ -20895,10 +20895,12 @@ async function initApp() {
     const isDirectHomeRoute = (window.learningService && typeof window.learningService.isHomeUrlRoute === 'function' && window.learningService.isHomeUrlRoute()) ||
         /^\/home(\/|$)/i.test(window.location.pathname || '') ||
         /^#\/?home(\/|\?|$)/i.test(window.location.hash || '');
-    const hasHashState = Boolean(window.location.hash && (window.location.hash.startsWith('#s=') || window.location.hash.startsWith('#id=')));
+    const hasShortLinkId = Boolean(window.location.hash && window.location.hash.startsWith('#id='));
+    const hasHashState = Boolean(window.location.hash && (window.location.hash.startsWith('#s=') || hasShortLinkId));
     const wantsImmediateFullApp = window.location.hash === '#open-full-app';
-    const parsedDeepLink = !isDirectLearnRoute && !isDirectHomeRoute ? parseDeepLinkFromLocation(window.location, document) : null;
-    // Explicit path slugs (/our-father) or query params (?prayer=, ?psalm=, ?card=) take precedence over stale #s= hashes
+    const parsedDeepLink = !isDirectLearnRoute && !isDirectHomeRoute && !hasShortLinkId ? parseDeepLinkFromLocation(window.location, document) : null;
+    // Explicit path slugs (/our-father) or query params (?prayer=, ?psalm=, ?card=) take precedence over stale #s= hashes,
+    // while explicit shared short links (#id=...) always load their full saved Firestore state intact.
     const deepLinkTarget = parsedDeepLink && (parsedDeepLink.source !== 'meta' || !hasHashState)
         ? parsedDeepLink
         : null;
@@ -21258,14 +21260,17 @@ async function initApp() {
         });
     }
 
-    // PWA Service Worker Registration
+    // PWA Service Worker Registration (keeps SW fresh via updateViaCache: 'none' without forcing iOS Safari startup reloads)
     if ('serviceWorker' in navigator) {
         window.addEventListener('load', () => {
             const isAndroidWebView = typeof window !== 'undefined' && window.location && window.location.hostname === 'appassets.androidplatform.net';
             const swUrl = isAndroidWebView ? './service-worker.js' : '/service-worker.js';
-            navigator.serviceWorker.register(swUrl)
+            navigator.serviceWorker.register(swUrl, { updateViaCache: 'none' })
                 .then(reg => {
                     console.log('Service worker registered successfully', reg);
+                    if (typeof reg.update === 'function') {
+                        reg.update().catch(() => {});
+                    }
 
                     // Check for updates
                     reg.onupdatefound = () => {
@@ -21274,7 +21279,10 @@ async function initApp() {
                         installingWorker.onstatechange = () => {
                             if (installingWorker.state === 'installed') {
                                 if (navigator.serviceWorker.controller) {
-                                    console.log('New content is available; please refresh.');
+                                    console.log('New content is available; activating updated Service Worker.');
+                                    if (reg.waiting && typeof reg.waiting.postMessage === 'function') {
+                                        reg.waiting.postMessage('skipWaiting');
+                                    }
                                 } else {
                                     console.log('Content is cached for offline use.');
                                 }

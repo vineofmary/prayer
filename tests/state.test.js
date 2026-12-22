@@ -633,4 +633,40 @@ describe('State Serialization & Unicode URL Encoding', () => {
       paletteSel.dispatchEvent(new Event('change'));
     }, 30000);
   });
+
+  describe('Share Link Freshness, Root-Path Short Links & Service Worker Cache Hardening', () => {
+    it('generates clean root /#id= short links even from deep-link subpaths like /teklil and enforces no-cache HTML/SW headers', async () => {
+      const fs = await import('fs');
+      const path = await import('path');
+
+      // 1. Short links generated while browsing /teklil must always use root /#id=... (never /teklil#id=...)
+      window.history.replaceState(null, '', '/teklil');
+      const shortUrl = await app.createShortLinkUrl();
+      const parsed = new URL(shortUrl);
+      expect(parsed.pathname).toBe('/');
+      expect(parsed.hash.startsWith('#id=') || parsed.hash.startsWith('#s=')).toBe(true);
+      window.history.replaceState(null, '', '/');
+
+      // 2. Cloud Run nginx.conf & Firebase Hosting firebase.json prevent heuristic caching of index.html and service-worker.js
+      const nginxConf = fs.readFileSync(path.resolve(process.cwd(), 'deploy/nginx.conf'), 'utf8');
+      expect(nginxConf).toContain('location = /service-worker.js');
+      expect(nginxConf).toContain('Cache-Control "no-cache, no-store, must-revalidate"');
+      expect(nginxConf).toContain('Cache-Control "no-cache, must-revalidate"');
+
+      const firebaseCfg = fs.readFileSync(path.resolve(process.cwd(), 'firebase.json'), 'utf8');
+      expect(firebaseCfg).toContain('"/service-worker.js"');
+      expect(firebaseCfg).toContain('"no-cache, no-store, must-revalidate"');
+      expect(firebaseCfg).toContain('"**/*.html"');
+
+      // 3. Service Worker bypasses HTTP disk cache on HTML navigations & install precache, and script.js auto-refreshes returning tabs on SW upgrade
+      const swSrc = fs.readFileSync(path.resolve(process.cwd(), 'public/service-worker.js'), 'utf8');
+      expect(swSrc).toContain("fetch(event.request, { cache: 'no-cache' })");
+      expect(swSrc).toContain("cache: 'reload'");
+
+      const scriptSrc = fs.readFileSync(path.resolve(process.cwd(), 'public/js/script.js'), 'utf8');
+      expect(scriptSrc).toContain("updateViaCache: 'none'");
+      expect(scriptSrc).toContain('reg.update()');
+      expect(scriptSrc).toContain('!hasShortLinkId');
+    });
+  });
 });

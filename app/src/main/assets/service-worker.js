@@ -1,4 +1,4 @@
-const CACHE_NAME = 'divine-liturgy-cache-v109';
+const CACHE_NAME = 'divine-liturgy-cache-v110';
 const urlsToCache = [
   './',
   './index.html',
@@ -26,7 +26,7 @@ const urlsToCache = [
   './js/liturgy_guide_data.js?v=5',
   './js/liturgy_tracker.js?v=4',
   './js/liturgy_acoustic_worker.js',
-  './js/script.js?v=88',
+  './js/script.js?v=89',
   './img/tiles/silus-kidus.webp',
   './img/tiles/theotokia.webp',
   './img/tiles/king-david.jpg?v=2',
@@ -63,7 +63,9 @@ self.addEventListener('install', event => {
     caches.open(CACHE_NAME)
       .then(cache => {
         console.log('Opened cache', CACHE_NAME);
-        return cache.addAll(urlsToCache);
+        return cache.addAll(
+          urlsToCache.map(u => (u === './' || u === './index.html') ? new Request(u, { cache: 'reload' }) : u)
+        );
       })
   );
 });
@@ -104,11 +106,11 @@ self.addEventListener('fetch', event => {
     !url.pathname.includes('.');
 
   if (isHtmlOrRoot) {
-    // Network-First for HTML/navigation requests:
-    // Ensures users always receive the latest index.html and version tags when online,
-    // while seamlessly falling back to cached index.html when offline.
+    // Network-First for HTML/navigation requests bypassing HTTP disk cache:
+    // Ensures returning browsers & shared links (#id=...) always receive the latest
+    // index.html and ?v= asset tags when online, falling back to cache when offline.
     event.respondWith(
-      fetch(event.request).then(networkResponse => {
+      fetch(event.request, { cache: 'no-cache' }).then(networkResponse => {
         if (networkResponse && networkResponse.status === 200 && event.request.url.startsWith('http')) {
           const responseClone = networkResponse.clone();
           caches.open(CACHE_NAME).then(cache => {
