@@ -42,19 +42,23 @@ describe('Teklil Collapsible Sections & Sidebar Chrome-Bar Layout Polish', () =>
       '1. Vow of the Bridegroom | ቃለ መሐላ ዘመርዓዊ',
       '1. Vow of the Bride | ቃለ መሐላ ዘመርዓት',
       '2. Prayer over the Covenant Ring | ጸሎት ላዕለ ኅልቀት ዘኪዳን',
-      '3. Prayer of Blessing (Rings) | ጸሎተ ቡራኬ',
+      '3. Prayer of Blessing the Rings | ጸሎተ ቡራኬ',
       '4. Prayer of Crowning (Matrimony) | ጸሎተ ተክሊል',
       '5. Prayer over the Vestments | ጸሎት ላዕለ አልባስ',
       '6. Prayer over the Oil | ጸሎት ላዕለ ዘይት',
       '7. Prayer after the Oil | ጸሎት ድኀረ ዘይት',
       '8. Prayer over the Crowns | ጸሎት ላዕለ አክሊላት',
       '9. Prayer after the Crowns | ጸሎት ድኅረ አክሊላት',
-      '10. Prayer of Blessing | ጸሎተ ቡራኬ',
+      '10. Prayer of Blessing the Marriage | ጸሎተ ቡራኬ',
       '11. Prayer of Thanksgiving of Saint Basil | ጸሎተ አኰቴት ዘቅዱስ ባስልዮስ',
       '12. Prayer of Oblation of the Apostles | ጸሎተ መባእ ዘሐዋርያት',
       '13. Epistle of Paul to the People of Ephesus (Ephesians 5:25-33) | መልእክተ ጳውሎስ ኀበ ሰብአ ኤፌሶን',
       '14. Prayer of the Gospel | ጸሎተ ወንጌል',
-      '15. Exhortation & Prayer of Blessing | ምክር ወጸሎተ ቡራኬ',
+      '14. Crowning Psalm (Misbak) | ምስባክ ዘተክሊል — Psalm 18:5-6 (19:5-6 NKJV)',
+      '14. Crowning Gospel | ወንጌል ዘተክሊል — Matthew 19:3-9',
+      '14. Nicene Creed | ጸሎተ ሃይማኖት',
+      '15. Marriage Exhortation (Advice) | ምክር',
+      '15. Closing Prayer of Blessing | ጸሎተ ቡራኬ',
     ];
 
     function setupTeklilState({
@@ -113,7 +117,7 @@ describe('Teklil Collapsible Sections & Sidebar Chrome-Bar Layout Polish', () =>
       });
     }
 
-    it('renders standalone Teklil with top-level parent header, 17 collapsible subsections, Crowning-* footer labels, and NO Kidan', async () => {
+    it('renders standalone Teklil with top-level parent header, 21 collapsible subsections, Crowning-* footer labels, NO HYMN card, and NO Kidan', async () => {
       setupTeklilState({ collapsed: true, showMatins: false });
       app._renderPrayersSync();
 
@@ -128,11 +132,13 @@ describe('Teklil Collapsible Sections & Sidebar Chrome-Bar Layout Polish', () =>
       expect(teklilHeader.classList.contains('non-collapsible')).toBe(false);
       expect(teklilHeader.dataset.isParentGroup).toBe('true');
 
-      // Standalone Teklil MUST NOT include Kidan
+      // Standalone Teklil MUST NOT include Kidan or the trailing "፨ HYMN ፨" card
       expect(headers.some((h) => h.textContent.includes('Prayer of the Covenant'))).toBe(false);
+      const allCards = Array.from(prayerDisplay.querySelectorAll('.prayer-card'));
+      expect(allCards.some((c) => c.textContent.includes('፨ HYMN ፨'))).toBe(false);
 
-      // Exactly 17 collapsible subsections matching the approved Ge'ez/English titles
-      expect(subHeaders.length).toBe(17);
+      // Exactly 21 collapsible subsections matching the approved Ge'ez/English titles
+      expect(subHeaders.length).toBe(21);
       const actualTitles = subHeaders.map((h) =>
         (h.querySelector('.sub-title-content')?.textContent || '').trim()
       );
@@ -140,44 +146,56 @@ describe('Teklil Collapsible Sections & Sidebar Chrome-Bar Layout Polish', () =>
       expect(subHeaders.every((h) => h.classList.contains('collapsible'))).toBe(true);
 
       const introHeader = subHeaders[0];
-      const exhortationHeader = subHeaders[16];
+      const exhortationHeader = subHeaders[19];
+      const closingBlessingHeader = subHeaders[20];
       const crowningCard1 = prayerDisplay.querySelector('.prayer-card[data-card-id="Crowning-1"]');
       const crowningExhortCard = prayerDisplay.querySelector('.prayer-card[data-card-id="Crowning-76"]');
+      const crowningClosingCard = prayerDisplay.querySelector('.prayer-card[data-card-id="Crowning-93b"]');
 
       expect(crowningCard1).toBeTruthy();
       expect(crowningExhortCard).toBeTruthy();
+      expect(crowningClosingCard).toBeTruthy();
       expect(crowningCard1.querySelector('.prayer-label')?.textContent).toContain('Crowning-1');
       expect(crowningExhortCard.querySelector('.prayer-label')?.textContent).toContain('Crowning-76');
+      expect(crowningClosingCard.querySelector('.prayer-label')?.textContent).toContain('Crowning-93b');
 
       // Default collapsed state hides all subsections and cards
       expect(teklilHeader.classList.contains('collapsed')).toBe(true);
       expect(introHeader.style.display).toBe('none');
       expect(exhortationHeader.style.display).toBe('none');
+      expect(closingBlessingHeader.style.display).toBe('none');
       expect(crowningCard1.style.display).toBe('none');
       expect(crowningExhortCard.style.display).toBe('none');
+      expect(crowningClosingCard.style.display).toBe('none');
 
       // Clicking Teklil parent header reveals collapsible subsections (still collapsed until clicked)
       teklilHeader.click();
       expect(teklilHeader.classList.contains('collapsed')).toBe(false);
       expect(introHeader.style.display).toBe('');
       expect(exhortationHeader.style.display).toBe('');
+      expect(closingBlessingHeader.style.display).toBe('');
       expect(introHeader.classList.contains('collapsed')).toBe(true);
       expect(crowningCard1.style.display).toBe('none');
       expect(crowningExhortCard.style.display).toBe('none');
+      expect(crowningClosingCard.style.display).toBe('none');
 
-      // Clicking Introduction & Exhortation subsections expands their cards
+      // Clicking Introduction, Exhortation & Closing Blessing subsections expands their cards
       introHeader.click();
       expect(crowningCard1.style.display).toBe('');
       exhortationHeader.click();
       expect(crowningExhortCard.style.display).toBe('');
+      closingBlessingHeader.click();
+      expect(crowningClosingCard.style.display).toBe('');
 
       // Clicking Teklil parent header again cleanly re-collapses ALL subsections & cards
       teklilHeader.click();
       expect(teklilHeader.classList.contains('collapsed')).toBe(true);
       expect(introHeader.style.display).toBe('none');
       expect(exhortationHeader.style.display).toBe('none');
+      expect(closingBlessingHeader.style.display).toBe('none');
       expect(crowningCard1.style.display).toBe('none');
       expect(crowningExhortCard.style.display).toBe('none');
+      expect(crowningClosingCard.style.display).toBe('none');
     });
 
     it('renders full Teklil BEFORE Matins (keeping Matins Prayer of the Gospel + Kidan) when both are selected', () => {
@@ -187,15 +205,15 @@ describe('Teklil Collapsible Sections & Sidebar Chrome-Bar Layout Polish', () =>
       const prayerDisplay = document.getElementById('prayer-display');
       const headers = Array.from(prayerDisplay.querySelectorAll('.section-title'));
       const teklilIdx = headers.findIndex((h) => h.textContent.includes('Crowning (Matrimony) Prayer'));
-      const teklilExhortIdx = headers.findIndex((h) =>
-        h.textContent.includes('Exhortation & Prayer of Blessing | ምክር ወጸሎተ ቡራኬ')
+      const teklilClosingIdx = headers.findIndex((h) =>
+        h.textContent.includes('15. Closing Prayer of Blessing | ጸሎተ ቡራኬ')
       );
       const matinsIdx = headers.findIndex((h) => h.textContent.includes('Morning Prayer | ጸሎተ ነግህ'));
       const kidanIdx = headers.findIndex((h) => h.textContent.includes('Prayer of the Covenant'));
 
       expect(teklilIdx).toBeGreaterThanOrEqual(0);
-      expect(teklilExhortIdx).toBeGreaterThan(teklilIdx);
-      expect(matinsIdx).toBeGreaterThan(teklilExhortIdx);
+      expect(teklilClosingIdx).toBeGreaterThan(teklilIdx);
+      expect(matinsIdx).toBeGreaterThan(teklilClosingIdx);
       expect(kidanIdx).toBeGreaterThan(matinsIdx);
 
       // Both Teklil and Matins have their own Prayer of the Gospel section
@@ -391,22 +409,205 @@ describe('Teklil Collapsible Sections & Sidebar Chrome-Bar Layout Polish', () =>
       expect(prayerDisplay.querySelector('.prayer-card[data-card-id="4-23"]')).toBeTruthy();
     });
 
-    it('defaults Teklil Morning Gospel to Matthew 19:3-9 (not Matthew 9:1-13) and shows Psalm/Gospel settings when showTeklil is active', () => {
+    it('uses dedicated teklilPsalm (Psalms 19:5-6) and teklilGospel (Matthew 19:3-9) defaults without clobbering Matins readings', () => {
       localStorage.setItem('settingsVersion', '4.5.5');
       localStorage.setItem('showTeklil', 'true');
       localStorage.setItem('showMatins', 'false');
       app.loadSettings();
 
+      // Morning Psalm/Gospel settings stay tied to Matins so Teklil never clobbers Matins readings
       const psalmsGospelGroup = document.getElementById('morning-psalm-gospel-settings');
-      expect(psalmsGospelGroup.style.display).toBe('block');
+      expect(psalmsGospelGroup.style.display).toBe('none');
 
-      // Verify script.js Teklil toggle & deep-link defaults use Matthew 19:3-9, never Matthew 9:1-13
       const scriptSrc = fs.readFileSync(
         path.join(ROOT_DIR, 'app/src/main/assets/js/script.js'),
         'utf8'
       );
       expect(scriptSrc).not.toContain("morningGospel = 'Matthew 9:1-13'");
-      expect(scriptSrc).toContain("kidaseLectionaryRefs.morningGospel = 'Matthew 19:3-9'");
+      expect(scriptSrc).toContain("teklilPsalm: 'Psalms 19:5-6'");
+      expect(scriptSrc).toContain("teklilGospel: 'Matthew 19:3-9'");
+    });
+
+    it('dynamically filters Gospel intro (3-191, 3-212), author substitution, and response (3-213..3-216) independently for Vespers, Teklil, Matins, and Order of the Liturgy', () => {
+      localStorage.setItem('settingsVersion', '4.5.5');
+      localStorage.setItem('activePrimaryTab', 'liturgy');
+      localStorage.setItem('areAllSectionsCollapsed', 'false');
+      localStorage.setItem('collapsedSections', '{}');
+      localStorage.setItem('hideQuietPrayers', 'false');
+      localStorage.setItem(
+        'displayedLanguages',
+        JSON.stringify({
+          geez_script: true,
+          amharic_script: true,
+          english: true,
+        })
+      );
+      localStorage.setItem(
+        'kidaseLectionaryRefs',
+        JSON.stringify({
+          eveningPsalm: 'Psalms 141:1-2',
+          eveningGospel: 'Mark 4:1-9',
+          teklilPsalm: 'Psalms 19:5-6',
+          teklilGospel: 'Matthew 19:3-9',
+          morningPsalm: 'Psalms 34:7-8',
+          morningGospel: 'John 1:1-14',
+          pauline: 'Romans 9:17-30',
+          universal: 'Jude 1:6-14',
+          acts: 'Acts 10:3-9',
+          psalm: 'Psalms 33:16-17',
+          gospel: 'Luke 18:1-9',
+        })
+      );
+      app.loadSettings();
+      app.applyDeepLinkStateBeforeRender({
+        entry: {
+          tab: 'liturgy',
+          state: {
+            showVespers: true,
+            showTeklil: true,
+            showMatins: true,
+            isKidaseModeActive: true,
+            showAnaphora: false,
+            showDailyPrayer: false,
+          },
+        },
+      });
+      app._renderPrayersSync();
+
+      const prayerDisplay = document.getElementById('prayer-display');
+      const children = Array.from(prayerDisplay.children);
+
+      const getSectionCardsBetween = (startTitleSubstr, endTitleSubstr) => {
+        const startIdx = children.findIndex(
+          (el) => el.classList.contains('section-title') && el.textContent.includes(startTitleSubstr)
+        );
+        const endIdx = endTitleSubstr
+          ? children.findIndex(
+              (el, idx) =>
+                idx > startIdx &&
+                el.classList.contains('section-title') &&
+                el.textContent.includes(endTitleSubstr)
+            )
+          : children.length;
+        expect(startIdx).toBeGreaterThanOrEqual(0);
+        expect(endIdx).toBeGreaterThan(startIdx);
+        return children
+          .slice(startIdx, endIdx)
+          .filter((el) => el.classList.contains('prayer-card'));
+      };
+
+      const checkGospelBlock = (cards, expectedBook, expectedGeezAuthor, expectedStanza) => {
+        const intro191 = cards.filter((c) => c.dataset.cardId === '3-191');
+        const intro212 = cards.filter((c) => c.dataset.cardId === '3-212');
+        const responses = cards.filter((c) =>
+          ['3-213', '3-214', '3-215', '3-216'].includes(c.dataset.cardId)
+        );
+
+        expect(intro191.length).toBe(1);
+        expect(responses.length).toBeGreaterThan(0);
+        expect(responses.every((c) => c.dataset.cardId === expectedStanza)).toBe(true);
+
+        const text191 = intro191[0].textContent;
+        const text212 = intro212.map((c) => c.textContent).join(' ');
+
+        // Never leak the un-substituted Ge'ez/Amharic evangelist slash-list or placeholders
+        expect(text191).not.toContain('ማቴዎስ / ማርቆስ / ሉቃስ');
+        expect(text191).not.toContain('{{');
+        expect(text212).not.toContain('{{');
+
+        if (expectedBook === 'John') {
+          expect(text191).toContain('which John preached');
+          expect(text212).toContain('Word of our Lord and Savior Jesus Christ');
+          expect(text212).not.toContain('Awlogios Kyrios');
+        } else {
+          expect(text191).toContain(`which ${expectedBook} proclaimed`);
+          expect(text191).toContain(expectedGeezAuthor);
+          expect(text212).toContain(`Gospel of ${expectedBook}`);
+          expect(text212).toContain(expectedGeezAuthor);
+          expect(text212).not.toContain('honor of His Kingdom');
+        }
+      };
+
+      // 1. Vespers (Mark)
+      checkGospelBlock(
+        getSectionCardsBetween('Evening Prayer | ጸሎተ ሠርክ', 'Crowning (Matrimony) Prayer'),
+        'Mark',
+        'ማርቆስ',
+        '3-214'
+      );
+
+      // 2. Teklil (Matthew)
+      checkGospelBlock(
+        getSectionCardsBetween('14. Crowning Gospel | ወንጌል ዘተክሊል — Matthew 19:3-9', '14. Nicene Creed'),
+        'Matthew',
+        'ማቴዎስ',
+        '3-213'
+      );
+
+      // 3. Matins (John)
+      checkGospelBlock(
+        getSectionCardsBetween('Morning Prayer | ጸሎተ ነግህ', 'Order of the Liturgy | ሥርዓተ ቅዳሴ'),
+        'John',
+        'ዮሐንስ',
+        '3-216'
+      );
+
+      // 4. Order of the Liturgy (Luke)
+      checkGospelBlock(
+        getSectionCardsBetween('Order of the Liturgy | ሥርዓተ ቅዳሴ', null),
+        'Luke',
+        'ሉቃስ',
+        '3-215'
+      );
+
+      // 5. Dynamically updating Teklil's Gospel via the inline card footer picker updates ONLY Teklil's title, intro (3-191, 3-212), and response (3-216)
+      // Simulate user expanding the Crowning Gospel subsection first so we also verify stable stateKey keeps it expanded after title changes
+      const initialTeklilGospelHeader = children.find(
+        (el) =>
+          el.classList.contains('section-title') &&
+          el.textContent.includes('14. Crowning Gospel | ወንጌል ዘተክሊል — Matthew 19:3-9')
+      );
+      expect(initialTeklilGospelHeader).toBeTruthy();
+      if (initialTeklilGospelHeader.classList.contains('collapsed')) {
+        initialTeklilGospelHeader.click();
+      }
+      expect(initialTeklilGospelHeader.classList.contains('collapsed')).toBe(false);
+
+      const teklilGospelReadingCard = prayerDisplay.querySelector('.prayer-card[data-reading-type="teklilGospel"]');
+      expect(teklilGospelReadingCard).toBeTruthy();
+      const footerSelects = teklilGospelReadingCard.querySelectorAll('.card-inline-lectionary-picker select');
+      expect(footerSelects.length).toBeGreaterThanOrEqual(4);
+      footerSelects[0].value = 'John';
+      footerSelects[0].dispatchEvent(new Event('change', { bubbles: true }));
+      footerSelects[1].value = '2';
+      footerSelects[1].dispatchEvent(new Event('change', { bubbles: true }));
+      footerSelects[2].value = '1';
+      footerSelects[2].dispatchEvent(new Event('change', { bubbles: true }));
+      footerSelects[3].value = '11';
+      footerSelects[3].dispatchEvent(new Event('change', { bubbles: true }));
+      const applyBtn = teklilGospelReadingCard.querySelector('.card-inline-lectionary-picker .lectionary-go-btn');
+      expect(applyBtn).toBeTruthy();
+      applyBtn.click();
+      app._renderPrayersSync();
+
+      const updatedChildren = Array.from(prayerDisplay.children);
+      const johnTeklilStart = updatedChildren.findIndex(
+        (el) =>
+          el.classList.contains('section-title') &&
+          el.textContent.includes('14. Crowning Gospel | ወንጌል ዘተክሊል — John 2:1-11')
+      );
+      const johnTeklilEnd = updatedChildren.findIndex(
+        (el, idx) =>
+          idx > johnTeklilStart &&
+          el.classList.contains('section-title') &&
+          el.textContent.includes('14. Nicene Creed')
+      );
+      expect(johnTeklilStart).toBeGreaterThanOrEqual(0);
+      expect(updatedChildren[johnTeklilStart].classList.contains('collapsed')).toBe(false);
+      const johnTeklilCards = updatedChildren
+        .slice(johnTeklilStart, johnTeklilEnd)
+        .filter((el) => el.classList.contains('prayer-card'));
+      checkGospelBlock(johnTeklilCards, 'John', 'ዮሐንስ', '3-216');
     });
   });
 

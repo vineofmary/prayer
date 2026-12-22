@@ -1099,6 +1099,8 @@ const DEFAULT_KIDASE_LECTIONARY_REFS = {
     morningGospel: 'Matthew 24:30-36',
     eveningPsalm: 'Psalms 141:1-2',
     eveningGospel: 'Matthew 14:15-21',
+    teklilPsalm: 'Psalms 19:5-6',
+    teklilGospel: 'Matthew 19:3-9',
     pauline: 'Romans 9:17-30',
     universal: 'Jude 1:6-14',
     acts: 'Acts 10:3-9',
@@ -1106,9 +1108,9 @@ const DEFAULT_KIDASE_LECTIONARY_REFS = {
     gospel: 'Luke 18:1-9'
 };
 
-const PSALM_READING_KEYS = new Set(['morningPsalm', 'eveningPsalm', 'psalm', 'psalmsOfDavid']);
+const PSALM_READING_KEYS = new Set(['morningPsalm', 'eveningPsalm', 'teklilPsalm', 'psalm', 'psalmsOfDavid']);
 const PROPHET_SONGS_READING_KEYS = new Set(['prophetSongs']);
-const NT_READING_KEYS = new Set(['morningGospel', 'eveningGospel', 'pauline', 'universal', 'acts', 'gospel', 'dailyLectionary']);
+const NT_READING_KEYS = new Set(['morningGospel', 'eveningGospel', 'teklilGospel', 'pauline', 'universal', 'acts', 'gospel', 'dailyLectionary']);
 
 function getDefaultReadingTranslationOverrides(engCode = 'nkjv', amCode = 'am-2000', geezCode = 'gez-1980') {
     const ntGeez = (geezCode === 'gez-2014' || geezCode === 'gez-1980') ? geezCode : 'gez-1980';
@@ -1117,6 +1119,8 @@ function getDefaultReadingTranslationOverrides(engCode = 'nkjv', amCode = 'am-20
         morningGospel: { english: engCode, amharic: amCode, geez: ntGeez },
         eveningPsalm: { english: engCode, amharic: amCode, geez: 'gez-1980-formatted' },
         eveningGospel: { english: engCode, amharic: amCode, geez: ntGeez },
+        teklilPsalm: { english: engCode, amharic: amCode, geez: 'gez-1980-formatted' },
+        teklilGospel: { english: engCode, amharic: amCode, geez: ntGeez },
         pauline: { english: engCode, amharic: amCode, geez: ntGeez },
         universal: { english: engCode, amharic: amCode, geez: ntGeez },
         acts: { english: engCode, amharic: amCode, geez: ntGeez },
@@ -3692,8 +3696,12 @@ function applyDeepLinkStateBeforeRender(target) {
     if (stateSpec.showTeklil !== undefined) {
         showTeklil = stateSpec.showTeklil;
         if (showTeklil) {
-            kidaseLectionaryRefs.morningPsalm = 'Psalms 19:5-5';
-            kidaseLectionaryRefs.morningGospel = 'Matthew 19:3-9';
+            if (!kidaseLectionaryRefs.teklilPsalm) {
+                kidaseLectionaryRefs.teklilPsalm = DEFAULT_KIDASE_LECTIONARY_REFS.teklilPsalm;
+            }
+            if (!kidaseLectionaryRefs.teklilGospel) {
+                kidaseLectionaryRefs.teklilGospel = DEFAULT_KIDASE_LECTIONARY_REFS.teklilGospel;
+            }
         }
     }
 
@@ -4704,6 +4712,11 @@ async function shareScriptures() {
         if (showVespers) {
             readings.push({ key: 'eveningPsalm', title: '፨ Evening Psalm | ምስባክ ዘሠርክ', isPsalm: true });
             readings.push({ key: 'eveningGospel', title: '፨ Evening Gospel | ወንጌል ዘሠርክ', isPsalm: false });
+        }
+
+        if (showTeklil) {
+            readings.push({ key: 'teklilPsalm', title: '፨ Crowning Psalm (Misbak) | ምስባክ ዘተክሊል', isPsalm: true });
+            readings.push({ key: 'teklilGospel', title: '፨ Crowning Gospel | ወንጌል ዘተክሊል', isPsalm: false });
         }
 
         if (showMatins) {
@@ -6936,7 +6949,7 @@ function updateAllTogglesInSettingsPanel() {
     if (globalAmharicTranslationSelect) globalAmharicTranslationSelect.value = globalAmharicTranslation;
     if (globalGeezTranslationSelect) globalGeezTranslationSelect.value = globalGeezTranslation;
     showVespersToggle.checked = showVespers;
-    morningPsalmGospelSettings.style.display = (showMatins || showTeklil) ? 'block' : 'none';
+    morningPsalmGospelSettings.style.display = showMatins ? 'block' : 'none';
     vespersPsalmGospelSettings.style.display = showVespers ? 'block' : 'none';
     if (kidaseDaySelector) kidaseDaySelector.value = selectedKidaseDay;
     covenantPrayerSelector.value = selectedCovenantPrayer;
@@ -7612,6 +7625,39 @@ const LITURGY_LECTIONARY_CONFIG = [
             tigrinya_script: '{{ናይ ምሸት ንባብ ወንጌል}}',
             spanish: '{{LECTURA DEL EVANGELIO DE LA TARDE}}',
             spanish_pr: '{{LECTURA DEL EVANGELIO DE LA TARDE}}'
+        },
+        prefixes: {
+            english: 'Gospel of ',
+            spanish: 'Evangelio de ',
+            spanish_pr: 'Evangelio de '
+        }
+    },
+    {
+        id: 'teklilPsalm',
+        ref: () => kidaseLectionaryRefs.teklilPsalm || DEFAULT_KIDASE_LECTIONARY_REFS.teklilPsalm,
+        placeholders: {
+            english: '{{TEKLIL PSALMS READING}}',
+            geez_script: '{{ዮም ምስባክ ዘተክሊል}}',
+            amharic_script: '{{የዛሬው ምስባክ ዘተክሊል}}',
+            tigrinya_script: '{{ናይ ተክሊል ንባብ መዝሙር ዳዊት}}',
+            spanish: '{{LECTURA DE LOS SALMOS DE CORONACIÓN}}',
+            spanish_pr: '{{LECTURA DE LOS SALMOS DE CORONACIÓN}}'
+        },
+        prefixes: {
+            amharic_script: 'ምስባክ፤ ',
+            geez_script: 'ምስባክ፤ '
+        }
+    },
+    {
+        id: 'teklilGospel',
+        ref: () => kidaseLectionaryRefs.teklilGospel || DEFAULT_KIDASE_LECTIONARY_REFS.teklilGospel,
+        placeholders: {
+            english: '{{TEKLIL GOSPEL READING}}',
+            geez_script: '{{ዮም አንበበ ወንጌል ዘተክሊል}}',
+            amharic_script: '{{የዛሬው ወንጌል ዘተክሊል ንባብ}}',
+            tigrinya_script: '{{ናይ ተክሊል ንባብ ወንጌል}}',
+            spanish: '{{LECTURA DEL EVANGELIO DE CORONACIÓN}}',
+            spanish_pr: '{{LECTURA DEL EVANGELIO DE CORONACIÓN}}'
         },
         prefixes: {
             english: 'Gospel of ',
@@ -9786,16 +9832,51 @@ function formatPrayerText(text, langKey, query, isFirstLanguage, chapter = null,
         processedText = processedText.replace(/\{\{מחבר האיגרת האוניبرסלית\}\}/gi, universalAuthor);
     }
 
-    if (processedText.includes('{{GOSPEL AUTHOR}}') || processedText.includes('{{AUTOR DEL EVANGELIO}}')) {
+    if (processedText.includes('{{GOSPEL AUTHOR}}') ||
+        processedText.includes('{{AUTOR DEL EVANGELIO}}') ||
+        processedText.includes('{{ΣΥΓΓΡΑΦΕΑΣ ΤΟΥ ΕΥΑΓΓΕΛΙΟΥ}}') ||
+        processedText.includes('{{ΕΥΑΓΓΕΛΙΣΤΡΙΟΥ}}') ||
+        processedText.includes('{{מחבר הבשורה}}') ||
+        processedText.includes('{{സുവിശേഷ രചയിതാവ്}}') ||
+        processedText.includes('{{സുവിശേഷ രചയിതാവിന്റെ}}')) {
         const gospelAuthor = getGospelAuthor(langKey, 'gospel');
-        processedText = processedText.replace(/\{\{GOSPEL AUTHOR\}\}/gi, gospelAuthor);
-        processedText = processedText.replace(/\{\{AUTOR DEL EVANGELIO\}\}/gi, gospelAuthor);
+        processedText = processedText
+            .replace(/\{\{GOSPEL AUTHOR\}\}/gi, gospelAuthor)
+            .replace(/\{\{AUTOR DEL EVANGELIO\}\}/gi, gospelAuthor)
+            .replace(/\{\{ΣΥΓΓΡΑΦΕΑΣ ΤΟΥ ΕΥΑΓΓΕΛΙΟΥ\}\}/gi, gospelAuthor)
+            .replace(/\{\{ΕΥΑΓΓΕΛΙΣΤΡΙΟΥ\}\}/gi, gospelAuthor)
+            .replace(/\{\{מחבר הבשורה\}\}/gi, gospelAuthor)
+            .replace(/\{\{സുവിശേഷ രചയിതാ(?:വ്|വിന്റെ)\}\}/gi, gospelAuthor);
     }
 
-    if (processedText.includes('{{MORNING GOSPEL AUTHOR}}') || processedText.includes('{{AUTOR DEL EVANGELIO DE LA MAÑANA}}')) {
+    if (processedText.includes('{{MORNING GOSPEL AUTHOR}}') ||
+        processedText.includes('{{AUTOR DEL EVANGELIO DE LA MAÑANA}}') ||
+        processedText.includes('{{ΣΥΓΓΡΑΦΕΑΣ ΤΟΥ ΠΡΩΙΝΟΥ ΕΥΑΓΓΕΛΙΟΥ}}') ||
+        processedText.includes('{{מחבר בשורת הבוקר}}') ||
+        processedText.includes('{{പ്രഭാത സുവിശേഷ രചയിതാവ്}}')) {
         const morningGospelAuthor = getGospelAuthor(langKey, 'morningGospel');
-        processedText = processedText.replace(/\{\{MORNING GOSPEL AUTHOR\}\}/gi, morningGospelAuthor);
-        processedText = processedText.replace(/\{\{AUTOR DEL EVANGELIO DE LA MAÑANA\}\}/gi, morningGospelAuthor);
+        processedText = processedText
+            .replace(/\{\{MORNING GOSPEL AUTHOR\}\}/gi, morningGospelAuthor)
+            .replace(/\{\{AUTOR DEL EVANGELIO DE LA MAÑANA\}\}/gi, morningGospelAuthor)
+            .replace(/\{\{ΣΥΓΓΡΑΦΕΑΣ ΤΟΥ ΠΡΩΙΝΟΥ ΕΥΑΓΓΕΛΙΟΥ\}\}/gi, morningGospelAuthor)
+            .replace(/\{\{מחבר בשורת הבוקר\}\}/gi, morningGospelAuthor)
+            .replace(/\{\{പ്രഭാത സുവിശേഷ രചയിതാവ്\}\}/gi, morningGospelAuthor);
+    }
+
+    if (processedText.includes('{{EVENING GOSPEL AUTHOR}}') ||
+        processedText.includes('{{AUTOR DEL EVANGELIO DE LA TARDE}}')) {
+        const eveningGospelAuthor = getGospelAuthor(langKey, 'eveningGospel');
+        processedText = processedText
+            .replace(/\{\{EVENING GOSPEL AUTHOR\}\}/gi, eveningGospelAuthor)
+            .replace(/\{\{AUTOR DEL EVANGELIO DE LA TARDE\}\}/gi, eveningGospelAuthor);
+    }
+
+    if (processedText.includes('{{TEKLIL GOSPEL AUTHOR}}') ||
+        processedText.includes('{{AUTOR DEL EVANGELIO DE CORONACIÓN}}')) {
+        const teklilGospelAuthor = getGospelAuthor(langKey, 'teklilGospel');
+        processedText = processedText
+            .replace(/\{\{TEKLIL GOSPEL AUTHOR\}\}/gi, teklilGospelAuthor)
+            .replace(/\{\{AUTOR DEL EVANGELIO DE CORONACIÓN\}\}/gi, teklilGospelAuthor);
     }
 
     // Apply superscription formatting for Psalms, Songs of the Prophets, and Lectionary readings
@@ -11208,7 +11289,7 @@ function renderSelectedKidase(addSectionTitleCallback, options = {}) {
             return p;
         });
 
-        renderKidaseSection(eveningGospelChunk);
+        renderKidaseSection(eveningGospelChunk, false, false, { gospelRefKey: 'eveningGospel' });
         renderPreLiturgyKidanBlock(addSectionTitleCallback, preLiturgyKidanChunk, 'vespers', { defaultCollapsed: true });
     }
 
@@ -11261,8 +11342,8 @@ function renderSelectedKidase(addSectionTitleCallback, options = {}) {
         addSectionTitleCallback("→ 2. Prayer over the Covenant Ring | ጸሎት ላዕለ ኅልቀት ዘኪዳን", true, null, { defaultCollapsed: true });
         renderKidaseSection(sliceTeklil('21', '31'));
 
-        // 3. Prayer of Blessing (Rings) — Stanza 32
-        addSectionTitleCallback("→ 3. Prayer of Blessing (Rings) | ጸሎተ ቡራኬ", true, null, { defaultCollapsed: true });
+        // 3. Prayer of Blessing the Rings — Stanza 32
+        addSectionTitleCallback("→ 3. Prayer of Blessing the Rings | ጸሎተ ቡራኬ", true, null, { defaultCollapsed: true });
         renderKidaseSection(sliceTeklil('32', '32'));
 
         // 4. Prayer of Crowning (Matrimony) — Stanzas 33 to 37
@@ -11287,7 +11368,7 @@ function renderSelectedKidase(addSectionTitleCallback, options = {}) {
             slidesSkipButton: {
                 label: 'Skip Crowns',
                 targetCardId: 'Crowning-70',
-                title: 'Skip the Prayer over the Crowns and jump to the Prayer of Blessing (Crowning-70)'
+                title: 'Skip the Prayer over the Crowns and jump to the Prayer of Blessing the Marriage (Crowning-70)'
             }
         });
         renderKidaseSection(sliceTeklil('55', '66'));
@@ -11296,8 +11377,8 @@ function renderSelectedKidase(addSectionTitleCallback, options = {}) {
         addSectionTitleCallback("→ 9. Prayer after the Crowns | ጸሎት ድኅረ አክሊላት", true, null, { defaultCollapsed: true });
         renderKidaseSection(sliceTeklil('67', '69'));
 
-        // 10. Prayer of Blessing — Stanzas 70 to 75
-        addSectionTitleCallback("→ 10. Prayer of Blessing | ጸሎተ ቡራኬ", true, null, { defaultCollapsed: true });
+        // 10. Prayer of Blessing the Marriage — Stanzas 70 to 75
+        addSectionTitleCallback("→ 10. Prayer of Blessing the Marriage | ጸሎተ ቡራኬ", true, null, { defaultCollapsed: true });
         renderKidaseSection(sliceTeklil('70', '75'));
 
         // 11. Prayer of Thanksgiving of Saint Basil (3-31 to 3-39, plus 3-118) — with Slides Mode Skip to Misbak button
@@ -11306,7 +11387,7 @@ function renderSelectedKidase(addSectionTitleCallback, options = {}) {
             slidesSkipButton: {
                 label: 'Skip to Misbak',
                 targetCardId: '3-181',
-                title: 'Skip Thanksgiving, Oblation, and Epistle and jump to Prayer of the Morning Gospel before Misbak (3-181)'
+                title: 'Skip Thanksgiving, Oblation, and Epistle and jump to Prayer of the Gospel before Misbak (3-181)'
             }
         });
         const thanksgiving = allOrderPrayers.filter(p => p.chapter === '3' && parseInt(p.stanza) >= 31 && parseInt(p.stanza) <= 39);
@@ -11372,19 +11453,104 @@ function renderSelectedKidase(addSectionTitleCallback, options = {}) {
         );
         renderKidaseSection(blessing);
 
-        // 14. Prayer of the Gospel (Psalm 19:5 / 128 + Matthew 19:3-9) — Kidan is NOT included inside Teklil
-        addSectionTitleCallback("→ 14. Prayer of the Gospel | ጸሎተ ወንጌል", true, null, { defaultCollapsed: true });
-        renderKidaseSection(morningGospelChunk);
+        // 14. Prayer of the Gospel, Crowning Psalm (Misbak), and Crowning Gospel — split into 3 subsections
+        // Deep clone morningGospelChunk for Teklil: swap placeholders to teklilPsalm/teklilGospel and remove trailing "፨ HYMN ፨"
+        const teklilGospelChunk = JSON.parse(JSON.stringify(morningGospelChunk))
+            .filter(p => !(p.chapter === '' && p.stanza === '' && p.english && p.english.includes('HYMN')))
+            .map(p => {
+                const keys = ['english', 'geez_script', 'amharic_script', 'tigrinya_script', 'french', 'german', 'arabic', 'spanish', 'spanish_pr'];
+                keys.forEach(k => {
+                    if (p[k]) {
+                        p[k] = p[k].replace('{{MORNING PSALMS READING}}', '{{TEKLIL PSALMS READING}}');
+                        p[k] = p[k].replace('{{MORNING GOSPEL READING}}', '{{TEKLIL GOSPEL READING}}');
+                        p[k] = p[k].replace('{{ዮም ምስባክ ዘነግህ}}', '{{ዮም ምስባክ ዘተክሊል}}');
+                        p[k] = p[k].replace('{{ዮም አንበበ ወንጌል ዘነግህ}}', '{{ዮም አንበበ ወንጌል ዘተክሊል}}');
+                        p[k] = p[k].replace('{{የዛሬው ምስባክ ዘነግህ}}', '{{የዛሬው ምስባክ ዘተክሊል}}');
+                        p[k] = p[k].replace('{{የዛሬው ወንጌል ዘነግህ ንባብ}}', '{{የዛሬው ወንጌል ዘተክሊል ንባብ}}');
+                        p[k] = p[k].replace('{{ናይ ንግሆ ንባብ መዝሙር ዳዊት}}', '{{ናይ ተክሊል ንባብ መዝሙር ዳዊት}}');
+                        p[k] = p[k].replace('{{ናይ ንግሆ ንባብ ወንጌል}}', '{{ናይ ተክሊል ንባብ ወንጌል}}');
+                        p[k] = p[k].replace('{{LECTURA DE LOS SALMOS DE LA MAÑANA}}', '{{LECTURA DE LOS SALMOS DE CORONACIÓN}}');
+                        p[k] = p[k].replace('{{LECTURA DEL EVANGELIO DE LA MAÑANA}}', '{{LECTURA DEL EVANGELIO DE CORONACIÓN}}');
+                    }
+                });
+                if (p.reference) {
+                    p.reference = p.reference
+                        .replace('Morning Psalms Reading ("Misbak Zenegh")', 'Crowning Psalms Reading ("Misbak ZeTeklil")')
+                        .replace(/Morning Gospel/g, 'Crowning Gospel');
+                }
+                return p;
+            });
 
-        // 15. Exhortation & Prayer of Blessing (4-6..12, 4-23..31, The300-1..10 + Stanzas 76 to 106)
-        addSectionTitleCallback("→ 15. Exhortation & Prayer of Blessing | ምክር ወጸሎተ ቡራኬ", true, null, { defaultCollapsed: true });
-        const exhortationLiturgy = allOrderPrayers.filter(p =>
+        const teklilMisbakIdx = teklilGospelChunk.findIndex(p => p.chapter === '3' && p.stanza === '184');
+        const teklilPrayerOfGospelPart = teklilMisbakIdx !== -1 ? teklilGospelChunk.slice(0, teklilMisbakIdx) : [];
+        const teklilMisbakPart = teklilMisbakIdx !== -1 ? teklilGospelChunk.slice(teklilMisbakIdx, teklilMisbakIdx + 1) : [];
+        const teklilGospelReadingPart = teklilMisbakIdx !== -1 ? teklilGospelChunk.slice(teklilMisbakIdx + 1) : teklilGospelChunk;
+
+        const formatTeklilPsalmSectionTitle = () => {
+            const refStr = kidaseLectionaryRefs.teklilPsalm || DEFAULT_KIDASE_LECTIONARY_REFS.teklilPsalm;
+            const engCitation = getReadingTranslationOverride('teklilPsalm', 'english') === 'kjv' ? 'KJV' : 'NKJV';
+            const m = refStr.match(/^Psalms?\s+(\d+):(\d+)(?:-(\d+|End))?$/i);
+            if (!m) {
+                return `→ 14. Crowning Psalm (Misbak) | ምስባክ ዘተክሊል — ${refStr}`;
+            }
+            const mtCh = parseInt(m[1], 10);
+            const mtS = parseInt(m[2], 10);
+            const mtE = m[3] ? (m[3].toLowerCase() === 'end' ? 'End' : parseInt(m[3], 10)) : mtS;
+            const mtRange = mtE !== mtS ? `${mtS}-${mtE}` : `${mtS}`;
+            let lxxCh = mtCh, lxxS = mtS, lxxE = mtE;
+            const typical = (mtE !== 'End' && typeof findTypicalPsalm === 'function')
+                ? findTypicalPsalm('Psalms', mtCh, mtS, mtE, 'teklilPsalm')
+                : null;
+            if (typical) {
+                lxxCh = typical.lc;
+                lxxS = typical.ls;
+                lxxE = typical.le;
+            } else if (typeof convertMtToLxx === 'function') {
+                const lS = convertMtToLxx(mtCh, mtS);
+                const lE = (mtE !== 'End') ? convertMtToLxx(mtCh, mtE) : null;
+                if (lS && typeof lS === 'object') {
+                    lxxCh = lS.lxxChapter;
+                    lxxS = lS.lxxVerse;
+                    lxxE = (lE && typeof lE === 'object') ? lE.lxxVerse : mtE;
+                }
+            }
+            const lxxRange = lxxE !== lxxS ? `${lxxS}-${lxxE}` : `${lxxS}`;
+            return `→ 14. Crowning Psalm (Misbak) | ምስባክ ዘተክሊል — Psalm ${lxxCh}:${lxxRange} (${mtCh}:${mtRange} ${engCitation})`;
+        };
+
+        const activeTeklilGospelRef = kidaseLectionaryRefs.teklilGospel || DEFAULT_KIDASE_LECTIONARY_REFS.teklilGospel;
+
+        addSectionTitleCallback("→ 14. Prayer of the Gospel | ጸሎተ ወንጌል", true, null, { defaultCollapsed: true });
+        renderKidaseSection(teklilPrayerOfGospelPart, false, false, { gospelRefKey: 'teklilGospel' });
+
+        addSectionTitleCallback(formatTeklilPsalmSectionTitle(), true, null, {
+            defaultCollapsed: true,
+            stateKey: "→ 14. Crowning Psalm (Misbak) | ምስባክ ዘተክሊል"
+        });
+        renderKidaseSection(teklilMisbakPart, false, false, { gospelRefKey: 'teklilGospel' });
+
+        addSectionTitleCallback(`→ 14. Crowning Gospel | ወንጌል ዘተክሊል — ${activeTeklilGospelRef}`, true, null, {
+            defaultCollapsed: true,
+            stateKey: "→ 14. Crowning Gospel | ወንጌል ዘተክሊል"
+        });
+        renderKidaseSection(teklilGospelReadingPart, false, false, { gospelRefKey: 'teklilGospel' });
+
+        // 14. Nicene Creed (preceded by Petitionary Litanies 4-6..12 and 4-23..31 per 1963 & 2001 AD EOTC Teklil books)
+        addSectionTitleCallback("→ 14. Nicene Creed | ጸሎተ ሃይማኖት", true, null, { defaultCollapsed: true });
+        const niceneCreedSequence = allOrderPrayers.filter(p =>
             (p.chapter === '4' && parseInt(p.stanza) >= 6 && parseInt(p.stanza) <= 12) ||
             (p.chapter === '4' && parseInt(p.stanza) >= 23 && parseInt(p.stanza) <= 31) ||
             (p.chapter === 'The300' && parseInt(p.stanza) >= 1 && parseInt(p.stanza) <= 10)
         );
-        renderKidaseSection(exhortationLiturgy);
-        renderKidaseSection(sliceTeklil('76', '106'));
+        renderKidaseSection(niceneCreedSequence);
+
+        // 15. Marriage Exhortation (Advice) — Stanzas 76 to 93
+        addSectionTitleCallback("→ 15. Marriage Exhortation (Advice) | ምክር", true, null, { defaultCollapsed: true });
+        renderKidaseSection(sliceTeklil('76', '93'));
+
+        // 15. Closing Prayer of Blessing — Stanzas 93b to 106
+        addSectionTitleCallback("→ 15. Closing Prayer of Blessing | ጸሎተ ቡራኬ", true, null, { defaultCollapsed: true });
+        renderKidaseSection(sliceTeklil('93b', '106'));
     }
 
     // C. Matins (Morning Prayers) — retains its own Prayer of the Gospel + Kidan after Teklil
@@ -11396,7 +11562,7 @@ function renderSelectedKidase(addSectionTitleCallback, options = {}) {
         }
 
         addSectionTitleCallback("→ Prayer of the Gospel | ጸሎተ ወንጌል", true, null, { defaultCollapsed: true });
-        renderKidaseSection(morningGospelChunk);
+        renderKidaseSection(morningGospelChunk, false, false, { gospelRefKey: 'morningGospel' });
         renderPreLiturgyKidanBlock(addSectionTitleCallback, preLiturgyKidanChunk, 'matins', { defaultCollapsed: true });
     }
 
@@ -11413,7 +11579,7 @@ function renderSelectedKidase(addSectionTitleCallback, options = {}) {
         ensureLiturgyParentTitle();
         addSectionTitleCallback("→ Order of the Liturgy | ሥርዓተ ቅዳሴ", true, null, { defaultCollapsed: true });
         mainLiturgyArray.push(...allOrderPrayers.slice(liturgyStart));
-        renderKidaseSection(mainLiturgyArray, true); // true means apply version filtering to any embedded Kidan
+        renderKidaseSection(mainLiturgyArray, true, false, { gospelRefKey: 'gospel' }); // true means apply version filtering to any embedded Kidan
     }
 
     // E. Eucharistic Prayer | አኰቴተ ቍርባን (Anaphora)
@@ -11447,8 +11613,9 @@ function renderSelectedKidase(addSectionTitleCallback, options = {}) {
     }
 
     // Helper to render a chunk of kidase prayers with current filters
-    function renderKidaseSection(prayers, isLiturgyCore = false, overrideQuietFilter = false) {
+    function renderKidaseSection(prayers, isLiturgyCore = false, overrideQuietFilter = false, sectionOptions = {}) {
         let filtered = prayers;
+        const activeGospelRefKey = sectionOptions.gospelRefKey || 'gospel';
 
         // Apply Liturgy-embedded Covenant Prayer filtering (only for Core) BEFORE hideQuietPrayers
         if (isLiturgyCore) {
@@ -11509,30 +11676,64 @@ function renderSelectedKidase(addSectionTitleCallback, options = {}) {
             return true;
         });
 
-        // Apply Gospel Conclusion/Response filtering (3-213..3-216)
-        // Each gospel book has its own conclusion & response cards:
-        //   Matthew → 3-213, Mark → 3-214, Luke → 3-215, John → 3-216
+        // Apply Gospel Introduction (3-191, 3-212) and Gospel Conclusion/Response (3-213..3-216) filtering
+        // dynamically for the active Gospel context (teklilGospel, morningGospel, eveningGospel, or gospel):
+        //   3-191 & 3-212: "For the Gospel of John" vs "For the Gospel of Matthew/Mark/Luke"
+        //   3-213..3-216:  Matthew → 3-213, Mark → 3-214, Luke → 3-215, John → 3-216
         const GOSPEL_STANZA_MAP = { 'Matthew': 213, 'Mark': 214, 'Luke': 215, 'John': 216 };
-        const gospelRef = kidaseLectionaryRefs.gospel || '';
-        const gospelBookMatch = gospelRef.match(/^(\w+)\s/);
-        const selectedGospelBook = gospelBookMatch ? gospelBookMatch[1] : '';
+        const gospelRef = kidaseLectionaryRefs[activeGospelRefKey] || DEFAULT_KIDASE_LECTIONARY_REFS[activeGospelRefKey] || '';
+        const gospelBookMatch = gospelRef.match(/^(Matthew|Mark|Luke|John)\b/i);
+        const selectedGospelBook = gospelBookMatch
+            ? (gospelBookMatch[1].charAt(0).toUpperCase() + gospelBookMatch[1].slice(1).toLowerCase())
+            : '';
         const activeGospelStanza = GOSPEL_STANZA_MAP[selectedGospelBook];
+        const isJohnGospel = selectedGospelBook === 'John';
 
         filtered = filtered.filter(p => {
             if (p.chapter === '3' && p.stanza) {
-                const sNum = parseInt(p.stanza);
-                if (!isNaN(sNum) && sNum >= 213 && sNum <= 216) {
-                    // Only show the stanza matching the selected gospel book
-                    return sNum === activeGospelStanza;
+                const sNum = parseInt(p.stanza, 10);
+                if (!isNaN(sNum)) {
+                    if (sNum === 191 || sNum === 212) {
+                        const instr = (p.instruction || '').trim();
+                        if (instr === 'For the Gospel of John') {
+                            return isJohnGospel;
+                        }
+                        if (instr === 'For the Gospel of Matthew/Mark/Luke') {
+                            return !isJohnGospel;
+                        }
+                    }
+                    if (sNum >= 213 && sNum <= 216) {
+                        // Only show the stanza matching the active section's selected gospel book
+                        return sNum === activeGospelStanza;
+                    }
                 }
             }
             return true;
         });
 
         const activeKidaseComputed = getDefaultKidaseRefsAndAnaphoraForDate(getEffectiveDate(), selectedKidaseReadingSetIndex || 0);
+        const allLangKeysForAuthorSub = ['english', 'geez_script', 'geez_phonetic', 'amharic_script', 'amharic_phonetic', 'tigrinya_script', 'tigrinya_phonetic', 'spanish', 'spanish_pr', 'french', 'german', 'arabic', 'greek', 'hebrew', 'malayalam'];
 
         filtered.forEach((pOriginal, relativeIdx) => {
             const p = { ...pOriginal }; // clone to avoid modifying original array
+
+            // Resolve Gospel Author placeholders & Mat/Mark/Luke slash-lists for the active Gospel context (3-191 & 3-212)
+            if (p.chapter === '3' && (p.stanza === '191' || p.stanza === '212')) {
+                allLangKeysForAuthorSub.forEach(langKey => {
+                    if (typeof p[langKey] === 'string' && p[langKey]) {
+                        const author = getGospelAuthor(langKey, activeGospelRefKey);
+                        p[langKey] = p[langKey]
+                            .replace(/\{\{(?:MORNING |EVENING |TEKLIL )?GOSPEL AUTHOR\}\}/gi, author)
+                            .replace(/\{\{AUTOR DEL EVANGELIO(?: DE LA MAÑANA| DE LA TARDE| DE CORONACIÓN)?\}\}/gi, author)
+                            .replace(/\{\{ΣΥΓΓΡΑΦΕΑΣ ΤΟΥ (?:ΠΡΩΙΝΟΥ )?ΕΥΑΓΓΕΛΙΟΥ\}\}/gi, author)
+                            .replace(/\{\{ΕΥΑΓΓΕΛΙΣΤΡΙΟΥ\}\}/gi, author)
+                            .replace(/\{\{מחבר (?:בשורת הבוקר|הבשורה)\}\}/gi, author)
+                            .replace(/\{\{(?:പ്രഭാത )?സുവിശേഷ രചയിതാ(?:വ്|വിന്റെ)\}\}/gi, author)
+                            .replace(/ማቴዎስ\s*\/\s*ማርቆስ\s*\/\s*ሉቃስ/g, author)
+                            .replace(/matéwos\s*\/\s*marḳos\s*\/\s*luḳas/gi, author);
+                    }
+                });
+            }
 
             // Replace Teklil placeholders if they exist
             if (showTeklil) {
@@ -11828,7 +12029,7 @@ function renderSelectedKidase(addSectionTitleCallback, options = {}) {
                 const bookOpts = (activeCfg.id === 'pauline') ? ['Romans', '1 Corinthians', '2 Corinthians', 'Galatians', 'Ephesians', 'Philippians', 'Colossians', '1 Thessalonians', '2 Thessalonians', '1 Timothy', '2 Timothy', 'Titus', 'Philemon', 'Hebrews']
                     : (activeCfg.id === 'universal') ? ['James', '1 Peter', '2 Peter', '1 John', '2 John', '3 John', 'Jude', 'Revelation']
                     : (activeCfg.id === 'acts') ? ['Acts']
-                    : (activeCfg.id === 'morningPsalm' || activeCfg.id === 'psalm' || activeCfg.id === 'eveningPsalm') ? ['Psalms']
+                    : (activeCfg.id === 'morningPsalm' || activeCfg.id === 'psalm' || activeCfg.id === 'eveningPsalm' || activeCfg.id === 'teklilPsalm') ? ['Psalms']
                     : ['Matthew', 'Mark', 'Luke', 'John'];
 
                 const setPill = createKidaseReadingSetPillElement(activeCfg.id);
@@ -12067,7 +12268,8 @@ async function renderPrayers() {
                     refsToPreload.push('Ephesians 5:25-33');
                 }
                 for (const key in kidaseLectionaryRefs) {
-                    if (!showMatins && !showTeklil && (key === 'morningPsalm' || key === 'morningGospel')) continue;
+                    if (!showMatins && (key === 'morningPsalm' || key === 'morningGospel')) continue;
+                    if (!showTeklil && (key === 'teklilPsalm' || key === 'teklilGospel')) continue;
                     if (!showVespers && (key === 'vespersPsalm' || key === 'vespersGospel' || key === 'eveningPsalm' || key === 'eveningGospel')) continue;
                     if (kidaseLectionaryRefs[key]) {
                         expandReadingRefForPreload(kidaseLectionaryRefs[key]).forEach(r => refsToPreload.push(r));
@@ -13504,9 +13706,10 @@ function _renderPrayersSync() {
                 }
             }
         }
+        const rawStateKey = (options && options.stateKey) ? options.stateKey : title;
         const stateKey = (indentLevel > 0 && candidateParent)
-            ? `${candidateParent.key}::${title}`
-            : title;
+            ? `${candidateParent.key}::${rawStateKey}`
+            : rawStateKey;
 
         if (stateKey === lastSectionTitle) return;
 
@@ -15206,6 +15409,10 @@ async function loadBibleData() {
 function createKidaseReadingSetPillElement(readingKey = null, { compact = false, showLabel = true } = {}) {
     const profiles = getActiveKidaseProfilesForDate(getEffectiveDate());
     if (!Array.isArray(profiles) || profiles.length <= 1) {
+        return null;
+    }
+
+    if (readingKey === 'teklilPsalm' || readingKey === 'teklilGospel') {
         return null;
     }
 
@@ -19738,7 +19945,7 @@ if (showPrepPsalmsToggle) {
 
 safeOn(showMatinsToggle, 'change', () => {
     showMatins = showMatinsToggle.checked;
-    morningPsalmGospelSettings.style.display = (showMatins || showTeklil) ? 'block' : 'none';
+    morningPsalmGospelSettings.style.display = showMatins ? 'block' : 'none';
 
     saveSettings();
     smoothRender();
@@ -19747,15 +19954,14 @@ safeOn(showMatinsToggle, 'change', () => {
 safeOn(showTeklilToggle, 'change', () => {
     showTeklil = showTeklilToggle.checked;
     teklilNamesSettings.style.display = showTeklil ? 'block' : 'none';
-    morningPsalmGospelSettings.style.display = (showMatins || showTeklil) ? 'block' : 'none';
 
     if (showTeklil) {
-        // Default Teklil lectionary readings when Crowning is toggled ON (Psalm 19:5 / 18:5 LXX & Matthew 19:3-9)
-        kidaseLectionaryRefs.morningPsalm = 'Psalms 19:5-5'; // 18:5 in Orthodox is 19:5 in KJV
-        kidaseLectionaryRefs.morningGospel = 'Matthew 19:3-9';
-        
-        // Re-initialize pickers to update the UI with new defaults
-        initializeLectionaryPickers();
+        if (!kidaseLectionaryRefs.teklilPsalm) {
+            kidaseLectionaryRefs.teklilPsalm = DEFAULT_KIDASE_LECTIONARY_REFS.teklilPsalm;
+        }
+        if (!kidaseLectionaryRefs.teklilGospel) {
+            kidaseLectionaryRefs.teklilGospel = DEFAULT_KIDASE_LECTIONARY_REFS.teklilGospel;
+        }
     }
 
     saveSettings();
