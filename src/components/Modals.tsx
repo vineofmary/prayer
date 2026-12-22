@@ -575,6 +575,14 @@ export const Modals: React.FC = () => {
                 <li><strong>Miracles of Mary Data &amp; Translations:</strong> <a href="https://pemm.princeton.edu/" target="_blank" rel="noopener noreferrer">Princeton Ethiopian, Eritrean, and Egyptian Miracles of Mary (PEMM) Project</a> (Data via <a href="https://zenodo.org/record/8247393" target="_blank" rel="noopener noreferrer">Zenodo</a>)</li>
               </ul>
 
+              <h4>Holy Matrimony (Teklil)</h4>
+              <p>The Crowning (<span className="ethiopic-label">ተክሊል</span>) rite is compiled from authoritative Ethiopian Orthodox Tewahedo editions, with supplemental textual cross-checks:</p>
+              <ul>
+                <li><strong>Ge&apos;ez, Amharic, &amp; English (Primary):</strong> <i>“መጽሐፈ ተክሊል — Prayer of the Sacrament of Holy Matrimony of the Ethiopian Orthodox Tewahedo Church”</i> (Ge&apos;ez, Amharic, and English), published by Tensae Publishing Enterprise (Addis Ababa, Ethiopia, 2001 / 1993 E.C.).</li>
+                <li><strong>Ge&apos;ez &amp; Amharic (Primary):</strong> <i>“ጸሎተ ተክሊል (Tselote Teklil)”</i>, published by the Ethiopian Orthodox Tewahedo Church (Addis Ababa, Ethiopia, 1963 / 1955 E.C.).</li>
+                <li><strong>Supplemental Cross-Checks:</strong> <i>“The Rites of Baptism, Chrismation, and Crowning (Matrimony)”</i> and <i>“ሥርዓተ ተክሊል”</i> by Fr. Mebratu Kiros (PhD), along with the Alexandrian/Coptic <i>Rite of Holy Matrimony</i> for textual verification of the <i>Prayer after the Oil</i> and closing blessings.</li>
+              </ul>
+
               <h4>Expanding Horizons</h4>
               <p>We are actively seeking authoritative translations in <strong>Afaan Oromoo</strong> and aspire to include unofficial yet reliable translations in <strong>Spanish, Greek, Hebrew, Aramaic/Syriac, and Armenian</strong> to foster deeper connections across Orthodox traditions.</p>
               <p>If you are a scholar, deacon, priest, or coder who wish to collaborate in this liturgical scholarship, please contact us at <strong>KidaseCreator@gmail.com</strong>.</p>

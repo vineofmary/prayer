@@ -2256,12 +2256,12 @@ const rubricGoldRegex = {
 // --- Speaker Label Data ---
 const speakerKeywords = {
     english: ["Deacon or Priest", "Priest or Deacon", "Asst. Priest", "Asst Priest", "Asst. Priests", "Asst. Deacon", "Asst Deacon", "Priest", "Deacon", "Subdeacon", "People", "Clergy", "All", "ALL", "Leader", "Reader", "Bridegroom", "Bride"],
-    geez_script: ["ካህን ንፍቅ", "ንፍቅ ካህን", "ንፍቀ ዲያቆን", "ንፍቅ ዲያቆን", "ዲያቆን ንፍቅ", "ን.ዲያቆን", "ን. ዲያቆን", "ካህናት", "ካህን", "ዲያቆን", "ሕዝብ", "ኵሎሙ", "መሪሕ", "አንባቢ", "ሙሽራው", "ሙሽራዋ"],
-    amharic_script: ["ካህን ንፍቅ", "ንፍቅ ካህን", "ንፍቀ ዲያቆን", "ንፍቅ ዲያቆን", "ዲያቆን ንፍቅ", "ን.ዲያቆን", "ን. ዲያቆን", "ካህናት", "ካህን", "ዲያቆን", "ሕዝብ", "ሁሉም", "መሪ", "አንባቢ", "ሙሽራው", "ሙሽራዋ"],
-    amharic_phonetic: ["kahn nfḳ", "nfḳ kahn", "nfḳe dīyaḳon", "nfḳ dīyaḳon", "dīyaḳon nfḳ", "n.dīyaḳon", "n. dīyaḳon", "kahnat", "kahn", "kahin", "dīyaḳon", "dīyakon", "diyakon", "ḥizb", "hizb", "ḥzb", "hzb", "hulumu", "hulum", "meri", "merī", "anbabi", "anbabī", "Asst. Priest", "Asst Priest", "Asst. Priests", "Subdeacon", "Priest", "Deacon", "People", "All", "ALL", "Leader"],
+    geez_script: ["ካህን ንፍቅ", "ንፍቅ ካህን", "ንፍቀ ዲያቆን", "ንፍቅ ዲያቆን", "ዲያቆን ንፍቅ", "ን.ዲያቆን", "ን. ዲያቆን", "ካህናት", "ካህን", "ዲያቆን", "ሕዝብ", "ኵሎሙ", "መሪሕ", "አንባቢ", "መርዓዊ", "መርዓት", "ሙሽራው", "ሙሽራዋ"],
+    amharic_script: ["ካህን ንፍቅ", "ንፍቅ ካህን", "ንፍቀ ዲያቆን", "ንፍቅ ዲያቆን", "ዲያቆን ንፍቅ", "ን.ዲያቆን", "ን. ዲያቆን", "ካህናት", "ካህን", "ዲያቆን", "ሕዝብ", "ሁሉም", "መሪ", "አንባቢ", "ሙሽራው", "ሙሽራዋ", "ሙሽራይቱ"],
+    amharic_phonetic: ["kahn nfḳ", "nfḳ kahn", "nfḳe dīyaḳon", "nfḳ dīyaḳon", "dīyaḳon nfḳ", "n.dīyaḳon", "n. dīyaḳon", "kahnat", "kahn", "kahin", "dīyaḳon", "dīyakon", "diyakon", "ḥizb", "hizb", "ḥzb", "hzb", "hulumu", "hulum", "meri", "merī", "anbabi", "anbabī", "mushraw", "mushrawa", "mushraytu", "Asst. Priest", "Asst Priest", "Asst. Priests", "Subdeacon", "Priest", "Deacon", "People", "All", "ALL", "Leader", "Bridegroom", "Bride"],
     oromoo: ["Lubbuu", "Luba", "Diyaaqonii", "Uummata", "Hunda", "Garsee"],
     tigrinya_script: ["ካህን ንፍቅ", "ንፍቅ ካህን", "ንፍቀ ዲያቆን", "ንፍቅ ዲያቆን", "ዲያቆን ንፍቅ", "ን.ዲያቆን", "ን. ዲያቆን", "ሊቀ ጳጳስ", "ጳጳስ", "ካህናት", "ካህን", "ዲያቆን", "ሕዝቢ", "ሕዝብ", "ኵሉኹም", "ኩሉኹም", "ኵሎሙ", "ኵሎም", "መራሒ", "ነባቢ", "መርዓዊ", "መርዓት"],
-    tigrinya_phonetic: ["kahn nfḳ", "nfḳ kahn", "nfḳe dīyaḳon", "nfḳ dīyaḳon", "dīyaḳon nfḳ", "n.dīyaḳon", "n. dīyaḳon", "līḳe p̣ap̣as", "līḳe papas", "p̣ap̣as", "papas", "kahnat", "kahn", "kahin", "dīyaḳon", "dīyakon", "diyakon", "ḥizb", "hizb", "ḥzbī", "ḥzb", "hzb", "kwlukhum", "kulukhum", "kwlomu", "kwlom", "merahi", "meraḥī", "nebabi", "nebabī", "Asst. Priest", "Asst Priest", "Subdeacon", "Priest", "Deacon", "People", "All", "ALL", "Leader"],
+    tigrinya_phonetic: ["kahn nfḳ", "nfḳ kahn", "nfḳe dīyaḳon", "nfḳ dīyaḳon", "dīyaḳon nfḳ", "n.dīyaḳon", "n. dīyaḳon", "līḳe p̣ap̣as", "līḳe papas", "p̣ap̣as", "papas", "kahnat", "kahn", "kahin", "dīyaḳon", "dīyakon", "diyakon", "ḥizb", "hizb", "ḥzbī", "ḥzb", "hzb", "kwlukhum", "kulukhum", "kwlomu", "kwlom", "merahi", "meraḥī", "nebabi", "nebabī", "mer'awī", "mer'at", "Asst. Priest", "Asst Priest", "Subdeacon", "Priest", "Deacon", "People", "All", "ALL", "Leader", "Bridegroom", "Bride"],
     spanish: ["Sacerdote Asistente y Pueblo", "Asistente. Sacerdote", "Asistente. Diácono", "Diácono o Sacerdote", "Sacerdote o Diácono", "Sacerdotes auxiliares", "Sacerdote Asistente", "Sacerdote asistente", "Sacerdote auxiliar", "Sacerdote Celebrante", "Sacerdote celebrante", "Diácono Asistente", "Diácono asistente", "Diácono auxiliar", "Asistente del diácono", "Obispo/Patriarca", "Clérigos", "Clero", "Sacerdotes", "Sacerdote", "Diácono", "Pueblo", "Subdiácono", "Todos", "TODOS", "Líder", "Gente", "Lector", "Novio", "Novia"],
     spanish_pr: ["Sacerdote Asistente y Pueblo", "Asistente. Sacerdote", "Asistente. Diácono", "Diácono o Sacerdote", "Sacerdote o Diácono", "Sacerdotes auxiliares", "Sacerdote Asistente", "Sacerdote asistente", "Sacerdote auxiliar", "Sacerdote Celebrante", "Sacerdote celebrante", "Diácono Asistente", "Diácono asistente", "Diácono auxiliar", "Asistente del diácono", "Obispo/Patriarca", "Clérigos", "Clero", "Sacerdotes", "Sacerdote", "Diácono", "Pueblo", "Subdiácono", "Todos", "TODOS", "Líder", "Gente", "Lector", "Novio", "Novia"],
     french: ["Diacre ou Prêtre", "Prêtre ou Diacre", "Prêtre assistant", "Prêtres assistants", "Assistant Prêtre", "Diacre assistant", "Sous-diacre", "Évêque", "Archevêque", "Patriarche", "Clergé", "Prêtres", "Prêtre", "Diacre", "Fidèles", "Peuple", "Assemblée", "Tous", "TOUS", "Leader", "Lecteur", "Marié", "Mariée"],
@@ -2270,7 +2270,7 @@ const speakerKeywords = {
     greek: ["Ιερέας", "Διάκονος", "Λαός", "Λαοί", "Όλοι", "Αναγνώστης"],
     hebrew: ["כהן", "כוهاء", "עם", "אנשים", "דיאקון"],
     malayalam: ["ഡീക്കൺ അല്ലെങ്കിൽ പുരോഹിതൻ", "അസിസ്റ്റന്റ് പുരോഹിതൻ", "അസി. പുരോഹിതൻ", "പുരോഹിതൻ", "ജനതകൾ", "ആളുകൾ", "ജനങ്ങൾ", "ശെമ്മാശൻ"],
-    geez_phonetic: ["kahn nfḳ", "nfḳ kahn", "nfḳe dīyaḳon", "nfḳ dīyaḳon", "dīyaḳon nfḳ", "n.dīyaḳon", "n. dīyaḳon", "kahnat", "kwlomu", "ḥzb", "hzb", "merīḥ", "meriḥ", "merih", "kahn", "kahin", "dīyaḳon", "diyakon", "dīyakon", "ḥizb", "hizb", "kwllomu", "kullomu", "meraḥi", "meraḥī", "anbabi", "anbabī", "nebabi", "nebabī", "Kahn", "Kahin", "Asst. Kahn", "Diyakon", "Dīyakon", "Nfq Diyakon", "Ḥizb", "Hizb", "Kwllomu", "Kullomu", "Kwlomu", "Merīḥ", "Meriḥ", "Merih", "Meraḥi", "Meraḥī", "Anbabi", "Anbabī", "Nebabi", "Nebabī", "Priest", "Asst. Priest", "Asst Priest", "Asst. Priests", "Deacon", "People", "Subdeacon", "All", "ALL", "Leader", "Reader", "Bridegroom", "Bride"]
+    geez_phonetic: ["kahn nfḳ", "nfḳ kahn", "nfḳe dīyaḳon", "nfḳ dīyaḳon", "dīyaḳon nfḳ", "n.dīyaḳon", "n. dīyaḳon", "kahnat", "kwlomu", "ḥzb", "hzb", "merīḥ", "meriḥ", "merih", "kahn", "kahin", "dīyaḳon", "diyakon", "dīyakon", "ḥizb", "hizb", "kwllomu", "kullomu", "meraḥi", "meraḥī", "anbabi", "anbabī", "nebabi", "nebabī", "mer'awī", "mer'at", "Kahn", "Kahin", "Asst. Kahn", "Diyakon", "Dīyakon", "Nfq Diyakon", "Ḥizb", "Hizb", "Kwllomu", "Kullomu", "Kwlomu", "Merīḥ", "Meriḥ", "Merih", "Meraḥi", "Meraḥī", "Anbabi", "Anbabī", "Nebabi", "Nebabī", "Priest", "Asst. Priest", "Asst Priest", "Asst. Priests", "Deacon", "People", "Subdeacon", "All", "ALL", "Leader", "Reader", "Bridegroom", "Bride"]
 };
 
 function toGeez(n) {
@@ -3688,7 +3688,13 @@ function applyDeepLinkStateBeforeRender(target) {
     if (stateSpec.showAnaphora !== undefined) showAnaphora = stateSpec.showAnaphora;
     if (stateSpec.selectedAnaphora) selectedAnaphora = stateSpec.selectedAnaphora;
     if (stateSpec.selectedCovenantPrayer) selectedCovenantPrayer = stateSpec.selectedCovenantPrayer;
-    if (stateSpec.showTeklil !== undefined) showTeklil = stateSpec.showTeklil;
+    if (stateSpec.showTeklil !== undefined) {
+        showTeklil = stateSpec.showTeklil;
+        if (showTeklil) {
+            kidaseLectionaryRefs.morningPsalm = 'Psalms 19:5-5';
+            kidaseLectionaryRefs.morningGospel = 'Matthew 19:3-9';
+        }
+    }
 
     // Ensure Scroll Mode so section expansion and direct jumping land straight on the card
     if (displayOptions.presentationMode === 'slides') {
@@ -6919,7 +6925,7 @@ function updateAllTogglesInSettingsPanel() {
     if (globalAmharicTranslationSelect) globalAmharicTranslationSelect.value = globalAmharicTranslation;
     if (globalGeezTranslationSelect) globalGeezTranslationSelect.value = globalGeezTranslation;
     showVespersToggle.checked = showVespers;
-    morningPsalmGospelSettings.style.display = showMatins ? 'block' : 'none';
+    morningPsalmGospelSettings.style.display = (showMatins || showTeklil) ? 'block' : 'none';
     vespersPsalmGospelSettings.style.display = showVespers ? 'block' : 'none';
     if (kidaseDaySelector) kidaseDaySelector.value = selectedKidaseDay;
     covenantPrayerSelector.value = selectedCovenantPrayer;
@@ -10048,9 +10054,9 @@ function hasActualContent(text, langKey) {
 function isChantStanza(prayer) {
     if (!prayer) return false;
 
-    const PEOPLE_LABEL_REGEX = /^(?:፨\s*)?(?:People|ALL|All|Fidèles|Peuple|Tous|TOUS|Volk|Alle|الشعب|الجميع|Pueblo|Todos|Gente|ሕዝብ|ኵሎሙ|ሁሉም|ኩሉኹም|ኵሉኹም|Ḥizb|Hizb|Kwllomu|Kullomu|Kwlomu|Hizbi|Ḥizbi|(?:Priest|Asst\.\s*Priest|Deacon|Subdeacon|Leader|Reader|Bridegroom|Bride|Prêtre|Prêtre\s+assistant|Diacre|Diacre\s+assistant|Sous-diacre|Priester|Assistierender\s*Priester|Diakon|Subdiakon|Leiter|Leser|الكاهن|الكاهن\s*المساعد|الشماس|القارئ|ካህን|ካህን\s*ንፍቅ|ዲያቆን|ንፍቀ\s*ዲያቆን|መሪሕ|መሪ|መራሒ|አንባቢ|ነባቢ|ሙሽራው|ሙሽራዋ|መርዓዊ|መርዓት|Sacerdote|Diácono|Subdiácono|Líder|Lector|Novio|Novia|Merīḥ|Meriḥ|Merih|Kahn|Kahin|Diyakon|Dīyakon|Meraḥi|Meraḥī)\s*\([^)]*(?:People|repeat|Fidèles|répètent|répète|wiederholt|ويردد|ከማሁ|ከምኡ|ይበሉ|መልሰው|repite|kemahu|kem'u)[^)]*\))(?:\s*\([^)]*\))?[:፡።፤፣]/i;
+    const PEOPLE_LABEL_REGEX = /^(?:፨\s*)?(?:People|ALL|All|Fidèles|Peuple|Tous|TOUS|Volk|Alle|الشعب|الجميع|Pueblo|Todos|Gente|ሕዝብ|ኵሎሙ|ሁሉም|ኩሉኹም|ኵሉኹም|Ḥizb|Hizb|Kwllomu|Kullomu|Kwlomu|Hizbi|Ḥizbi|(?:Priest|Asst\.\s*Priest|Deacon|Subdeacon|Leader|Reader|Bridegroom|Bride|Prêtre|Prêtre\s+assistant|Diacre|Diacre\s+assistant|Sous-diacre|Priester|Assistierender\s*Priester|Diakon|Subdiakon|Leiter|Leser|الكاهن|الكاهن\s*المساعد|الشماس|القارئ|ካህን|ካህን\s*ንፍቅ|ዲያቆን|ንፍቀ\s*ዲያቆን|መሪሕ|መሪ|መራሒ|አንባቢ|ነባቢ|ሙሽራው|ሙሽራዋ|ሙሽራይቱ|መርዓዊ|መርዓት|Sacerdote|Diácono|Subdiácono|Líder|Lector|Novio|Novia|Merīḥ|Meriḥ|Merih|Kahn|Kahin|Diyakon|Dīyakon|Meraḥi|Meraḥī|mer'awī|mer'at|mushraw|mushrawa|mushraytu)\s*\([^)]*(?:People|repeat|Fidèles|répètent|répète|wiederholt|ويردد|ከማሁ|ከምኡ|ይበሉ|መልሰው|repite|kemahu|kem'u)[^)]*\))(?:\s*\([^)]*\))?[:፡።፤፣]/i;
 
-    for (const langKey of ['english', 'geez_script', 'amharic_script', 'tigrinya_script', 'french', 'german', 'arabic', 'spanish', 'spanish_pr', 'geez_phonetic']) {
+    for (const langKey of ['english', 'geez_script', 'amharic_script', 'tigrinya_script', 'french', 'german', 'arabic', 'spanish', 'spanish_pr', 'geez_phonetic', 'amharic_phonetic']) {
         if (prayer[langKey]) {
             const lines = prayer[langKey].split(/(?:<br\s*\/?>|\n)+/);
             for (let line of lines) {
@@ -10067,8 +10073,8 @@ function filterGeezPhoneticForPeople(phoneticText, prayer) {
     if (!phoneticText || !phoneticText.trim()) return '';
 
     const INNER_TITLE_LINE_REGEX = /^\s*(?:፨\s*[^፨\n\r]+?\s*፨|\({1,2}\s*[^()\n\r]+?\s*\){1,2})\s*$/i;
-    const PEOPLE_LABEL_REGEX = /^(?:፨\s*)?(?:People|ALL|All|Pueblo|Todos|Gente|ሕዝብ|ኵሎሙ|ሁሉም|ኩሉኹም|Ḥizb|Hizb|Kwllomu|Kullomu|Kwlomu|Hizbi|Ḥizbi|(?:Priest|Asst\.\s*Priest|Deacon|Subdeacon|Leader|Reader|Bridegroom|Bride|ካህን|ካህን\s*ንፍቅ|ዲያቆን|ንፍቀ\s*ዲያቆን|መሪሕ|መሪ|መራሒ|አንባቢ|ነባቢ|ሙሽራው|ሙሽራዋ|መርዓዊ|መርዓት|Sacerdote|Diácono|Subdiácono|Líder|Lector|Novio|Novia|Merīḥ|Meriḥ|Merih|Kahn|Kahin|Diyakon|Dīyakon|Meraḥi|Meraḥī)\s*\([^)]*(?:People|repeat|ከማሁ|ከምኡ|ይበሉ|መልሰው|repite|kemahu|kem'u)[^)]*\))(?:\s*\([^)]*\))?[:፡።፤፣]/i;
-    const LEADER_LABEL_REGEX = /^(?:፨\s*)?(?:Priest|Asst\.\s*Priest|Deacon|Subdeacon|Leader|Reader|Bridegroom|Bride|ካህን|ካህን\s*ንፍቅ|ዲያቆን|ንፍቀ\s*ዲያቆን|መሪሕ|መሪ|መራሒ|አንባቢ|ነባቢ|ሙሽራው|ሙሽራዋ|መርዓዊ|መርዓት|Sacerdote|Diácono|Subdiácono|Líder|Lector|Novio|Novia|Merīḥ|Meriḥ|Merih|Kahn|Kahin|Diyakon|Dīyakon|Meraḥi|Meraḥī)(?:\s*\([^)]*\))?[:፡።፤፣]/i;
+    const PEOPLE_LABEL_REGEX = /^(?:፨\s*)?(?:People|ALL|All|Pueblo|Todos|Gente|ሕዝብ|ኵሎሙ|ሁሉም|ኩሉኹም|Ḥizb|Hizb|Kwllomu|Kullomu|Kwlomu|Hizbi|Ḥizbi|(?:Priest|Asst\.\s*Priest|Deacon|Subdeacon|Leader|Reader|Bridegroom|Bride|ካህን|ካህን\s*ንፍቅ|ዲያቆን|ንፍቀ\s*ዲያቆን|መሪሕ|መሪ|መራሒ|አንባቢ|ነባቢ|ሙሽራው|ሙሽራዋ|ሙሽራይቱ|መርዓዊ|መርዓት|Sacerdote|Diácono|Subdiácono|Líder|Lector|Novio|Novia|Merīḥ|Meriḥ|Merih|Kahn|Kahin|Diyakon|Dīyakon|Meraḥi|Meraḥī|mer'awī|mer'at|mushraw|mushrawa|mushraytu)\s*\([^)]*(?:People|repeat|ከማሁ|ከምኡ|ይበሉ|መልሰው|repite|kemahu|kem'u)[^)]*\))(?:\s*\([^)]*\))?[:፡።፤፣]/i;
+    const LEADER_LABEL_REGEX = /^(?:፨\s*)?(?:Priest|Asst\.\s*Priest|Deacon|Subdeacon|Leader|Reader|Bridegroom|Bride|ካህን|ካህን\s*ንፍቅ|ዲያቆን|ንፍቀ\s*ዲያቆን|መሪሕ|መሪ|መራሒ|አንባቢ|ነባቢ|ሙሽራው|ሙሽራዋ|ሙሽራይቱ|መርዓዊ|መርዓት|Sacerdote|Diácono|Subdiácono|Líder|Lector|Novio|Novia|Merīḥ|Meriḥ|Merih|Kahn|Kahin|Diyakon|Dīyakon|Meraḥi|Meraḥī|mer'awī|mer'at|mushraw|mushrawa|mushraytu)(?:\s*\([^)]*\))?[:፡።፤፣]/i;
 
     const filterTitleLines = (text) => {
         if (!text) return [];
@@ -11240,7 +11246,11 @@ function renderSelectedKidase(addSectionTitleCallback, options = {}) {
             stanza: "Intro",
             instruction: "",
             reference: "Epistle to the Ephesians",
-            english: "DEACON: A reading from the Epistle of St. Paul to the Ephesians, chapter 5, verses 25-33. May his prayer and blessing be with us all. Amen."
+            english: "Deacon: A reading from the Epistle of St. Paul to the Ephesians, chapter 5, verses 25-33. May his prayer and blessing be with us all. Amen.",
+            geez_script: "ዲያቆን፤ ምንባብ እመልእክተ ጳውሎስ ሐዋርያ ኀበ ሰብአ ኤፌሶን ምዕራፍ ፭ ቍጥር ፳፭ እስከ ፴፫። ጸሎቱ ወበረከቱ የሀሉ ምስለ ኵልነ። አሜን።",
+            geez_phonetic: "dīyaḳon: mnbab 'imel'ikte p̣awlos ḥawarya habe seb'a 'éféson m'iraf 5 ḳwṭr 25 'iske 33. tselotu webereketu yehalu msle kwlne. 'amén.",
+            amharic_script: "ዲያቆን፤ ከሐዋርያው ከቅዱስ ጳውሎስ ወደ ኤፌሶን ሰዎች ከላከው መልእክት ምዕራፍ ፭ ቍጥር ፳፭ እስከ ፴፫። ጸሎቱና በረከቱ ከሁላችን ጋር ይሁን። አሜን።",
+            amharic_phonetic: "dīyaḳon: keḥawaryaw keḳdus p̣awlos wede 'éféson sewoch kelakew mel'ikt m'iraf 5 ḳwṭr 25 'iske 33. tselotuna bereketu kehulachn gar yhun. 'amén."
         };
         renderKidaseSection([ephesiansIntroCard]);
         
@@ -11267,13 +11277,20 @@ function renderSelectedKidase(addSectionTitleCallback, options = {}) {
             }
         }
         
-        // 8. Fetch Blessing (3-136 to 3-137)
+        // 8. Fetch Pauline Conclusion & Response (3-136 Conclusion + 3-137 Response; excludes 1 Cor 16:22 intro)
         const blessing = allOrderPrayers.filter(p => 
             p.chapter === '3' && 
-            (parseInt(p.stanza) === 136 || parseInt(p.stanza) === 137) &&
-            !p.english.includes("{{TODAY'S PAULINE EPISTLE READING}}")
+            (
+                (parseInt(p.stanza) === 136 && p.reference === 'Conclusion to the Pauline Epistle') ||
+                parseInt(p.stanza) === 137
+            )
         );
         renderKidaseSection(blessing);
+
+        // 9. Splice Prayer of the Covenant (Kidan) & Prayer of the Gospel (Psalm 19:5 / 128 + Matthew 19:3-9)
+        renderPreLiturgyKidanBlock(addSectionTitleCallback, preLiturgyKidanChunk, 'matins', { defaultCollapsed: true });
+        addSectionTitleCallback("→ Prayer of the Gospel | ጸሎተ ወንጌል", true, null, { defaultCollapsed: true });
+        renderKidaseSection(morningGospelChunk);
 
         addSectionTitleCallback("→ <i>Teklil</i> — Exhortation | ምክር", true, null, { defaultCollapsed: true });
         const exhortationLiturgy = allOrderPrayers.filter(p => 
@@ -11281,7 +11298,7 @@ function renderSelectedKidase(addSectionTitleCallback, options = {}) {
             (p.chapter === '4' && parseInt(p.stanza) >= 23 && parseInt(p.stanza) <= 31) ||
             (p.chapter === 'The300' && parseInt(p.stanza) >= 1 && parseInt(p.stanza) <= 10)
         );
-        renderKidaseSection(exhortationLiturgy, false, true); 
+        renderKidaseSection(exhortationLiturgy);
         const exhortationTeklil = teklilData.prayers.filter(p => parseInt(p.stanza) >= 76);
         renderKidaseSection(exhortationTeklil);
     }
@@ -11328,7 +11345,11 @@ function renderSelectedKidase(addSectionTitleCallback, options = {}) {
                 stanza: "Intro",
                 instruction: "",
                 reference: "Epistle to the Ephesians",
-                english: "DEACON: A reading from the Epistle of St. Paul to the Ephesians, chapter 5, verses 25-33. May his prayer and blessing be with us all. Amen."
+                english: "Deacon: A reading from the Epistle of St. Paul to the Ephesians, chapter 5, verses 25-33. May his prayer and blessing be with us all. Amen.",
+                geez_script: "ዲያቆን፤ ምንባብ እመልእክተ ጳውሎስ ሐዋርያ ኀበ ሰብአ ኤፌሶን ምዕራፍ ፭ ቍጥር ፳፭ እስከ ፴፫። ጸሎቱ ወበረከቱ የሀሉ ምስለ ኵልነ። አሜን።",
+                geez_phonetic: "dīyaḳon: mnbab 'imel'ikte p̣awlos ḥawarya habe seb'a 'éféson m'iraf 5 ḳwṭr 25 'iske 33. tselotu webereketu yehalu msle kwlne. 'amén.",
+                amharic_script: "ዲያቆን፤ ከሐዋርያው ከቅዱስ ጳውሎስ ወደ ኤፌሶን ሰዎች ከላከው መልእክት ምዕራፍ ፭ ቍጥር ፳፭ እስከ ፴፫። ጸሎቱና በረከቱ ከሁላችን ጋር ይሁን። አሜን።",
+                amharic_phonetic: "dīyaḳon: keḥawaryaw keḳdus p̣awlos wede 'éféson sewoch kelakew mel'ikt m'iraf 5 ḳwṭr 25 'iske 33. tselotuna bereketu kehulachn gar yhun. 'amén."
             };
             renderKidaseSection([ephesiansIntroCard]);
             
@@ -11355,11 +11376,13 @@ function renderSelectedKidase(addSectionTitleCallback, options = {}) {
                 }
             }
             
-            // 8. Fetch Blessing (3-136 to 3-137)
+            // 8. Fetch Pauline Conclusion & Response (3-136 Conclusion + 3-137 Response; excludes 1 Cor 16:22 intro)
             const blessing = allOrderPrayers.filter(p => 
                 p.chapter === '3' && 
-                (parseInt(p.stanza) === 136 || parseInt(p.stanza) === 137) &&
-                !p.english.includes("{{TODAY'S PAULINE EPISTLE READING}}")
+                (
+                    (parseInt(p.stanza) === 136 && p.reference === 'Conclusion to the Pauline Epistle') ||
+                    parseInt(p.stanza) === 137
+                )
             );
             renderKidaseSection(blessing);
         }
@@ -11377,7 +11400,7 @@ function renderSelectedKidase(addSectionTitleCallback, options = {}) {
                 (p.chapter === '4' && parseInt(p.stanza) >= 23 && parseInt(p.stanza) <= 31) ||
                 (p.chapter === 'The300' && parseInt(p.stanza) >= 1 && parseInt(p.stanza) <= 10)
             );
-            renderKidaseSection(exhortationLiturgy, false, true); 
+            renderKidaseSection(exhortationLiturgy);
             
             // 6. Concluding Teklil prayers
             const exhortationTeklil = teklilData.prayers.filter(p => parseInt(p.stanza) >= 76);
@@ -11521,7 +11544,7 @@ function renderSelectedKidase(addSectionTitleCallback, options = {}) {
 
             // Replace Teklil placeholders if they exist
             if (showTeklil) {
-                const keys = ['english', 'geez_script', 'amharic_script', 'tigrinya_script', 'french', 'german', 'arabic', 'spanish', 'spanish_pr'];
+                const keys = ['english', 'geez_script', 'geez_phonetic', 'amharic_script', 'amharic_phonetic', 'tigrinya_script', 'tigrinya_phonetic', 'french', 'german', 'arabic', 'spanish', 'spanish_pr'];
                 const groom = bridegroomName.trim() || "Bridegroom";
                 const bride = brideName.trim() || "Bride";
                 keys.forEach(k => {
@@ -12011,9 +12034,12 @@ async function renderPrayers() {
 
         if (useExternalBibleAPI && window.WeahaduBibleService) {
             const refsToPreload = [];
-            if (isKidaseModeActive || showMatins || showVespers) {
+            if (isKidaseModeActive || showMatins || showVespers || showTeklil) {
+                if (showTeklil) {
+                    refsToPreload.push('Ephesians 5:25-33');
+                }
                 for (const key in kidaseLectionaryRefs) {
-                    if (!showMatins && (key === 'morningPsalm' || key === 'morningGospel')) continue;
+                    if (!showMatins && !showTeklil && (key === 'morningPsalm' || key === 'morningGospel')) continue;
                     if (!showVespers && (key === 'vespersPsalm' || key === 'vespersGospel' || key === 'eveningPsalm' || key === 'eveningGospel')) continue;
                     if (kidaseLectionaryRefs[key]) {
                         expandReadingRefForPreload(kidaseLectionaryRefs[key]).forEach(r => refsToPreload.push(r));
@@ -19632,7 +19658,7 @@ if (showPrepPsalmsToggle) {
 
 safeOn(showMatinsToggle, 'change', () => {
     showMatins = showMatinsToggle.checked;
-    morningPsalmGospelSettings.style.display = showMatins ? 'block' : 'none';
+    morningPsalmGospelSettings.style.display = (showMatins || showTeklil) ? 'block' : 'none';
 
     saveSettings();
     smoothRender();
@@ -19641,11 +19667,12 @@ safeOn(showMatinsToggle, 'change', () => {
 safeOn(showTeklilToggle, 'change', () => {
     showTeklil = showTeklilToggle.checked;
     teklilNamesSettings.style.display = showTeklil ? 'block' : 'none';
-    
+    morningPsalmGospelSettings.style.display = (showMatins || showTeklil) ? 'block' : 'none';
+
     if (showTeklil) {
-        // Default Matins lectionary when Teklil is toggled ON
+        // Default Teklil lectionary readings when Crowning is toggled ON (Psalm 19:5 / 18:5 LXX & Matthew 19:3-9)
         kidaseLectionaryRefs.morningPsalm = 'Psalms 19:5-5'; // 18:5 in Orthodox is 19:5 in KJV
-        kidaseLectionaryRefs.morningGospel = 'Matthew 9:1-13';
+        kidaseLectionaryRefs.morningGospel = 'Matthew 19:3-9';
         
         // Re-initialize pickers to update the UI with new defaults
         initializeLectionaryPickers();
