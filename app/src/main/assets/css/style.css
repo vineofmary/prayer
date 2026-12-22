@@ -14055,6 +14055,47 @@ body.dark-theme .fidel-word-letter-tile {
     color: var(--accent-text-color, #fff);
 }
 
+/* Teklil (Crowning) Slides-Mode-only skip buttons ("Skip Crowns", "Skip to Misbak") */
+.teklil-slide-skip-btn {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    gap: 0.3rem;
+    padding: 0.24rem 0.65rem;
+    border-radius: 999px;
+    border: 1px solid var(--accent-color);
+    background-color: rgba(212, 175, 55, 0.16);
+    color: var(--accent-color);
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    touch-action: manipulation;
+    flex-shrink: 0;
+    transition: background-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
+}
+
+.teklil-slide-skip-btn:hover {
+    background-color: var(--accent-color);
+    color: var(--accent-text-color, #fff);
+}
+
+body.presentation-mode-slides .teklil-slide-skip-btn {
+    display: inline-flex;
+}
+
+body.presentation-mode-slides .teklil-card-skip-btn {
+    margin-left: auto;
+    margin-right: 0.35rem;
+}
+
+body.presentation-mode-slides .section-title.active-slide .teklil-section-skip-btn {
+    margin-top: 1.5rem;
+    padding: 0.55rem 1.25rem;
+    font-size: 0.95rem;
+    letter-spacing: 0.01em;
+}
+
 .kidan-quick-menu-wrap {
     position: relative;
     display: inline-flex;

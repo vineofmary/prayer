@@ -3102,7 +3102,8 @@ const DEEP_LINK_CATALOG = {
         pillLabel: "Holy Matrimony — Teklil (ሥርዓተ ተክሊል)",
         description: "Follow the Ethiopian & Eritrean Orthodox Tewahedo Sacrament of Holy Matrimony (Teklil / Crowning Service) with prayers, Epistle, and exhortation.",
         tab: 'liturgy',
-        cardId: 'Teklil-1',
+        cardId: 'Crowning-1',
+        fallbackCardIds: ['Teklil-1'],
         sectionMatch: 'Teklil',
         state: { showTeklil: true, showMatins: false }
     },
@@ -3563,7 +3564,7 @@ function inferStateOverridesForCardId(cardId, explicitTab, explicitDay, explicit
     } else if (cardId.startsWith('ProphetSong-')) {
         overrides.tab = 'pray';
         overrides.ensureProphetSongs = true;
-    } else if (cardId.startsWith('Teklil-')) {
+    } else if (cardId.startsWith('Crowning-') || cardId.startsWith('Teklil-')) {
         overrides.tab = 'liturgy';
         overrides.showTeklil = true;
     } else if (cardId.startsWith('Lord-')) {
@@ -3770,7 +3771,14 @@ function findDeepLinkTargetCard(target) {
     // Never match unhydrated SSR pre-render cards inside .ssr-prayer-shell
     if (prayerDisplay.querySelector('.ssr-prayer-shell')) return null;
 
-    const candidateIds = [target.cardId, ...(target.fallbackCardIds || [])].filter(Boolean);
+    const rawCandidateIds = [target.cardId, ...(target.fallbackCardIds || [])].filter(Boolean);
+    const candidateIds = [];
+    rawCandidateIds.forEach(cid => {
+        candidateIds.push(cid);
+        if (cid.startsWith('Teklil-')) {
+            candidateIds.push(`Crowning-${cid.slice('Teklil-'.length)}`);
+        }
+    });
     const sectionNeedle = target.sectionMatch ? target.sectionMatch.toLowerCase() : null;
 
     const cardMatchesSection = (cardEl) => {
@@ -4095,8 +4103,11 @@ function getFocusedPrayerItemsForTarget(target) {
             (typeof teklilData !== 'undefined' && teklilData && Array.isArray(teklilData.prayers)) ? teklilData.prayers : [],
             (typeof songs !== 'undefined' && Array.isArray(songs)) ? songs : []
         ];
+        const normalizedTargetCardId = target.cardId.startsWith('Teklil-')
+            ? `Crowning-${target.cardId.slice('Teklil-'.length)}`
+            : target.cardId;
         for (const pool of pools) {
-            const matched = pool.filter(p => `${p.chapter}-${p.stanza}` === target.cardId);
+            const matched = pool.filter(p => `${p.chapter}-${p.stanza}` === target.cardId || `${p.chapter}-${p.stanza}` === normalizedTargetCardId);
             if (matched.length > 0) {
                 items = matched;
                 break;
@@ -11211,27 +11222,102 @@ function renderSelectedKidase(addSectionTitleCallback, options = {}) {
         }, PREP_PSALMS_LIST);
     }
 
-    // B. Crowning (Matrimony / Teklil) - Render standalone if Matins is not active
-    if (showTeklil && !showMatins && typeof teklilData !== 'undefined') {
-        addSectionTitleCallback("<i>Teklil</i> — Crowning (Matrimony) | ተክሊል", true, null, { isParentGroup: true, resetParentGroup: true, defaultCollapsed: true });
-        
-        // 1. Render main block of Teklil (up to Thanksgiving) - Stanzas 1 to 75
-        const mainTeklil = teklilData.prayers.filter(p => parseInt(p.stanza) <= 75);
-        renderKidaseSection(mainTeklil);
-        
-        // 2. Fetch Thanksgiving (3-31 to 3-39)
+    // B. Crowning (Matrimony / Teklil) — always rendered before Matins & Order of the Liturgy
+    if (showTeklil && typeof teklilData !== 'undefined') {
+        addSectionTitleCallback("<i>Teklil</i> — Crowning (Matrimony) Prayer | ጸሎተ ተክሊል", true, null, {
+            isParentGroup: true,
+            resetParentGroup: true,
+            defaultCollapsed: true
+        });
+
+        const teklilPrayers = teklilData.prayers || [];
+        const sliceTeklil = (startStanza, endStanza) => {
+            const startIdx = teklilPrayers.findIndex(p => p.stanza === startStanza);
+            const endIdx = teklilPrayers.findIndex(p => p.stanza === endStanza);
+            if (startIdx === -1 || endIdx === -1 || endIdx < startIdx) return [];
+            return teklilPrayers.slice(startIdx, endIdx + 1);
+        };
+
+        // 0. Marriage Declaration (Civil / Optional, English-only) — Stanzas 1 to 11
+        addSectionTitleCallback("→ 0. Marriage Declaration", true, null, {
+            defaultCollapsed: true,
+            slidesSkipButton: {
+                label: 'Skip to Vows',
+                targetCardId: 'Crowning-12',
+                title: 'Skip the civil Marriage Declaration and jump to the Vow of the Bridegroom (Crowning-12)'
+            }
+        });
+        renderKidaseSection(sliceTeklil('1', '11'));
+
+        // 1. Vow of the Bridegroom — Stanzas 12 to 15 (both Vow sections numbered 1. per 2001 AD EOTC publication)
+        addSectionTitleCallback("→ 1. Vow of the Bridegroom | ቃለ መሐላ ዘመርዓዊ", true, null, { defaultCollapsed: true });
+        renderKidaseSection(sliceTeklil('12', '15'));
+
+        // 1. Vow of the Bride — Stanzas 16 to 20
+        addSectionTitleCallback("→ 1. Vow of the Bride | ቃለ መሐላ ዘመርዓት", true, null, { defaultCollapsed: true });
+        renderKidaseSection(sliceTeklil('16', '20'));
+
+        // 2. Prayer over the Covenant Ring — Stanzas 21 to 31
+        addSectionTitleCallback("→ 2. Prayer over the Covenant Ring | ጸሎት ላዕለ ኅልቀት ዘኪዳን", true, null, { defaultCollapsed: true });
+        renderKidaseSection(sliceTeklil('21', '31'));
+
+        // 3. Prayer of Blessing (Rings) — Stanza 32
+        addSectionTitleCallback("→ 3. Prayer of Blessing (Rings) | ጸሎተ ቡራኬ", true, null, { defaultCollapsed: true });
+        renderKidaseSection(sliceTeklil('32', '32'));
+
+        // 4. Prayer of Crowning (Matrimony) — Stanzas 33 to 37
+        addSectionTitleCallback("→ 4. Prayer of Crowning (Matrimony) | ጸሎተ ተክሊል", true, null, { defaultCollapsed: true });
+        renderKidaseSection(sliceTeklil('33', '37'));
+
+        // 5. Prayer over the Vestments — Stanzas 38 to 45 (including 40b)
+        addSectionTitleCallback("→ 5. Prayer over the Vestments | ጸሎት ላዕለ አልባስ", true, null, { defaultCollapsed: true });
+        renderKidaseSection(sliceTeklil('38', '45'));
+
+        // 6. Prayer over the Oil — Stanzas 46 to 54
+        addSectionTitleCallback("→ 6. Prayer over the Oil | ጸሎት ላዕለ ዘይት", true, null, { defaultCollapsed: true });
+        renderKidaseSection(sliceTeklil('46', '54'));
+
+        // 7. Prayer after the Oil — Stanzas 54a to 54d
+        addSectionTitleCallback("→ 7. Prayer after the Oil | ጸሎት ድኀረ ዘይት", true, null, { defaultCollapsed: true });
+        renderKidaseSection(sliceTeklil('54a', '54d'));
+
+        // 8. Prayer over the Crowns — Stanzas 55 to 66 (with Slides Mode Skip Crowns button)
+        addSectionTitleCallback("→ 8. Prayer over the Crowns | ጸሎት ላዕለ አክሊላት", true, null, {
+            defaultCollapsed: true,
+            slidesSkipButton: {
+                label: 'Skip Crowns',
+                targetCardId: 'Crowning-70',
+                title: 'Skip the Prayer over the Crowns and jump to the Prayer of Blessing (Crowning-70)'
+            }
+        });
+        renderKidaseSection(sliceTeklil('55', '66'));
+
+        // 9. Prayer after the Crowns — Stanzas 67 to 69
+        addSectionTitleCallback("→ 9. Prayer after the Crowns | ጸሎት ድኅረ አክሊላት", true, null, { defaultCollapsed: true });
+        renderKidaseSection(sliceTeklil('67', '69'));
+
+        // 10. Prayer of Blessing — Stanzas 70 to 75
+        addSectionTitleCallback("→ 10. Prayer of Blessing | ጸሎተ ቡራኬ", true, null, { defaultCollapsed: true });
+        renderKidaseSection(sliceTeklil('70', '75'));
+
+        // 11. Prayer of Thanksgiving of Saint Basil (3-31 to 3-39, plus 3-118) — with Slides Mode Skip to Misbak button
+        addSectionTitleCallback("→ 11. Prayer of Thanksgiving of Saint Basil | ጸሎተ አኰቴት ዘቅዱስ ባስልዮስ", true, null, {
+            defaultCollapsed: true,
+            slidesSkipButton: {
+                label: 'Skip to Misbak',
+                targetCardId: '3-181',
+                title: 'Skip Thanksgiving, Oblation, and Epistle and jump to Prayer of the Morning Gospel before Misbak (3-181)'
+            }
+        });
         const thanksgiving = allOrderPrayers.filter(p => p.chapter === '3' && parseInt(p.stanza) >= 31 && parseInt(p.stanza) <= 39);
         renderKidaseSection(thanksgiving);
-
-        // 3. Stand up for prayer / Peace be unto you (3-118)
         const standUp = allOrderPrayers.filter(p => p.chapter === '3' && parseInt(p.stanza) === 118);
         renderKidaseSection(standUp);
 
-        // 4. Fetch Oblation (3-41 to 3-44)
+        // 12. Prayer of Oblation of the Apostles (3-41 to 3-44, plus 3-119 Sunday worship to 3-122)
+        addSectionTitleCallback("→ 12. Prayer of Oblation of the Apostles | ጸሎተ መባእ ዘሐዋርያት", true, null, { defaultCollapsed: true });
         const oblation = allOrderPrayers.filter(p => p.chapter === '3' && parseInt(p.stanza) >= 41 && parseInt(p.stanza) <= 44);
         renderKidaseSection(oblation);
-
-        // 5. Fetch "Let us worship" sequence (3-119 to 3-122)
         const worshipSequence = allOrderPrayers.filter(p => {
             if (p.chapter !== '3') return false;
             const s = parseInt(p.stanza);
@@ -11240,7 +11326,8 @@ function renderSelectedKidase(addSectionTitleCallback, options = {}) {
         });
         renderKidaseSection(worshipSequence);
 
-        // 6. Deacon Intro to Ephesians
+        // 13. Epistle of Paul to the People of Ephesus (Ephesians 5:25-33)
+        addSectionTitleCallback("→ 13. Epistle of Paul to the People of Ephesus (Ephesians 5:25-33) | መልእክተ ጳውሎስ ኀበ ሰብአ ኤፌሶን", true, null, { defaultCollapsed: true });
         const ephesiansIntroCard = {
             chapter: "Ephesians",
             stanza: "Intro",
@@ -11253,13 +11340,12 @@ function renderSelectedKidase(addSectionTitleCallback, options = {}) {
             amharic_phonetic: "dīyaḳon: keḥawaryaw keḳdus p̣awlos wede 'éféson sewoch kelakew mel'ikt m'iraf 5 ḳwṭr 25 'iske 33. tselotuna bereketu kehulachn gar yhun. 'amén."
         };
         renderKidaseSection([ephesiansIntroCard]);
-        
-        // 7. Fetch Ephesians 5:25-33
+
         const ephesiansVerses = getBibleVersesFromRef('Ephesians 5:25-33');
         if (ephesiansVerses) {
             const verseCounts = Object.values(ephesiansVerses).map(arr => arr.length);
             const maxVerses = Math.max(0, ...verseCounts);
-            
+
             for (let i = 0; i < maxVerses; i++) {
                 const versePrayer = {
                     english: ephesiansVerses['english']?.[i]?.text || '',
@@ -11276,10 +11362,9 @@ function renderSelectedKidase(addSectionTitleCallback, options = {}) {
                 renderKidaseSection([versePrayer]);
             }
         }
-        
-        // 8. Fetch Pauline Conclusion & Response (3-136 Conclusion + 3-137 Response; excludes 1 Cor 16:22 intro)
-        const blessing = allOrderPrayers.filter(p => 
-            p.chapter === '3' && 
+
+        const blessing = allOrderPrayers.filter(p =>
+            p.chapter === '3' &&
             (
                 (parseInt(p.stanza) === 136 && p.reference === 'Conclusion to the Pauline Epistle') ||
                 parseInt(p.stanza) === 137
@@ -11287,125 +11372,32 @@ function renderSelectedKidase(addSectionTitleCallback, options = {}) {
         );
         renderKidaseSection(blessing);
 
-        // 9. Splice Prayer of the Covenant (Kidan) & Prayer of the Gospel (Psalm 19:5 / 128 + Matthew 19:3-9)
-        renderPreLiturgyKidanBlock(addSectionTitleCallback, preLiturgyKidanChunk, 'matins', { defaultCollapsed: true });
-        addSectionTitleCallback("→ Prayer of the Gospel | ጸሎተ ወንጌል", true, null, { defaultCollapsed: true });
+        // 14. Prayer of the Gospel (Psalm 19:5 / 128 + Matthew 19:3-9) — Kidan is NOT included inside Teklil
+        addSectionTitleCallback("→ 14. Prayer of the Gospel | ጸሎተ ወንጌል", true, null, { defaultCollapsed: true });
         renderKidaseSection(morningGospelChunk);
 
-        addSectionTitleCallback("→ <i>Teklil</i> — Exhortation | ምክር", true, null, { defaultCollapsed: true });
-        const exhortationLiturgy = allOrderPrayers.filter(p => 
+        // 15. Exhortation & Prayer of Blessing (4-6..12, 4-23..31, The300-1..10 + Stanzas 76 to 106)
+        addSectionTitleCallback("→ 15. Exhortation & Prayer of Blessing | ምክር ወጸሎተ ቡራኬ", true, null, { defaultCollapsed: true });
+        const exhortationLiturgy = allOrderPrayers.filter(p =>
             (p.chapter === '4' && parseInt(p.stanza) >= 6 && parseInt(p.stanza) <= 12) ||
             (p.chapter === '4' && parseInt(p.stanza) >= 23 && parseInt(p.stanza) <= 31) ||
             (p.chapter === 'The300' && parseInt(p.stanza) >= 1 && parseInt(p.stanza) <= 10)
         );
         renderKidaseSection(exhortationLiturgy);
-        const exhortationTeklil = teklilData.prayers.filter(p => parseInt(p.stanza) >= 76);
-        renderKidaseSection(exhortationTeklil);
+        renderKidaseSection(sliceTeklil('76', '106'));
     }
 
-    // C. Matins (Morning Prayers)
+    // C. Matins (Morning Prayers) — retains its own Prayer of the Gospel + Kidan after Teklil
     if (showMatins) {
-        addSectionTitleCallback("<i>Matins</i> — Morning Prayer | ጸሎተ ነግህ", true, null, { isParentGroup: true, defaultCollapsed: true });
+        addSectionTitleCallback("<i>Matins</i> — Morning Prayer | ጸሎተ ነግህ", true, null, { isParentGroup: true, resetParentGroup: true, defaultCollapsed: true });
 
         if (miraclePosition === 'matins') {
             renderSelectedMiracle(addSectionTitleCallback, renderKidaseSection);
         }
 
-        if (showTeklil && typeof teklilData !== 'undefined') {
-            addSectionTitleCallback("→ <i>Teklil</i> — Crowning (Matrimony) | ተክሊል", true, null, { defaultCollapsed: true });
-            
-            // 1. Render main block of Teklil (up to Thanksgiving) - Stanzas 1 to 75
-            const mainTeklil = teklilData.prayers.filter(p => parseInt(p.stanza) <= 75);
-            renderKidaseSection(mainTeklil);
-            
-            // 2. Fetch Thanksgiving (3-31 to 3-39)
-            const thanksgiving = allOrderPrayers.filter(p => p.chapter === '3' && parseInt(p.stanza) >= 31 && parseInt(p.stanza) <= 39);
-            renderKidaseSection(thanksgiving);
-
-            // 3. Stand up for prayer / Peace be unto you (3-118)
-            const standUp = allOrderPrayers.filter(p => p.chapter === '3' && parseInt(p.stanza) === 118);
-            renderKidaseSection(standUp);
-
-            // 4. Fetch Oblation (3-41 to 3-44)
-            const oblation = allOrderPrayers.filter(p => p.chapter === '3' && parseInt(p.stanza) >= 41 && parseInt(p.stanza) <= 44);
-            renderKidaseSection(oblation);
-
-            // 5. Fetch "Let us worship" sequence (3-119 to 3-122). Note: 3-119 has two variants, we want the Sunday one containing "worship" in english
-            const worshipSequence = allOrderPrayers.filter(p => {
-                if (p.chapter !== '3') return false;
-                const s = parseInt(p.stanza);
-                if (s === 119) return p.english.toLowerCase().includes("worship");
-                return s >= 120 && s <= 122;
-            });
-            renderKidaseSection(worshipSequence);
-
-            // 6. Deacon Intro to Ephesians
-            const ephesiansIntroCard = {
-                chapter: "Ephesians",
-                stanza: "Intro",
-                instruction: "",
-                reference: "Epistle to the Ephesians",
-                english: "Deacon: A reading from the Epistle of St. Paul to the Ephesians, chapter 5, verses 25-33. May his prayer and blessing be with us all. Amen.",
-                geez_script: "ዲያቆን፤ ምንባብ እመልእክተ ጳውሎስ ሐዋርያ ኀበ ሰብአ ኤፌሶን ምዕራፍ ፭ ቍጥር ፳፭ እስከ ፴፫። ጸሎቱ ወበረከቱ የሀሉ ምስለ ኵልነ። አሜን።",
-                geez_phonetic: "dīyaḳon: mnbab 'imel'ikte p̣awlos ḥawarya habe seb'a 'éféson m'iraf 5 ḳwṭr 25 'iske 33. tselotu webereketu yehalu msle kwlne. 'amén.",
-                amharic_script: "ዲያቆን፤ ከሐዋርያው ከቅዱስ ጳውሎስ ወደ ኤፌሶን ሰዎች ከላከው መልእክት ምዕራፍ ፭ ቍጥር ፳፭ እስከ ፴፫። ጸሎቱና በረከቱ ከሁላችን ጋር ይሁን። አሜን።",
-                amharic_phonetic: "dīyaḳon: keḥawaryaw keḳdus p̣awlos wede 'éféson sewoch kelakew mel'ikt m'iraf 5 ḳwṭr 25 'iske 33. tselotuna bereketu kehulachn gar yhun. 'amén."
-            };
-            renderKidaseSection([ephesiansIntroCard]);
-            
-            // 7. Fetch Ephesians 5:25-33
-            const ephesiansVerses = getBibleVersesFromRef('Ephesians 5:25-33');
-            if (ephesiansVerses) {
-                const verseCounts = Object.values(ephesiansVerses).map(arr => arr.length);
-                const maxVerses = Math.max(0, ...verseCounts);
-                
-                for (let i = 0; i < maxVerses; i++) {
-                    const versePrayer = {
-                        english: ephesiansVerses['english']?.[i]?.text || '',
-                        geez_script: ephesiansVerses['geez_script']?.[i]?.text || '',
-                        amharic_script: ephesiansVerses['amharic_script']?.[i]?.text || '',
-                        tigrinya_script: ephesiansVerses['tigrinya_script']?.[i]?.text || '',
-                        spanish: ephesiansVerses['spanish']?.[i]?.text || '',
-                        spanish_pr: ephesiansVerses['spanish_pr']?.[i]?.text || '',
-                        chapter: "Ephesians",
-                        stanza: "5:" + (25 + i),
-                        reference: "Ephesians 5:25-33",
-                        instruction: ""
-                    };
-                    renderKidaseSection([versePrayer]);
-                }
-            }
-            
-            // 8. Fetch Pauline Conclusion & Response (3-136 Conclusion + 3-137 Response; excludes 1 Cor 16:22 intro)
-            const blessing = allOrderPrayers.filter(p => 
-                p.chapter === '3' && 
-                (
-                    (parseInt(p.stanza) === 136 && p.reference === 'Conclusion to the Pauline Epistle') ||
-                    parseInt(p.stanza) === 137
-                )
-            );
-            renderKidaseSection(blessing);
-        }
-
         addSectionTitleCallback("→ Prayer of the Gospel | ጸሎተ ወንጌል", true, null, { defaultCollapsed: true });
         renderKidaseSection(morningGospelChunk);
         renderPreLiturgyKidanBlock(addSectionTitleCallback, preLiturgyKidanChunk, 'matins', { defaultCollapsed: true });
-
-        if (showTeklil && typeof teklilData !== 'undefined') {
-            addSectionTitleCallback("→ <i>Teklil</i> — Exhortation | ምክር", true, null, { defaultCollapsed: true });
-            
-            // 5. Exhortation specific liturgy insertions (4-6 to 4-12, 4-23 to 4-31, The300-1 to 10)
-            const exhortationLiturgy = allOrderPrayers.filter(p => 
-                (p.chapter === '4' && parseInt(p.stanza) >= 6 && parseInt(p.stanza) <= 12) ||
-                (p.chapter === '4' && parseInt(p.stanza) >= 23 && parseInt(p.stanza) <= 31) ||
-                (p.chapter === 'The300' && parseInt(p.stanza) >= 1 && parseInt(p.stanza) <= 10)
-            );
-            renderKidaseSection(exhortationLiturgy);
-            
-            // 6. Concluding Teklil prayers
-            const exhortationTeklil = teklilData.prayers.filter(p => parseInt(p.stanza) >= 76);
-            renderKidaseSection(exhortationTeklil);
-        }
     }
 
     let hasRenderedLiturgyParentTitle = false;
@@ -11852,9 +11844,45 @@ function renderSelectedKidase(addSectionTitleCallback, options = {}) {
                 }
             }
 
-            // Add cross-navigation buttons for creed cards & day-variant liturgy chants
+            // Add cross-navigation buttons for creed cards, Teklil Slides Mode skip buttons & day-variant liturgy chants
             const cardId = `${p.chapter}-${p.stanza}`;
             const jumpIconSVG = `<svg class="creed-nav-icon" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>`;
+
+            if (cardId === 'Crowning-1' || cardId === 'Crowning-55' || cardId === 'Crowning-75') {
+                const skipCfg = cardId === 'Crowning-1'
+                    ? {
+                        targetCardId: 'Crowning-12',
+                        label: '⏭ Skip to Vows',
+                        title: 'Skip the civil Marriage Declaration and jump to the Vow of the Bridegroom (Crowning-12)'
+                    }
+                    : cardId === 'Crowning-55'
+                        ? {
+                            targetCardId: 'Crowning-70',
+                            label: '⏭ Skip Crowns',
+                            title: 'Skip the Prayer over the Crowns and jump to the Prayer of Blessing (Crowning-70)'
+                        }
+                        : {
+                            targetCardId: '3-181',
+                            label: '⏭ Skip to Misbak',
+                            title: 'Skip Thanksgiving, Oblation, and Epistle and jump to Prayer of the Morning Gospel before Misbak (3-181)'
+                        };
+                const skipBtn = document.createElement('button');
+                skipBtn.type = 'button';
+                skipBtn.className = 'teklil-slide-skip-btn teklil-card-skip-btn';
+                skipBtn.dataset.skipTargetCardId = skipCfg.targetCardId;
+                skipBtn.title = skipCfg.title;
+                skipBtn.textContent = skipCfg.label;
+                skipBtn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    jumpForwardToSlideCard(card, skipBtn.dataset.skipTargetCardId);
+                });
+                const pFooter = card._prayerFooter || card.querySelector('.prayer-footer');
+                const pActions = card._prayerActions || card.querySelector('.prayer-actions');
+                if (pFooter && pActions) {
+                    pFooter.insertBefore(skipBtn, pActions);
+                }
+            }
 
             if (cardId === '4-33' || cardId === 'The300-1') {
                 const navBtn = document.createElement('button');
@@ -13616,6 +13644,22 @@ function _renderPrayersSync() {
             }
 
             // Add action buttons for slide mode functionality
+            if (options && options.slidesSkipButton && options.slidesSkipButton.targetCardId) {
+                const skipCfg = options.slidesSkipButton;
+                const sectionSkipBtn = document.createElement('button');
+                sectionSkipBtn.type = 'button';
+                sectionSkipBtn.className = 'teklil-slide-skip-btn teklil-section-skip-btn';
+                sectionSkipBtn.dataset.skipTargetCardId = skipCfg.targetCardId;
+                sectionSkipBtn.title = skipCfg.title || skipCfg.label;
+                sectionSkipBtn.textContent = `⏭ ${skipCfg.label}`;
+                sectionSkipBtn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    jumpForwardToSlideCard(titleEl, skipCfg.targetCardId);
+                });
+                titleEl.appendChild(sectionSkipBtn);
+            }
+
             if (displayOptions.presentationMode === 'slides') {
                 const sectionToolsBtn = document.createElement('button');
                 sectionToolsBtn.type = 'button';
@@ -14435,6 +14479,42 @@ function jumpToSlideByIndex(targetIndex) {
     if (slides.length === 0) return;
     currentSlideIndex = Math.max(0, Math.min(slides.length - 1, targetIndex));
     showSlide(currentSlideIndex);
+}
+
+/**
+ * Jump forward from a specific slide element (section header or prayer card)
+ * to the FIRST matching prayer card after it in slide order.
+ * Avoids colliding with earlier/later duplicates (e.g. 3-181 in Vespers vs Teklil vs Matins).
+ */
+function jumpForwardToSlideCard(originEl, targetCardId) {
+    if (!prayerDisplay || !targetCardId) return false;
+    const allSlides = Array.from(prayerDisplay.querySelectorAll('.prayer-card, .section-title.collapsible'));
+    const originIdx = originEl ? allSlides.indexOf(originEl) : -1;
+    const startSearchIdx = originIdx >= 0 ? originIdx + 1 : 0;
+    let targetIdx = -1;
+    for (let i = startSearchIdx; i < allSlides.length; i++) {
+        const slide = allSlides[i];
+        if (slide.classList.contains('prayer-card') && slide.dataset.cardId === targetCardId) {
+            targetIdx = i;
+            break;
+        }
+    }
+    if (targetIdx === -1) {
+        targetIdx = allSlides.findIndex(
+            s => s.classList.contains('prayer-card') && s.dataset.cardId === targetCardId
+        );
+    }
+    if (targetIdx !== -1) {
+        if (displayOptions.presentationMode === 'slides') {
+            jumpToSlideByIndex(targetIdx);
+            return true;
+        }
+        const targetEl = allSlides[targetIdx];
+        expandSectionAncestorsForElement(targetEl);
+        targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return true;
+    }
+    return false;
 }
 
 /**

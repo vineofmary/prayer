@@ -3,84 +3,84 @@ const teklilData = {
     {
       instruction: "",
       reference: "Teklil",
-      chapter: "Teklil",
+      chapter: "Crowning",
       stanza: "1",
       english: "Priest: In the name of the Father and of the Son and of the Holy Spirit, One God. Amen."
     },
     {
       instruction: "",
       reference: "Teklil",
-      chapter: "Teklil",
+      chapter: "Crowning",
       stanza: "2",
       english: "Dear brothers and sisters, today we have gathered in this holy place to join our brother {{BRIDEGROOM_NAME}} and our sister {{BRIDE_NAME}} in holy matrimony."
     },
     {
       instruction: "",
       reference: "Teklil",
-      chapter: "Teklil",
+      chapter: "Crowning",
       stanza: "3",
       english: "If there is any one from among you the faithful who can tell us of any lawful reason which hinders the marriage of this our brother and this our sister, let him tell us now."
     },
     {
       instruction: "",
       reference: "Teklil",
-      chapter: "Teklil",
+      chapter: "Crowning",
       stanza: "4",
       english: "Priest: My dear children, if there is anything which is of a secular nature, contrary to the teaching of Christ and a hindrance to your coming together in marriage, tell us now."
     },
     {
       instruction: "",
       reference: "Teklil",
-      chapter: "Teklil",
+      chapter: "Crowning",
       stanza: "5",
       english: "፨ Bridegroom: I do solemnly declare that I know not of any lawful impediment why I, {{BRIDEGROOM_NAME}}, may not be joined in matrimony to {{BRIDE_NAME}}."
     },
     {
       instruction: "",
       reference: "Teklil",
-      chapter: "Teklil",
+      chapter: "Crowning",
       stanza: "6",
       english: "፨ Bride: I do solemnly declare that I know not of any lawful impediment why I, {{BRIDE_NAME}}, may not be joined in matrimony to {{BRIDEGROOM_NAME}}."
     },
     {
       instruction: "",
       reference: "Teklil",
-      chapter: "Teklil",
+      chapter: "Crowning",
       stanza: "7",
       english: "Priest: My son, do you wish this woman to be your lawful wife and to marry her according to the ordinance of God and to live with her? And will you follow her for the rest of your life?"
     },
     {
       instruction: "",
       reference: "Teklil",
-      chapter: "Teklil",
+      chapter: "Crowning",
       stanza: "8",
       english: "፨ Bridegroom: Yes, father, I do so wish, may your holy prayer help me."
     },
     {
       instruction: "",
       reference: "Teklil",
-      chapter: "Teklil",
+      chapter: "Crowning",
       stanza: "9",
       english: "Priest: My daughter, do you wish this man to be your lawful husband and to marry him according to the ordinance of God and to live with him? And will you follow him for the rest of your life?"
     },
     {
       instruction: "",
       reference: "Teklil",
-      chapter: "Teklil",
+      chapter: "Crowning",
       stanza: "10",
       english: "፨ Bride: Yes, father, I do so wish, may your holy prayer help me."
     },
     {
       instruction: "",
       reference: "Teklil",
-      chapter: "Teklil",
+      chapter: "Crowning",
       stanza: "11",
       english: "Priest: I shall now ask you to make a solemn declaration of your intention to commit yourselves to each other in marriage."
     },
     {
       instruction: "(Taking the bride's right hand into his own)",
       reference: "Teklil",
-      chapter: "Teklil",
+      chapter: "Crowning",
       stanza: "12",
       english: "፨ Bridegroom: I call upon these persons here present to witness that I, {{BRIDEGROOM_NAME}}, do take you, {{BRIDE_NAME}}, to be my lawful wedded wife.",
       geez_script: "፨ መርዓዊ፤ አነ {{BRIDEGROOM_NAME}} ነሣእክዋ ለ{{BRIDE_NAME}} በፈቃድየ ከመ ትኩነኒ ብእሲተ ሕጋዊተ።",
@@ -91,7 +91,7 @@ const teklilData = {
     {
       instruction: "",
       reference: "Teklil",
-      chapter: "Teklil",
+      chapter: "Crowning",
       stanza: "13",
       english: "Henceforth, I have accepted you with my will and I love you with my whole heart. I will fulfill your wish as far as I am able.",
       geez_script: "ወበእንተዝ እምይእዜ እረድኣ በኵሉ ግብር በዘተክህለኒ።",
@@ -102,7 +102,7 @@ const teklilData = {
     {
       instruction: "",
       reference: "Teklil",
-      chapter: "Teklil",
+      chapter: "Crowning",
       stanza: "14",
       english: "I will be with you in bad days and in good, in times of prosperity and in times of poverty, in sickness and in health, till I am separated from you by death according to the ordinance of God, the Most High.",
       geez_script: "ወእከውን ምስሌሃ በጊዜ ሕማማ ወበጊዜ ጥኢናሃ፥ በጊዜ ፍሥሓሃ ወበጊዜ ኀዘና፥ ወኢየኀድጋ በምክንያተ ምክነት ወሐኬት ወዘይመስሎ ለዝንቱ፥ እስከ እትፈለጥ እምኔሃ በሞት በከመ ሕጉ ለእግዚአብሔር ልዑል፥ እስመ ነሣእክዋ በፈቃድየ።",
@@ -113,7 +113,7 @@ const teklilData = {
     {
       instruction: "",
       reference: "Teklil",
-      chapter: "Teklil",
+      chapter: "Crowning",
       stanza: "15",
       english: "And I give my word in oath before God and before the congregation of the holy Orthodox Church.",
       geez_script: "ወእሁብ ቃልየ በመሐላ በቅድመ እግዚአብሔር ወበቅድመ ጉባኤ ዘቅድስት ኦርቶዶክሳዊት ቤተ ክርስቲያኑ ለልዑል።",
@@ -124,7 +124,7 @@ const teklilData = {
     {
       instruction: "",
       reference: "Teklil",
-      chapter: "Teklil",
+      chapter: "Crowning",
       stanza: "16",
       english: "፨ Bride: I call upon these persons here present to witness that I, {{BRIDE_NAME}}, do take you, {{BRIDEGROOM_NAME}}, to be my lawful wedded husband.",
       geez_script: "፨ መርዓት፤ አነ {{BRIDE_NAME}} ነሣእክዎ ለ{{BRIDEGROOM_NAME}} በፈቃድየ ከመ ይኩነኒ ብእሴ ሕጋዌ።",
@@ -135,7 +135,7 @@ const teklilData = {
     {
       instruction: "",
       reference: "Teklil",
-      chapter: "Teklil",
+      chapter: "Crowning",
       stanza: "17",
       english: "Henceforth, I have accepted you with my will and I love you with my whole heart. I will fulfill your wish as far as I am able.",
       geez_script: "ወበእንተዝ እምይእዜ እረድኦ በኵሉ ግብር በዘተክህለኒ።",
@@ -146,7 +146,7 @@ const teklilData = {
     {
       instruction: "",
       reference: "Teklil",
-      chapter: "Teklil",
+      chapter: "Crowning",
       stanza: "18",
       english: "I will be with you in bad days and in good, in times of prosperity and in times of poverty, in sickness and in health, till I am separated from you by death according to the ordinance of God, the Most High.",
       geez_script: "ወእከውን ምስሌሁ በጊዜ ሕማሙ ወበጊዜ ጥኢናሁ፥ በጊዜ ፍሥሓሁ ወበጊዜ ኀዘኑ፥ ወኢየኀድጎ ወእትኤዘዞ እስከነ እትፈለጥ እምኔሁ በምክንያተ ሞት በከመ ሕጉ ለእግዚአብሔር ልዑል።",
@@ -157,7 +157,7 @@ const teklilData = {
     {
       instruction: "",
       reference: "Teklil",
-      chapter: "Teklil",
+      chapter: "Crowning",
       stanza: "19",
       english: "And I give my word in oath before God and before the congregation of the holy Orthodox Church.",
       geez_script: "ወእሁብ ቃልየ በመሐላ በቅድመ እግዚአብሔር ወበቅድመ ጉባኤ ዘቅድስት ኦርቶዶክሳዊት ቤተ ክርስቲያኑ ለልዑል።",
@@ -166,16 +166,16 @@ const teklilData = {
       amharic_phonetic: "ḳalénm be'igzī'abḥérna be'ortodoksawīt béte krstīyan guba'é fīt bemeḥala 'iseṭalehu."
     },
     {
-      instruction: "",
+      instruction: "Inaudible Prayer",
       reference: "Teklil",
-      chapter: "Teklil",
+      chapter: "Crowning",
       stanza: "20",
       english: "Priest: May God in His loving-kindness help you both to keep the promise you have made to each other."
     },
     {
       instruction: "",
       reference: "Teklil",
-      chapter: "Teklil",
+      chapter: "Crowning",
       stanza: "21",
       english: "Priest: In the name of our Lord and our Savior Jesus Christ, we celebrate the sacrament of matrimony for our blessed Orthodox son {{BRIDEGROOM_NAME}} and our blessed Orthodox daughter {{BRIDE_NAME}}, his wife.",
       geez_script: "ካህን፤ በስመ እግዚእነ ወመድኀኒነ ኢየሱስ ክርስቶስ ናበጽሕ ተክሊለ ቡሩክ ወልድነ ድንግል ኦርቶዶክሳዊ {{BRIDEGROOM_NAME}} ወቡርክት ኦርቶዶክሳዊት ድንግል ወለትነ ፍሕርቱ {{BRIDE_NAME}}።",
@@ -186,7 +186,7 @@ const teklilData = {
     {
       instruction: "(Having received the wedding rings)",
       reference: "Prayer over the Covenant Ring",
-      chapter: "Teklil",
+      chapter: "Crowning",
       stanza: "22",
       english: "Priest: We give You thanks, O Lord God Almighty,",
       geez_script: "ካህን፤ ነአኵተከ ኦ እግዚአብሔር አምላክ አኃዜ ኵሉ፥",
@@ -197,7 +197,7 @@ const teklilData = {
     {
       instruction: "",
       reference: "Prayer over the Covenant Ring",
-      chapter: "Teklil",
+      chapter: "Crowning",
       stanza: "23",
       english: "Who were before all the worlds, Who have established by Your word the heavens and the earth, and the foundation of the earth and everything therein;",
       geez_script: "ዘሀሎከ እምቅድመ ኵሉ ዓለማት፤ ዘአጽናዕከ ሰማያተ ወምድረ በቃልከ፥ ወመሠረተ ምድር ወኵሎ ግብረ ዘውስቴቶሙ።",
@@ -208,7 +208,7 @@ const teklilData = {
     {
       instruction: "",
       reference: "Prayer over the Covenant Ring",
-      chapter: "Teklil",
+      chapter: "Crowning",
       stanza: "24",
       english: "Who have gathered the dispersed and have made these two, one;",
       geez_script: "ዘአስተጋባእከ ዝርዋነ ወረሰይኮሙ ለክልኤሆሙ አሐደ፤",
@@ -219,7 +219,7 @@ const teklilData = {
     {
       instruction: "",
       reference: "Prayer over the Covenant Ring",
-      chapter: "Teklil",
+      chapter: "Crowning",
       stanza: "25",
       english: "and now, O Lord, we supplicate You that You may bless this covenant ring that it may become for {{BRIDEGROOM_NAME}} and {{BRIDE_NAME}} a symbol of the bond of their union, for they seek Your blessing,",
       geez_script: "ይእዜኒ ኦ እግዚእነ ንስእለከ ከመ ትባርክ ዘንተ ኅልቀተ ዘኪዳን ጽኑዕ ከመ ይኩኖሙ ትእምርተ ማእሰረ ተዋሕዶ ለእሉ አግብርቲከ {{BRIDEGROOM_NAME}} ወ{{BRIDE_NAME}} እስመ የሐሥሡ በረከተ ዘእምኀቤከ።",
@@ -230,7 +230,7 @@ const teklilData = {
     {
       instruction: "",
       reference: "Prayer over the Covenant Ring",
-      chapter: "Teklil",
+      chapter: "Crowning",
       stanza: "26",
       english: "and that they may become worthy of the example of the sign of Your word by the bond of the gift of the Holy Spirit,",
       geez_script: "ወከመ ይኩኑ ድልዋነ ለአርኣያ ትእምርተ ቃልከ በማእሰረ ዐረቦን፥",
@@ -241,7 +241,7 @@ const teklilData = {
     {
       instruction: "",
       reference: "Prayer over the Covenant Ring",
-      chapter: "Teklil",
+      chapter: "Crowning",
       stanza: "27",
       english: "that there may be between them indivisible love established upon the foundation of the Church,",
       geez_script: "ከመ ይኩን ሎሙ ፍቅር ዘኢይትፈለጥ በበይናቲሆሙ በጸዕቅ ጽኑዕ ላዕለ መሠረተ ቤተ ክርስቲያን።",
@@ -252,7 +252,7 @@ const teklilData = {
     {
       instruction: "",
       reference: "Prayer over the Covenant Ring",
-      chapter: "Teklil",
+      chapter: "Crowning",
       stanza: "28",
       english: "and that they may live by the bond of unity which each one of them has established;",
       geez_script: "ወከመ ያንሶስዉ በማእሰረ ተዋሕዶ ዘአጽንዕዎ በበይናቲሆሙ፤",
@@ -263,7 +263,7 @@ const teklilData = {
     {
       instruction: "",
       reference: "Prayer over the Covenant Ring",
-      chapter: "Teklil",
+      chapter: "Crowning",
       stanza: "29",
       english: "for You are the bond of love, have ordained their meeting, and have wrought harmony between them;",
       geez_script: "እስመ አንተ ውእቱ ማእሰረ ፍቅር፤ ወአዘዝከ በሕግ ተባጽሖቶሙ፥ ወረሰይከ ተሰናዕዎ ማዕከሌሆሙ።",
@@ -274,7 +274,7 @@ const teklilData = {
     {
       instruction: "",
       reference: "Prayer over the Covenant Ring",
-      chapter: "Teklil",
+      chapter: "Crowning",
       stanza: "30",
       english: "and that they may fulfill the commandment of Your only Son, our Lord and our God and our Savior Jesus Christ,",
       geez_script: "ወከመ ይፈጽሙ ትእዛዘ ወልድከ ዋሕድ እግዚእነ ወአምላክነ ወመድኀኒነ ኢየሱስ ክርስቶስ፥",
@@ -285,7 +285,7 @@ const teklilData = {
     {
       instruction: "",
       reference: "Prayer over the Covenant Ring",
-      chapter: "Teklil",
+      chapter: "Crowning",
       stanza: "31",
       english: "to Whom is due glory, honor and worship with You and with the Holy Spirit now and always and for all eternity. Amen.",
       geez_script: "ዘሎቱ ይደሉ ስብሐት ወክብር ወሰጊድ ምስሌከ ወምስለ መንፈስ ቅዱስ ይእዜኒ ወዘልፈኒ ወለዓለመ ዓለም። አሜን።",
@@ -296,7 +296,7 @@ const teklilData = {
     {
       instruction: "(Priest blesses the rings. Bridegroom and Bride place the rings on each other's finger)",
       reference: "Prayer over the Covenant Ring",
-      chapter: "Teklil",
+      chapter: "Crowning",
       stanza: "32",
       english: "Priest: Blessed is God the Father Almighty.\n፨ People: Amen.\nPriest: Blessed is God the Son.\n፨ People: Amen.\nPriest: Blessed is God the Holy Spirit.\n፨ People: Amen.",
       geez_script: "ካህን፤ ብሩክ እግዚአብሔር አብ አኃዜ ኵሉ።\n፨ ሕዝብ፤ አሜን።\nካህን፤ ወብሩክ እግዚአብሔር ወልድ።\n፨ ሕዝብ፤ አሜን።\nካህን፤ ወብሩክ መንፈስ ቅዱስ።\n፨ ሕዝብ፤ አሜን።",
@@ -307,7 +307,7 @@ const teklilData = {
     {
       instruction: "",
       reference: "Prayer of Matrimony",
-      chapter: "Teklil",
+      chapter: "Crowning",
       stanza: "33",
       english: "Priest: O Lord, Who have made man with Your hands and have given him woman as his helper and comforter,",
       geez_script: "ካህን፤ ኦ እግዚአብሔር ዘለሐኮ ለብእሲ በእደዊከ ወዘወሀብኮ ብእሲተ ረዳኢተ ወመጽንዒተ ሎቱ።",
@@ -318,7 +318,7 @@ const teklilData = {
     {
       instruction: "",
       reference: "Prayer of Matrimony",
-      chapter: "Teklil",
+      chapter: "Crowning",
       stanza: "34",
       english: "be now, O Lord, a peacemaker unto these young people, the bridegroom and his helper;",
       geez_script: "አንተ ይእዜኒ እግዚእነ ኩን ዐራቄ ለእሉ ወራዙት መርዓዊ ወረዳኢቱ።",
@@ -329,7 +329,7 @@ const teklilData = {
     {
       instruction: "",
       reference: "Prayer of Matrimony",
-      chapter: "Teklil",
+      chapter: "Crowning",
       stanza: "35",
       english: "Join them together with a bond of union and give them the sign of their union;",
       geez_script: "ወአስተሳትፎሙ በዐረቦነ ሱታፌ ወሀቦሙ ትእምርተ ተሳትፎቶሙ።",
@@ -340,7 +340,7 @@ const teklilData = {
     {
       instruction: "",
       reference: "Prayer of Matrimony",
-      chapter: "Teklil",
+      chapter: "Crowning",
       stanza: "36",
       english: "and that they may become one by a bond of love say unto them: \"I give you both My peace, My peace I leave with you both\";",
       geez_script: "ወከመ ይኩኑ አሐደ በማእሰረ ፍቅር በሎሙ እሁብ ሰላምየ ለክልኤክሙ ወአኀድግ ሰላምየ ምስለ ክልኤክሙ።",
@@ -351,7 +351,7 @@ const teklilData = {
     {
       instruction: "",
       reference: "Prayer of Matrimony",
-      chapter: "Teklil",
+      chapter: "Crowning",
       stanza: "37",
       english: "for You are the peace of us all, and we offer up praise and honor unto the highest heaven, with Your only Son and the Holy Spirit, the Life-giver, now and always and for all eternity. Amen.",
       geez_script: "እስመ አንተ ሰላመ ኵልነ። ወንሕነኒ ንፌኑ ስብሐተ ወክብረ እስከ አርያም ምስለ ወልድከ ዋሕድ ወመንፈስ ቅዱስ ማሕየዊ ይእዜኒ ወዘልፈኒ ወለዓለመ ዓለም። አሜን።",
@@ -362,7 +362,7 @@ const teklilData = {
     {
       instruction: "",
       reference: "Prayer over the Vestments",
-      chapter: "Teklil",
+      chapter: "Crowning",
       stanza: "38",
       english: "Priest: O Lord our God, Jesus Christ Who have adorned the heavens with stars and the earth with sundry flowers;",
       geez_script: "ካህን፤ ኦ እግዚአብሔር አምላክነ ኢየሱስ ክርስቶስ ዘአሰርጐከ ሰማየ በከዋክብት ወለምድርኒ ዘአሰርጐካ በሥነ ጽጌያት።",
@@ -373,7 +373,7 @@ const teklilData = {
     {
       instruction: "",
       reference: "Prayer over the Vestments",
-      chapter: "Teklil",
+      chapter: "Crowning",
       stanza: "39",
       english: "and have given man heavenly riches and earthly rest; now again, O You merciful One and Lover of man, we beseech You that You may bless these vestments,",
       geez_script: "ወወሀብከ ለሰብእ ሀብተ ሰማያዌ ወዕረፍተ ምድራዌ። ይእዜኒ ካዕበ አንተ ኦ ኄር ወመፍቀሬ ሰብእ ንስእለከ ከመ ትባርካ ለዛቲ ልብስ ቅርብት።",
@@ -384,7 +384,7 @@ const teklilData = {
     {
       instruction: "",
       reference: "Prayer over the Vestments",
-      chapter: "Teklil",
+      chapter: "Crowning",
       stanza: "40",
       english: "that they may be to these two servants of Yours who wear them in faith, vestments of joy, honor and healing.",
       geez_script: "ከመ ትኩኖሙ ለእሉ ክልኤቱ አግብርቲከ ለእለ ይለብስዋ በኂሩትከ ልብሰ ፍሥሓ ወክብር ወመድኀኒት።",
@@ -395,7 +395,7 @@ const teklilData = {
     {
       instruction: "",
       reference: "Prayer over the Vestments",
-      chapter: "Teklil",
+      chapter: "Crowning",
       stanza: "40b",
       english: "And let them be vestments of joy and gladness.",
       geez_script: "ወትኩን ሎሙ ልብሰ ፍሥሓ ወሐሤት።",
@@ -406,7 +406,7 @@ const teklilData = {
     {
       instruction: "",
       reference: "Prayer over the Vestments",
-      chapter: "Teklil",
+      chapter: "Crowning",
       stanza: "41",
       english: "Keep them that they may be pure in their body and in their soul and in their spirit;",
       geez_script: "ዕቀቦሙ ከመ ይኩኑ ንጹሓነ በሥጋሆሙ ወበነፍሶሙ ወበመንፈሶሙ።",
@@ -417,7 +417,7 @@ const teklilData = {
     {
       instruction: "",
       reference: "Prayer over the Vestments",
-      chapter: "Teklil",
+      chapter: "Crowning",
       stanza: "42",
       english: "That their life may be a life of peace and health and purity through deeds of righteousness;",
       geez_script: "ከመ ትኩን ሕይወቶሙ ሕይወተ ሰላም ወጥኢና ወንጽሕ በገቢረ ጽድቅ።",
@@ -428,7 +428,7 @@ const teklilData = {
     {
       instruction: "",
       reference: "Prayer over the Vestments",
-      chapter: "Teklil",
+      chapter: "Crowning",
       stanza: "43",
       english: "give them the blessing of heaven and earth; make them rich in deeds of justice; and fill their homes with every blessing;",
       geez_script: "ሀቦሙ በረከተ ሰማይ ወምድር። ወረስዮሙ ብዑላነ በገቢረ ርትዕ። ወምላዕ አብያቲሆሙ ኵሎ በረከተ።",
@@ -439,7 +439,7 @@ const teklilData = {
     {
       instruction: "",
       reference: "Prayer over the Vestments",
-      chapter: "Teklil",
+      chapter: "Crowning",
       stanza: "44",
       english: "and make them ready to do Your will; for You are merciful and abounding in compassion.",
       geez_script: "ወረስዮሙ በኵሉ ጊዜ ድልዋነ ለገቢረ ፈቃድከ። እስመ አንተ መሓሪ ወብዙኀ ምሕረት።",
@@ -450,7 +450,7 @@ const teklilData = {
     {
       instruction: "(Priest blesses the vestments and puts them over the bridegroom and bride)",
       reference: "Prayer over the Vestments",
-      chapter: "Teklil",
+      chapter: "Crowning",
       stanza: "45",
       english: "To You be glory with Your merciful heavenly Father and the Holy Spirit, the Life-giver, Who is co-equal with You, now and always and for all eternity. Amen.",
       geez_script: "ለከ ስብሐት ምስለ አቡከ ኄር ሰማያዊ ወመንፈስ ቅዱስ ማሕየዊ ዘዕሩይ ምስሌከ ይእዜኒ ወዘልፈኒ ወለዓለመ ዓለም። አሜን።",
@@ -461,7 +461,7 @@ const teklilData = {
     {
       instruction: "",
       reference: "Prayer over the Oil",
-      chapter: "Teklil",
+      chapter: "Crowning",
       stanza: "46",
       english: "Priest: Our Lord and our God, Sustainer of all, the Father of our Lord and our God and our Savior Jesus Christ,",
       geez_script: "ካህን፤ ኦ እግዚእነ ወአምላክነ አኃዜ ኵሉ አቡሁ ለእግዚእነ ወአምላክነ ወመድኀኒነ ኢየሱስ ክርስቶስ፥",
@@ -472,7 +472,7 @@ const teklilData = {
     {
       instruction: "",
       reference: "Prayer over the Oil",
-      chapter: "Teklil",
+      chapter: "Crowning",
       stanza: "47",
       english: "Who have anointed priests and kings and prophets with olive oil;",
       geez_script: "ዘቀባዕከ ካህናተ ወነገሥተ ወነቢያተ በቅብዐ ፍሬ ዘይት።",
@@ -483,7 +483,7 @@ const teklilData = {
     {
       instruction: "",
       reference: "Prayer over the Oil",
-      chapter: "Teklil",
+      chapter: "Crowning",
       stanza: "48",
       english: "O Lord and Lover of man, unto You do we pray and beseech that You may bless for us this oil.",
       geez_script: "ኦ እግዚአብሔር ወመፍቀሬ ሰብእ፥ ኀቤከ ንስእል ወናስተበቍዕ ከመ ትባርክ ለነ ዘንተ ዘይተ።",
@@ -494,7 +494,7 @@ const teklilData = {
     {
       instruction: "",
       reference: "Prayer over the Oil",
-      chapter: "Teklil",
+      chapter: "Crowning",
       stanza: "49",
       english: "Let it be an instrument of righteousness and justice which honors Your two servants {{BRIDEGROOM_NAME}} and {{BRIDE_NAME}}.\n፨ People: Amen.",
       geez_script: "ወይኩን ንዋየ ጽድቅ ወርትዕ ዘያከብሮሙ ለክልኤሆሙ አግብርቲከ {{BRIDEGROOM_NAME}} ወ{{BRIDE_NAME}}።\n፨ ሕዝብ፤ አሜን።",
@@ -505,7 +505,7 @@ const teklilData = {
     {
       instruction: "",
       reference: "Prayer over the Oil",
-      chapter: "Teklil",
+      chapter: "Crowning",
       stanza: "50",
       english: "Priest: Let it be the foundation of righteousness and justice.\n፨ People: Amen.",
       geez_script: "ካህን፤ ወይኩን መሠረተ ጽድቅ ወርትዕ።\n፨ ሕዝብ፤ አሜን።",
@@ -516,7 +516,7 @@ const teklilData = {
     {
       instruction: "",
       reference: "Prayer over the Oil",
-      chapter: "Teklil",
+      chapter: "Crowning",
       stanza: "51",
       english: "Priest: Let it be an ointment of indestructible purity.\n፨ People: Amen.\nPriest: Let it be an unfading beauty and a light of the body.\n፨ People: Amen.",
       geez_script: "ካህን፤ ወይኩን ቅብዐ ንጽሕ ዘኢይጠፍእ።\n፨ ሕዝብ፤ አሜን።\nካህን፤ ወይኩን ሥነ ዘኢይጸመሂ ወብርሃነ ዘሥጋ።\n፨ ሕዝብ፤ አሜን።",
@@ -527,7 +527,7 @@ const teklilData = {
     {
       instruction: "",
       reference: "Prayer over the Oil",
-      chapter: "Teklil",
+      chapter: "Crowning",
       stanza: "52",
       english: "Priest: Let it be a jewel of true joy and happiness in truth.\n፨ People: Amen.\nPriest: Let it be for conquering all the power of the enemy.\n፨ People: Amen.",
       geez_script: "ካህን፤ ወይኩን ሰርጐ ፍሥሓ ወሐሤት ዘበአማን።\n፨ ሕዝብ፤ አሜን።\nካህን፤ ወይኩን ዘይመውዕ ኵሎ ኀይለ ጸላኢ ወፀር።\n፨ ሕዝብ፤ አሜን።",
@@ -538,7 +538,7 @@ const teklilData = {
     {
       instruction: "",
       reference: "Prayer over the Oil",
-      chapter: "Teklil",
+      chapter: "Crowning",
       stanza: "53",
       english: "Priest: Let it be for the renewal of their soul and their body and their spirit.\n፨ People: Amen.\nPriest: Let it be one which gives the fruit of wealth and of good works.\n፨ People: Amen.",
       geez_script: "ካህን፤ ወይኩን ዘይሔድስ ነፍሶሙ ወሥጋሆሙ ወመንፈሶሙ።\n፨ ሕዝብ፤ አሜን።\nካህን፤ ወይኩን ዘይሁብ ፍሬ ብዕል ወምግባረ ሠናይ።\n፨ ሕዝብ፤ አሜን።",
@@ -549,7 +549,7 @@ const teklilData = {
     {
       instruction: "(Priest blesses the holy oil and anoints the bridegroom and bride)",
       reference: "Prayer over the Oil",
-      chapter: "Teklil",
+      chapter: "Crowning",
       stanza: "54",
       english: "Priest: May honor and glory be unto Your holy name, with Your only Son and Holy Spirit, the Life-giver, Who is co-equal with You, for ever and ever.\n፨ People: Amen.",
       geez_script: "ካህን፤ ወይኩን ክብር ወስብሐት ለቅዱስ ስምከ ምስለ ወልድከ ዋሕድ ወመንፈስ ቅዱስ ማሕየዊ ዘዕሩይ ምስሌከ ለዓለመ ዓለም።\n፨ ሕዝብ፤ አሜን።",
@@ -560,7 +560,7 @@ const teklilData = {
     {
       instruction: "",
       reference: "Prayer after the Oil",
-      chapter: "Teklil",
+      chapter: "Crowning",
       stanza: "54a",
       english: "Priest: May this anointing oil be against the evil spirit.",
       geez_script: "ካህን፤ ወይኩን ዝንቱ ቅብዐት ዘይትቃወሞ ለመንፈስ እኩይ።",
@@ -571,7 +571,7 @@ const teklilData = {
     {
       instruction: "",
       reference: "Prayer after the Oil",
-      chapter: "Teklil",
+      chapter: "Crowning",
       stanza: "54b",
       english: "This anointing oil is given unto holy souls.",
       geez_script: "ዝንቱ ቅብዐት ዘይትወሀብ ለቅዱሳት ነፍሳት።",
@@ -582,7 +582,7 @@ const teklilData = {
     {
       instruction: "",
       reference: "Prayer after the Oil",
-      chapter: "Teklil",
+      chapter: "Crowning",
       stanza: "54c",
       english: "This anointing oil is for resisting the evil spirit, through our Lord Jesus Christ, the King of Glory.",
       geez_script: "ዝንቱ ቅብዐት ለተቃውሞ መንፈስ እኩይ በእግዚእነ ኢየሱስ ክርስቶስ ንጉሠ ክብር።",
@@ -593,7 +593,7 @@ const teklilData = {
     {
       instruction: "",
       reference: "Prayer after the Oil",
-      chapter: "Teklil",
+      chapter: "Crowning",
       stanza: "54d",
       english: "For holy is the Father, and the Son, and the Holy Spirit, the Perfect Trinity.",
       geez_script: "እስመ ቅዱስ ውእቱ አብ ወወልድ ወመንፈስ ቅዱስ ሥሉስ ፍጹም።",
@@ -604,7 +604,7 @@ const teklilData = {
     {
       instruction: "",
       reference: "Prayer over the Crowns",
-      chapter: "Teklil",
+      chapter: "Crowning",
       stanza: "55",
       english: "Priest: O holy Lord, Who have set imperishable crowns upon Your saints, and have reconciled the heavenly with the earthly,",
       geez_script: "ካህን፤ ኦ እግዚአብሔር ቅዱስ ዘአስተቀጸልኮሙ ለቅዱሳኒከ አክሊላተ ዘኢይጸመሂ ዘአስተሳለምከ ኅቡረ ሰማያውያነ ምስለ ምድራውያን።",
@@ -615,7 +615,7 @@ const teklilData = {
     {
       instruction: "",
       reference: "Prayer over the Crowns",
-      chapter: "Teklil",
+      chapter: "Crowning",
       stanza: "56",
       english: "now, O Lord, bless these crowns which we have prepared to set upon Your servants {{BRIDEGROOM_NAME}} and {{BRIDE_NAME}}.",
       geez_script: "ይእዜኒ አንተ እግዚእነ ባርክ እሎንተ አክሊላተ ዘአስተዳለውናሆሙ ከመ ናንብሮሙ ላዕለ አግብርቲከ {{BRIDEGROOM_NAME}} ወ{{BRIDE_NAME}}።",
@@ -626,7 +626,7 @@ const teklilData = {
     {
       instruction: "",
       reference: "Prayer over the Crowns",
-      chapter: "Teklil",
+      chapter: "Crowning",
       stanza: "57",
       english: "Priest: Let it be a crown of honor and authority.\n፨ People: Amen.\nPriest: Let it be a crown of blessing and health.\n፨ People: Amen.",
       geez_script: "ካህን፤ ወትኩን አክሊለ ክብር ወእግዚእና።\n፨ ሕዝብ፤ አሜን።\nካህን፤ ወትኩን አክሊለ በረከት ወጥኢና።\n፨ ሕዝብ፤ አሜን።",
@@ -637,7 +637,7 @@ const teklilData = {
     {
       instruction: "",
       reference: "Prayer over the Crowns",
-      chapter: "Teklil",
+      chapter: "Crowning",
       stanza: "58",
       english: "Priest: Let it be a crown of joy and ululation.\n፨ People: Amen.\nPriest: Let it be a crown of joy and happiness.\n፨ People: Amen.",
       geez_script: "ካህን፤ ወትኩን አክሊለ ፍሥሓ ወይባቤ።\n፨ ሕዝብ፤ አሜን።\nካህን፤ ወትኩን አክሊለ ፍሥሓ ወሐሤት።\n፨ ሕዝብ፤ አሜን።",
@@ -648,7 +648,7 @@ const teklilData = {
     {
       instruction: "",
       reference: "Prayer over the Crowns",
-      chapter: "Teklil",
+      chapter: "Crowning",
       stanza: "59",
       english: "Priest: Let it be a crown of righteousness and justice.\n፨ People: Amen.",
       geez_script: "ካህን፤ ወትኩን አክሊለ ፍትሕ ወርትዕ።\n፨ ሕዝብ፤ አሜን።",
@@ -659,7 +659,7 @@ const teklilData = {
     {
       instruction: "",
       reference: "Prayer over the Crowns",
-      chapter: "Teklil",
+      chapter: "Crowning",
       stanza: "60",
       english: "Priest: Let it be a crown of wisdom and discernment.\n፨ People: Amen.\nPriest: Let it be a crown of comfort and tranquility.\n፨ People: Amen.",
       geez_script: "ካህን፤ ወትኩን አክሊለ ጥበብ ወልባዌ።\n፨ ሕዝብ፤ አሜን።\nካህን፤ ወትኩን አክሊለ ድልወት ወዛኅን።\n፨ ሕዝብ፤ አሜን።",
@@ -670,7 +670,7 @@ const teklilData = {
     {
       instruction: "",
       reference: "Prayer over the Crowns",
-      chapter: "Teklil",
+      chapter: "Crowning",
       stanza: "61",
       english: "Priest: And unto these Your servants who wear them, give the bond of love and peace;",
       geez_script: "ካህን፤ ወለእሉ አግብርቲከ ዘይለብሱ ሀቦሙ ማእሰረ ፍቅር ወሰላም።",
@@ -681,7 +681,7 @@ const teklilData = {
     {
       instruction: "",
       reference: "Prayer over the Crowns",
-      chapter: "Teklil",
+      chapter: "Crowning",
       stanza: "62",
       english: "and save them from evil thoughts and from all the craftiness of demons and from all the evil burden of the enemy.",
       geez_script: "ወአድኅኖሙ እምሕሊና እኩይ። ወአድኅኖሙ እምኵሉ ትምይንተ አጋንንት ወእምኵሉ እኩይ ክበደ ፀር።",
@@ -692,7 +692,7 @@ const teklilData = {
     {
       instruction: "",
       reference: "Prayer over the Crowns",
-      chapter: "Teklil",
+      chapter: "Crowning",
       stanza: "63",
       english: "And hear their prayer that Your goodness may be upon both of them. Place fear of You in their hearts.",
       geez_script: "ወስማዕ ጸሎቶሙ ከመ ይኩን ኂሩትከ ላዕለ ክልኤሆሙ። ወአኅድር ፈሪሆተከ ውስተ አልባቢሆሙ።",
@@ -703,7 +703,7 @@ const teklilData = {
     {
       instruction: "",
       reference: "Prayer over the Crowns",
-      chapter: "Teklil",
+      chapter: "Crowning",
       stanza: "64",
       english: "Prolong their life unto old age. Make them rejoice in seeing sons and daughters and make them benefit from their children.",
       geez_script: "ወአስተዳሉ ሕይወቶሙ እስከ እርግና። ወረስዮሙ ከመ ይትፈሥሑ በርእየተ ውሉድ ወአዋልድ። ወረስዮሙ ዘይትበቍዑ በውሉድ ዘተወልዱ።",
@@ -714,7 +714,7 @@ const teklilData = {
     {
       instruction: "",
       reference: "Prayer over the Crowns",
-      chapter: "Teklil",
+      chapter: "Crowning",
       stanza: "65",
       english: "Strengthen them until the end in the one holy, Orthodox, universal, and Apostolic Church. Prepare for them the way of Your truth;",
       geez_script: "ወረስዮሙ ጽኑዓነ እስከ ፍጻሜ በአሐቲ ቅድስት ቤተ ክርስቲያን ኦርቶዶክሳዊት እንተ ላዕለ ኵሉ ጉባኤ ዘሐዋርያት። ወአስተዳሉ ሎሙ ፍኖተ ጽድቅከ።",
@@ -725,7 +725,7 @@ const teklilData = {
     {
       instruction: "(Priest blesses the crowns three times and places them upon the heads of the bridegroom and bride)",
       reference: "Prayer over the Crowns",
-      chapter: "Teklil",
+      chapter: "Crowning",
       stanza: "66",
       english: "through the pleasure of Your merciful Father and the Holy Spirit for ever and ever. Amen.",
       geez_script: "በሥምረቱ ለአቡከ ኄር ወመንፈስ ቅዱስ ለዓለመ ዓለም። አሜን።",
@@ -736,7 +736,7 @@ const teklilData = {
     {
       instruction: "",
       reference: "Prayer after the Crowns",
-      chapter: "Teklil",
+      chapter: "Crowning",
       stanza: "67",
       english: "Priest: O victorious God, place the crown of grace upon the head of Your servants and make it unto them the imperishable crown of honor that is from on high.",
       geez_script: "ካህን፤ ኦ አምላክ ዘኢይትመዋዕ አንብር አክሊለ ጸጋ ዲበ ርእሶሙ ለአግብርቲከ። ወረሲ ሎሙ ዘኢይጠፍእ አክሊለ ክብር ሉዓላዊ።",
@@ -747,7 +747,7 @@ const teklilData = {
     {
       instruction: "",
       reference: "Prayer after the Crowns",
-      chapter: "Teklil",
+      chapter: "Crowning",
       stanza: "68",
       english: "Bless all their work for You are the One Who gives all good things;",
       geez_script: "ወባርክ ኵሎ ተግባሮሙ። እስመ አንተ ዘትሁብ ኵሎ ሠናይተ።",
@@ -758,7 +758,7 @@ const teklilData = {
     {
       instruction: "",
       reference: "Prayer after the Crowns",
-      chapter: "Teklil",
+      chapter: "Crowning",
       stanza: "69",
       english: "for Yours is honor and glory with Your merciful heavenly Father and the Holy Spirit, the Life-giver, Who is co-equal with You, for ever and ever. Amen.",
       geez_script: "እስመ ለከ ክብር ወስብሐት ምስለ አቡከ ኄር ሰማያዊ ወመንፈስ ቅዱስ ማሕየዊ ዘዕሩይ ምስሌከ ለዓለመ ዓለም። አሜን።",
@@ -769,7 +769,7 @@ const teklilData = {
     {
       instruction: "",
       reference: "Prayer of Blessing",
-      chapter: "Teklil",
+      chapter: "Crowning",
       stanza: "70",
       english: "Priest: O Father, crown them with honor and authority.\n፨ People: Amen.\nPriest: O Only-Begotten Son, bless them.\n፨ People: Amen.\nPriest: O Holy Spirit, sanctify them.\n፨ People: Amen.",
       geez_script: "ካህን፤ ኦ አብ አስተቀጽሎሙ ክብረ እግዚእና።\n፨ ሕዝብ፤ አሜን።\nካህን፤ ኦ ወልድ ዋሕድ ባርኮሙ።\n፨ ሕዝብ፤ አሜን።\nካህን፤ ኦ መንፈስ ቅዱስ ቀድሶሙ።\n፨ ሕዝብ፤ አሜን።",
@@ -780,7 +780,7 @@ const teklilData = {
     {
       instruction: "",
       reference: "Prayer of Blessing",
-      chapter: "Teklil",
+      chapter: "Crowning",
       stanza: "71",
       english: "Priest: Our God, Who have blessed Adam and Eve, Abraham and Sarah, Isaac and Rebecca, bless this marriage.",
       geez_script: "ካህን፤ ኦ አምላክነ ዘባረኮሙ ለአዳም ወለሔዋን ወለአብርሃም ወለሣራ ወለይስሐቅ ወለርብቃ ባርክ ዘንተ ሰብሳበ።",
@@ -791,7 +791,7 @@ const teklilData = {
     {
       instruction: "",
       reference: "Prayer of Blessing",
-      chapter: "Teklil",
+      chapter: "Crowning",
       stanza: "72",
       english: "O our God, Who have blessed Jacob with Leah and Rachel and Who have blessed Hannah the Mother of Samuel, bless this marriage.",
       geez_script: "ኦ አምላክነ ዘባረኮ ለያዕቆብ ምስለ ልያ ወራሔል ወዘባረካ ለሐና እመ ሳሙኤል አምላክ ባርክ ዘንተ ሰብሳበ።",
@@ -802,7 +802,7 @@ const teklilData = {
     {
       instruction: "",
       reference: "Prayer of Blessing",
-      chapter: "Teklil",
+      chapter: "Crowning",
       stanza: "73",
       english: "O our God, Who have blessed Joseph and Asenath, Zachariah and Elizabeth the mother of John, and all the holy women, bless this marriage. Amen.",
       geez_script: "ኦ አምላክ ዘባረከ ዮሴፍሃ ወአስኒትሃ ወዘካርያስሃ ወኤልሳቤጥሃ እመ ዮሐንስ ወኵሎን ቅዱሳት አንስት ባርክ ዘንተ ሰብሳበ። አሜን።",
@@ -813,7 +813,7 @@ const teklilData = {
     {
       instruction: "",
       reference: "Prayer of Blessing",
-      chapter: "Teklil",
+      chapter: "Crowning",
       stanza: "74",
       english: "Deacon: Stand up for prayer.\n፨ People: O Lord, have mercy upon us.",
       geez_script: "ዲያቆን፤ ተንሥኡ ለጸሎት።\n፨ ሕዝብ፤ እግዚኦ ተሣሃለነ።",
@@ -824,7 +824,7 @@ const teklilData = {
     {
       instruction: "",
       reference: "Prayer of Blessing",
-      chapter: "Teklil",
+      chapter: "Crowning",
       stanza: "75",
       english: "Priest: Peace be unto you all.\n፨ People: And with your spirit.",
       geez_script: "ካህን፤ ሰላም ለኵልክሙ።\n፨ ሕዝብ፤ ምስለ መንፈስከ።",
@@ -835,7 +835,7 @@ const teklilData = {
     {
       instruction: "",
       reference: "Exhortation",
-      chapter: "Teklil",
+      chapter: "Crowning",
       stanza: "76",
       english: "Priest: Behold, you are standing at this blessed hour in the sanctuary of the Lord of Hosts and before His holy throne and before the Orthodox congregation.",
       geez_script: "ካህን፤ ናሁ አንትሙ ቆምክሙ በዛቲ ሰዓት ቡርክት ውስተ መቅደሰ እግዚአ ሠራዊት በቅድመ መንበሩ ቅዱስ ወበቅድመ ጉባኤ ኦርቶዶክሳዊት።",
@@ -846,7 +846,7 @@ const teklilData = {
     {
       instruction: "",
       reference: "Exhortation",
-      chapter: "Teklil",
+      chapter: "Crowning",
       stanza: "77",
       english: "This blessed marriage and this blessed crowning have united you.",
       geez_script: "ወአስተዋሐደትክሙ ዛቲ ቡርክት ሰብሳብ ወቡርክት አክሊል።",
@@ -857,7 +857,7 @@ const teklilData = {
     {
       instruction: "",
       reference: "Exhortation",
-      chapter: "Teklil",
+      chapter: "Crowning",
       stanza: "78",
       english: "Moreover, all our faithful fathers have taken one wife seeking posterity and heirs according to this same law and statute.",
       geez_script: "ወዘተርፉ ኵሎሙ አበው ምእመናን በዝንቱ ሕግ ወሥርዐት ለኀሢሠ ዘርዕ ወለዐቅሞ ውሉድ በንጽሕና ወበቅድስና ነሥኡ አሐተ ብእሲተ።",
@@ -868,7 +868,7 @@ const teklilData = {
     {
       instruction: "(Turning to the bridegroom)",
       reference: "Exhortation",
-      chapter: "Teklil",
+      chapter: "Crowning",
       stanza: "79",
       english: "Priest: Beloved brother, blessed and confirmed in the grace of the Holy Spirit, you are bound at this blessed hour to accept your wife with a pure understanding and with a clear conscience and a good consideration.",
       geez_script: "ካህን፤ ኦ አንተ ቡሩክ ወልድ ወእኁ ፍቁር ወጽኑዕ በጸጋ መንፈስ ቅዱስ። በዛቲ ሰዓት ቡርክት ይደልወከ ትትወከፍ ብእሲተከ በጽሩይ ልቡና ወበንጹሕ ሕሊና ወበሐልዮ ሠናይ።",
@@ -879,7 +879,7 @@ const teklilData = {
     {
       instruction: "",
       reference: "Exhortation",
-      chapter: "Teklil",
+      chapter: "Crowning",
       stanza: "80",
       english: "Endeavor to do the things that will benefit her. Be compassionate towards her and hasten to do every good thing that pleases her heart.",
       geez_script: "ኀይል ለገቢረ ግብር ዘይበቍዕ። ወኩን ዘትምሕራ ወአስተፋጥን ለገቢረ ኵሉ ሠናይ ዘያስተፌሥሕ ልቡናሃ።",
@@ -890,7 +890,7 @@ const teklilData = {
     {
       instruction: "",
       reference: "Exhortation",
-      chapter: "Teklil",
+      chapter: "Crowning",
       stanza: "81",
       english: "For you have today become head over her after her father and mother and you have both been crowned in a heavenly and spiritual marriage and the grace of God has rested upon both of you.",
       geez_script: "እስመ አንተ ሥሉጥ ላዕሌሃ ዮም እምድኅረ አቡሃ ወእማ። ወተቀጸልክሙ አክሊለ በሰማያዊ ወበመንፈሳዊ ሰብሳብ። ወጸጋ እግዚአብሔር አዕረፈት ላዕለ ክልኤክሙ።",
@@ -901,7 +901,7 @@ const teklilData = {
     {
       instruction: "",
       reference: "Exhortation",
-      chapter: "Teklil",
+      chapter: "Crowning",
       stanza: "82",
       english: "If you accept my counsel God will lift you up holding your hand; He will multiply your possessions and will give you children who will bring joy to your eyes;",
       geez_script: "እመ ተወከፍከኒ ትእዛዝየ ዘመዐድኩከ ያነሥአከ እግዚአብሔር እንዘ ይእኅዝ እዴከ። ወያበዝኅ ጥሪተከ ወይሁበከ ውሉደ ቡሩካነ ዘያስተፌሥሑ አዕይንቲከ።",
@@ -912,7 +912,7 @@ const teklilData = {
     {
       instruction: "",
       reference: "Exhortation",
-      chapter: "Teklil",
+      chapter: "Crowning",
       stanza: "83",
       english: "He will grant you a long life and beautify your dwelling; and He will enrich your last days in this world and in the world to come.",
       geez_script: "ወይሁበከ ዕድሜ ነዋኀ ወያሤኒ ንብረተከ። ወያሤኒ ፍጻሜከ በዝ ዓለም ወበዘይመጽእኒ።",
@@ -923,7 +923,7 @@ const teklilData = {
     {
       instruction: "(Turning to the bride)",
       reference: "Exhortation",
-      chapter: "Teklil",
+      chapter: "Crowning",
       stanza: "84",
       english: "Priest: Blessed sister and fortunate bride, as you have heard my counsel to your husband, you too are bound to fear and respect him and it is improper for you to disobey his orders and his wishes.",
       geez_script: "ካህን፤ አንቲኒ ቡርክት እኅት ውኅብት ሀብተ እግዚአብሔር መርዓት በከመ ሰማዕኪ ዘመዐድክዎ ኵሎ ለምትኪ አንቲኒ ካዕበ ይደሉ ከመ ትፍርሂ ወታክብሪዮ። ወኢይደልወኪ ከመ ትትዐደዊ እምትእዛዙ ወፈቃዱ።",
@@ -934,7 +934,7 @@ const teklilData = {
     {
       instruction: "",
       reference: "Exhortation",
-      chapter: "Teklil",
+      chapter: "Crowning",
       stanza: "85",
       english: "Moreover, you should fulfill his wish even more than I have ordered him, for he has authority over you after your father and mother.",
       geez_script: "ወፈድፋደሰ ይደልወኪ ከመ ትፈጽሚ ፈቃዶ ካዕበተ እምአዘዝክዎ ሎቱ። እስመ ውእቱ ሥሉጥ በላዕሌኪ እምድኅረ አቡኪ ወእምኪ።",
@@ -945,7 +945,7 @@ const teklilData = {
     {
       instruction: "",
       reference: "Exhortation",
-      chapter: "Teklil",
+      chapter: "Crowning",
       stanza: "86",
       english: "You must accept him with a cheerful heart and a clear conscience. Do not bear a cheerless countenance before him.",
       geez_script: "ይደልወኪ ትትወከፊዮ በብሩህ ልቡና ወበንጹሕ ሕሊና። ወኢታሕስሚ ገጸኪ በቅድሜሁ።",
@@ -956,7 +956,7 @@ const teklilData = {
     {
       instruction: "",
       reference: "Exhortation",
-      chapter: "Teklil",
+      chapter: "Crowning",
       stanza: "87",
       english: "Do not deny him any of his due. Fear God in all that you do with him.",
       geez_script: "ወእምኵሉ ነገር ዘይደልዎ አሐተኒ ነገረ ኢታጥፍኢ ቦቱ። ወፍርሂዮ ለእግዚአብሔር በኵሉ ነገር ዘትገብሪ ምስሌሁ።",
@@ -967,7 +967,7 @@ const teklilData = {
     {
       instruction: "",
       reference: "Exhortation",
-      chapter: "Teklil",
+      chapter: "Crowning",
       stanza: "88",
       english: "For God, the Most High, has put him above you after your father and mother that you may fulfill his every wish.",
       geez_script: "እስመ ረሰዮ እግዚአብሔር ልዑል በላዕሌኪ ከመ ትፈጽሚ ኵሎ መፍቅዶ እምድኅረ አቡኪ ወእምኪ።",
@@ -978,7 +978,7 @@ const teklilData = {
     {
       instruction: "",
       reference: "Exhortation",
-      chapter: "Teklil",
+      chapter: "Crowning",
       stanza: "89",
       english: "You should live with him as Sarah, our mother, lived with Abraham, our father, obeying him and calling him lord.",
       geez_script: "ወአንቲኒ ይደልወኪ ከመ ትንበሪ ምስሌሁ በከመ ሀለወት ሣራ እምነ ምስለ አብርሃም አቡነ ወትትኤዘዝ ሎቱ ወእግዚእየ ትብሎ።",
@@ -989,7 +989,7 @@ const teklilData = {
     {
       instruction: "",
       reference: "Exhortation",
-      chapter: "Teklil",
+      chapter: "Crowning",
       stanza: "90",
       english: "Having seen that she fulfilled his wishes, God the Most High blessed her, and she gave birth to Isaac in her old age and secured his love, and He made her offspring as numerous as the stars of heaven and the sand of the sea.",
       geez_script: "በከመ ባረካ ልዑል እግዚአብሔር ርእዮ ከመ ፈጸመት ፈቃዳቲሁ ወወለደት ይስሐቅሃ እምድኅረ ርስዕናሃ ረኪባ ፍቅረ ዚኣሁ። ወበከመ ረሰዮ ዘርዐ ዚኣሃ ብዙኀ ከመ ከዋክብተ ሰማይ ወኆፃ ባሕር።",
@@ -1000,7 +1000,7 @@ const teklilData = {
     {
       instruction: "",
       reference: "Exhortation",
-      chapter: "Teklil",
+      chapter: "Crowning",
       stanza: "91",
       english: "If you listen to my exhortation and my order and follow my counsel, God will lift you up holding your hand;",
       geez_script: "አንቲኒ እመ ሰማዕኪ ዘመዐድኩኪ ወኵሎ ትእዛዝየ ወእመ ተለውኪ ምክርየ ያነሥአኪ እግዚአብሔር እንዘ ይእኅዝ እዴኪ።",
@@ -1011,7 +1011,7 @@ const teklilData = {
     {
       instruction: "",
       reference: "Exhortation",
-      chapter: "Teklil",
+      chapter: "Crowning",
       stanza: "92",
       english: "He will give you much wealth and will fill your home with blessings. The Lord will give you blessed children who shall bring joy to your eyes.",
       geez_script: "ወይሁበኪ ሀብተ ብዙኀ። ወያኀድር በረከተ ውስተ ቤትኪ። ወይሁበኪ እግዚአብሔር ውሉደ ቡሩካነ ዘያስተፌሥሑ ለአዕይንቲኪ።",
@@ -1022,7 +1022,7 @@ const teklilData = {
     {
       instruction: "",
       reference: "Exhortation",
-      chapter: "Teklil",
+      chapter: "Crowning",
       stanza: "93",
       english: "May the name of the Lord, the Most High, be blessed forever.\n፨ People: Amen.",
       geez_script: "ወይኩን ብሩክ ስሙ ለእግዚአብሔር ልዑል ወትረ።\n፨ ሕዝብ፤ አሜን።",
@@ -1033,7 +1033,7 @@ const teklilData = {
     {
       instruction: "",
       reference: "Prayer of Blessing",
-      chapter: "Teklil",
+      chapter: "Crowning",
       stanza: "93b",
       english: "Priest: O brother, may God bless you and bless your wife, as He blessed Noah and his wife when they came out of the ark and filled the earth with their offspring, and as He blessed Abraham with Sarah, Isaac with Rebecca, and Jacob with Leah and Rachel.",
       geez_script: "ካህን፤ ኦ እኁ እግዚአብሔር ይባርክከ ወይባርክ ብእሲተከ። ከመ ባረኮሙ ለኖኅ ወለብእሲቱ አመ ወፅኡ እምሐመር ወመልዓ ለምድር በዘርዐ ዚኣሆሙ። በከመ ባረከ ለአብርሃም ሣራሃ ወለይስሐቅ ርብቃሃ ወለያዕቆብ ልያሃ ወራሔልሃ።",
@@ -1044,7 +1044,7 @@ const teklilData = {
     {
       instruction: "",
       reference: "Prayer of Blessing",
-      chapter: "Teklil",
+      chapter: "Crowning",
       stanza: "94",
       english: "Brother and sister, may God Whose name is blessed, as He bestowed blessings upon the house of the wedding at Cana of Galilee, do likewise upon you both and upon your house.",
       geez_script: "አምላክ ክቡረ ስም በከመ አኅደረ በረከተ ውስተ ቤተ ከብካብ ዘቃና ዘገሊላ ያኅድር ላዕሌክሙ ወውስተ ቤትክሙ።",
@@ -1055,7 +1055,7 @@ const teklilData = {
     {
       instruction: "",
       reference: "Prayer of Blessing",
-      chapter: "Teklil",
+      chapter: "Crowning",
       stanza: "95",
       english: "May He unite you and place spiritual love in your hearts.",
       geez_script: "ወያስተሰናዕወክሙ ለክልኤክሙ ወያኅድር ውስተ አልባቢክሙ ፍቅረ መንፈሳዌ።",
@@ -1066,7 +1066,7 @@ const teklilData = {
     {
       instruction: "",
       reference: "Prayer of Blessing",
-      chapter: "Teklil",
+      chapter: "Crowning",
       stanza: "96",
       english: "May He multiply your wealth, build your house and give you long life, a joyful life and blessed children.",
       geez_script: "ያብዝኅ ሀብተክሙ ወይሕንጽ ቤተክሙ ወየሀብክሙ ዕድሜ ነዋኀ ወሕይወተ ፍሥሓ ወየሀብክሙ ውሉደ ቡሩካነ።",
@@ -1077,7 +1077,7 @@ const teklilData = {
     {
       instruction: "",
       reference: "Concluding Prayer",
-      chapter: "Teklil",
+      chapter: "Crowning",
       stanza: "97",
       english: "Priest: We ask You, Lord, to accept this blessed prayer of matrimony.",
       geez_script: "ካህን፤ ንስእለከ ትትወከፈነ ዘንተ ጸሎተ ተክሊል ቡሩክ።",
@@ -1088,7 +1088,7 @@ const teklilData = {
     {
       instruction: "",
       reference: "Concluding Prayer",
-      chapter: "Teklil",
+      chapter: "Crowning",
       stanza: "98",
       english: "Grant us the eternal instead of the transient, and the heavenly instead of the earthly.",
       geez_script: "ወሀበነ ህየንተ ዘየኀልፍ ዘኢየኀልፍ ወህየንተ ዘበምድር ዘበሰማያት።",
@@ -1099,7 +1099,7 @@ const teklilData = {
     {
       instruction: "",
       reference: "Concluding Prayer",
-      chapter: "Teklil",
+      chapter: "Crowning",
       stanza: "99",
       english: "Forgive us our sins, our transgressions and our errors. Protect us from the evil deceit of the Devil.",
       geez_script: "ወስረይ ለነ ኀጢአተነ ወአበሳነ ወስሕተተነ። ወሰውረነ እምትምይንተ ዲያብሎስ እኩይ።",
@@ -1110,7 +1110,7 @@ const teklilData = {
     {
       instruction: "",
       reference: "Concluding Prayer",
-      chapter: "Teklil",
+      chapter: "Crowning",
       stanza: "99b",
       english: "And strengthen our kingdom.",
       geez_script: "ወአጽንዕ ለነ መንግሥተነ።",
@@ -1121,7 +1121,7 @@ const teklilData = {
     {
       instruction: "",
       reference: "Concluding Prayer",
-      chapter: "Teklil",
+      chapter: "Crowning",
       stanza: "100",
       english: "Keep with Your strong right arm all our brothers and sisters who have gathered here on this day and at this hour.",
       geez_script: "ወዕቀብ አኀዊነ ኵሎሙ በዛቲ ዕለት ወበዛቲ ሰዓት እለ ተጋብኡ ህየ በጽኑዕ መዝራዕተ የማንከ።",
@@ -1132,7 +1132,7 @@ const teklilData = {
     {
       instruction: "",
       reference: "Concluding Prayer",
-      chapter: "Teklil",
+      chapter: "Crowning",
       stanza: "101",
       english: "Build up their homes, save them from the temptation of the enemy and give them heavenly joy which evil cannot reach,",
       geez_script: "ወሕንጽ ለነ አብያቲሆሙ ወሰውረነ እምመከራሁ ለጸላኢ ወሀቦሙ ትፍሥሕተ ሰማያዌ ዘኢይበጽሖ እኩይ።",
@@ -1143,7 +1143,7 @@ const teklilData = {
     {
       instruction: "",
       reference: "Concluding Prayer",
-      chapter: "Teklil",
+      chapter: "Crowning",
       stanza: "102",
       english: "through the prayer of the Lady of us all and the pride of our next of kin, the pure Mother of our Lord, the chosen Mother of all the children of Adam, the holy Virgin Mary,",
       geez_script: "በአስተብቍዖታ ለእግዝእተ ኵልነ ወምክሐ ዘመድነ ንጽሕት እመ መድኀኒነ ወኅሪት እምኵሉ ትውልደ አዳም ቅድስት ድንግል ማርያም።",
@@ -1154,7 +1154,7 @@ const teklilData = {
     {
       instruction: "",
       reference: "Concluding Prayer",
-      chapter: "Teklil",
+      chapter: "Crowning",
       stanza: "103",
       english: "and through the intercession of Saint Mark, the Apostle and Evangelist,",
       geez_script: "ወበአስተብቍዖቱ ለቅዱስ ማርቆስ ሐዋርያ ወወንጌላዊ ኅሩይ ተወካፌ ስምዕ።",
@@ -1165,7 +1165,7 @@ const teklilData = {
     {
       instruction: "(The marriage certificate may be signed. The congregation may sing a suitable hymn.)",
       reference: "Concluding Prayer",
-      chapter: "Teklil",
+      chapter: "Crowning",
       stanza: "104",
       english: "and through the intercession of the holy and pure saints and martyrs. Amen.",
       geez_script: "ወበአስተብቍዖቶሙ ለጻድቃን ወሰማዕት ወቅዱሳን ንጹሓን። አሜን።",
@@ -1176,7 +1176,7 @@ const teklilData = {
     {
       instruction: "",
       reference: "Concluding Prayer",
-      chapter: "Teklil",
+      chapter: "Crowning",
       stanza: "105",
       english: "Deacon: Stand up for prayer.\n፨ People: O Lord, have mercy upon us.",
       geez_script: "ዲያቆን፤ ተንሥኡ ለጸሎት፣\n፨ ሕዝብ፤ እግዚኦ ተሣሃለነ፣",
@@ -1190,7 +1190,7 @@ const teklilData = {
     {
       instruction: "",
       reference: "Concluding Prayer",
-      chapter: "Teklil",
+      chapter: "Crowning",
       stanza: "106",
       english: "Priest: Peace be unto you all.\n፨ People: And with your spirit.",
       geez_script: "ካህን፤ ሰላም ለኵልክሙ፣\n፨ ሕዝብ፤ ምስለ መንፈስከ፤",

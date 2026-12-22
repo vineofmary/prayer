@@ -36,99 +36,280 @@ describe('Teklil Collapsible Sections & Sidebar Chrome-Bar Layout Polish', () =>
     app.setChromeBarsHidden(false);
   });
 
-  describe('1. Standalone Teklil (Crowning / Matrimony) section collapse & expand', () => {
-    it('renders standalone Teklil as a collapsible parent group that collapses and expands cleanly (including Exhortation)', async () => {
-      // Enable ONLY standalone Teklil (showTeklil: true, showMatins: false)
+  describe('1. Standalone Teklil (Crowning / Matrimony) subsections, ordering & Slides Mode skips', () => {
+    const EXPECTED_TEKLIL_SUBSECTIONS = [
+      '0. Marriage Declaration',
+      '1. Vow of the Bridegroom | ቃለ መሐላ ዘመርዓዊ',
+      '1. Vow of the Bride | ቃለ መሐላ ዘመርዓት',
+      '2. Prayer over the Covenant Ring | ጸሎት ላዕለ ኅልቀት ዘኪዳን',
+      '3. Prayer of Blessing (Rings) | ጸሎተ ቡራኬ',
+      '4. Prayer of Crowning (Matrimony) | ጸሎተ ተክሊል',
+      '5. Prayer over the Vestments | ጸሎት ላዕለ አልባስ',
+      '6. Prayer over the Oil | ጸሎት ላዕለ ዘይት',
+      '7. Prayer after the Oil | ጸሎት ድኀረ ዘይት',
+      '8. Prayer over the Crowns | ጸሎት ላዕለ አክሊላት',
+      '9. Prayer after the Crowns | ጸሎት ድኅረ አክሊላት',
+      '10. Prayer of Blessing | ጸሎተ ቡራኬ',
+      '11. Prayer of Thanksgiving of Saint Basil | ጸሎተ አኰቴት ዘቅዱስ ባስልዮስ',
+      '12. Prayer of Oblation of the Apostles | ጸሎተ መባእ ዘሐዋርያት',
+      '13. Epistle of Paul to the People of Ephesus (Ephesians 5:25-33) | መልእክተ ጳውሎስ ኀበ ሰብአ ኤፌሶን',
+      '14. Prayer of the Gospel | ጸሎተ ወንጌል',
+      '15. Exhortation & Prayer of Blessing | ምክር ወጸሎተ ቡራኬ',
+    ];
+
+    function setupTeklilState({
+      collapsed = true,
+      showMatins = false,
+      hideQuietPrayers = false,
+      presentationMode = 'scroll',
+      extraLocalStorage = {},
+    } = {}) {
+      localStorage.setItem('settingsVersion', '4.5.5');
+      localStorage.setItem('activePrimaryTab', 'liturgy');
+      localStorage.setItem(
+        'liturgyTabProfile',
+        JSON.stringify({
+          showDailyPrayer: false,
+          selectedWidaseMaryamDay: 'None',
+          showGateOfLight: false,
+          showYewediswaMelaekt: false,
+          showSupplications: false,
+          selectedPsalms: [],
+          selectedProphetSongs: [],
+          showDailyLectionary: false,
+          showSeatatReadings: false,
+          showVespers: false,
+          showPrepPsalms: false,
+          showMatins,
+          isKidaseModeActive: false,
+          showAnaphora: false,
+          showTeklil: true,
+        })
+      );
       localStorage.setItem('showTeklil', 'true');
-      localStorage.setItem('showMatins', 'false');
-      localStorage.setItem('showDailyPrayer', 'false');
-      localStorage.setItem('showVespers', 'false');
-      localStorage.setItem('showDailyLectionary', 'false');
-      localStorage.setItem('showSeatatReadings', 'false');
-      localStorage.setItem('showPrepPsalms', 'false');
-      localStorage.setItem('isKidaseModeActive', 'false');
-      localStorage.setItem('showAnaphora', 'false');
-      localStorage.setItem('selectedWidaseMaryamDay', 'None');
-      localStorage.setItem('selectedPsalms', '[]');
-      localStorage.setItem('selectedProphetSongs', '[]');
-      localStorage.setItem('areAllSectionsCollapsed', 'true');
+      localStorage.setItem('showMatins', showMatins ? 'true' : 'false');
+      localStorage.setItem('areAllSectionsCollapsed', collapsed ? 'true' : 'false');
       localStorage.setItem('collapsedSections', '{}');
+      localStorage.setItem('hideQuietPrayers', hideQuietPrayers ? 'true' : 'false');
+      localStorage.setItem(
+        'displayOptions',
+        JSON.stringify({ presentationMode, showPrayerLabels: true })
+      );
+      Object.entries(extraLocalStorage).forEach(([k, v]) => localStorage.setItem(k, v));
+
       app.loadSettings();
       app.applyDeepLinkStateBeforeRender({
-        entry: { state: { showTeklil: true, showMatins: false, showDailyPrayer: false } },
+        entry: {
+          tab: 'liturgy',
+          state: {
+            showTeklil: true,
+            showMatins,
+            showDailyPrayer: false,
+            showVespers: false,
+            isKidaseModeActive: false,
+            showAnaphora: false,
+          },
+        },
       });
+    }
 
+    it('renders standalone Teklil with top-level parent header, 17 collapsible subsections, Crowning-* footer labels, and NO Kidan', async () => {
+      setupTeklilState({ collapsed: true, showMatins: false });
       app._renderPrayersSync();
 
       const prayerDisplay = document.getElementById('prayer-display');
       const headers = Array.from(prayerDisplay.querySelectorAll('.section-title'));
-      const teklilHeader = headers.find((h) => h.textContent.includes('Crowning (Matrimony)'));
-      const kidanHeader = headers.find((h) => h.textContent.includes('Prayer of the Covenant'));
-      const gospelHeader = headers.find((h) => h.textContent.includes('Prayer of the Gospel'));
-      const exhortationHeader = headers.find((h) => h.textContent.includes('Exhortation'));
-      const teklilCard1 = prayerDisplay.querySelector('.prayer-card[data-card-id="Teklil-1"]');
-      const teklilExhortCard = prayerDisplay.querySelector('.prayer-card[data-card-id="Teklil-76"]');
+      const teklilHeader = headers[0];
+      const subHeaders = headers.slice(1);
 
       expect(teklilHeader).toBeTruthy();
-      expect(kidanHeader).toBeTruthy();
-      expect(gospelHeader).toBeTruthy();
-      expect(exhortationHeader).toBeTruthy();
-      expect(teklilCard1).toBeTruthy();
-      expect(teklilExhortCard).toBeTruthy();
-
-      // Standalone Teklil MUST be collapsible (never .non-collapsible) and a parent group
+      expect(teklilHeader.textContent).toContain('Teklil — Crowning (Matrimony) Prayer | ጸሎተ ተክሊል');
       expect(teklilHeader.classList.contains('collapsible')).toBe(true);
       expect(teklilHeader.classList.contains('non-collapsible')).toBe(false);
       expect(teklilHeader.dataset.isParentGroup).toBe('true');
-      expect(kidanHeader.classList.contains('collapsible')).toBe(true);
-      expect(gospelHeader.classList.contains('collapsible')).toBe(true);
-      expect(exhortationHeader.classList.contains('collapsible')).toBe(true);
 
-      // Default collapsed state hides main Teklil cards AND nested Kidan, Gospel, Exhortation headers + cards
+      // Standalone Teklil MUST NOT include Kidan
+      expect(headers.some((h) => h.textContent.includes('Prayer of the Covenant'))).toBe(false);
+
+      // Exactly 17 collapsible subsections matching the approved Ge'ez/English titles
+      expect(subHeaders.length).toBe(17);
+      const actualTitles = subHeaders.map((h) =>
+        (h.querySelector('.sub-title-content')?.textContent || '').trim()
+      );
+      expect(actualTitles).toEqual(EXPECTED_TEKLIL_SUBSECTIONS);
+      expect(subHeaders.every((h) => h.classList.contains('collapsible'))).toBe(true);
+
+      const introHeader = subHeaders[0];
+      const exhortationHeader = subHeaders[16];
+      const crowningCard1 = prayerDisplay.querySelector('.prayer-card[data-card-id="Crowning-1"]');
+      const crowningExhortCard = prayerDisplay.querySelector('.prayer-card[data-card-id="Crowning-76"]');
+
+      expect(crowningCard1).toBeTruthy();
+      expect(crowningExhortCard).toBeTruthy();
+      expect(crowningCard1.querySelector('.prayer-label')?.textContent).toContain('Crowning-1');
+      expect(crowningExhortCard.querySelector('.prayer-label')?.textContent).toContain('Crowning-76');
+
+      // Default collapsed state hides all subsections and cards
       expect(teklilHeader.classList.contains('collapsed')).toBe(true);
-      expect(teklilCard1.style.display).toBe('none');
-      expect(kidanHeader.style.display).toBe('none');
-      expect(gospelHeader.style.display).toBe('none');
+      expect(introHeader.style.display).toBe('none');
       expect(exhortationHeader.style.display).toBe('none');
-      expect(teklilExhortCard.style.display).toBe('none');
+      expect(crowningCard1.style.display).toBe('none');
+      expect(crowningExhortCard.style.display).toBe('none');
 
-      // Clicking Teklil header expands Crowning cards and reveals collapsible nested sub-headers
+      // Clicking Teklil parent header reveals collapsible subsections (still collapsed until clicked)
       teklilHeader.click();
       expect(teklilHeader.classList.contains('collapsed')).toBe(false);
-      expect(teklilCard1.style.display).toBe('');
-      expect(kidanHeader.style.display).toBe('');
-      expect(gospelHeader.style.display).toBe('');
+      expect(introHeader.style.display).toBe('');
       expect(exhortationHeader.style.display).toBe('');
-      // Nested sub-headers start collapsed until explicitly clicked
-      expect(kidanHeader.classList.contains('collapsed')).toBe(true);
-      expect(gospelHeader.classList.contains('collapsed')).toBe(true);
-      expect(exhortationHeader.classList.contains('collapsed')).toBe(true);
-      expect(teklilExhortCard.style.display).toBe('none');
+      expect(introHeader.classList.contains('collapsed')).toBe(true);
+      expect(crowningCard1.style.display).toBe('none');
+      expect(crowningExhortCard.style.display).toBe('none');
 
-      // Clicking Exhortation expands its cards
+      // Clicking Introduction & Exhortation subsections expands their cards
+      introHeader.click();
+      expect(crowningCard1.style.display).toBe('');
       exhortationHeader.click();
-      expect(exhortationHeader.classList.contains('collapsed')).toBe(false);
-      expect(teklilExhortCard.style.display).toBe('');
+      expect(crowningExhortCard.style.display).toBe('');
 
-      // Clicking Teklil header again cleanly re-collapses ALL Teklil cards AND nested sub-headers
+      // Clicking Teklil parent header again cleanly re-collapses ALL subsections & cards
       teklilHeader.click();
       expect(teklilHeader.classList.contains('collapsed')).toBe(true);
-      expect(teklilCard1.style.display).toBe('none');
-      expect(kidanHeader.style.display).toBe('none');
-      expect(gospelHeader.style.display).toBe('none');
+      expect(introHeader.style.display).toBe('none');
       expect(exhortationHeader.style.display).toBe('none');
-      expect(teklilExhortCard.style.display).toBe('none');
+      expect(crowningCard1.style.display).toBe('none');
+      expect(crowningExhortCard.style.display).toBe('none');
     });
 
-    it('auto-expands standalone Teklil when deep-linking directly to /teklil (Teklil-1)', async () => {
-      localStorage.setItem('showTeklil', 'true');
-      localStorage.setItem('showMatins', 'false');
-      localStorage.setItem('areAllSectionsCollapsed', 'true');
-      localStorage.setItem('collapsedSections', '{}');
-      app.loadSettings();
+    it('renders full Teklil BEFORE Matins (keeping Matins Prayer of the Gospel + Kidan) when both are selected', () => {
+      setupTeklilState({ collapsed: false, showMatins: true });
+      app._renderPrayersSync();
+
+      const prayerDisplay = document.getElementById('prayer-display');
+      const headers = Array.from(prayerDisplay.querySelectorAll('.section-title'));
+      const teklilIdx = headers.findIndex((h) => h.textContent.includes('Crowning (Matrimony) Prayer'));
+      const teklilExhortIdx = headers.findIndex((h) =>
+        h.textContent.includes('Exhortation & Prayer of Blessing | ምክር ወጸሎተ ቡራኬ')
+      );
+      const matinsIdx = headers.findIndex((h) => h.textContent.includes('Morning Prayer | ጸሎተ ነግህ'));
+      const kidanIdx = headers.findIndex((h) => h.textContent.includes('Prayer of the Covenant'));
+
+      expect(teklilIdx).toBeGreaterThanOrEqual(0);
+      expect(teklilExhortIdx).toBeGreaterThan(teklilIdx);
+      expect(matinsIdx).toBeGreaterThan(teklilExhortIdx);
+      expect(kidanIdx).toBeGreaterThan(matinsIdx);
+
+      // Both Teklil and Matins have their own Prayer of the Gospel section
+      const gospelHeaders = headers.filter((h) => h.textContent.includes('Prayer of the Gospel | ጸሎተ ወንጌል'));
+      expect(gospelHeaders.length).toBe(2);
+      expect(headers.indexOf(gospelHeaders[0])).toBeLessThan(matinsIdx);
+      expect(headers.indexOf(gospelHeaders[1])).toBeGreaterThan(matinsIdx);
+    });
+
+    it('supports Slides Mode Skip Crowns (-> Crowning-70) and Skip to Misbak (-> Teklil 3-181) on both subsection headers and cards', () => {
+      setupTeklilState({ collapsed: false, showMatins: true, presentationMode: 'scroll' });
+      app._renderPrayersSync();
+      window.togglePresentationMode();
+      app._renderPrayersSync();
+
+      expect(document.body.classList.contains('presentation-mode-slides')).toBe(true);
+
+      const prayerDisplay = document.getElementById('prayer-display');
+      const allSlides = Array.from(
+        prayerDisplay.querySelectorAll('.prayer-card, .section-title.collapsible')
+      );
+
+      const declarationHeader = allSlides.find(
+        (el) =>
+          el.classList.contains('section-title') &&
+          el.textContent.includes('0. Marriage Declaration')
+      );
+      const card1 = prayerDisplay.querySelector('.prayer-card[data-card-id="Crowning-1"]');
+      const card12 = prayerDisplay.querySelector('.prayer-card[data-card-id="Crowning-12"]');
+      const crownsHeader = allSlides.find(
+        (el) =>
+          el.classList.contains('section-title') &&
+          el.textContent.includes('8. Prayer over the Crowns | ጸሎት ላዕለ አክሊላት')
+      );
+      const card55 = prayerDisplay.querySelector('.prayer-card[data-card-id="Crowning-55"]');
+      const card70 = prayerDisplay.querySelector('.prayer-card[data-card-id="Crowning-70"]');
+      const card75 = prayerDisplay.querySelector('.prayer-card[data-card-id="Crowning-75"]');
+      const thanksgivingHeader = allSlides.find(
+        (el) =>
+          el.classList.contains('section-title') &&
+          el.textContent.includes('11. Prayer of Thanksgiving of Saint Basil')
+      );
+      const matinsHeader = allSlides.find(
+        (el) =>
+          el.classList.contains('section-title') &&
+          el.textContent.includes('Morning Prayer | ጸሎተ ነግህ')
+      );
+
+      // Two 3-181 cards exist (one in Teklil, one in Matins); Skip to Misbak MUST land on Teklil's 3-181
+      const all3181 = Array.from(prayerDisplay.querySelectorAll('.prayer-card[data-card-id="3-181"]'));
+      expect(all3181.length).toBe(2);
+      const teklil3181 = all3181[0];
+      expect(allSlides.indexOf(teklil3181)).toBeLessThan(allSlides.indexOf(matinsHeader));
+
+      // 0a. Skip to Vows on 0. Marriage Declaration header -> Crowning-12
+      const headerSkipVowsBtn = declarationHeader?.querySelector('.teklil-section-skip-btn');
+      expect(headerSkipVowsBtn).toBeTruthy();
+      expect(headerSkipVowsBtn.textContent).toContain('Skip to Vows');
+      app.jumpToSlideByIndex(allSlides.indexOf(declarationHeader));
+      headerSkipVowsBtn.click();
+      expect(card12.classList.contains('active-slide')).toBe(true);
+
+      // 0b. Skip to Vows on Crowning-1 -> Crowning-12
+      const card1SkipVowsBtn = card1?.querySelector('.teklil-card-skip-btn');
+      expect(card1SkipVowsBtn).toBeTruthy();
+      expect(card1SkipVowsBtn.textContent).toContain('Skip to Vows');
+      app.jumpToSlideByIndex(allSlides.indexOf(card1));
+      card1SkipVowsBtn.click();
+      expect(card12.classList.contains('active-slide')).toBe(true);
+
+      // 1. Skip Crowns on subsection header -> Crowning-70
+      const headerSkipCrownsBtn = crownsHeader?.querySelector('.teklil-section-skip-btn');
+      expect(headerSkipCrownsBtn).toBeTruthy();
+      expect(headerSkipCrownsBtn.textContent).toContain('Skip Crowns');
+      app.jumpToSlideByIndex(allSlides.indexOf(crownsHeader));
+      headerSkipCrownsBtn.click();
+      expect(card70.classList.contains('active-slide')).toBe(true);
+
+      // 2. Skip Crowns on Crowning-55 -> Crowning-70
+      const card55SkipBtn = card55?.querySelector('.teklil-card-skip-btn');
+      expect(card55SkipBtn).toBeTruthy();
+      expect(card55SkipBtn.textContent).toContain('Skip Crowns');
+      app.jumpToSlideByIndex(allSlides.indexOf(card55));
+      expect(card55.classList.contains('active-slide')).toBe(true);
+      card55SkipBtn.click();
+      expect(card70.classList.contains('active-slide')).toBe(true);
+
+      // 3. Skip to Misbak on Crowning-75 -> Teklil's 3-181
+      const card75SkipBtn = card75?.querySelector('.teklil-card-skip-btn');
+      expect(card75SkipBtn).toBeTruthy();
+      expect(card75SkipBtn.textContent).toContain('Skip to Misbak');
+      app.jumpToSlideByIndex(allSlides.indexOf(card75));
+      card75SkipBtn.click();
+      expect(teklil3181.classList.contains('active-slide')).toBe(true);
+
+      // 4. Skip to Misbak on Prayer of Thanksgiving header -> Teklil's 3-181
+      const headerSkipMisbakBtn = thanksgivingHeader?.querySelector('.teklil-section-skip-btn');
+      expect(headerSkipMisbakBtn).toBeTruthy();
+      expect(headerSkipMisbakBtn.textContent).toContain('Skip to Misbak');
+      app.jumpToSlideByIndex(allSlides.indexOf(thanksgivingHeader));
+      headerSkipMisbakBtn.click();
+      expect(teklil3181.classList.contains('active-slide')).toBe(true);
+
+      // CSS hides skip buttons outside Slides Mode and shows them inside Slides Mode
+      const css = fs.readFileSync(path.join(ROOT_DIR, 'app/src/main/assets/css/style.css'), 'utf8');
+      expect(css).toContain('.teklil-slide-skip-btn');
+      expect(css).toContain('body.presentation-mode-slides .teklil-slide-skip-btn');
+    });
+
+    it('auto-expands standalone Teklil when deep-linking directly to /teklil (Crowning-1) and resolves legacy Teklil-* links', async () => {
+      setupTeklilState({ collapsed: true, showMatins: false });
 
       const target = app.resolveDeepLinkSlug('teklil');
-      expect(target?.cardId).toBe('Teklil-1');
+      expect(target?.cardId).toBe('Crowning-1');
       app.applyDeepLinkStateBeforeRender({ entry: target });
       app._renderPrayersSync();
 
@@ -136,42 +317,35 @@ describe('Teklil Collapsible Sections & Sidebar Chrome-Bar Layout Polish', () =>
       expect(navigated).toBe(true);
 
       const prayerDisplay = document.getElementById('prayer-display');
-      const teklilCard1 = prayerDisplay.querySelector('.prayer-card[data-card-id="Teklil-1"]');
-      expect(teklilCard1.style.display).toBe('');
+      const crowningCard1 = prayerDisplay.querySelector('.prayer-card[data-card-id="Crowning-1"]');
+      expect(crowningCard1.style.display).toBe('');
+
+      // Legacy ?card=Teklil-12 URL resolves to Crowning-12
+      const legacyNavigated = app.applyDeepLinkNavigation({ cardId: 'Teklil-12' });
+      expect(legacyNavigated).toBe(true);
+      const crowningCard12 = prayerDisplay.querySelector('.prayer-card[data-card-id="Crowning-12"]');
+      expect(crowningCard12.style.display).toBe('');
     }, 60000);
 
-    it('populates Ephesians intro in Ge\'ez/Amharic/phonetics, excludes 1 Cor 16:22 anathema, substitutes names across phonetics, and respects quiet prayer filter in Exhortation', () => {
-      localStorage.setItem('settingsVersion', '4.5.5');
-      localStorage.setItem('showTeklil', 'true');
-      localStorage.setItem('showMatins', 'false');
-      localStorage.setItem('showDailyPrayer', 'false');
-      localStorage.setItem('showVespers', 'false');
-      localStorage.setItem('showDailyLectionary', 'false');
-      localStorage.setItem('showSeatatReadings', 'false');
-      localStorage.setItem('showPrepPsalms', 'false');
-      localStorage.setItem('isKidaseModeActive', 'false');
-      localStorage.setItem('showAnaphora', 'false');
-      localStorage.setItem('selectedWidaseMaryamDay', 'None');
-      localStorage.setItem('selectedPsalms', '[]');
-      localStorage.setItem('selectedProphetSongs', '[]');
-      localStorage.setItem('areAllSectionsCollapsed', 'false');
-      localStorage.setItem('collapsedSections', '{}');
-      localStorage.setItem('bridegroomName', 'Dawit');
-      localStorage.setItem('brideName', 'Makeda');
-      localStorage.setItem(
-        'displayedLanguages',
-        JSON.stringify({
-          geez_script: true,
-          geez_phonetic: true,
-          amharic_script: true,
-          amharic_phonetic: true,
-          english: true,
-        })
-      );
+    it('populates Ephesians intro in Ge\'ez/Amharic/phonetics, excludes 1 Cor 16:22 anathema, substitutes names across phonetics, and respects quiet prayer filter (Crowning-20 inaudible, 54a-54d audible)', () => {
+      setupTeklilState({
+        collapsed: false,
+        showMatins: false,
+        hideQuietPrayers: false,
+        extraLocalStorage: {
+          bridegroomName: 'Dawit',
+          brideName: 'Makeda',
+          displayedLanguages: JSON.stringify({
+            geez_script: true,
+            geez_phonetic: true,
+            amharic_script: true,
+            amharic_phonetic: true,
+            english: true,
+          }),
+        },
+      });
 
-      // Default: hideQuietPrayers = false -> Inaudible Prayers are filtered out of Exhortation
-      localStorage.setItem('hideQuietPrayers', 'false');
-      app.loadSettings();
+      // Default: hideQuietPrayers = false -> Inaudible Prayers (Crowning-20, 4-6, 4-23) are hidden; 54a-54d are visible
       app._renderPrayersSync();
 
       const prayerDisplay = document.getElementById('prayer-display');
@@ -193,19 +367,26 @@ describe('Teklil Collapsible Sections & Sidebar Chrome-Bar Layout Polish', () =>
       expect(paulineCombined).not.toContain('anathema');
 
       // Name placeholders substitute across English, Ge'ez, Amharic, and phonetics (Card 12 has {{BRIDE_NAME}})
-      const oathCard12 = prayerDisplay.querySelector('.prayer-card[data-card-id="Teklil-12"]');
+      const oathCard12 = prayerDisplay.querySelector('.prayer-card[data-card-id="Crowning-12"]');
       expect(oathCard12).toBeTruthy();
       expect(oathCard12.textContent).toContain('Makeda');
       expect(oathCard12.textContent).not.toContain('{{BRIDE_NAME}}');
 
-      // Exhortation quiet prayers (e.g., 4-6) are hidden when hideQuietPrayers is false
+      // Prayer after the Oil (54a-54d) is audible (visible by default)
+      for (const id of ['Crowning-54a', 'Crowning-54b', 'Crowning-54c', 'Crowning-54d']) {
+        expect(prayerDisplay.querySelector(`.prayer-card[data-card-id="${id}"]`)).toBeTruthy();
+      }
+
+      // Crowning-20 and Exhortation quiet prayers (4-6, 4-23) are hidden when hideQuietPrayers is false
+      expect(prayerDisplay.querySelector('.prayer-card[data-card-id="Crowning-20"]')).toBeNull();
       expect(prayerDisplay.querySelector('.prayer-card[data-card-id="4-6"]')).toBeNull();
       expect(prayerDisplay.querySelector('.prayer-card[data-card-id="4-23"]')).toBeNull();
 
-      // When hideQuietPrayers = true (Show Inaudible Prayers ON), Exhortation quiet prayers render
+      // When hideQuietPrayers = true (Show Inaudible Prayers ON), Crowning-20 & Exhortation quiet prayers render
       localStorage.setItem('hideQuietPrayers', 'true');
       app.loadSettings();
       app._renderPrayersSync();
+      expect(prayerDisplay.querySelector('.prayer-card[data-card-id="Crowning-20"]')).toBeTruthy();
       expect(prayerDisplay.querySelector('.prayer-card[data-card-id="4-6"]')).toBeTruthy();
       expect(prayerDisplay.querySelector('.prayer-card[data-card-id="4-23"]')).toBeTruthy();
     });
@@ -241,9 +422,10 @@ describe('Teklil Collapsible Sections & Sidebar Chrome-Bar Layout Polish', () =>
       }
     });
 
-    it('contains 113 uniquely keyed Teklil cards including all restored liturgical passages and textual corrections', () => {
+    it('contains 113 uniquely keyed Crowning cards including all restored liturgical passages and textual corrections', () => {
       const prayers = window.teklilData?.prayers || [];
       expect(prayers.length).toBe(113);
+      expect(prayers.every((p) => p.chapter === 'Crowning')).toBe(true);
 
       const stanzas = prayers.map((p) => p.stanza);
       expect(new Set(stanzas).size).toBe(prayers.length);
@@ -252,14 +434,18 @@ describe('Teklil Collapsible Sections & Sidebar Chrome-Bar Layout Polish', () =>
 
       const byStanza = Object.fromEntries(prayers.map((p) => [p.stanza, p]));
 
-      // Restored authoritative passages
-      expect(byStanza['40b']).toBeTruthy();
-      expect(byStanza['40b'].geez_script).toContain('ልብሰ ፍሥሓ ወሐሤት');
+      // Crowning-20 is marked Inaudible Prayer; Prayer after the Oil (54a-54d) is audible
+      expect(byStanza['20'].instruction).toBe('Inaudible Prayer');
       for (const id of ['54a', '54b', '54c', '54d']) {
         expect(byStanza[id]).toBeTruthy();
+        expect(byStanza[id].instruction).toBe('');
         expect(byStanza[id].english.length).toBeGreaterThan(20);
         expect(byStanza[id].geez_script.length).toBeGreaterThan(20);
       }
+
+      // Restored authoritative passages
+      expect(byStanza['40b']).toBeTruthy();
+      expect(byStanza['40b'].geez_script).toContain('ልብሰ ፍሥሓ ወሐሤት');
       expect(byStanza['90'].english).toContain('stars of heaven');
       expect(byStanza['90'].english).toContain('sand of the sea');
       expect(byStanza['93b']).toBeTruthy();
