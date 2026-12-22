@@ -698,6 +698,98 @@ describe('Teklil Collapsible Sections & Sidebar Chrome-Bar Layout Polish', () =>
         expect(p.german || '').toBe('');
       }
     });
+
+    it('includes sourced Arabic (81 cards) and Bohairic Unicode Coptic (9 cards), leaves unmatched cards blank, and substitutes couple names', () => {
+      const prayers = window.teklilData?.prayers || [];
+      const byStanza = Object.fromEntries(prayers.map((p) => [p.stanza, p]));
+
+      const withArabic = prayers.filter((p) => (p.arabic || '').trim().length > 0);
+      const withCoptic = prayers.filter((p) => (p.coptic || '').trim().length > 0);
+      expect(withArabic.length).toBe(81);
+      expect(withCoptic.length).toBe(9);
+
+      // Unmatched cards MUST remain blank in both Arabic and Coptic
+      const blankIds = [
+        '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11',
+        '12', '13', '14', '15', '16', '17', '18', '19', '20',
+        '22', '23', '24', '25', '26', '27', '28', '29', '30', '31',
+        '93', '99b',
+      ];
+      for (const id of blankIds) {
+        expect(byStanza[id].arabic).toBe('');
+        expect(byStanza[id].coptic).toBe('');
+      }
+
+      // Coptic cards use Bohairic Unicode (U+2C80-U+2CFF / U+03E2-U+03EF) and never raw CS ASCII
+      const copticIds = ['32', '54a', '54b', '54c', '54d', '74', '75', '105', '106'];
+      for (const id of copticIds) {
+        expect(byStanza[id].coptic).toMatch(/[\u2C80-\u2CFF\u03E2-\u03EF]/);
+        expect(byStanza[id].coptic).not.toMatch(/[a-zA-Z`@]/);
+      }
+
+      // Key Arabic spot checks
+      expect(byStanza['33'].arabic).toContain('جبل الإنسان');
+      expect(byStanza['49'].arabic).toContain('{{BRIDEGROOM_NAME}}');
+      expect(byStanza['49'].arabic).toContain('{{BRIDE_NAME}}');
+      expect(byStanza['79'].arabic).toContain('{{BRIDEGROOM_NAME}}');
+      expect(byStanza['84'].arabic).toContain('{{BRIDE_NAME}}');
+      expect(byStanza['103'].arabic).toContain('مرقس الإنجيلي الرسول');
+      expect(byStanza['103'].arabic).not.toContain('بيشوي');
+    });
+
+    it('resolves /teklil, /crowning, /wedding, /matrimony, /holy-matrimony, and ?groom/?bride to truly standalone Teklil (no Matins or Divine Liturgy)', () => {
+      for (const slug of ['teklil', 'crowning', 'teklil-prayers', 'wedding', 'matrimony', 'holy-matrimony']) {
+        const entry = app.resolveDeepLinkSlug(slug);
+        expect(entry?.slug).toBe('teklil');
+        expect(entry?.state).toEqual({
+          showTeklil: true,
+          showVespers: false,
+          showPrepPsalms: false,
+          showMatins: false,
+          isKidaseModeActive: false,
+          showAnaphora: false,
+        });
+      }
+
+      // Simulate returning user whose saved Liturgy tab had full Divine Liturgy + Matins enabled
+      localStorage.setItem('settingsVersion', '4.5.5');
+      localStorage.setItem('activePrimaryTab', 'liturgy');
+      localStorage.setItem('showMatins', 'true');
+      localStorage.setItem('isKidaseModeActive', 'true');
+      localStorage.setItem('showAnaphora', 'true');
+      localStorage.setItem('showTeklil', 'false');
+      localStorage.setItem('areAllSectionsCollapsed', 'false');
+      localStorage.setItem(
+        'displayedLanguages',
+        JSON.stringify({ english: true, arabic: true, coptic: true })
+      );
+      app.loadSettings();
+
+      const parsed = app.parseDeepLinkFromLocation({
+        pathname: '/crowning',
+        search: '?groom=Yohannes&bride=Miriam&lang=en,ar,cop',
+      });
+      expect(parsed?.slug).toBe('teklil');
+      expect(parsed?.bridegroomName).toBe('Yohannes');
+      expect(parsed?.brideName).toBe('Miriam');
+
+      app.applyDeepLinkStateBeforeRender(parsed);
+      app._renderPrayersSync();
+
+      const prayerDisplay = document.getElementById('prayer-display');
+      const headers = Array.from(prayerDisplay.querySelectorAll('.section-title')).map((h) => h.textContent);
+      expect(headers.some((t) => t.includes('Crowning (Matrimony) Prayer'))).toBe(true);
+      expect(headers.some((t) => t.includes('Morning Prayer | ጸሎተ ነግህ'))).toBe(false);
+      expect(headers.some((t) => t.includes('Order of the Liturgy | ሥርዓተ ቅዳሴ'))).toBe(false);
+
+      // Couple names from URL query params render in English & Arabic; Coptic renders cleanly
+      const card49 = prayerDisplay.querySelector('.prayer-card[data-card-id="Crowning-49"]');
+      const card32 = prayerDisplay.querySelector('.prayer-card[data-card-id="Crowning-32"]');
+      expect(card49?.textContent).toContain('Yohannes');
+      expect(card49?.textContent).toContain('Miriam');
+      expect(card49?.textContent).toContain('لتقديس عبديك Yohannes وMiriam');
+      expect(card32?.textContent).toContain('Ϥⲥ̀ⲙⲁⲣⲱⲟⲩⲧ');
+    });
   });
 
   describe('2 & 3. Dynamic Chrome-Bar Sync & Sidebar Clearance (Bottom Nav + Hidden Header)', () => {

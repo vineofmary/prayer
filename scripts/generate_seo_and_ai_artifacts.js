@@ -48,6 +48,7 @@ const LANGUAGE_FIELDS = [
   { key: 'french', code: 'fr', label: 'Français', dir: 'ltr' },
   { key: 'german', code: 'de', label: 'Deutsch', dir: 'ltr' },
   { key: 'arabic', code: 'ar', label: 'العربية (Arabic)', dir: 'rtl' },
+  { key: 'coptic', code: 'cop', label: 'ϯⲙⲉⲧⲣⲉⲙⲛ̀ⲭⲏⲙⲓ (Coptic)', dir: 'ltr' },
   { key: 'greek', code: 'el', label: 'Ελληνικά (Greek)', dir: 'ltr' },
   { key: 'hebrew', code: 'he', label: 'עברית (Hebrew)', dir: 'rtl' },
   { key: 'malayalam', code: 'ml', label: 'മലയാളം (Malayalam)', dir: 'ltr' }
@@ -258,7 +259,7 @@ function extractStanzasForSlug(slug, datasets) {
     case 'anaphora-of-st-gregory-of-neocaesarea':
       return (kidaseData.gregory2 || []).slice(0, 55);
     case 'teklil':
-      return (teklilData.prayers || []).slice(0, 55);
+      return (teklilData.prayers || []);
     case 'heavenly-liturgy-guide': {
       const stations = (liturgyGuide && liturgyGuide.LITURGY_MAP_STATIONS) || [];
       return stations.map(st => ({

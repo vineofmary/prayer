@@ -181,7 +181,8 @@ const teklilData = {
       geez_script: "ካህን፤ በስመ እግዚእነ ወመድኀኒነ ኢየሱስ ክርስቶስ ናበጽሕ ተክሊለ ቡሩክ ወልድነ ድንግል ኦርቶዶክሳዊ {{BRIDEGROOM_NAME}} ወቡርክት ኦርቶዶክሳዊት ድንግል ወለትነ ፍሕርቱ {{BRIDE_NAME}}።",
       geez_phonetic: "kahn: besme 'igzī'ine wemedhanīne 'īyesus krstos nabetsḥ teklīle buruk weldne dngl 'ortodoksawī {{BRIDEGROOM_NAME}} weburkt 'ortodoksawīt dngl weletne fḥrtu {{BRIDE_NAME}}.",
       amharic_script: "ካህን፤ በጌታችን በመድኀኒታችን በኢየሱስ ክርስቶስ ስም የተባረከ ልጃችን ኦርቶዶክሳዊ ድንግል የሚሆን የ{{BRIDEGROOM_NAME}}ንና የተባረከች ኦርቶዶክሳዊት ድንግል የሆነች የእጮኛውን የልጃችን የ{{BRIDE_NAME}}ን ተክሊል እናደርሳለን።",
-      amharic_phonetic: "kahn: begétachn bemedhanītachn be'īyesus krstos sm yetebareke ljachn 'ortodoksawī dngl yemīhon ye{{BRIDEGROOM_NAME}}nna yetebarekech 'ortodoksawīt dngl yehonech ye'ichoñawn yeljachn ye{{BRIDE_NAME}}n teklīl 'inadersalen."
+      amharic_phonetic: "kahn: begétachn bemedhanītachn be'īyesus krstos sm yetebareke ljachn 'ortodoksawī dngl yemīhon ye{{BRIDEGROOM_NAME}}nna yetebarekech 'ortodoksawīt dngl yehonech ye'ichoñawn yeljachn ye{{BRIDE_NAME}}n teklīl 'inadersalen.",
+      arabic: "الكاهن: باسم ربنا وإلهنا ومخلصنا يسوع المسيح، مشرع شريعة الكمال وواضع ناموس الأفضال، نعقد زواج الابن الأرثوذكسي المبارك البكر {{BRIDEGROOM_NAME}} إلى الابنة المباركة الأرثوذكسية البكر {{BRIDE_NAME}}."
     },
     {
       instruction: "(Having received the wedding rings)",
@@ -302,7 +303,9 @@ const teklilData = {
       geez_script: "ካህን፤ ብሩክ እግዚአብሔር አብ አኃዜ ኵሉ።\n፨ ሕዝብ፤ አሜን።\nካህን፤ ወብሩክ እግዚአብሔር ወልድ።\n፨ ሕዝብ፤ አሜን።\nካህን፤ ወብሩክ መንፈስ ቅዱስ።\n፨ ሕዝብ፤ አሜን።",
       geez_phonetic: "kahn: bruk 'igzī'abḥér 'ab 'ahazé kwlu.\n፨ ḥzb: 'amén.\nkahn: webruk 'igzī'abḥér weld.\n፨ ḥzb: 'amén.\nkahn: webruk menfes ḳdus.\n፨ ḥzb: 'amén.",
       amharic_script: "ካህን፤ እግዚአብሔር አብ ብሩክ ነው።\n፨ ሕዝብ፤ አሜን።\nካህን፤ እግዚአብሔር ወልድ ብሩክ ነው።\n፨ ሕዝብ፤ አሜን።\nካህን፤ እግዚአብሔር መንፈስ ቅዱስ ብሩክ ነው።\n፨ ሕዝብ፤ አሜን።",
-      amharic_phonetic: "kahn: 'igzī'abḥér 'ab bruk new.\n፨ ḥzb: 'amén.\nkahn: 'igzī'abḥér weld bruk new.\n፨ ḥzb: 'amén.\nkahn: 'igzī'abḥér menfes ḳdus bruk new.\n፨ ḥzb: 'amén."
+      amharic_phonetic: "kahn: 'igzī'abḥér 'ab bruk new.\n፨ ḥzb: 'amén.\nkahn: 'igzī'abḥér weld bruk new.\n፨ ḥzb: 'amén.\nkahn: 'igzī'abḥér menfes ḳdus bruk new.\n፨ ḥzb: 'amén.",
+      arabic: "الكاهن: مبارك الله الآب ضابط الكل.\n፨ الشعب: آمين.\nالكاهن: مبارك ابنه الوحيد يسوع المسيح ربنا.\n፨ الشعب: آمين.\nالكاهن: مبارك الروح القدس المعزي.\n፨ الشعب: آمين.",
+      coptic: "Ⲡⲓⲡ̀ⲣⲉⲥⲃⲩⲧⲉⲣⲟⲥ: Ϥⲥ̀ⲙⲁⲣⲱⲟⲩⲧ ⲛ̀ϫⲉ Ⲫⲛⲟⲩϯ Ⲫⲓⲱⲧ ⲡⲓⲡⲁⲛⲧⲟⲕⲣⲁⲧⲱⲣ.\n፨ Ⲡⲓⲗⲁⲟⲥ: Ⲁⲙⲏⲛ.\nⲠⲓⲡ̀ⲣⲉⲥⲃⲩⲧⲉⲣⲟⲥ: Ϥⲥ̀ⲙⲁⲣⲱⲟⲩⲧ ⲛ̀ϫⲉ Ⲡⲉϥⲙⲟⲛⲟⲅⲉⲛⲏⲥ ⲛ̀Ϣⲏⲣⲓ Ⲓⲏⲥⲟⲩⲥ Ⲡⲓⲭ̀ⲣⲓⲥⲧⲟⲥ Ⲡⲉⲛϭⲟⲓⲥ.\n፨ Ⲡⲓⲗⲁⲟⲥ: Ⲁⲙⲏⲛ.\nⲠⲓⲡ̀ⲣⲉⲥⲃⲩⲧⲉⲣⲟⲥ: Ϥⲥ̀ⲙⲁⲣⲱⲟⲩⲧ ⲛ̀ϫⲉ Ⲡⲓⲡ̀ⲛⲉⲩⲙⲁ ⲉⲑⲟⲩⲁⲃ ⲙ̀ⲡⲁⲣⲁⲕⲗⲏⲧⲟⲛ.\n፨ Ⲡⲓⲗⲁⲟⲥ: Ⲁⲙⲏⲛ."
     },
     {
       instruction: "",
@@ -313,7 +316,8 @@ const teklilData = {
       geez_script: "ካህን፤ ኦ እግዚአብሔር ዘለሐኮ ለብእሲ በእደዊከ ወዘወሀብኮ ብእሲተ ረዳኢተ ወመጽንዒተ ሎቱ።",
       geez_phonetic: "kahn: 'o 'igzī'abḥér zeleḥako leb'isī be'idewīke wezewehabko b'isīte reda'īte wemetsn'īte lotu.",
       amharic_script: "ካህን፤ በእጆችህ ሰውን የፈጠርክ ረዳት ኀይል ትሆነው ዘንድ ሴትን የሰጠኸው አምላክ ሆይ።",
-      amharic_phonetic: "kahn: be'ijochh sewn yefeṭerk redat hayl thonew zend sétn yeseṭekhew 'amlak hoy."
+      amharic_phonetic: "kahn: be'ijochh sewn yefeṭerk redat hayl thonew zend sétn yeseṭekhew 'amlak hoy.",
+      arabic: "الكاهن: يا الله الذي جبل الإنسان بيديه وحده وأعطاه المرأة عوناً وقوة له،"
     },
     {
       instruction: "",
@@ -324,7 +328,8 @@ const teklilData = {
       geez_script: "አንተ ይእዜኒ እግዚእነ ኩን ዐራቄ ለእሉ ወራዙት መርዓዊ ወረዳኢቱ።",
       geez_phonetic: "'ante y'izénī 'igzī'ine kun 'araḳé le'ilu werazut mer'awī wereda'ītu.",
       amharic_script: "አሁንም ጌታችን ሆይ ለነዚህ ለሁለቱ ወጣቶች ለሙሽራውና ለረዳቱ አዋሐጅ ሁን።",
-      amharic_phonetic: "'ahunm gétachn hoy lenezīh lehuletu weṭatoch lemushrawna leredatu 'awaḥaj hun."
+      amharic_phonetic: "'ahunm gétachn hoy lenezīh lehuletu weṭatoch lemushrawna leredatu 'awaḥaj hun.",
+      arabic: "أنت أيضاً الآن يا سيدنا كن وسيطاً لهذين العروسين {{BRIDEGROOM_NAME}} و{{BRIDE_NAME}}."
     },
     {
       instruction: "",
@@ -335,7 +340,8 @@ const teklilData = {
       geez_script: "ወአስተሳትፎሙ በዐረቦነ ሱታፌ ወሀቦሙ ትእምርተ ተሳትፎቶሙ።",
       geez_phonetic: "we'astesatfomu be'arebone sutafé wehabomu t'imrte tesatfotomu.",
       amharic_script: "በአንድነት ዓላማ አዋሕዳቸው፤ አንድ የመሆናቸውንም ምልክት ስጣቸው።",
-      amharic_phonetic: "be'andnet 'alama 'awaḥdachew: 'and yemehonachewnm mlkt sṭachew."
+      amharic_phonetic: "be'andnet 'alama 'awaḥdachew: 'and yemehonachewnm mlkt sṭachew.",
+      arabic: "صلهما بعربون الشركة، وأعطهما علامة اتصالهما،"
     },
     {
       instruction: "",
@@ -346,7 +352,8 @@ const teklilData = {
       geez_script: "ወከመ ይኩኑ አሐደ በማእሰረ ፍቅር በሎሙ እሁብ ሰላምየ ለክልኤክሙ ወአኀድግ ሰላምየ ምስለ ክልኤክሙ።",
       geez_phonetic: "wekeme ykunu 'aḥade bema'isere fḳr belomu 'ihub selamye lekl'ékmu we'ahadg selamye msle kl'ékmu.",
       amharic_script: "በፍቅር ማሰሪያ አንድ ይሆኑ ዘንድ ሰላሜን ለሁለታችሁ እሰጣለሁ፤ ሰላሜን ከሁለታችሁ ጋራ እተዋለሁ በላቸው።",
-      amharic_phonetic: "befḳr maserīya 'and yhonu zend selamén lehuletachhu 'iseṭalehu: selamén kehuletachhu gara 'itewalehu belachew."
+      amharic_phonetic: "befḳr maserīya 'and yhonu zend selamén lehuletachhu 'iseṭalehu: selamén kehuletachhu gara 'itewalehu belachew.",
+      arabic: "ليكونا بألفة واحدة برباط المحبة، إذ تقول لهما: «سلامي أعطيه لكما. سلامي أنا أتركه معكما»."
     },
     {
       instruction: "",
@@ -357,7 +364,8 @@ const teklilData = {
       geez_script: "እስመ አንተ ሰላመ ኵልነ። ወንሕነኒ ንፌኑ ስብሐተ ወክብረ እስከ አርያም ምስለ ወልድከ ዋሕድ ወመንፈስ ቅዱስ ማሕየዊ ይእዜኒ ወዘልፈኒ ወለዓለመ ዓለም። አሜን።",
       geez_phonetic: "'isme 'ante selame kwlne. wenḥnenī nfénu sbḥate wekbre 'iske 'aryam msle weldke waḥd wemenfes ḳdus maḥyewī y'izénī wezelfenī wele'aleme 'alem. 'amén.",
       amharic_script: "አንተ የሁላችን ሰላም ነህና። እኛም ወደ ላይ ክብርና ምስጋናን እናቀርባለን፤ ከአንድ ልጅህና ሕይወትን ከሚሰጥ ከመንፈስ ቅዱስ ጋራ አሁንም በየጊዜውም ሁሉ ለዘለዓለም። አሜን።",
-      amharic_phonetic: "'ante yehulachn selam nehna. 'iñam wede lay kbrna msganan 'inaḳerbalen: ke'and ljhna ḥywetn kemīseṭ kemenfes ḳdus gara 'ahunm beyegīzéwm hulu lezele'alem. 'amén."
+      amharic_phonetic: "'ante yehulachn selam nehna. 'iñam wede lay kbrna msganan 'inaḳerbalen: ke'and ljhna ḥywetn kemīseṭ kemenfes ḳdus gara 'ahunm beyegīzéwm hulu lezele'alem. 'amén.",
+      arabic: "فأنت سلامنا جميعاً، ونرسل لك إلى فوق المجد والكرامة مع ابنك الوحيد والروح القدس المحيي، الآن وكل أوان وإلى دهر الدهور. آمين."
     },
     {
       instruction: "",
@@ -368,7 +376,8 @@ const teklilData = {
       geez_script: "ካህን፤ ኦ እግዚአብሔር አምላክነ ኢየሱስ ክርስቶስ ዘአሰርጐከ ሰማየ በከዋክብት ወለምድርኒ ዘአሰርጐካ በሥነ ጽጌያት።",
       geez_phonetic: "kahn: 'o 'igzī'abḥér 'amlakne 'īyesus krstos ze'asergweke semaye bekewakbt welemdrnī ze'asergweka besne tsgéyat.",
       amharic_script: "ካህን፤ ጌታችን አምላካችን ኢየሱስ ክርስቶስ ሆይ ሰማይን በከዋክብት ያስጌጥህ፥ ምድርንም ዐይነቱ ብዙ በሆነ አበባ ያሳመርህ።",
-      amharic_phonetic: "kahn: gétachn 'amlakachn 'īyesus krstos hoy semayn bekewakbt yasgéṭh, mdrnm 'aynetu bzu behone 'abeba yasamerh."
+      amharic_phonetic: "kahn: gétachn 'amlakachn 'īyesus krstos hoy semayn bekewakbt yasgéṭh, mdrnm 'aynetu bzu behone 'abeba yasamerh.",
+      arabic: "الكاهن: أيها السيد الرب يسوع المسيح إلهنا الذي زين السماء بالنجوم، وأظهر الأرض ببهاء الأزهار المثمرة ذات الأنواع الكثيرة،"
     },
     {
       instruction: "",
@@ -379,7 +388,8 @@ const teklilData = {
       geez_script: "ወወሀብከ ለሰብእ ሀብተ ሰማያዌ ወዕረፍተ ምድራዌ። ይእዜኒ ካዕበ አንተ ኦ ኄር ወመፍቀሬ ሰብእ ንስእለከ ከመ ትባርካ ለዛቲ ልብስ ቅርብት።",
       geez_phonetic: "wewehabke leseb'i habte semayawé we'irefte mdrawé. y'izénī ka'ibe 'ante 'o hér wemefḳeré seb'i ns'ileke keme tbarka lezatī lbs ḳrbt.",
       amharic_script: "ሰማያዊ ሀብትህንና ምድራዊ ዕረፍትህን ለሰው የሰጠህ። አሁንም ደግሞ አንተ ሰውን የምታፈቅር ቸር ሆይ ይህችን የቀረበች ልብስ ትባርክ ዘንድ እንለምንሃለን።",
-      amharic_phonetic: "semayawī habthnna mdrawī 'irefthn lesew yeseṭeh. 'ahunm degmo 'ante sewn yemtafeḳr cher hoy yhchn yeḳerebech lbs tbark zend 'inlemnhalen."
+      amharic_phonetic: "semayawī habthnna mdrawī 'irefthn lesew yeseṭeh. 'ahunm degmo 'ante sewn yemtafeḳr cher hoy yhchn yeḳerebech lbs tbark zend 'inlemnhalen.",
+      arabic: "الذي أنعم على البشرية بالسمائيات وأعطاهم راحة الأرض. أنت الآن أيضاً أيها الصالح محب البشر نسألك أن تبارك هذه الحلل الموضوعة. آمين."
     },
     {
       instruction: "",
@@ -390,7 +400,8 @@ const teklilData = {
       geez_script: "ከመ ትኩኖሙ ለእሉ ክልኤቱ አግብርቲከ ለእለ ይለብስዋ በኂሩትከ ልብሰ ፍሥሓ ወክብር ወመድኀኒት።",
       geez_phonetic: "keme tkunomu le'ilu kl'étu 'agbrtīke le'ile ylebswa behīrutke lbse fsḥa wekbr wemedhanīt.",
       amharic_script: "ለሚለብሷት ለሁለቱ ባሮችህ በቸርነትህ የደስታ፥ የክብር፥ የመዳን ልብስ ትሆንላቸው ዘንድ።",
-      amharic_phonetic: "lemīlebswat lehuletu barochh becherneth yedesta, yekbr, yemedan lbs thonlachew zend."
+      amharic_phonetic: "lemīlebswat lehuletu barochh becherneth yedesta, yekbr, yemedan lbs thonlachew zend.",
+      arabic: "لكي تصير لعبديك اللذين يلبساهما بمسرة صلاحك حلل المجد والخلاص. آمين."
     },
     {
       instruction: "",
@@ -401,7 +412,8 @@ const teklilData = {
       geez_script: "ወትኩን ሎሙ ልብሰ ፍሥሓ ወሐሤት።",
       geez_phonetic: "wetkun lomu lbse fsḥa weḥasét.",
       amharic_script: "የደስታና የሐሤትም ልብስ ትሆንላቸው ዘንድ።",
-      amharic_phonetic: "yedestana yeḥasétm lbs thonlachew zend."
+      amharic_phonetic: "yedestana yeḥasétm lbs thonlachew zend.",
+      arabic: "حلل الفرح والتهليل. آمين."
     },
     {
       instruction: "",
@@ -412,7 +424,8 @@ const teklilData = {
       geez_script: "ዕቀቦሙ ከመ ይኩኑ ንጹሓነ በሥጋሆሙ ወበነፍሶሙ ወበመንፈሶሙ።",
       geez_phonetic: "'iḳebomu keme ykunu ntsuḥane besgahomu webenefsomu webemenfesomu.",
       amharic_script: "በነፍሳቸው፥ በሥጋቸውም፥ በመንፈሳቸውም ንጹሓን እንዲሆኑ ጠብቃቸው።",
-      amharic_phonetic: "benefsachew, besgachewm, bemenfesachewm ntsuḥan 'indīhonu ṭebḳachew."
+      amharic_phonetic: "benefsachew, besgachewm, bemenfesachewm ntsuḥan 'indīhonu ṭebḳachew.",
+      arabic: "احفظهما نقيين في النفس والجسد والروح،"
     },
     {
       instruction: "",
@@ -423,7 +436,8 @@ const teklilData = {
       geez_script: "ከመ ትኩን ሕይወቶሙ ሕይወተ ሰላም ወጥኢና ወንጽሕ በገቢረ ጽድቅ።",
       geez_phonetic: "keme tkun ḥywetomu ḥywete selam weṭ'īna wentsḥ begebīre tsdḳ.",
       amharic_script: "ጽድቅን በመሥራት ሕይወታቸው የንጽሕና የሰላምና የጤና ትሆን ዘንድ።",
-      amharic_phonetic: "tsdḳn bemesrat ḥywetachew yentsḥna yeselamna yeṭéna thon zend."
+      amharic_phonetic: "tsdḳn bemesrat ḥywetachew yentsḥna yeselamna yeṭéna thon zend.",
+      arabic: "لتكون حياتهما في صحة وسلام وعفاف وبواسطة فعل البر."
     },
     {
       instruction: "",
@@ -434,7 +448,8 @@ const teklilData = {
       geez_script: "ሀቦሙ በረከተ ሰማይ ወምድር። ወረስዮሙ ብዑላነ በገቢረ ርትዕ። ወምላዕ አብያቲሆሙ ኵሎ በረከተ።",
       geez_phonetic: "habomu berekete semay wemdr. weresyomu b'ulane begebīre rt'i. wemla'i 'abyatīhomu kwlo berekete.",
       amharic_script: "የሰማይና የምድርን በረከት ስጣቸው። ርትዕን በመሥራት ባለጸጎች አድርጋቸው። ቤታቸውንም በበረከት ሁሉ ምላ።",
-      amharic_phonetic: "yesemayna yemdrn bereket sṭachew. rt'in bemesrat baletsegoch 'adrgachew. bétachewnm bebereket hulu mla."
+      amharic_phonetic: "yesemayna yemdrn bereket sṭachew. rt'in bemesrat baletsegoch 'adrgachew. bétachewnm bebereket hulu mla.",
+      arabic: "هب لهما الراحة السمائية والأرضية ليستغنيا بأفعال البر، واملأ منازلهما ومخازنهما من كل الخيرات،"
     },
     {
       instruction: "",
@@ -445,7 +460,8 @@ const teklilData = {
       geez_script: "ወረስዮሙ በኵሉ ጊዜ ድልዋነ ለገቢረ ፈቃድከ። እስመ አንተ መሓሪ ወብዙኀ ምሕረት።",
       geez_phonetic: "weresyomu bekwlu gīzé dlwane legebīre feḳadke. 'isme 'ante meḥarī webzuha mḥret.",
       amharic_script: "በየጊዜው ሁሉ ፈቃድህን ለመሥራት የበቁ አድርጋቸው። አንተ ርኅሩኅ ነህና ቸርነትህም የበዛ ነውና።",
-      amharic_phonetic: "beyegīzéw hulu feḳadhn lemesrat yebeḳu 'adrgachew. 'ante rhruh nehna chernethm yebeza newna."
+      amharic_phonetic: "beyegīzéw hulu feḳadhn lemesrat yebeḳu 'adrgachew. 'ante rhruh nehna chernethm yebeza newna.",
+      arabic: "وليستحقا أن يعملا رضاك كل حين، لأنك رحيم كثير الرحمة وبار،"
     },
     {
       instruction: "(Priest blesses the vestments and puts them over the bridegroom and bride)",
@@ -456,7 +472,8 @@ const teklilData = {
       geez_script: "ለከ ስብሐት ምስለ አቡከ ኄር ሰማያዊ ወመንፈስ ቅዱስ ማሕየዊ ዘዕሩይ ምስሌከ ይእዜኒ ወዘልፈኒ ወለዓለመ ዓለም። አሜን።",
       geez_phonetic: "leke sbḥat msle 'abuke hér semayawī wemenfes ḳdus maḥyewī ze'iruy msléke y'izénī wezelfenī wele'aleme 'alem. 'amén.",
       amharic_script: "ቸር ከሚሆን አባትህና ካንተም ትክክል ከሚሆን ሕያው ከሚያደርግ ከመንፈስ ቅዱስ ጋራ ክብር ይገባሃል። አሁንም በጊዜው ሁሉ ለዘለዓለም። አሜን።",
-      amharic_phonetic: "cher kemīhon 'abathna kantem tkkl kemīhon ḥyaw kemīyaderg kemenfes ḳdus gara kbr ygebahal. 'ahunm begīzéw hulu lezele'alem. 'amén."
+      amharic_phonetic: "cher kemīhon 'abathna kantem tkkl kemīhon ḥyaw kemīyaderg kemenfes ḳdus gara kbr ygebahal. 'ahunm begīzéw hulu lezele'alem. 'amén.",
+      arabic: "ويليق بك المجد مع أبيك الصالح والروح القدس المحيي المساوي لك الآن وكل أوان وإلى دهر الدهور كلها. آمين."
     },
     {
       instruction: "",
@@ -467,7 +484,8 @@ const teklilData = {
       geez_script: "ካህን፤ ኦ እግዚእነ ወአምላክነ አኃዜ ኵሉ አቡሁ ለእግዚእነ ወአምላክነ ወመድኀኒነ ኢየሱስ ክርስቶስ፥",
       geez_phonetic: "kahn: 'o 'igzī'ine we'amlakne 'ahazé kwlu 'abuhu le'igzī'ine we'amlakne wemedhanīne 'īyesus krstos,",
       amharic_script: "ካህን፤ ሁሉን የያዝህ ጌታችን አምላካችን ሆይ፥ የመድኀኒታችን የጌታችን የአምላካችን የኢየሱስ ክርስቶስ አባት፥",
-      amharic_phonetic: "kahn: hulun yeyazh gétachn 'amlakachn hoy, yemedhanītachn yegétachn ye'amlakachn ye'īyesus krstos 'abat,"
+      amharic_phonetic: "kahn: hulun yeyazh gétachn 'amlakachn hoy, yemedhanītachn yegétachn ye'amlakachn ye'īyesus krstos 'abat,",
+      arabic: "الكاهن: أيها السيد الرب الإله ضابط الكل، أبو ربنا وإلهنا ومخلصنا يسوع المسيح،"
     },
     {
       instruction: "",
@@ -478,7 +496,8 @@ const teklilData = {
       geez_script: "ዘቀባዕከ ካህናተ ወነገሥተ ወነቢያተ በቅብዐ ፍሬ ዘይት።",
       geez_phonetic: "zeḳeba'ike kahnate wenegeste wenebīyate beḳb'a fré zeyt.",
       amharic_script: "በወይራ ፍሬ ቅባት ካህናትን ነገሥታትን ነቢያትን የቀባህ።",
-      amharic_phonetic: "beweyra fré ḳbat kahnatn negestatn nebīyatn yeḳebah."
+      amharic_phonetic: "beweyra fré ḳbat kahnatn negestatn nebīyatn yeḳebah.",
+      arabic: "الذي من ثمرة شجرة الزيتون الدسم مسحت كهنة وملوكاً وأنبياء،"
     },
     {
       instruction: "",
@@ -489,7 +508,8 @@ const teklilData = {
       geez_script: "ኦ እግዚአብሔር ወመፍቀሬ ሰብእ፥ ኀቤከ ንስእል ወናስተበቍዕ ከመ ትባርክ ለነ ዘንተ ዘይተ።",
       geez_phonetic: "'o 'igzī'abḥér wemefḳeré seb'i, habéke ns'il wenastebeḳw'i keme tbark lene zente zeyte.",
       amharic_script: "ሰውን የምትወድ ቸር ጌታ ወደ አንተ እንለምናለን እንማልዳለን ይኸንን ዘይት ትባርክልን ዘንድ።",
-      amharic_phonetic: "sewn yemtwed cher géta wede 'ante 'inlemnalen 'inmaldalen ykhenn zeyt tbarkln zend."
+      amharic_phonetic: "sewn yemtwed cher géta wede 'ante 'inlemnalen 'inmaldalen ykhenn zeyt tbarkln zend.",
+      arabic: "نبتهل ونتضرع إليك أيها الرب محب البشر الصالح، لكي تبارك هذا الزيت تبريكاً."
     },
     {
       instruction: "",
@@ -500,7 +520,8 @@ const teklilData = {
       geez_script: "ወይኩን ንዋየ ጽድቅ ወርትዕ ዘያከብሮሙ ለክልኤሆሙ አግብርቲከ {{BRIDEGROOM_NAME}} ወ{{BRIDE_NAME}}።\n፨ ሕዝብ፤ አሜን።",
       geez_phonetic: "weykun nwaye tsdḳ wert'i zeyakebromu lekl'éhomu 'agbrtīke {{BRIDEGROOM_NAME}} we{{BRIDE_NAME}}.\n፨ ḥzb: 'amén.",
       amharic_script: "ሁለቱን ባሮችህን {{BRIDEGROOM_NAME}}ንና {{BRIDE_NAME}}ን የሚያከብር ዘይት ይሁን።\n፨ ሕዝብ፤ አሜን።",
-      amharic_phonetic: "huletun barochhn {{BRIDEGROOM_NAME}}nna {{BRIDE_NAME}}n yemīyakebr zeyt yhun.\n፨ ḥzb: 'amén."
+      amharic_phonetic: "huletun barochhn {{BRIDEGROOM_NAME}}nna {{BRIDE_NAME}}n yemīyakebr zeyt yhun.\n፨ ḥzb: 'amén.",
+      arabic: "ليكون زيتاً لتقديس عبديك {{BRIDEGROOM_NAME}} و{{BRIDE_NAME}}.\n፨ الشعب: آمين."
     },
     {
       instruction: "",
@@ -511,7 +532,8 @@ const teklilData = {
       geez_script: "ካህን፤ ወይኩን መሠረተ ጽድቅ ወርትዕ።\n፨ ሕዝብ፤ አሜን።",
       geez_phonetic: "kahn: weykun meserete tsdḳ wert'i.\n፨ ḥzb: 'amén.",
       amharic_script: "ካህን፤ የጽድቅና የፍርድ መሣሪያ ይሁን።\n፨ ሕዝብ፤ አሜን።",
-      amharic_phonetic: "kahn: yetsdḳna yefrd mesarīya yhun.\n፨ ḥzb: 'amén."
+      amharic_phonetic: "kahn: yetsdḳna yefrd mesarīya yhun.\n፨ ḥzb: 'amén.",
+      arabic: "الكاهن: سلاح البر والعدل.\n፨ الشعب: آمين."
     },
     {
       instruction: "",
@@ -522,7 +544,8 @@ const teklilData = {
       geez_script: "ካህን፤ ወይኩን ቅብዐ ንጽሕ ዘኢይጠፍእ።\n፨ ሕዝብ፤ አሜን።\nካህን፤ ወይኩን ሥነ ዘኢይጸመሂ ወብርሃነ ዘሥጋ።\n፨ ሕዝብ፤ አሜን።",
       geez_phonetic: "kahn: weykun ḳb'a ntsḥ ze'īyṭef'i.\n፨ ḥzb: 'amén.\nkahn: weykun sne ze'īytsemehī webrhane zesga.\n፨ ḥzb: 'amén.",
       amharic_script: "ካህን፤ የማይጠፋ ንጽሕና ያለው ቅብዕ ይሁን።\n፨ ሕዝብ፤ አሜን።\nካህን፤ የማይጠወልግ መልክና የሥጋ ብርሃን ይሁን።\n፨ ሕዝብ፤ አሜን።",
-      amharic_phonetic: "kahn: yemayṭefa ntsḥna yalew ḳb'i yhun.\n፨ ḥzb: 'amén.\nkahn: yemayṭewelg melkna yesga brhan yhun.\n፨ ḥzb: 'amén."
+      amharic_phonetic: "kahn: yemayṭefa ntsḥna yalew ḳb'i yhun.\n፨ ḥzb: 'amén.\nkahn: yemayṭewelg melkna yesga brhan yhun.\n፨ ḥzb: 'amén.",
+      arabic: "الكاهن: مسحة الطهارة وعدم الفساد.\n፨ الشعب: آمين.\nالكاهن: نوراً وجمالاً لا يذبل.\n፨ الشعب: آمين."
     },
     {
       instruction: "",
@@ -533,7 +556,8 @@ const teklilData = {
       geez_script: "ካህን፤ ወይኩን ሰርጐ ፍሥሓ ወሐሤት ዘበአማን።\n፨ ሕዝብ፤ አሜን።\nካህን፤ ወይኩን ዘይመውዕ ኵሎ ኀይለ ጸላኢ ወፀር።\n፨ ሕዝብ፤ አሜን።",
       geez_phonetic: "kahn: weykun sergwe fsḥa weḥasét zebe'aman.\n፨ ḥzb: 'amén.\nkahn: weykun zeymew'i kwlo hayle tsela'ī wetser.\n፨ ḥzb: 'amén.",
       amharic_script: "ካህን፤ የጌጽና የደስታ የእውነተኛ ሀብት ይሁን።\n፨ ሕዝብ፤ አሜን።\nካህን፤ ኀይል ድኅነት የጠላትን ሥራ ሁሉ ድል የሚነሣ ይሁን።\n፨ ሕዝብ፤ አሜን።",
-      amharic_phonetic: "kahn: yegétsna yedesta ye'iwneteña habt yhun.\n፨ ḥzb: 'amén.\nkahn: hayl dhnet yeṭelatn sra hulu dl yemīnesa yhun.\n፨ ḥzb: 'amén."
+      amharic_phonetic: "kahn: yegétsna yedesta ye'iwneteña habt yhun.\n፨ ḥzb: 'amén.\nkahn: hayl dhnet yeṭelatn sra hulu dl yemīnesa yhun.\n፨ ḥzb: 'amén.",
+      arabic: "الكاهن: فرحاً وزينة وعزاءً حقيقياً.\n፨ الشعب: آمين.\nالكاهن: قوة وخلاصاً وغلبة على كل أفعال المضاد.\n፨ الشعب: آمين."
     },
     {
       instruction: "",
@@ -544,7 +568,8 @@ const teklilData = {
       geez_script: "ካህን፤ ወይኩን ዘይሔድስ ነፍሶሙ ወሥጋሆሙ ወመንፈሶሙ።\n፨ ሕዝብ፤ አሜን።\nካህን፤ ወይኩን ዘይሁብ ፍሬ ብዕል ወምግባረ ሠናይ።\n፨ ሕዝብ፤ አሜን።",
       geez_phonetic: "kahn: weykun zeyḥéds nefsomu wesgahomu wemenfesomu.\n፨ ḥzb: 'amén.\nkahn: weykun zeyhub fré b'il wemgbare senay.\n፨ ḥzb: 'amén.",
       amharic_script: "ካህን፤ ነፍሳቸውንና ሥጋቸውን መንፈሳቸውን የሚያድስ ይሁን።\n፨ ሕዝብ፤ አሜን።\nካህን፤ የብልጽግና የመልካም ሥራ ፍሬ የሚሰጥ ይሁን።\n፨ ሕዝብ፤ አሜን።",
-      amharic_phonetic: "kahn: nefsachewnna sgachewn menfesachewn yemīyads yhun.\n፨ ḥzb: 'amén.\nkahn: yebltsgna yemelkam sra fré yemīseṭ yhun.\n፨ ḥzb: 'amén."
+      amharic_phonetic: "kahn: nefsachewnna sgachewn menfesachewn yemīyads yhun.\n፨ ḥzb: 'amén.\nkahn: yebltsgna yemelkam sra fré yemīseṭ yhun.\n፨ ḥzb: 'amén.",
+      arabic: "الكاهن: تجديداً وخلاصاً لنفسيهما وجسديهما وروحيهما.\n፨ الشعب: آمين.\nالكاهن: غنى مع ثمرة الأفعال الحسنة.\n፨ الشعب: آمين."
     },
     {
       instruction: "(Priest blesses the holy oil and anoints the bridegroom and bride)",
@@ -555,7 +580,8 @@ const teklilData = {
       geez_script: "ካህን፤ ወይኩን ክብር ወስብሐት ለቅዱስ ስምከ ምስለ ወልድከ ዋሕድ ወመንፈስ ቅዱስ ማሕየዊ ዘዕሩይ ምስሌከ ለዓለመ ዓለም።\n፨ ሕዝብ፤ አሜን።",
       geez_phonetic: "kahn: weykun kbr wesbḥat leḳdus smke msle weldke waḥd wemenfes ḳdus maḥyewī ze'iruy msléke le'aleme 'alem.\n፨ ḥzb: 'amén.",
       amharic_script: "ካህን፤ ክብርና ምስጋና ለተቀደሰው ስምህ ይሁን፥ ካንድ ልጅህ ካንተ ትክክል ከሚሆን ሕይወትን ከሚሰጥ ከመንፈስ ቅዱስም ጋራ ለዓለም ዓለም።\n፨ ሕዝብ፤ አሜን።",
-      amharic_phonetic: "kahn: kbrna msgana leteḳedesew smh yhun, kand ljh kante tkkl kemīhon ḥywetn kemīseṭ kemenfes ḳdusm gara le'alem 'alem.\n፨ ḥzb: 'amén."
+      amharic_phonetic: "kahn: kbrna msgana leteḳedesew smh yhun, kand ljh kante tkkl kemīhon ḥywetn kemīseṭ kemenfes ḳdusm gara le'alem 'alem.\n፨ ḥzb: 'amén.",
+      arabic: "الكاهن: مجداً وإكراماً لاسمك القدوس مع ابنك الوحيد والروح القدس المحيي المساوي لك الآن وكل أوان وإلى دهر الدهور كلها.\n፨ الشعب: آمين."
     },
     {
       instruction: "",
@@ -566,7 +592,9 @@ const teklilData = {
       geez_script: "ካህን፤ ወይኩን ዝንቱ ቅብዐት ዘይትቃወሞ ለመንፈስ እኩይ።",
       geez_phonetic: "kahn: weykun zntu ḳb'at zeytḳawemo lemenfes 'ikuy.",
       amharic_script: "ካህን፤ ይህ ቅብዐት ክፉ መንፈስን የሚቃወም ነው።",
-      amharic_phonetic: "kahn: yh ḳb'at kfu menfesn yemīḳawem new."
+      amharic_phonetic: "kahn: yh ḳb'at kfu menfesn yemīḳawem new.",
+      arabic: "ليبطل هذا الدهن الشياطين. هذا الدهن ضد الأرواح الرديئة.",
+      coptic: "Ⲡⲁⲓⲛⲉϩ ⲫⲁⲓ ⲛ̀ⲧⲉϥⲕⲱⲣϥ ⲛ̀ⲛⲓⲇⲉⲙⲱⲛ: ⲡⲁⲓⲛⲉϩ ⲫⲁⲓ ⲟⲩⲃⲉ ⲙ̀ⲡ̀ⲛⲉⲩⲙⲁ ⲙ̀ⲡⲟⲩⲛⲏⲣⲟⲛ."
     },
     {
       instruction: "",
@@ -577,7 +605,9 @@ const teklilData = {
       geez_script: "ዝንቱ ቅብዐት ዘይትወሀብ ለቅዱሳት ነፍሳት።",
       geez_phonetic: "zntu ḳb'at zeytwehab leḳdusat nefsat.",
       amharic_script: "ይህ ቅብዐት ለተቀደሱ ነፍሳት የሚሰጥ ነው።",
-      amharic_phonetic: "yh ḳb'at leteḳedesu nefsat yemīseṭ new."
+      amharic_phonetic: "yh ḳb'at leteḳedesu nefsat yemīseṭ new.",
+      arabic: "هذا دهن الأرواح المقدسة.",
+      coptic: "Ⲡⲁⲓⲛⲉϩ ⲫⲁⲓ ⲛ̀ⲛⲓⲡ̀ⲛⲉⲩⲙⲁ ⲛ̀ⲁ̀ⲅⲓⲟⲛ."
     },
     {
       instruction: "",
@@ -588,7 +618,9 @@ const teklilData = {
       geez_script: "ዝንቱ ቅብዐት ለተቃውሞ መንፈስ እኩይ በእግዚእነ ኢየሱስ ክርስቶስ ንጉሠ ክብር።",
       geez_phonetic: "zntu ḳb'at leteḳawmo menfes 'ikuy be'igzī'ine 'īyesus krstos nguse kbr.",
       amharic_script: "ይህ ቅብዐት ክፉ መንፈስን ለመቃወም ነው፤ የክብር ንጉሥ በሚሆን በጌታችን በኢየሱስ ክርስቶስ።",
-      amharic_phonetic: "yh ḳb'at kfu menfesn lemeḳawem new: yekbr ngus bemīhon begétachn be'īyesus krstos."
+      amharic_phonetic: "yh ḳb'at kfu menfesn lemeḳawem new: yekbr ngus bemīhon begétachn be'īyesus krstos.",
+      arabic: "هذا الدهن ضد مقاومة الأرواح النجسة، بيسوع المسيح ملك المجد.",
+      coptic: "Ⲡⲁⲓⲛⲉϩ ⲫⲁⲓ ⲟⲩⲃⲉ ⲛ̀ⲁⲛⲧⲓⲁ̀ ⲛ̀ⲛⲓⲡ̀ⲛⲉⲩⲙⲁ ⲛ̀ⲁ̀ⲕⲁⲑⲁⲣⲧⲟⲛ ϩⲓⲧⲉⲛ Ⲓⲏⲥⲟⲩⲥ Ⲡⲓⲭ̀ⲣⲓⲥⲧⲟⲥ ⲡ̀ⲟⲩⲣⲟ ⲛ̀ⲧⲉ ⲡ̀ⲱ̀ⲟⲩ."
     },
     {
       instruction: "",
@@ -599,7 +631,9 @@ const teklilData = {
       geez_script: "እስመ ቅዱስ ውእቱ አብ ወወልድ ወመንፈስ ቅዱስ ሥሉስ ፍጹም።",
       geez_phonetic: "'isme ḳdus w'itu 'ab weweld wemenfes ḳdus slus ftsum.",
       amharic_script: "ፍጹም ሦስት በሚሆኑ አብ ወልድ ወመንፈስ ቅዱስ ስም የተመሰገነ ነውና።",
-      amharic_phonetic: "ftsum sost bemīhonu 'ab weld wemenfes ḳdus sm yetemesegene newna."
+      amharic_phonetic: "ftsum sost bemīhonu 'ab weld wemenfes ḳdus sm yetemesegene newna.",
+      arabic: "لأنه مبارك الآب والابن والروح القدس، الثالوث الكامل، نسجد له ونمجده.",
+      coptic: "Ϫⲉ ϥ̀ⲥ̀ⲙⲁⲣⲱⲟⲩⲧ ⲛ̀ϫⲉ Ⲫ̀ⲓⲱⲧ ⲛⲉⲙ Ⲡ̀ϣⲏⲣⲓ ⲛⲉⲙ Ⲡⲓⲡ̀ⲛⲉⲩⲙⲁ ⲉⲑⲟⲩⲁⲃ: Ϯⲧ̀ⲣⲓⲁⲥ ⲉⲧϫⲏⲕ ⲉ̀ⲃⲟⲗ: ⲧⲉⲛⲟⲩⲱϣⲧ ⲙ̀ⲙⲟⲥ ⲧⲉⲛϯⲱ̀ⲟⲩ ⲛⲁⲥ."
     },
     {
       instruction: "",
@@ -610,7 +644,8 @@ const teklilData = {
       geez_script: "ካህን፤ ኦ እግዚአብሔር ቅዱስ ዘአስተቀጸልኮሙ ለቅዱሳኒከ አክሊላተ ዘኢይጸመሂ ዘአስተሳለምከ ኅቡረ ሰማያውያነ ምስለ ምድራውያን።",
       geez_phonetic: "kahn: 'o 'igzī'abḥér ḳdus ze'asteḳetselkomu leḳdusanīke 'aklīlate ze'īytsemehī ze'astesalemke hbure semayawyane msle mdrawyan.",
       amharic_script: "ካህን፤ የማይጠወልጉ አክሊሎችን ለቅዱሳንህ ያቀዳጀህ፥ በአንድነትህ ሰማያውያንን ከምድራውያን ጋራ ያስማማህ ቅዱስ እግዚአብሔር ሆይ።",
-      amharic_phonetic: "kahn: yemayṭewelgu 'aklīlochn leḳdusanh yaḳedajeh, be'andneth semayawyann kemdrawyan gara yasmamah ḳdus 'igzī'abḥér hoy."
+      amharic_phonetic: "kahn: yemayṭewelgu 'aklīlochn leḳdusanh yaḳedajeh, be'andneth semayawyann kemdrawyan gara yasmamah ḳdus 'igzī'abḥér hoy.",
+      arabic: "الكاهن: يا الله القدوس الذي كلل قديسيه بأكاليل لا تذبل، وصالح السمائيين مع الأرضيين ووحدهما."
     },
     {
       instruction: "",
@@ -621,7 +656,8 @@ const teklilData = {
       geez_script: "ይእዜኒ አንተ እግዚእነ ባርክ እሎንተ አክሊላተ ዘአስተዳለውናሆሙ ከመ ናንብሮሙ ላዕለ አግብርቲከ {{BRIDEGROOM_NAME}} ወ{{BRIDE_NAME}}።",
       geez_phonetic: "y'izénī 'ante 'igzī'ine bark 'ilonte 'aklīlate ze'astedalewnahomu keme nanbromu la'ile 'agbrtīke {{BRIDEGROOM_NAME}} we{{BRIDE_NAME}}.",
       amharic_script: "አሁንም አንተ ጌታችን ሆይ እኒህን በባሮችህ በ{{BRIDEGROOM_NAME}}ና በ{{BRIDE_NAME}} ላይ ለመጫን ያዘጋጀናቸውን አክሊሎች ባርክ።",
-      amharic_phonetic: "'ahunm 'ante gétachn hoy 'inīhn bebarochh be{{BRIDEGROOM_NAME}}na be{{BRIDE_NAME}} lay lemechan yazegajenachewn 'aklīloch bark."
+      amharic_phonetic: "'ahunm 'ante gétachn hoy 'inīhn bebarochh be{{BRIDEGROOM_NAME}}na be{{BRIDE_NAME}} lay lemechan yazegajenachewn 'aklīloch bark.",
+      arabic: "أنت أيضاً الآن يا سيدنا بارك هذه الأكاليل التي هيأناها لنضعها على عبديك، لتكون لهما:"
     },
     {
       instruction: "",
@@ -632,7 +668,8 @@ const teklilData = {
       geez_script: "ካህን፤ ወትኩን አክሊለ ክብር ወእግዚእና።\n፨ ሕዝብ፤ አሜን።\nካህን፤ ወትኩን አክሊለ በረከት ወጥኢና።\n፨ ሕዝብ፤ አሜን።",
       geez_phonetic: "kahn: wetkun 'aklīle kbr we'igzī'ina.\n፨ ḥzb: 'amén.\nkahn: wetkun 'aklīle bereket weṭ'īna.\n፨ ḥzb: 'amén.",
       amharic_script: "ካህን፤ የክብርና የጌትነት አክሊል ትሁን።\n፨ ሕዝብ፤ አሜን።\nካህን፤ የበረከትና የደኅንነት አክሊል ትሁን።\n፨ ሕዝብ፤ አሜን።",
-      amharic_phonetic: "kahn: yekbrna yegétnet 'aklīl thun.\n፨ ḥzb: 'amén.\nkahn: yebereketna yedehnnet 'aklīl thun.\n፨ ḥzb: 'amén."
+      amharic_phonetic: "kahn: yekbrna yegétnet 'aklīl thun.\n፨ ḥzb: 'amén.\nkahn: yebereketna yedehnnet 'aklīl thun.\n፨ ḥzb: 'amén.",
+      arabic: "الكاهن: أكاليل مجد وكرامة.\n፨ الشعب: آمين.\nالكاهن: أكاليل بركة وخلاص.\n፨ الشعب: آمين."
     },
     {
       instruction: "",
@@ -643,7 +680,8 @@ const teklilData = {
       geez_script: "ካህን፤ ወትኩን አክሊለ ፍሥሓ ወይባቤ።\n፨ ሕዝብ፤ አሜን።\nካህን፤ ወትኩን አክሊለ ፍሥሓ ወሐሤት።\n፨ ሕዝብ፤ አሜን።",
       geez_phonetic: "kahn: wetkun 'aklīle fsḥa weybabé.\n፨ ḥzb: 'amén.\nkahn: wetkun 'aklīle fsḥa weḥasét.\n፨ ḥzb: 'amén.",
       amharic_script: "ካህን፤ የይባቤና የደስታ አክሊል ትሁን።\n፨ ሕዝብ፤ አሜን።\nካህን፤ የደስታና የሐሤት አክሊል ትሁን።\n፨ ሕዝብ፤ አሜን።",
-      amharic_phonetic: "kahn: yeybabéna yedesta 'aklīl thun.\n፨ ḥzb: 'amén.\nkahn: yedestana yeḥasét 'aklīl thun.\n፨ ḥzb: 'amén."
+      amharic_phonetic: "kahn: yeybabéna yedesta 'aklīl thun.\n፨ ḥzb: 'amén.\nkahn: yedestana yeḥasét 'aklīl thun.\n፨ ḥzb: 'amén.",
+      arabic: "الكاهن: أكاليل تهليل وبهجة.\n፨ الشعب: آمين.\nالكاهن: أكاليل فرح ومسرة.\n፨ الشعب: آمين."
     },
     {
       instruction: "",
@@ -654,7 +692,8 @@ const teklilData = {
       geez_script: "ካህን፤ ወትኩን አክሊለ ፍትሕ ወርትዕ።\n፨ ሕዝብ፤ አሜን።",
       geez_phonetic: "kahn: wetkun 'aklīle ftḥ wert'i.\n፨ ḥzb: 'amén.",
       amharic_script: "ካህን፤ የደግነትና የቅን ፍርድ አክሊል ትሁን።\n፨ ሕዝብ፤ አሜን።",
-      amharic_phonetic: "kahn: yedegnetna yeḳn frd 'aklīl thun.\n፨ ḥzb: 'amén."
+      amharic_phonetic: "kahn: yedegnetna yeḳn frd 'aklīl thun.\n፨ ḥzb: 'amén.",
+      arabic: "الكاهن: أكاليل فضيلة وعدل.\n፨ الشعب: آمين."
     },
     {
       instruction: "",
@@ -665,7 +704,8 @@ const teklilData = {
       geez_script: "ካህን፤ ወትኩን አክሊለ ጥበብ ወልባዌ።\n፨ ሕዝብ፤ አሜን።\nካህን፤ ወትኩን አክሊለ ድልወት ወዛኅን።\n፨ ሕዝብ፤ አሜን።",
       geez_phonetic: "kahn: wetkun 'aklīle ṭbeb welbawé.\n፨ ḥzb: 'amén.\nkahn: wetkun 'aklīle dlwet wezahn.\n፨ ḥzb: 'amén.",
       amharic_script: "ካህን፤ የጥበብና የማስተዋል አክሊል ትሁን።\n፨ ሕዝብ፤ አሜን።\nካህን፤ የምቾትና የእርጋታ አክሊል ትሁን።\n፨ ሕዝብ፤ አሜን።",
-      amharic_phonetic: "kahn: yeṭbebna yemastewal 'aklīl thun.\n፨ ḥzb: 'amén.\nkahn: yemchotna ye'irgata 'aklīl thun.\n፨ ḥzb: 'amén."
+      amharic_phonetic: "kahn: yeṭbebna yemastewal 'aklīl thun.\n፨ ḥzb: 'amén.\nkahn: yemchotna ye'irgata 'aklīl thun.\n፨ ḥzb: 'amén.",
+      arabic: "الكاهن: أكاليل حكمة وفهم قلب.\n፨ الشعب: آمين.\nالكاهن: أكاليل عزاء وثبات.\n፨ الشعب: آمين."
     },
     {
       instruction: "",
@@ -676,7 +716,8 @@ const teklilData = {
       geez_script: "ካህን፤ ወለእሉ አግብርቲከ ዘይለብሱ ሀቦሙ ማእሰረ ፍቅር ወሰላም።",
       geez_phonetic: "kahn: wele'ilu 'agbrtīke zeylebsu habomu ma'isere fḳr weselam.",
       amharic_script: "ካህን፤ ለእሊህ ለሚለብሱት ለሁለቱ ባሮችህ በፍቅር መተሳሰርና የሰላም ማሰሪያን ስጣቸው።",
-      amharic_phonetic: "kahn: le'ilīh lemīlebsut lehuletu barochh befḳr metesaserna yeselam maserīyan sṭachew."
+      amharic_phonetic: "kahn: le'ilīh lemīlebsut lehuletu barochh befḳr metesaserna yeselam maserīyan sṭachew.",
+      arabic: "الكاهن: هب لعبديك اللذين يلبسانها، ملاك السلامة ورباط المحبة."
     },
     {
       instruction: "",
@@ -687,7 +728,8 @@ const teklilData = {
       geez_script: "ወአድኅኖሙ እምሕሊና እኩይ። ወአድኅኖሙ እምኵሉ ትምይንተ አጋንንት ወእምኵሉ እኩይ ክበደ ፀር።",
       geez_phonetic: "we'adhnomu 'imḥlīna 'ikuy. we'adhnomu 'imkwlu tmynte 'agannt we'imkwlu 'ikuy kbede tser.",
       amharic_script: "ከክፉ አሳብ አድናቸው። ከአጋንንት ፈተና ሁሉ ከክፉ ከባድ ሸክም ሁሉ አድናቸው።",
-      amharic_phonetic: "kekfu 'asab 'adnachew. ke'agannt fetena hulu kekfu kebad shekm hulu 'adnachew."
+      amharic_phonetic: "kekfu 'asab 'adnachew. ke'agannt fetena hulu kekfu kebad shekm hulu 'adnachew.",
+      arabic: "وأنقذهما من كل فكر قبيح وشهوة رديئة، ونجهما من كل محنة شيطانية،"
     },
     {
       instruction: "",
@@ -698,7 +740,8 @@ const teklilData = {
       geez_script: "ወስማዕ ጸሎቶሙ ከመ ይኩን ኂሩትከ ላዕለ ክልኤሆሙ። ወአኅድር ፈሪሆተከ ውስተ አልባቢሆሙ።",
       geez_phonetic: "wesma'i tselotomu keme ykun hīrutke la'ile kl'éhomu. we'ahdr ferīhoteke wste 'albabīhomu.",
       amharic_script: "ቸርነትህ በሁለቱ ይሆን ዘንድ ልመናቸውን ስማ። አንተን መፍራትን በልባቸው አሳድር።",
-      amharic_phonetic: "cherneth behuletu yhon zend lmenachewn sma. 'anten mefratn belbachew 'asadr."
+      amharic_phonetic: "cherneth behuletu yhon zend lmenachewn sma. 'anten mefratn belbachew 'asadr.",
+      arabic: "ولتكن رحمتك عليهما. استمع صوت طلبتهما. اطرح مخافتك في قلبيهما."
     },
     {
       instruction: "",
@@ -709,7 +752,8 @@ const teklilData = {
       geez_script: "ወአስተዳሉ ሕይወቶሙ እስከ እርግና። ወረስዮሙ ከመ ይትፈሥሑ በርእየተ ውሉድ ወአዋልድ። ወረስዮሙ ዘይትበቍዑ በውሉድ ዘተወልዱ።",
       geez_phonetic: "we'astedalu ḥywetomu 'iske 'irgna. weresyomu keme ytfesḥu ber'iyete wlud we'awald. weresyomu zeytbeḳw'u bewlud zeteweldu.",
       amharic_script: "ሕይወታቸውን እስከ እርግና ድረስ እንዲቆይ አዘጋጅ። ወንዶችና ሴቶች ልጆችን በማየት ደስ እንዲላቸው አድርግ። በሚወልዱዋቸውም ልጆች የሚጠቀሙ አድርጋቸው።",
-      amharic_phonetic: "ḥywetachewn 'iske 'irgna dres 'indīḳoy 'azegaj. wendochna sétoch ljochn bemayet des 'indīlachew 'adrg. bemīwelduwachewm ljoch yemīṭeḳemu 'adrgachew."
+      amharic_phonetic: "ḥywetachewn 'iske 'irgna dres 'indīḳoy 'azegaj. wendochna sétoch ljochn bemayet des 'indīlachew 'adrg. bemīwelduwachewm ljoch yemīṭeḳemu 'adrgachew.",
+      arabic: "دبر حياتهما بغير تأخير إلى حد الشيخوخة. اجعلهما يفرحان بنظر البنين والبنات اللذين يلدانهم."
     },
     {
       instruction: "",
@@ -720,7 +764,8 @@ const teklilData = {
       geez_script: "ወረስዮሙ ጽኑዓነ እስከ ፍጻሜ በአሐቲ ቅድስት ቤተ ክርስቲያን ኦርቶዶክሳዊት እንተ ላዕለ ኵሉ ጉባኤ ዘሐዋርያት። ወአስተዳሉ ሎሙ ፍኖተ ጽድቅከ።",
       geez_phonetic: "weresyomu tsnu'ane 'iske ftsamé be'aḥatī ḳdst béte krstīyan 'ortodoksawīt 'inte la'ile kwlu guba'é zeḥawaryat. we'astedalu lomu fnote tsdḳke.",
       amharic_script: "ከሁሉም በላይ በምትሆን ሐዋርያት በሰበሰቡዋት በተቀደሰችው በአንዲቱ ኦርቶዶክሳዊት ቤተ ክርስቲያን እስከ መጨረሻው የጸኑ አድርጋቸው። ጽድቅህን የሚሠሩበትን መንገድ አዘጋጅላቸው።",
-      amharic_phonetic: "kehulum belay bemthon ḥawaryat besebesebuwat beteḳedesechw be'andītu 'ortodoksawīt béte krstīyan 'iske mechereshaw yetsenu 'adrgachew. tsdḳhn yemīserubetn menged 'azegajlachew."
+      amharic_phonetic: "kehulum belay bemthon ḥawaryat besebesebuwat beteḳedesechw be'andītu 'ortodoksawīt béte krstīyan 'iske mechereshaw yetsenu 'adrgachew. tsdḳhn yemīserubetn menged 'azegajlachew.",
+      arabic: "ائت بهم نافعين في كنيستك الواحدة المقدسة الجامعة الرسولية، ثابتين في الإيمان الأرثوذكسي إلى الانقضاء. دبرهما في سبيل برك،"
     },
     {
       instruction: "(Priest blesses the crowns three times and places them upon the heads of the bridegroom and bride)",
@@ -731,7 +776,8 @@ const teklilData = {
       geez_script: "በሥምረቱ ለአቡከ ኄር ወመንፈስ ቅዱስ ለዓለመ ዓለም። አሜን።",
       geez_phonetic: "besmretu le'abuke hér wemenfes ḳdus le'aleme 'alem. 'amén.",
       amharic_script: "ቸር በሚሆን አባትህና በመንፈስ ቅዱስም ፈቃድ ለዘለዓለሙ አሜን።",
-      amharic_phonetic: "cher bemīhon 'abathna bemenfes ḳdusm feḳad lezele'alemu 'amén."
+      amharic_phonetic: "cher bemīhon 'abathna bemenfes ḳdusm feḳad lezele'alemu 'amén.",
+      arabic: "بمسرة أبيك الصالح والروح القدس المحيي المساوي لك. الآن وكل أوان وإلى دهر الدهور كلها. آمين."
     },
     {
       instruction: "",
@@ -742,7 +788,8 @@ const teklilData = {
       geez_script: "ካህን፤ ኦ አምላክ ዘኢይትመዋዕ አንብር አክሊለ ጸጋ ዲበ ርእሶሙ ለአግብርቲከ። ወረሲ ሎሙ ዘኢይጠፍእ አክሊለ ክብር ሉዓላዊ።",
       geez_phonetic: "kahn: 'o 'amlak ze'īytmewa'i 'anbr 'aklīle tsega dībe r'isomu le'agbrtīke. weresī lomu ze'īyṭef'i 'aklīle kbr lu'alawī.",
       amharic_script: "ካህን፤ ድል የማትነሣ አምላክ ሆይ የጸጋ አክሊልን በባሮችህ ላይ አኑር። የማይጠፋ ከፍ ያለ የክብር አክሊል አድርግላቸው።",
-      amharic_phonetic: "kahn: dl yematnesa 'amlak hoy yetsega 'aklīln bebarochh lay 'anur. yemayṭefa kef yale yekbr 'aklīl 'adrglachew."
+      amharic_phonetic: "kahn: dl yematnesa 'amlak hoy yetsega 'aklīln bebarochh lay 'anur. yemayṭefa kef yale yekbr 'aklīl 'adrglachew.",
+      arabic: "الكاهن: ضع يا رب على عبديك أكاليل النعمة غير المغلوبة. آمين. أكاليل مجد مرتفع وغير فان. آمين."
     },
     {
       instruction: "",
@@ -753,7 +800,8 @@ const teklilData = {
       geez_script: "ወባርክ ኵሎ ተግባሮሙ። እስመ አንተ ዘትሁብ ኵሎ ሠናይተ።",
       geez_phonetic: "webark kwlo tegbaromu. 'isme 'ante zethub kwlo senayte.",
       amharic_script: "ሥራቸውንም ሁሉ ባርክ። በጎ ነገር ሁሉ የምትሰጥ አንተ ነህና።",
-      amharic_phonetic: "srachewnm hulu bark. bego neger hulu yemtseṭ 'ante nehna."
+      amharic_phonetic: "srachewnm hulu bark. bego neger hulu yemtseṭ 'ante nehna.",
+      arabic: "أكاليل أمانة حسنة غير مضادة ولا محاربة، وبارك جميع أعمالهما. آمين. لأنك المعطي سائر الخيرات أيها المسيح إلهنا،"
     },
     {
       instruction: "",
@@ -764,7 +812,8 @@ const teklilData = {
       geez_script: "እስመ ለከ ክብር ወስብሐት ምስለ አቡከ ኄር ሰማያዊ ወመንፈስ ቅዱስ ማሕየዊ ዘዕሩይ ምስሌከ ለዓለመ ዓለም። አሜን።",
       geez_phonetic: "'isme leke kbr wesbḥat msle 'abuke hér semayawī wemenfes ḳdus maḥyewī ze'iruy msléke le'aleme 'alem. 'amén.",
       amharic_script: "ክብር ምስጋና ያንተ ነው፤ ሰማያዊ ከሚሆን ከቸር አባትህ ጋራ፥ ካንተ ትክክል ከሚሆን ሕይወትን ከሚሰጥ ከመንፈስ ቅዱስ ጋር ለዘለዓለሙ አሜን።",
-      amharic_phonetic: "kbr msgana yante new: semayawī kemīhon kecher 'abath gara, kante tkkl kemīhon ḥywetn kemīseṭ kemenfes ḳdus gar lezele'alemu 'amén."
+      amharic_phonetic: "kbr msgana yante new: semayawī kemīhon kecher 'abath gara, kante tkkl kemīhon ḥywetn kemīseṭ kemenfes ḳdus gar lezele'alemu 'amén.",
+      arabic: "ويليق بك المجد والكرامة والعز والسجود مع أبيك الصالح والروح القدس. الآن وكل أوان وإلى دهر الدهور كلها. آمين."
     },
     {
       instruction: "",
@@ -775,7 +824,8 @@ const teklilData = {
       geez_script: "ካህን፤ ኦ አብ አስተቀጽሎሙ ክብረ እግዚእና።\n፨ ሕዝብ፤ አሜን።\nካህን፤ ኦ ወልድ ዋሕድ ባርኮሙ።\n፨ ሕዝብ፤ አሜን።\nካህን፤ ኦ መንፈስ ቅዱስ ቀድሶሙ።\n፨ ሕዝብ፤ አሜን።",
       geez_phonetic: "kahn: 'o 'ab 'asteḳetslomu kbre 'igzī'ina.\n፨ ḥzb: 'amén.\nkahn: 'o weld waḥd barkomu.\n፨ ḥzb: 'amén.\nkahn: 'o menfes ḳdus ḳedsomu.\n፨ ḥzb: 'amén.",
       amharic_script: "ካህን፤ አባት ሆይ ክብርንና ጌትነትን አቀዳጃቸው።\n፨ ሕዝብ፤ አሜን።\nካህን፤ ወልድ ዋሕድ ሆይ ባርካቸው።\n፨ ሕዝብ፤ አሜን።\nካህን፤ መንፈስ ቅዱስ ሆይ ቀድሳቸው።\n፨ ሕዝብ፤ አሜን።",
-      amharic_phonetic: "kahn: 'abat hoy kbrnna gétnetn 'aḳedajachew.\n፨ ḥzb: 'amén.\nkahn: weld waḥd hoy barkachew.\n፨ ḥzb: 'amén.\nkahn: menfes ḳdus hoy ḳedsachew.\n፨ ḥzb: 'amén."
+      amharic_phonetic: "kahn: 'abat hoy kbrnna gétnetn 'aḳedajachew.\n፨ ḥzb: 'amén.\nkahn: weld waḥd hoy barkachew.\n፨ ḥzb: 'amén.\nkahn: menfes ḳdus hoy ḳedsachew.\n፨ ḥzb: 'amén.",
+      arabic: "الكاهن: كللهما بالمجد والكرامة أيها الآب.\n፨ الشعب: آمين.\nالكاهن: باركهما أيها الابن الوحيد.\n፨ الشعب: آمين.\nالكاهن: قدسهما أيها الروح القدس.\n፨ الشعب: آمين."
     },
     {
       instruction: "",
@@ -786,7 +836,8 @@ const teklilData = {
       geez_script: "ካህን፤ ኦ አምላክነ ዘባረኮሙ ለአዳም ወለሔዋን ወለአብርሃም ወለሣራ ወለይስሐቅ ወለርብቃ ባርክ ዘንተ ሰብሳበ።",
       geez_phonetic: "kahn: 'o 'amlakne zebarekomu le'adam weleḥéwan wele'abrham welesara weleysḥaḳ welerbḳa bark zente sebsabe.",
       amharic_script: "ካህን፤ አባታችንን አዳምንና ሔዋንን፥ አብርሃምንና ሣራን፥ ይስሐቅንና ርብቃን የባረክ አምላክ ይህንን ጋብቻ ባርክ።",
-      amharic_phonetic: "kahn: 'abatachnn 'adamnna ḥéwann, 'abrhamnna saran, ysḥaḳnna rbḳan yebarek 'amlak yhnn gabcha bark."
+      amharic_phonetic: "kahn: 'abatachnn 'adamnna ḥéwann, 'abrhamnna saran, ysḥaḳnna rbḳan yebarek 'amlak yhnn gabcha bark.",
+      arabic: "الكاهن: الذي بارك أبانا آدم وحواء، وإبراهيم وسارة، وإسحق مع رفقة، يبارك هذا الزواج."
     },
     {
       instruction: "",
@@ -797,7 +848,8 @@ const teklilData = {
       geez_script: "ኦ አምላክነ ዘባረኮ ለያዕቆብ ምስለ ልያ ወራሔል ወዘባረካ ለሐና እመ ሳሙኤል አምላክ ባርክ ዘንተ ሰብሳበ።",
       geez_phonetic: "'o 'amlakne zebareko leya'iḳob msle lya weraḥél wezebareka leḥana 'ime samu'él 'amlak bark zente sebsabe.",
       amharic_script: "እስራኤል የተባለ ያዕቆብን ከልያና ከራሔል ጋራ የባረክ አምላክ፥ የሳሙኤልን እናት ሐናን የባረክ አምላክ ይህንን ጋብቻ ባርክ።",
-      amharic_phonetic: "'isra'él yetebale ya'iḳobn kelyana keraḥél gara yebarek 'amlak, yesamu'éln 'inat ḥanan yebarek 'amlak yhnn gabcha bark."
+      amharic_phonetic: "'isra'él yetebale ya'iḳobn kelyana keraḥél gara yebarek 'amlak, yesamu'éln 'inat ḥanan yebarek 'amlak yhnn gabcha bark.",
+      arabic: "الذي بارك يعقوب في زواجه، وحنة أم صموئيل، يبارك هذا الزواج."
     },
     {
       instruction: "",
@@ -808,7 +860,8 @@ const teklilData = {
       geez_script: "ኦ አምላክ ዘባረከ ዮሴፍሃ ወአስኒትሃ ወዘካርያስሃ ወኤልሳቤጥሃ እመ ዮሐንስ ወኵሎን ቅዱሳት አንስት ባርክ ዘንተ ሰብሳበ። አሜን።",
       geez_phonetic: "'o 'amlak zebareke yoséfha we'asnītha wezekaryasha we'élsabéṭha 'ime yoḥans wekwlon ḳdusat 'anst bark zente sebsabe. 'amén.",
       amharic_script: "ዮሴፍንና አስኒትን፥ ዘካርያስንና ኤልሳቤጥን የዮሐንስን እናት የተባረኩትንም ሴቶች ሁሉ የባረክ አምላክ ይህን ጋብቻ ባርክ። አሜን።",
-      amharic_phonetic: "yoséfnna 'asnītn, zekaryasnna 'élsabéṭn yeyoḥansn 'inat yetebarekutnm sétoch hulu yebarek 'amlak yhn gabcha bark. 'amén."
+      amharic_phonetic: "yoséfnna 'asnītn, zekaryasnna 'élsabéṭn yeyoḥansn 'inat yetebarekutnm sétoch hulu yebarek 'amlak yhn gabcha bark. 'amén.",
+      arabic: "الذي بارك يوسف مع أسينات، وزكريا مع أليصابات، ومريم أم الختن، وكافة النساء، يبارك هذا الزواج."
     },
     {
       instruction: "",
@@ -819,7 +872,9 @@ const teklilData = {
       geez_script: "ዲያቆን፤ ተንሥኡ ለጸሎት።\n፨ ሕዝብ፤ እግዚኦ ተሣሃለነ።",
       geez_phonetic: "dīyaḳon: tens'u letselot.\n፨ ḥzb: 'igzī'o tesahalene.",
       amharic_script: "ዲያቆን፤ ለጸሎት ተነሡ።\n፨ ሕዝብ፤ አቤቱ ይቅር በለን።",
-      amharic_phonetic: "dīyaḳon: letselot tenesu.\n፨ ḥzb: 'abétu yḳr belen."
+      amharic_phonetic: "dīyaḳon: letselot tenesu.\n፨ ḥzb: 'abétu yḳr belen.",
+      arabic: "الشماس: للصلاة قفوا.\n፨ الشعب: يا رب ارحمنا.",
+      coptic: "Ⲡⲓⲇⲓⲁⲕⲱⲛ: Ⲉⲡⲓ ⲡ̀ⲣⲟⲥⲉⲩⲭⲏ ⲥ̀ⲧⲁⲑⲏⲧⲉ.\n፨ Ⲡⲓⲗⲁⲟⲥ: Ⲕⲩⲣⲓⲉ̀ ⲉ̀ⲗⲉⲏ̀ⲥⲟⲛ."
     },
     {
       instruction: "",
@@ -830,7 +885,9 @@ const teklilData = {
       geez_script: "ካህን፤ ሰላም ለኵልክሙ።\n፨ ሕዝብ፤ ምስለ መንፈስከ።",
       geez_phonetic: "kahn: selam lekwlkmu.\n፨ ḥzb: msle menfeske.",
       amharic_script: "ካህን፤ ሰላም ለሁላችሁ ይሁን።\n፨ ሕዝብ፤ ከመንፈስህ ጋራ።",
-      amharic_phonetic: "kahn: selam lehulachhu yhun.\n፨ ḥzb: kemenfesh gara."
+      amharic_phonetic: "kahn: selam lehulachhu yhun.\n፨ ḥzb: kemenfesh gara.",
+      arabic: "الكاهن: السلام للكل.\n፨ الشعب: ولروحك أيضاً.",
+      coptic: "Ⲡⲓⲡ̀ⲣⲉⲥⲃⲩⲧⲉⲣⲟⲥ: Ⲓⲣⲏⲛⲏ ⲡⲁⲥⲓ.\n፨ Ⲡⲓⲗⲁⲟⲥ: Ⲕⲉ ⲧⲱ ⲡ̀ⲛⲉⲩⲙⲁⲧⲓ ⲥⲟⲩ."
     },
     {
       instruction: "",
@@ -841,7 +898,8 @@ const teklilData = {
       geez_script: "ካህን፤ ናሁ አንትሙ ቆምክሙ በዛቲ ሰዓት ቡርክት ውስተ መቅደሰ እግዚአ ሠራዊት በቅድመ መንበሩ ቅዱስ ወበቅድመ ጉባኤ ኦርቶዶክሳዊት።",
       geez_phonetic: "kahn: nahu 'antmu ḳomkmu bezatī se'at burkt wste meḳdese 'igzī'a serawīt beḳdme menberu ḳdus webeḳdme guba'é 'ortodoksawīt.",
       amharic_script: "ካህን፤ አሁን እላንተ በዚች በተባረከች ሰዓት በሠራዊት ጌታ መቅደስ በተቀደሰ መንበሩ ፊትና በኦርቶዶክሳዊት ጉባኤ ፊት ቆማችኋል።",
-      amharic_phonetic: "kahn: 'ahun 'ilante bezīch betebarekech se'at beserawīt géta meḳdes beteḳedese menberu fītna be'ortodoksawīt guba'é fīt ḳomachhwal."
+      amharic_phonetic: "kahn: 'ahun 'ilante bezīch betebarekech se'at beserawīt géta meḳdes beteḳedese menberu fītna be'ortodoksawīt guba'é fīt ḳomachhwal.",
+      arabic: "الكاهن: والآن قد حضرتما في هذه الساعة المباركة قدام هيكل رب الصباؤوت ومذبحه المقدس."
     },
     {
       instruction: "",
@@ -852,7 +910,8 @@ const teklilData = {
       geez_script: "ወአስተዋሐደትክሙ ዛቲ ቡርክት ሰብሳብ ወቡርክት አክሊል።",
       geez_phonetic: "we'astewaḥadetkmu zatī burkt sebsab weburkt 'aklīl.",
       amharic_script: "ይች የተባረከች ጋብቻና የተባረከች ተክሊል አዋሐደቻችሁ።",
-      amharic_phonetic: "ych yetebarekech gabchana yetebarekech teklīl 'awaḥadechachhu."
+      amharic_phonetic: "ych yetebarekech gabchana yetebarekech teklīl 'awaḥadechachhu.",
+      arabic: "وجمعتكما هذه الزيجة المباركة والإكليل المكرم."
     },
     {
       instruction: "",
@@ -863,7 +922,8 @@ const teklilData = {
       geez_script: "ወዘተርፉ ኵሎሙ አበው ምእመናን በዝንቱ ሕግ ወሥርዐት ለኀሢሠ ዘርዕ ወለዐቅሞ ውሉድ በንጽሕና ወበቅድስና ነሥኡ አሐተ ብእሲተ።",
       geez_phonetic: "wezeterfu kwlomu 'abew m'imenan bezntu ḥg wesr'at lehasīse zer'i wele'aḳmo wlud bentsḥna webeḳdsna nes'u 'aḥate b'isīte.",
       amharic_script: "የቀሩትም ምእመናን አባቶች ሁሉ በዚሁ ሕግና ሥርዐት ዘር ለመፈለግና ምትክ ለማድረግ በንጽሕና በጥራት አንድ አንድ ሴት አግብተዋል።",
-      amharic_phonetic: "yeḳerutm m'imenan 'abatoch hulu bezīhu ḥgna sr'at zer lemefelegna mtk lemadreg bentsḥna beṭrat 'and 'and sét 'agbtewal."
+      amharic_phonetic: "yeḳerutm m'imenan 'abatoch hulu bezīhu ḥgna sr'at zer lemefelegna mtk lemadreg bentsḥna beṭrat 'and 'and sét 'agbtewal.",
+      arabic: "فعلى هذا الرسم وهذه الشريعة، هكذا اتخذ سائر الآباء المؤمنون امرأة واحدة بطهر ونقاوة لطلب الذرية وإيجاد الخلف."
     },
     {
       instruction: "(Turning to the bridegroom)",
@@ -874,7 +934,8 @@ const teklilData = {
       geez_script: "ካህን፤ ኦ አንተ ቡሩክ ወልድ ወእኁ ፍቁር ወጽኑዕ በጸጋ መንፈስ ቅዱስ። በዛቲ ሰዓት ቡርክት ይደልወከ ትትወከፍ ብእሲተከ በጽሩይ ልቡና ወበንጹሕ ሕሊና ወበሐልዮ ሠናይ።",
       geez_phonetic: "kahn: 'o 'ante buruk weld we'ihu fḳur wetsnu'i betsega menfes ḳdus. bezatī se'at burkt ydelweke ttwekef b'isīteke betsruy lbuna webentsuḥ ḥlīna webeḥalyo senay.",
       amharic_script: "ካህን፤ አንተ የተባረክህ ልጅ በመንፈስ ቅዱስ ጸጋ የጸናህ የተወደድህ ወንድም ሆይ። በዚች በተባረከች ሰዓት በጥሩ ልቡና፥ በንጹሕ ሕሊና፥ በመልካም አሳብ ሚስትህን መቀበል ይገባሃል።",
-      amharic_phonetic: "kahn: 'ante yetebarekh lj bemenfes ḳdus tsega yetsenah yetewededh wendm hoy. bezīch betebarekech se'at beṭru lbuna, bentsuḥ ḥlīna, bemelkam 'asab mīsthn meḳebel ygebahal."
+      amharic_phonetic: "kahn: 'ante yetebarekh lj bemenfes ḳdus tsega yetsenah yetewededh wendm hoy. bezīch betebarekech se'at beṭru lbuna, bentsuḥ ḥlīna, bemelkam 'asab mīsthn meḳebel ygebahal.",
+      arabic: "الكاهن: يجب عليك أيها الابن المبارك {{BRIDEGROOM_NAME}} المؤيد بنعمة الروح القدس، أن تتسلم زوجتك في هذه الساعة المباركة بنية خالصة ونفس طاهرة وقلب سليم."
     },
     {
       instruction: "",
@@ -885,7 +946,8 @@ const teklilData = {
       geez_script: "ኀይል ለገቢረ ግብር ዘይበቍዕ። ወኩን ዘትምሕራ ወአስተፋጥን ለገቢረ ኵሉ ሠናይ ዘያስተፌሥሕ ልቡናሃ።",
       geez_phonetic: "hayl legebīre gbr zeybeḳw'i. wekun zetmḥra we'astefaṭn legebīre kwlu senay zeyastefésḥ lbunaha.",
       amharic_script: "የሚጠቅማትን ነገር ለመሥራት በርታ። የምታዝንላትም ሁን። ልቡናዋን ደስ የሚያሰኛትን ነገር ሁሉ ለመሥራት አፍጥን።",
-      amharic_phonetic: "yemīṭeḳmatn neger lemesrat berta. yemtaznlatm hun. lbunawan des yemīyaseñatn neger hulu lemesrat 'afṭn."
+      amharic_phonetic: "yemīṭeḳmatn neger lemesrat berta. yemtaznlatm hun. lbunawan des yemīyaseñatn neger hulu lemesrat 'afṭn.",
+      arabic: "وتجتهد فيما يعود لصالحها، وتكون حنوناً عليها، وتسرع إلى ما يسر قلبها."
     },
     {
       instruction: "",
@@ -896,7 +958,8 @@ const teklilData = {
       geez_script: "እስመ አንተ ሥሉጥ ላዕሌሃ ዮም እምድኅረ አቡሃ ወእማ። ወተቀጸልክሙ አክሊለ በሰማያዊ ወበመንፈሳዊ ሰብሳብ። ወጸጋ እግዚአብሔር አዕረፈት ላዕለ ክልኤክሙ።",
       geez_phonetic: "'isme 'ante sluṭ la'iléha yom 'imdhre 'abuha we'ima. weteḳetselkmu 'aklīle besemayawī webemenfesawī sebsab. wetsega 'igzī'abḥér 'a'irefet la'ile kl'ékmu.",
       amharic_script: "ከእናት ከአባቷ በኋላ ዛሬ በሷ ላይ አለቃ አንተ ነህና። በሰማያዊ አክሊልና በመንፈሳዊ ጋብቻ አክሊልን ተቀዳጅታችኋል። የእግዚአብሔር ጸጋ በእናንተ በሁለታችሁም ላይ ዐረፈች።",
-      amharic_phonetic: "ke'inat ke'abatwa behwala zaré beswa lay 'aleḳa 'ante nehna. besemayawī 'aklīlna bemenfesawī gabcha 'aklīln teḳedajtachhwal. ye'igzī'abḥér tsega be'inante behuletachhum lay 'arefech."
+      amharic_phonetic: "ke'inat ke'abatwa behwala zaré beswa lay 'aleḳa 'ante nehna. besemayawī 'aklīlna bemenfesawī gabcha 'aklīln teḳedajtachhwal. ye'igzī'abḥér tsega be'inante behuletachhum lay 'arefech.",
+      arabic: "فأنت اليوم المسئول عنها من بعد والديها. وقد تكللتما بالإكليل السمائي والزيجة الروحانية، وحلت عليكما نعمة الله."
     },
     {
       instruction: "",
@@ -907,7 +970,8 @@ const teklilData = {
       geez_script: "እመ ተወከፍከኒ ትእዛዝየ ዘመዐድኩከ ያነሥአከ እግዚአብሔር እንዘ ይእኅዝ እዴከ። ወያበዝኅ ጥሪተከ ወይሁበከ ውሉደ ቡሩካነ ዘያስተፌሥሑ አዕይንቲከ።",
       geez_phonetic: "'ime tewekefkenī t'izazye zeme'adkuke yanes'ake 'igzī'abḥér 'inze y'ihz 'idéke. weyabezh ṭrīteke weyhubeke wlude burukane zeyastefésḥu 'a'iyntīke.",
       amharic_script: "የመከርኩህን ትእዛዝ ብትቀበለኝ እግዚአብሔር እጅህን ይዞ ያስነሣሃል። ጥሪትህን ያበዛዋል፤ ለዐይኖችህም ደስታ የሚሆኑ የተባረኩ ልጆችን ይሰጥሃል።",
-      amharic_phonetic: "yemekerkuhn t'izaz btḳebeleñ 'igzī'abḥér 'ijhn yzo yasnesahal. ṭrīthn yabezawal: le'aynochhm desta yemīhonu yetebareku ljochn yseṭhal."
+      amharic_phonetic: "yemekerkuhn t'izaz btḳebeleñ 'igzī'abḥér 'ijhn yzo yasnesahal. ṭrīthn yabezawal: le'aynochhm desta yemīhonu yetebareku ljochn yseṭhal.",
+      arabic: "ومتى قبلت ما أوصيت به، أخذ الرب بيدك، وأوسع في رزقك، ويرزقك أولاداً مباركين يقر الله بهم عينيك،"
     },
     {
       instruction: "",
@@ -918,7 +982,8 @@ const teklilData = {
       geez_script: "ወይሁበከ ዕድሜ ነዋኀ ወያሤኒ ንብረተከ። ወያሤኒ ፍጻሜከ በዝ ዓለም ወበዘይመጽእኒ።",
       geez_phonetic: "weyhubeke 'idmé newaha weyasénī nbreteke. weyasénī ftsaméke bez 'alem webezeymets'inī.",
       amharic_script: "ረጅም ዕድሜ ይሰጥሃል ትዳርህንም በጎ ያደርግልሃል። በዚህም ዓለም በኋለኛው ፍጻሜህን ያሳምርልሃል።",
-      amharic_phonetic: "rejm 'idmé yseṭhal tdarhnm bego yaderglhal. bezīhm 'alem behwaleñaw ftsaméhn yasamrlhal."
+      amharic_phonetic: "rejm 'idmé yseṭhal tdarhnm bego yaderglhal. bezīhm 'alem behwaleñaw ftsaméhn yasamrlhal.",
+      arabic: "ويمنحك العمر الطويل والعيش الرغد، ويحسن لك العاقبة في الدنيا والآخرة."
     },
     {
       instruction: "(Turning to the bride)",
@@ -929,7 +994,8 @@ const teklilData = {
       geez_script: "ካህን፤ አንቲኒ ቡርክት እኅት ውኅብት ሀብተ እግዚአብሔር መርዓት በከመ ሰማዕኪ ዘመዐድክዎ ኵሎ ለምትኪ አንቲኒ ካዕበ ይደሉ ከመ ትፍርሂ ወታክብሪዮ። ወኢይደልወኪ ከመ ትትዐደዊ እምትእዛዙ ወፈቃዱ።",
       geez_phonetic: "kahn: 'antīnī burkt 'iht whbt habte 'igzī'abḥér mer'at bekeme sema'ikī zeme'adkwo kwlo lemtkī 'antīnī ka'ibe ydelu keme tfrhī wetakbrīyo. we'īydelwekī keme tt'adewī 'imt'izazu wefeḳadu.",
       amharic_script: "ካህን፤ አንችም የተባረክሽ እኅት የታደልሽ ሙሽራ ሆይ ባልሽን የመከርሁትን ምክር ሁሉ እንደ ሰማሽ አንችም ደግሞ ልታከብሪውና ልትፈሪው ይገባል። ከትእዛዙ ከፈቃዱ ልትተላለፊ አይገባሽም።",
-      amharic_phonetic: "kahn: 'anchm yetebareksh 'iht yetadelsh mushra hoy balshn yemekerhutn mkr hulu 'inde semash 'anchm degmo ltakebrīwna ltferīw ygebal. ket'izazu kefeḳadu lttelalefī 'aygebashm."
+      amharic_phonetic: "kahn: 'anchm yetebareksh 'iht yetadelsh mushra hoy balshn yemekerhutn mkr hulu 'inde semash 'anchm degmo ltakebrīwna ltferīw ygebal. ket'izazu kefeḳadu lttelalefī 'aygebashm.",
+      arabic: "الكاهن: وأنت أيتها الابنة المباركة {{BRIDE_NAME}} العروس السعيدة، قد سمعت ما أوصي به زوجك. فيجب عليك أن تكرميه وتهابيه، ولا تخالفي رأيه،"
     },
     {
       instruction: "",
@@ -940,7 +1006,8 @@ const teklilData = {
       geez_script: "ወፈድፋደሰ ይደልወኪ ከመ ትፈጽሚ ፈቃዶ ካዕበተ እምአዘዝክዎ ሎቱ። እስመ ውእቱ ሥሉጥ በላዕሌኪ እምድኅረ አቡኪ ወእምኪ።",
       geez_phonetic: "wefedfadese ydelwekī keme tfetsmī feḳado ka'ibete 'im'azezkwo lotu. 'isme w'itu sluṭ bela'ilékī 'imdhre 'abukī we'imkī.",
       amharic_script: "እንዲያውም እሱን ባዘዝሁት ሁሉ ዕጥፍ አድርገሽ ፈቃዱን ልትፈጽሚ ይገባሻል። ከናትና ከአባትሽ በኋላ ባንች ላይ አለቃ እሱ ነውና።",
-      amharic_phonetic: "'indīyawm 'isun bazezhut hulu 'iṭf 'adrgesh feḳadun ltfetsmī ygebashal. kenatna ke'abatsh behwala banch lay 'aleḳa 'isu newna."
+      amharic_phonetic: "'indīyawm 'isun bazezhut hulu 'iṭf 'adrgesh feḳadun ltfetsmī ygebashal. kenatna ke'abatsh behwala banch lay 'aleḳa 'isu newna.",
+      arabic: "بل زيدي في طاعته على ما أوصي به أضعافاً. فقد صرت اليوم منفردة معه وهو المسئول عنك بعد والديك."
     },
     {
       instruction: "",
@@ -951,7 +1018,8 @@ const teklilData = {
       geez_script: "ይደልወኪ ትትወከፊዮ በብሩህ ልቡና ወበንጹሕ ሕሊና። ወኢታሕስሚ ገጸኪ በቅድሜሁ።",
       geez_phonetic: "ydelwekī ttwekefīyo bebruh lbuna webentsuḥ ḥlīna. we'ītaḥsmī getsekī beḳdméhu.",
       amharic_script: "በሰፊ ልቡናና በንጹሕ ሕሊና ልትቀበዪው ይገባሻል። በፊቱም ፊትሽን አታክፊበት።",
-      amharic_phonetic: "besefī lbunana bentsuḥ ḥlīna ltḳebeyīw ygebashal. befītum fītshn 'atakfībet."
+      amharic_phonetic: "besefī lbunana bentsuḥ ḥlīna ltḳebeyīw ygebashal. befītum fītshn 'atakfībet.",
+      arabic: "فيجب عليك أن تقابليه بالبشاشة والترحاب ولا تضجري في وجهه،"
     },
     {
       instruction: "",
@@ -962,7 +1030,8 @@ const teklilData = {
       geez_script: "ወእምኵሉ ነገር ዘይደልዎ አሐተኒ ነገረ ኢታጥፍኢ ቦቱ። ወፍርሂዮ ለእግዚአብሔር በኵሉ ነገር ዘትገብሪ ምስሌሁ።",
       geez_phonetic: "we'imkwlu neger zeydelwo 'aḥatenī negere 'ītaṭf'ī botu. wefrhīyo le'igzī'abḥér bekwlu neger zetgebrī msléhu.",
       amharic_script: "ከሚገባውም ነገር ሁሉ አንድ ነገር ስንኳን አታጥፊበት። ከሱ ጋራ በምትሠሪው ነገር ሁሉ እግዚአብሔርን ፍሪ።",
-      amharic_phonetic: "kemīgebawm neger hulu 'and neger snkwan 'ataṭfībet. kesu gara bemtserīw neger hulu 'igzī'abḥérn frī."
+      amharic_phonetic: "kemīgebawm neger hulu 'and neger snkwan 'ataṭfībet. kesu gara bemtserīw neger hulu 'igzī'abḥérn frī.",
+      arabic: "ولا تضيعي شيئاً من حقوقه عليك، وتتقي الله في سائر أمورك معه."
     },
     {
       instruction: "",
@@ -973,7 +1042,8 @@ const teklilData = {
       geez_script: "እስመ ረሰዮ እግዚአብሔር ልዑል በላዕሌኪ ከመ ትፈጽሚ ኵሎ መፍቅዶ እምድኅረ አቡኪ ወእምኪ።",
       geez_phonetic: "'isme reseyo 'igzī'abḥér l'ul bela'ilékī keme tfetsmī kwlo mefḳdo 'imdhre 'abukī we'imkī.",
       amharic_script: "ካባትሽና ከናትሽ በኋላ ፈቃዱን ሁሉ ትፈጽሚ ዘንድ ልዑል እግዚአብሔር ካንቺ በላይ አድርጎታልና።",
-      amharic_phonetic: "kabatshna kenatsh behwala feḳadun hulu tfetsmī zend l'ul 'igzī'abḥér kanchī belay 'adrgotalna."
+      amharic_phonetic: "kabatshna kenatsh behwala feḳadun hulu tfetsmī zend l'ul 'igzī'abḥér kanchī belay 'adrgotalna.",
+      arabic: "لأن الله تعالى أوصاك بالخضوع له وأمرك بطاعته بعد والديك."
     },
     {
       instruction: "",
@@ -984,7 +1054,8 @@ const teklilData = {
       geez_script: "ወአንቲኒ ይደልወኪ ከመ ትንበሪ ምስሌሁ በከመ ሀለወት ሣራ እምነ ምስለ አብርሃም አቡነ ወትትኤዘዝ ሎቱ ወእግዚእየ ትብሎ።",
       geez_phonetic: "we'antīnī ydelwekī keme tnberī msléhu bekeme halewet sara 'imne msle 'abrham 'abune wett'ézez lotu we'igzī'iye tblo.",
       amharic_script: "አንችም ከርሱ ጋራ መኖር ይገባሻል፤ እናታችን ሣራ ከአባታችን ከአብርሃም ጋራ እንደ ነበረች ትታዘዘው እንደ ነበረች ጌታዬም ትለው እንደ ነበር።",
-      amharic_phonetic: "'anchm kersu gara menor ygebashal: 'inatachn sara ke'abatachn ke'abrham gara 'inde neberech ttazezew 'inde neberech gétayém tlew 'inde neber."
+      amharic_phonetic: "'anchm kersu gara menor ygebashal: 'inatachn sara ke'abatachn ke'abrham gara 'inde neberech ttazezew 'inde neberech gétayém tlew 'inde neber.",
+      arabic: "فكوني معه كما كانت أمنا سارة مطيعة لأبينا إبراهيم، وكانت تخاطبه: يا سيدي."
     },
     {
       instruction: "",
@@ -995,7 +1066,8 @@ const teklilData = {
       geez_script: "በከመ ባረካ ልዑል እግዚአብሔር ርእዮ ከመ ፈጸመት ፈቃዳቲሁ ወወለደት ይስሐቅሃ እምድኅረ ርስዕናሃ ረኪባ ፍቅረ ዚኣሁ። ወበከመ ረሰዮ ዘርዐ ዚኣሃ ብዙኀ ከመ ከዋክብተ ሰማይ ወኆፃ ባሕር።",
       geez_phonetic: "bekeme bareka l'ul 'igzī'abḥér r'iyo keme fetsemet feḳadatīhu weweledet ysḥaḳha 'imdhre rs'inaha rekība fḳre zī'ahu. webekeme reseyo zer'a zī'aha bzuha keme kewakbte semay wehotsa baḥr.",
       amharic_script: "ፈቃዱን መፈጸሟን አይቶ ልዑል እግዚአብሔር እንደ ባረካትና የሱንም ፍቅር አግኝታ ከርጅናዋ በኋላ ይስሐቅን እንደ ወለደች፥ ዘሯንም እንደ ሰማይ ከዋክብትና እንደ ባሕር አሸዋ የበዛ እንዳደረገው።",
-      amharic_phonetic: "feḳadun mefetsemwan 'ayto l'ul 'igzī'abḥér 'inde barekatna yesunm fḳr 'agñta kerjnawa behwala ysḥaḳn 'inde weledech, zerwanm 'inde semay kewakbtna 'inde baḥr 'ashewa yebeza 'indaderegew."
+      amharic_phonetic: "feḳadun mefetsemwan 'ayto l'ul 'igzī'abḥér 'inde barekatna yesunm fḳr 'agñta kerjnawa behwala ysḥaḳn 'inde weledech, zerwanm 'inde semay kewakbtna 'inde baḥr 'ashewa yebeza 'indaderegew.",
+      arabic: "فنظر الله إلى طاعتها له، وبارك عليها، وأعطاها إسحق بعد الكبر، وجعل نسلها مثل نجوم السماء، والرمل الذي على شاطئ البحر."
     },
     {
       instruction: "",
@@ -1006,7 +1078,8 @@ const teklilData = {
       geez_script: "አንቲኒ እመ ሰማዕኪ ዘመዐድኩኪ ወኵሎ ትእዛዝየ ወእመ ተለውኪ ምክርየ ያነሥአኪ እግዚአብሔር እንዘ ይእኅዝ እዴኪ።",
       geez_phonetic: "'antīnī 'ime sema'ikī zeme'adkukī wekwlo t'izazye we'ime telewkī mkrye yanes'akī 'igzī'abḥér 'inze y'ihz 'idékī.",
       amharic_script: "አንችም የመከርኩሽን ትእዛዜን ሁሉ የሰማሽ እንደ ሆነ ምክሬንም የተከተልሽ እንደ ሆነ እግዚአብሔር እጅሽን ይዞ ያስነሣሻል።",
-      amharic_phonetic: "'anchm yemekerkushn t'izazén hulu yesemash 'inde hone mkrénm yeteketelsh 'inde hone 'igzī'abḥér 'ijshn yzo yasnesashal."
+      amharic_phonetic: "'anchm yemekerkushn t'izazén hulu yesemash 'inde hone mkrénm yeteketelsh 'inde hone 'igzī'abḥér 'ijshn yzo yasnesashal.",
+      arabic: "فإذا سمعت ما أوصيناك به واتبعت جميع الأوامر، أخذ الرب بيدك،"
     },
     {
       instruction: "",
@@ -1017,7 +1090,8 @@ const teklilData = {
       geez_script: "ወይሁበኪ ሀብተ ብዙኀ። ወያኀድር በረከተ ውስተ ቤትኪ። ወይሁበኪ እግዚአብሔር ውሉደ ቡሩካነ ዘያስተፌሥሑ ለአዕይንቲኪ።",
       geez_phonetic: "weyhubekī habte bzuha. weyahadr berekete wste bétkī. weyhubekī 'igzī'abḥér wlude burukane zeyastefésḥu le'a'iyntīkī.",
       amharic_script: "ሰፊ ሀብትም ይሰጥሻል። በቤትሽም በረከት ያሳድራል። ለዐይኖችሽም ደስታ የሚሆኑ የተባረኩ ልጆችን እግዚአብሔር ይሰጥሻል።",
-      amharic_phonetic: "sefī habtm yseṭshal. bebétshm bereket yasadral. le'aynochshm desta yemīhonu yetebareku ljochn 'igzī'abḥér yseṭshal."
+      amharic_phonetic: "sefī habtm yseṭshal. bebétshm bereket yasadral. le'aynochshm desta yemīhonu yetebareku ljochn 'igzī'abḥér yseṭshal.",
+      arabic: "ووسع في رزقك، وحلت البركات في منزلك، ورزقك أولاداً مباركين يقر الله بهم عينيك."
     },
     {
       instruction: "",
@@ -1039,7 +1113,8 @@ const teklilData = {
       geez_script: "ካህን፤ ኦ እኁ እግዚአብሔር ይባርክከ ወይባርክ ብእሲተከ። ከመ ባረኮሙ ለኖኅ ወለብእሲቱ አመ ወፅኡ እምሐመር ወመልዓ ለምድር በዘርዐ ዚኣሆሙ። በከመ ባረከ ለአብርሃም ሣራሃ ወለይስሐቅ ርብቃሃ ወለያዕቆብ ልያሃ ወራሔልሃ።",
       geez_phonetic: "kahn: 'o 'ihu 'igzī'abḥér ybarkke weybark b'isīteke. keme barekomu lenoh weleb'isītu 'ame wets'u 'imḥamer wemel'a lemdr bezer'a zī'ahomu. bekeme bareke le'abrham saraha weleysḥaḳ rbḳaha weleya'iḳob lyaha weraḥélha.",
       amharic_script: "ካህን፤ ወንድም ሆይ እግዚአብሔር ይባርክህ ሚስትህንም ይባርክ። ከመርከብ በወጡ ጊዜ ኖኅንና ሚስቱን እንደ ባረከ፥ በነርሱም ዘር ምድርን እንደ መላ፥ ለአብርሃም ሣራን፥ ለይስሐቅ ርብቃን፥ ለያዕቆብ ልያንና ራሔልን እንደ ባረከ።",
-      amharic_phonetic: "kahn: wendm hoy 'igzī'abḥér ybarkh mīsthnm ybark. kemerkeb beweṭu gīzé nohnna mīstun 'inde bareke, benersum zer mdrn 'inde mela, le'abrham saran, leysḥaḳ rbḳan, leya'iḳob lyanna raḥéln 'inde bareke."
+      amharic_phonetic: "kahn: wendm hoy 'igzī'abḥér ybarkh mīsthnm ybark. kemerkeb beweṭu gīzé nohnna mīstun 'inde bareke, benersum zer mdrn 'inde mela, le'abrham saran, leysḥaḳ rbḳan, leya'iḳob lyanna raḥéln 'inde bareke.",
+      arabic: "الكاهن: كذلك يباركك الرب أيها الابن، ويبارك زوجتك، كما بارك نوح وزوجته عند خروجهما من السفينة، وعمر الأرض من ذريتهما، وكما بارك لإبراهيم في سارة ولإسحق في رفقة وليعقوب في زواجه."
     },
     {
       instruction: "",
@@ -1050,7 +1125,8 @@ const teklilData = {
       geez_script: "አምላክ ክቡረ ስም በከመ አኅደረ በረከተ ውስተ ቤተ ከብካብ ዘቃና ዘገሊላ ያኅድር ላዕሌክሙ ወውስተ ቤትክሙ።",
       geez_phonetic: "'amlak kbure sm bekeme 'ahdere berekete wste béte kebkab zeḳana zegelīla yahdr la'ilékmu wewste bétkmu.",
       amharic_script: "ስሙ የከበረ አምላክ በቃና ዘገሊላ ሠርግ ቤት በረከቱን እንዳሳደረ በናንተም ላይ በቤታችሁም በረከትን ያሳድር።",
-      amharic_phonetic: "smu yekebere 'amlak beḳana zegelīla serg bét bereketun 'indasadere benantem lay bebétachhum bereketn yasadr."
+      amharic_phonetic: "smu yekebere 'amlak beḳana zegelīla serg bét bereketun 'indasadere benantem lay bebétachhum bereketn yasadr.",
+      arabic: "وبركة الرب، تبارك اسمه، الحالة في عرس قانا الجليل تحل عليكما، وفي منزلكما،"
     },
     {
       instruction: "",
@@ -1061,7 +1137,8 @@ const teklilData = {
       geez_script: "ወያስተሰናዕወክሙ ለክልኤክሙ ወያኅድር ውስተ አልባቢክሙ ፍቅረ መንፈሳዌ።",
       geez_phonetic: "weyastesena'iwekmu lekl'ékmu weyahdr wste 'albabīkmu fḳre menfesawé.",
       amharic_script: "ሁለታችሁንም ያስማማችሁ፤ መንፈሳዊ ፍቅርን በልባችሁ ያሳድር።",
-      amharic_phonetic: "huletachhunm yasmamachhu: menfesawī fḳrn belbachhu yasadr."
+      amharic_phonetic: "huletachhunm yasmamachhu: menfesawī fḳrn belbachhu yasadr.",
+      arabic: "وتوفق بينكما، وتجعل المحبة الروحانية في قلبكما،"
     },
     {
       instruction: "",
@@ -1072,7 +1149,8 @@ const teklilData = {
       geez_script: "ያብዝኅ ሀብተክሙ ወይሕንጽ ቤተክሙ ወየሀብክሙ ዕድሜ ነዋኀ ወሕይወተ ፍሥሓ ወየሀብክሙ ውሉደ ቡሩካነ።",
       geez_phonetic: "yabzh habtekmu weyḥnts bétekmu weyehabkmu 'idmé newaha weḥywete fsḥa weyehabkmu wlude burukane.",
       amharic_script: "ሀብታችሁን ያብዛ ቤታችሁን ይነጽ ረጅም ዕድሜ የደስታ ሕይወትን ይስጣችሁ፤ የተባረኩትንም ልጆች ይስጣችሁ።",
-      amharic_phonetic: "habtachhun yabza bétachhun ynets rejm 'idmé yedesta ḥywetn ysṭachhu: yetebarekutnm ljoch ysṭachhu."
+      amharic_phonetic: "habtachhun yabza bétachhun ynets rejm 'idmé yedesta ḥywetn ysṭachhu: yetebarekutnm ljoch ysṭachhu.",
+      arabic: "وتديم في أرزاقكما وتعمر منزلكما، وتمنحكما العمر الطويل والحياة الهنيئة مع الأولاد المباركين."
     },
     {
       instruction: "",
@@ -1083,7 +1161,8 @@ const teklilData = {
       geez_script: "ካህን፤ ንስእለከ ትትወከፈነ ዘንተ ጸሎተ ተክሊል ቡሩክ።",
       geez_phonetic: "kahn: ns'ileke ttwekefene zente tselote teklīl buruk.",
       amharic_script: "ካህን፤ ይህን የተባረከ የተክሊል ጸሎታችንን እንድትቀበለን እንለምንሃለን።",
-      amharic_phonetic: "kahn: yhn yetebareke yeteklīl tselotachnn 'indtḳebelen 'inlemnhalen."
+      amharic_phonetic: "kahn: yhn yetebareke yeteklīl tselotachnn 'indtḳebelen 'inlemnhalen.",
+      arabic: "الكاهن: وإياه نسأل أن يتقبل منا صلوات هذا الإكليل المبارك،"
     },
     {
       instruction: "",
@@ -1094,7 +1173,8 @@ const teklilData = {
       geez_script: "ወሀበነ ህየንተ ዘየኀልፍ ዘኢየኀልፍ ወህየንተ ዘበምድር ዘበሰማያት።",
       geez_phonetic: "wehabene hyente zeyehalf ze'īyehalf wehyente zebemdr zebesemayat.",
       amharic_script: "ስለሚያልፈው የማያልፈውን፥ ስለ ምድራዊ ሰማያዊን ተካልን።",
-      amharic_phonetic: "slemīyalfew yemayalfewn, sle mdrawī semayawīn tekaln."
+      amharic_phonetic: "slemīyalfew yemayalfewn, sle mdrawī semayawīn tekaln.",
+      arabic: "ويعوضنا عن الفانيات بالباقيات، والأرضيات بالسمائيات،"
     },
     {
       instruction: "",
@@ -1105,7 +1185,8 @@ const teklilData = {
       geez_script: "ወስረይ ለነ ኀጢአተነ ወአበሳነ ወስሕተተነ። ወሰውረነ እምትምይንተ ዲያብሎስ እኩይ።",
       geez_phonetic: "wesrey lene haṭī'atene we'abesane wesḥtetene. wesewrene 'imtmynte dīyablos 'ikuy.",
       amharic_script: "ኀጢአታችንንና በደላችንን ስሕተታችንንም ይቅር በለን። ከክፉ ከዲያብሎስ ተንኮል ሰውረን።",
-      amharic_phonetic: "haṭī'atachnnna bedelachnn sḥtetachnnm yḳr belen. kekfu kedīyablos tenkol sewren."
+      amharic_phonetic: "haṭī'atachnnna bedelachnn sḥtetachnnm yḳr belen. kekfu kedīyablos tenkol sewren.",
+      arabic: "ويغفر لنا خطايانا وذنوبنا وزلاتنا، ويكفينا مكائد ومكاره العدو الشيطان الشرير."
     },
     {
       instruction: "",
@@ -1127,7 +1208,8 @@ const teklilData = {
       geez_script: "ወዕቀብ አኀዊነ ኵሎሙ በዛቲ ዕለት ወበዛቲ ሰዓት እለ ተጋብኡ ህየ በጽኑዕ መዝራዕተ የማንከ።",
       geez_phonetic: "we'iḳeb 'ahawīne kwlomu bezatī 'ilet webezatī se'at 'ile tegab'u hye betsnu'i mezra'ite yemanke.",
       amharic_script: "በዚች ቀንና ሰዓት በዚህ የተሰበሰቡትን ወንድሞቻችንን ሁሉ በበረታ ቀኝ ክንድህ ጠብቅ።",
-      amharic_phonetic: "bezīch ḳenna se'at bezīh yetesebesebutn wendmochachnn hulu bebereta ḳeñ kndh ṭebḳ."
+      amharic_phonetic: "bezīch ḳenna se'at bezīh yetesebesebutn wendmochachnn hulu bebereta ḳeñ kndh ṭebḳ.",
+      arabic: "ويحفظ كافة الإخوة الحاضرين معنا بيمينه الحصين كل أيام حياتهم،"
     },
     {
       instruction: "",
@@ -1138,7 +1220,8 @@ const teklilData = {
       geez_script: "ወሕንጽ ለነ አብያቲሆሙ ወሰውረነ እምመከራሁ ለጸላኢ ወሀቦሙ ትፍሥሕተ ሰማያዌ ዘኢይበጽሖ እኩይ።",
       geez_phonetic: "weḥnts lene 'abyatīhomu wesewrene 'immekerahu letsela'ī wehabomu tfsḥte semayawé ze'īybetsḥo 'ikuy.",
       amharic_script: "ቤታቸውን እነጽልን ከጠላትም ፈተና ሰውርልን፥ ክፉ የማይደርስበት ሰማያዊ ደስታን ስጣቸው።",
-      amharic_phonetic: "bétachewn 'inetsln keṭelatm fetena sewrln, kfu yemaydersbet semayawī destan sṭachew."
+      amharic_phonetic: "bétachewn 'inetsln keṭelatm fetena sewrln, kfu yemaydersbet semayawī destan sṭachew.",
+      arabic: "ويعمر منازلهم، ويكفيهم تجارب العدو، ويعطيهم الفرح السمائي الذي لا يشوبه كدر،"
     },
     {
       instruction: "",
@@ -1149,7 +1232,8 @@ const teklilData = {
       geez_script: "በአስተብቍዖታ ለእግዝእተ ኵልነ ወምክሐ ዘመድነ ንጽሕት እመ መድኀኒነ ወኅሪት እምኵሉ ትውልደ አዳም ቅድስት ድንግል ማርያም።",
       geez_phonetic: "be'astebḳw'ota le'igz'ite kwlne wemkḥa zemedne ntsḥt 'ime medhanīne wehrīt 'imkwlu twlde 'adam ḳdst dngl maryam.",
       amharic_script: "በሁላችን እመቤት በወገናችን መመኪያ በንጽሕት በመድኀኒታችን እናት ከአዳም ወገን ሁሉ በተመረጠች በንጽሕት በቅድስት ድንግል ማርያም አማላጅነት።",
-      amharic_phonetic: "behulachn 'imebét bewegenachn memekīya bentsḥt bemedhanītachn 'inat ke'adam wegen hulu betemereṭech bentsḥt beḳdst dngl maryam 'amalajnet."
+      amharic_phonetic: "behulachn 'imebét bewegenachn memekīya bentsḥt bemedhanītachn 'inat ke'adam wegen hulu betemereṭech bentsḥt beḳdst dngl maryam 'amalajnet.",
+      arabic: "بشفاعة سيدتنا كلنا وفخر جنسنا السيدة العذراء الطاهرة، والدة الخلاص الزكية المفضلة على سائر جنس البشر، القديسة مريم النقية،"
     },
     {
       instruction: "",
@@ -1160,7 +1244,8 @@ const teklilData = {
       geez_script: "ወበአስተብቍዖቱ ለቅዱስ ማርቆስ ሐዋርያ ወወንጌላዊ ኅሩይ ተወካፌ ስምዕ።",
       geez_phonetic: "webe'astebḳw'otu leḳdus marḳos ḥawarya wewengélawī hruy tewekafé sm'i.",
       amharic_script: "ሰማዕትነትን በተቀበለ በተመረጠ ሐዋርያና ወንጌላዊ በሚሆን በቅዱስ ማርቆስ አማላጅነት።",
-      amharic_phonetic: "sema'itnetn beteḳebele betemereṭe ḥawaryana wengélawī bemīhon beḳdus marḳos 'amalajnet."
+      amharic_phonetic: "sema'itnetn beteḳebele betemereṭe ḥawaryana wengélawī bemīhon beḳdus marḳos 'amalajnet.",
+      arabic: "والشهيد المكرم المختار مرقس الإنجيلي الرسول،"
     },
     {
       instruction: "(The marriage certificate may be signed. The congregation may sing a suitable hymn.)",
@@ -1171,7 +1256,8 @@ const teklilData = {
       geez_script: "ወበአስተብቍዖቶሙ ለጻድቃን ወሰማዕት ወቅዱሳን ንጹሓን። አሜን።",
       geez_phonetic: "webe'astebḳw'otomu letsadḳan wesema'it weḳdusan ntsuḥan. 'amén.",
       amharic_script: "በጻድቃን በሰማዕታት ንጹሓን በሆኑ በቅዱሳን አማላጅነት። አሜን።",
-      amharic_phonetic: "betsadḳan besema'itat ntsuḥan behonu beḳdusan 'amalajnet. 'amén."
+      amharic_phonetic: "betsadḳan besema'itat ntsuḥan behonu beḳdusan 'amalajnet. 'amén.",
+      arabic: "وكافة الشهداء الأبرار والقديسين الأطهار. آمين."
     },
     {
       instruction: "",
@@ -1185,7 +1271,9 @@ const teklilData = {
       amharic_phonetic: "dīyaḳon: letselot tenesu\n፨ ḥzb: 'abétu yḳr belen",
       tigrinya_script: "ዲያቆን፤ ንጸሎት ተንሥኡ፣\n፨ ሕዝብ፤ ኦ ጐይታ ይቕረ በለልና፣",
       tigrinya_phonetic: "dīyaḳon: ntselot tens'u,\n፨ ḥzb: 'o gweyta yqhre belelna,",
-      spanish: "Diácono: Levántate para orar.\n፨ Pueblo: Oh Señor, ten piedad de nosotros."
+      spanish: "Diácono: Levántate para orar.\n፨ Pueblo: Oh Señor, ten piedad de nosotros.",
+      arabic: "الشماس: للصلاة قفوا.\n፨ الشعب: يا رب ارحمنا.",
+      coptic: "Ⲡⲓⲇⲓⲁⲕⲱⲛ: Ⲉⲡⲓ ⲡ̀ⲣⲟⲥⲉⲩⲭⲏ ⲥ̀ⲧⲁⲑⲏⲧⲉ.\n፨ Ⲡⲓⲗⲁⲟⲥ: Ⲕⲩⲣⲓⲉ̀ ⲉ̀ⲗⲉⲏ̀ⲥⲟⲛ."
     },
     {
       instruction: "",
@@ -1199,7 +1287,9 @@ const teklilData = {
       amharic_phonetic: "kahn: selam lehulachhu yhun\n፨ ḥzb: kemenfesh gara",
       tigrinya_script: "ካህን፤ ሰላም ንዅልኹም ይኹን፣\n፨ ሕዝብ፤ ምስ መንፈስካ፣",
       tigrinya_phonetic: "kahn: selam nkhwlkhum ykhun,\n፨ ḥzb: ms menfeska,",
-      spanish: "Sacerdote: La paz sea con todos vosotros.\n፨ Pueblo: y con Tu Espíritu."
+      spanish: "Sacerdote: La paz sea con todos vosotros.\n፨ Pueblo: y con Tu Espíritu.",
+      arabic: "الكاهن: السلام للكل.\n፨ الشعب: ولروحك أيضاً.",
+      coptic: "Ⲡⲓⲡ̀ⲣⲉⲥⲃⲩⲧⲉⲣⲟⲥ: Ⲓⲣⲏⲛⲏ ⲡⲁⲥⲓ.\n፨ Ⲡⲓⲗⲁⲟⲥ: Ⲕⲉ ⲧⲱ ⲡ̀ⲛⲉⲩⲙⲁⲧⲓ ⲥⲟⲩ."
     }
   ]
 };
@@ -1213,4 +1303,6 @@ teklilData.prayers.forEach(p => {
   p.tigrinya_script = p.tigrinya_script || "";
   p.tigrinya_phonetic = p.tigrinya_phonetic || "";
   p.spanish = p.spanish || "";
+  p.arabic = p.arabic || "";
+  p.coptic = p.coptic || "";
 });

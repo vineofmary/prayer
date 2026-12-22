@@ -2271,6 +2271,7 @@ const speakerKeywords = {
     french: ["Diacre ou Prêtre", "Prêtre ou Diacre", "Prêtre assistant", "Prêtres assistants", "Assistant Prêtre", "Diacre assistant", "Sous-diacre", "Évêque", "Archevêque", "Patriarche", "Clergé", "Prêtres", "Prêtre", "Diacre", "Fidèles", "Peuple", "Assemblée", "Tous", "TOUS", "Leader", "Lecteur", "Marié", "Mariée"],
     german: ["Diakon oder Priester", "Priester oder Diakon", "Assistierender Priester", "Assistierende Priester", "Ass. Priester", "Hilfspriester", "Assistierender Diakon", "Ass. Diakon", "Subdiakon", "Bischof oder Patriarch", "Erzbischof", "Bischof", "Klerus", "Priester", "Diakon", "Volk", "Alle", "ALLE", "Leiter", "Leser", "Bräutigam", "Braut"],
     arabic: ["الشماس أو الكاهن", "الكاهن أو الشماس", "الأسقف أو البطريرك", "الكهنة المساعدون", "الكاهن المساعد", "الشماس المساعد", "رئيس الأساقفة", "البطريرك", "المطران", "الأسقف", "الإكليروس", "الكهنة", "الكاهن", "الشماس", "الشعب", "الجميع", "القارئ", "الرب", "الناس", "العريس", "العروس"],
+    coptic: ["Ⲡⲓⲡ̀ⲣⲉⲥⲃⲩⲧⲉⲣⲟⲥ", "Ⲡⲓⲟⲩⲏⲃ", "Ⲡⲓⲇⲓⲁⲕⲱⲛ", "Ⲡⲓⲗⲁⲟⲥ", "Ⲡⲓⲡⲁⲧϣⲉⲗⲉⲧ", "Ϯϣⲉⲗⲉⲧ"],
     greek: ["Ιερέας", "Διάκονος", "Λαός", "Λαοί", "Όλοι", "Αναγνώστης"],
     hebrew: ["כהן", "כוهاء", "עם", "אנשים", "דיאקון"],
     malayalam: ["ഡീക്കൺ അല്ലെങ്കിൽ പുരോഹിതൻ", "അസിസ്റ്റന്റ് പുരോഹിതൻ", "അസി. പുരോഹിതൻ", "പുരോഹിതൻ", "ജനതകൾ", "ആളുകൾ", "ജനങ്ങൾ", "ശെമ്മാശൻ"],
@@ -3109,7 +3110,14 @@ const DEEP_LINK_CATALOG = {
         cardId: 'Crowning-1',
         fallbackCardIds: ['Teklil-1'],
         sectionMatch: 'Teklil',
-        state: { showTeklil: true, showMatins: false }
+        state: {
+            showTeklil: true,
+            showVespers: false,
+            showPrepPsalms: false,
+            showMatins: false,
+            isKidaseModeActive: false,
+            showAnaphora: false
+        }
     },
     'heavenly-liturgy-guide': {
         slug: 'heavenly-liturgy-guide',
@@ -3205,6 +3213,8 @@ const DEEP_LINK_ALIASES = {
     'qidase-gregory2': 'anaphora-of-st-gregory-of-neocaesarea',
     'qidase-gorgoryos-kale': 'anaphora-of-st-gregory-of-neocaesarea',
     'gregory-ii-anaphora': 'anaphora-of-st-gregory-of-neocaesarea',
+    'crowning': 'teklil',
+    'teklil-prayers': 'teklil',
     'wedding': 'teklil',
     'matrimony': 'teklil',
     'holy-matrimony': 'teklil',
@@ -3293,6 +3303,10 @@ function parseDeepLinkFromLocation(loc, doc) {
     const rawTabParam = searchParams.get('tab');
     const rawDayParam = searchParams.get('day');
     const rawAnaphoraParam = searchParams.get('anaphora');
+    const rawGroomParam = searchParams.get('groom') || searchParams.get('bridegroom');
+    const rawBrideParam = searchParams.get('bride');
+    const bridegroomNameParam = rawGroomParam && rawGroomParam.trim() ? rawGroomParam.trim() : null;
+    const brideNameParam = rawBrideParam && rawBrideParam.trim() ? rawBrideParam.trim() : null;
     const languages = parseLanguageQueryParam(rawLangParam);
 
     // 1. Explicit slug query parameter (?prayer=, ?liturgy=, ?section=)
@@ -3307,6 +3321,8 @@ function parseDeepLinkFromLocation(loc, doc) {
                 fallbackCardIds: entry.fallbackCardIds || [],
                 sectionMatch: entry.sectionMatch || null,
                 languages,
+                bridegroomName: bridegroomNameParam,
+                brideName: brideNameParam,
                 psalmNum: rawPsalmParam ? parseInt(rawPsalmParam, 10) : null
             };
         }
@@ -3348,6 +3364,8 @@ function parseDeepLinkFromLocation(loc, doc) {
             explicitDay: rawDayParam || null,
             explicitAnaphora: rawAnaphoraParam || null,
             languages,
+            bridegroomName: bridegroomNameParam,
+            brideName: brideNameParam,
             psalmNum: null
         };
     }
@@ -3367,6 +3385,8 @@ function parseDeepLinkFromLocation(loc, doc) {
                 fallbackCardIds: pathEntry.fallbackCardIds || [],
                 sectionMatch: pathEntry.sectionMatch || null,
                 languages,
+                bridegroomName: bridegroomNameParam,
+                brideName: brideNameParam,
                 psalmNum: null
             };
         }
@@ -3386,6 +3406,8 @@ function parseDeepLinkFromLocation(loc, doc) {
                 fallbackCardIds: metaEntry.fallbackCardIds || [],
                 sectionMatch: metaEntry.sectionMatch || null,
                 languages,
+                bridegroomName: bridegroomNameParam,
+                brideName: brideNameParam,
                 psalmNum: null
             };
         }
@@ -3571,6 +3593,11 @@ function inferStateOverridesForCardId(cardId, explicitTab, explicitDay, explicit
     } else if (cardId.startsWith('Crowning-') || cardId.startsWith('Teklil-')) {
         overrides.tab = 'liturgy';
         overrides.showTeklil = true;
+        overrides.showVespers = false;
+        overrides.showPrepPsalms = false;
+        overrides.showMatins = false;
+        overrides.isKidaseModeActive = false;
+        overrides.showAnaphora = false;
     } else if (cardId.startsWith('Lord-')) {
         overrides.tab = 'liturgy';
         overrides.isKidaseModeActive = true;
@@ -3688,6 +3715,7 @@ function applyDeepLinkStateBeforeRender(target) {
         }
     }
     if (stateSpec.showVespers !== undefined) showVespers = stateSpec.showVespers;
+    if (stateSpec.showPrepPsalms !== undefined) showPrepPsalms = stateSpec.showPrepPsalms;
     if (stateSpec.showMatins !== undefined) showMatins = stateSpec.showMatins;
     if (stateSpec.isKidaseModeActive !== undefined) isKidaseModeActive = stateSpec.isKidaseModeActive;
     if (stateSpec.showAnaphora !== undefined) showAnaphora = stateSpec.showAnaphora;
@@ -3703,6 +3731,14 @@ function applyDeepLinkStateBeforeRender(target) {
                 kidaseLectionaryRefs.teklilGospel = DEFAULT_KIDASE_LECTIONARY_REFS.teklilGospel;
             }
         }
+    }
+    if (target.bridegroomName) {
+        bridegroomName = target.bridegroomName;
+        if (bridegroomNameInput) bridegroomNameInput.value = bridegroomName;
+    }
+    if (target.brideName) {
+        brideName = target.brideName;
+        if (brideNameInput) brideNameInput.value = brideName;
     }
 
     // Ensure Scroll Mode so section expansion and direct jumping land straight on the card
@@ -10146,9 +10182,9 @@ function hasActualContent(text, langKey) {
 function isChantStanza(prayer) {
     if (!prayer) return false;
 
-    const PEOPLE_LABEL_REGEX = /^(?:፨\s*)?(?:People|ALL|All|Fidèles|Peuple|Tous|TOUS|Volk|Alle|الشعب|الجميع|Pueblo|Todos|Gente|ሕዝብ|ኵሎሙ|ሁሉም|ኩሉኹም|ኵሉኹም|Ḥizb|Hizb|Kwllomu|Kullomu|Kwlomu|Hizbi|Ḥizbi|(?:Priest|Asst\.\s*Priest|Deacon|Subdeacon|Leader|Reader|Bridegroom|Bride|Prêtre|Prêtre\s+assistant|Diacre|Diacre\s+assistant|Sous-diacre|Priester|Assistierender\s*Priester|Diakon|Subdiakon|Leiter|Leser|الكاهن|الكاهن\s*المساعد|الشماس|القارئ|ካህን|ካህን\s*ንፍቅ|ዲያቆን|ንፍቀ\s*ዲያቆን|መሪሕ|መሪ|መራሒ|አንባቢ|ነባቢ|ሙሽራው|ሙሽራዋ|ሙሽራይቱ|መርዓዊ|መርዓት|Sacerdote|Diácono|Subdiácono|Líder|Lector|Novio|Novia|Merīḥ|Meriḥ|Merih|Kahn|Kahin|Diyakon|Dīyakon|Meraḥi|Meraḥī|mer'awī|mer'at|mushraw|mushrawa|mushraytu)\s*\([^)]*(?:People|repeat|Fidèles|répètent|répète|wiederholt|ويردد|ከማሁ|ከምኡ|ይበሉ|መልሰው|repite|kemahu|kem'u)[^)]*\))(?:\s*\([^)]*\))?[:፡።፤፣]/i;
+    const PEOPLE_LABEL_REGEX = /^(?:፨\s*)?(?:People|ALL|All|Fidèles|Peuple|Tous|TOUS|Volk|Alle|الشعب|الجميع|Ⲡⲓⲗⲁⲟⲥ|Pueblo|Todos|Gente|ሕዝብ|ኵሎሙ|ሁሉም|ኩሉኹም|ኵሉኹም|Ḥizb|Hizb|Kwllomu|Kullomu|Kwlomu|Hizbi|Ḥizbi|(?:Priest|Asst\.\s*Priest|Deacon|Subdeacon|Leader|Reader|Bridegroom|Bride|Prêtre|Prêtre\s+assistant|Diacre|Diacre\s+assistant|Sous-diacre|Priester|Assistierender\s*Priester|Diakon|Subdiakon|Leiter|Leser|الكاهن|الكاهن\s*المساعد|الشماس|القارئ|Ⲡⲓⲡ̀ⲣⲉⲥⲃⲩⲧⲉⲣⲟⲥ|Ⲡⲓⲇⲓⲁⲕⲱⲛ|ካህን|ካህን\s*ንፍቅ|ዲያቆን|ንፍቀ\s*ዲያቆን|መሪሕ|መሪ|መራሒ|አንባቢ|ነባቢ|ሙሽራው|ሙሽራዋ|ሙሽራይቱ|መርዓዊ|መርዓት|Sacerdote|Diácono|Subdiácono|Líder|Lector|Novio|Novia|Merīḥ|Meriḥ|Merih|Kahn|Kahin|Diyakon|Dīyakon|Meraḥi|Meraḥī|mer'awī|mer'at|mushraw|mushrawa|mushraytu)\s*\([^)]*(?:People|repeat|Fidèles|répètent|répète|wiederholt|ويردد|ከማሁ|ከምኡ|ይበሉ|መልሰው|repite|kemahu|kem'u)[^)]*\))(?:\s*\([^)]*\))?[:፡።፤፣]/i;
 
-    for (const langKey of ['english', 'geez_script', 'amharic_script', 'tigrinya_script', 'french', 'german', 'arabic', 'spanish', 'spanish_pr', 'geez_phonetic', 'amharic_phonetic']) {
+    for (const langKey of ['english', 'geez_script', 'amharic_script', 'tigrinya_script', 'french', 'german', 'arabic', 'coptic', 'spanish', 'spanish_pr', 'geez_phonetic', 'amharic_phonetic']) {
         if (prayer[langKey]) {
             const lines = prayer[langKey].split(/(?:<br\s*\/?>|\n)+/);
             for (let line of lines) {
@@ -11737,7 +11773,7 @@ function renderSelectedKidase(addSectionTitleCallback, options = {}) {
 
             // Replace Teklil placeholders if they exist
             if (showTeklil) {
-                const keys = ['english', 'geez_script', 'geez_phonetic', 'amharic_script', 'amharic_phonetic', 'tigrinya_script', 'tigrinya_phonetic', 'french', 'german', 'arabic', 'spanish', 'spanish_pr'];
+                const keys = ['english', 'geez_script', 'geez_phonetic', 'amharic_script', 'amharic_phonetic', 'tigrinya_script', 'tigrinya_phonetic', 'french', 'german', 'arabic', 'coptic', 'spanish', 'spanish_pr'];
                 const groom = bridegroomName.trim() || "Bridegroom";
                 const bride = brideName.trim() || "Bride";
                 keys.forEach(k => {
